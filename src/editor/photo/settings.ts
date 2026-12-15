@@ -152,6 +152,7 @@ export const photoSchema = z.strictObject({
       ...pose,
       fit: z.enum(["全体", "切り抜き", "伸縮"]).default("全体"),
       zoom: num(1, 2000, 100),
+      detail: z.boolean().optional(),
     })
     .prefault({}),
   mask: z

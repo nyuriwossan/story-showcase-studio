@@ -2,7 +2,7 @@ import * as pw from "playwright";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-const out = "evidence/phase2/";
+const out = process.env.EVIDENCE || "evidence/phase2/";
 const base = "http://127.0.0.1:4353/story-showcase-studio/";
 const names = [
   "tests/media/detail.png",

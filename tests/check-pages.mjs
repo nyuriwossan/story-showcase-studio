@@ -29,8 +29,9 @@ for (const f of fs
   report.sha256[f] = createHash("sha256").update(data).digest("hex");
   console.log(f, data.length, "OK");
 }
-fs.mkdirSync("evidence/phase2/pages", { recursive: true });
+const results = process.env.EVIDENCE || "evidence/phase2/pages";
+fs.mkdirSync(results, { recursive: true });
 fs.writeFileSync(
-  "evidence/phase2/pages/files.json",
+  results + "/files.json",
   JSON.stringify(report, null, 2) + "\n",
 );

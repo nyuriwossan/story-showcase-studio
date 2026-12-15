@@ -9,7 +9,7 @@ try {
   p.setDefaultTimeout(15000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto(base + "quality/");
+  await p.goto(base + "quality/reference.html");
   await p.waitForFunction(() =>
     document.querySelector("#stats")?.textContent.includes("RGBA全画素一致"),
   );

@@ -310,6 +310,16 @@ export function Pages({ a }: Props) {
         </div>
         <details>
           <summary>ページ設定</summary>
+          <button
+            className="mobileSnap"
+            aria-pressed={a.snap}
+            onClick={() => {
+              a.snap = !a.snap;
+              a.notify();
+            }}
+          >
+            中央にスナップ
+          </button>
           <TextField
             label="ページ名"
             value={p.name}
@@ -654,7 +664,7 @@ export function Inspector({ a }: Props) {
         </button>
       ) : (
         <>
-          {l?.type === "image" && <ImageTools l={l} a={a} />}
+          {l?.type === "image" && <ImageTools key={l.id} l={l} a={a} />}
           {l?.type === "group" && (
             <label>
               グループの透明度

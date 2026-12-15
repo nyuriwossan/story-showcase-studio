@@ -311,6 +311,15 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
           }}
         />
       </div>
+      <div className="bands placement">
+        <button onClick={() => a.positionImage(true)}>原寸で配置</button>
+        <button onClick={() => a.positionImage(false)}>
+          {a.page.blocks.some((b) => b.layers.includes(l))
+            ? "ブロックに収める"
+            : "ページに収める"}
+        </button>
+      </div>
+      <small>比率を保ち中央に配置し、回転と内部配置を戻します。</small>
       <div className="imageTabs">
         {tabs.map(([name, Icon], i) => (
           <button
@@ -354,6 +363,19 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
                     "伸縮",
                   ])}
                   {number("content", "zoom", "内部倍率", 1, 2000)}
+                  {!ph.legacy && (
+                    <details>
+                      <summary>詳細設定 ・ 縮小時の補間</summary>
+                      {check(
+                        "content",
+                        "detail",
+                        "細線の縞を抑える（Lanczos3）",
+                      )}
+                      <p>
+                        強い縮小時に適用します。標準は面積平均です。輪郭に薄い縁が出る場合はオフにしてください。
+                      </p>
+                    </details>
+                  )}
                   {ph.legacy && (
                     <button
                       className="wide"
@@ -402,14 +424,17 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
               {number("fade", "start", "開始位置")}
               {number("fade", "range", "範囲", 1)}
               {number("fade", "strength", "強度")}
-              {number("fade", "curve", "カーブ", 0.2, 4, 0.1)}
-              {number("fade", "protect", "保護半径")}
-              {!!ph.fade.protect && (
-                <>
-                  {number("fade", "x", "保護X")}
-                  {number("fade", "y", "保護Y")}
-                </>
-              )}
+              <details>
+                <summary>詳細設定 ・ カーブと保護範囲</summary>
+                {number("fade", "curve", "カーブ", 0.2, 4, 0.1)}
+                {number("fade", "protect", "保護半径")}
+                {!!ph.fade.protect && (
+                  <>
+                    {number("fade", "x", "保護X")}
+                    {number("fade", "y", "保護Y")}
+                  </>
+                )}
+              </details>
               <p>
                 {ph.fade.method === "透明度"
                   ? "下のレイヤーが透けて見えます。"
@@ -450,6 +475,11 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
           )}
           {tab >= 4 && (
             <>
+              {sections[tab - 4]
+                .slice(0, 3)
+                .map(([key, name, min, max]) =>
+                  number("fx", key, name, min, max),
+                )}
               {tab === 4 && (
                 <>
                   <div className="presetGrid">
@@ -532,48 +562,70 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
                   )}
                 </>
               )}
-              {sections[tab - 4].map(([key, name, min, max]) =>
-                number("fx", key, name, min, max),
-              )}
-              {tab === 4 && (
-                <>
-                  {color("dark", "暗部色")}
-                  {color("light", "明部色")}
-                </>
-              )}
-              {tab === 6 && (
-                <>
-                  {color("shadowColor", "影の色")}
-                  {color("strokeColor", "輪郭色")}
-                  {color("glowColor", "発光色")}
-                  <button
-                    className="wide"
-                    onClick={() =>
-                      update("fx", {
-                        stroke: 12,
-                        strokeColor: "#ffffff",
-                        shadow: 52,
-                      })
-                    }
-                  >
-                    ステッカーにする
-                  </button>
-                </>
-              )}
-              {tab === 7 && (
-                <>
-                  {color("silhouetteColor", "影絵の色")}
-                  {color("localColor", "部分着色の色")}
-                </>
-              )}
-              {(tab === 5 || tab === 7) && (
-                <>
-                  {zones.map(([key, name]) => number("fx", key, name))}
-                  {number("fx", "seed", "乱数シード", 1, 999999)}
-                </>
-              )}
+              <details key={tab}>
+                <summary>
+                  詳細設定 ・{" "}
+                  {sections[tab - 4]
+                    .slice(3)
+                    .map((x) => x[1])
+                    .join("、")}
+                </summary>
+                {sections[tab - 4]
+                  .slice(3)
+                  .map(([key, name, min, max]) =>
+                    number("fx", key, name, min, max),
+                  )}
+                {tab === 4 && (
+                  <>
+                    {color("dark", "暗部色")}
+                    {color("light", "明部色")}
+                  </>
+                )}
+                {tab === 6 && (
+                  <>
+                    {color("shadowColor", "影の色")}
+                    {color("strokeColor", "輪郭色")}
+                    {color("glowColor", "発光色")}
+                    <button
+                      className="wide"
+                      onClick={() =>
+                        update("fx", {
+                          stroke: 12,
+                          strokeColor: "#ffffff",
+                          shadow: 52,
+                        })
+                      }
+                    >
+                      ステッカーにする
+                    </button>
+                  </>
+                )}
+                {tab === 7 && (
+                  <>
+                    {color("silhouetteColor", "影絵の色")}
+                    {color("localColor", "部分着色の色")}
+                  </>
+                )}
+                {(tab === 5 || tab === 7) && (
+                  <>
+                    {zones.map(([key, name]) => number("fx", key, name))}
+                    {number("fx", "seed", "乱数シード", 1, 999999)}
+                  </>
+                )}
+              </details>
             </>
           )}
+          <button
+            className="wide"
+            onClick={(e) =>
+              e.currentTarget
+                .closest(".imageTools")
+                ?.querySelector(".imageTabs")
+                ?.scrollIntoView({ block: "start" })
+            }
+          >
+            加工メニューに戻る
+          </button>
         </div>
       )}
     </section>

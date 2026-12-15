@@ -1258,3 +1258,231 @@ fieldset {
 .sourceInfo details[open] summary::before {
   content: "− ";
 }
+.modeLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  pointer-events: none;
+  border-radius: 7px;
+  color: #fff;
+  background: #15413ee0;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.photoFields summary {
+  color: var(--brand);
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 13px;
+}
+.placement button {
+  background: #e2f4ef;
+  color: #09564d;
+}
+.mobileSnap {
+  display: none;
+}
+@media (max-width: 860px), (orientation: landscape) and (max-height: 540px) {
+  .app :is(button, input:not([type="hidden"]), select, summary),
+  .modal :is(button, input, select, summary) {
+    min-height: 44px !important;
+  }
+  .app button,
+  .app .tabbar div button,
+  .modal button {
+    min-width: 44px !important;
+  }
+  .panels input[type="color"],
+  .panels input[type="checkbox"],
+  .modal input[type="checkbox"] {
+    width: 44px;
+    flex-shrink: 0;
+  }
+  .app .top {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .top .projectName {
+    min-width: 44px;
+  }
+  .top .history {
+    gap: 3px;
+  }
+  .top .export {
+    padding-inline: 6px;
+  }
+  .app .tabbar {
+    gap: 2px;
+    padding-inline: 0;
+  }
+  .tabbar div {
+    margin: 0;
+    gap: 2px;
+  }
+  .app .viewbar {
+    gap: 3px;
+    height: 49px;
+    padding-inline: 3px;
+  }
+  .viewbar div {
+    gap: 3px;
+  }
+  .viewbar .quality {
+    flex: 0 1 82px;
+    font-size: 15px;
+  }
+  .viewbar button[aria-label="選択ツール"],
+  .viewbar button[aria-label="中央にスナップ"],
+  .app .zoomText {
+    display: none;
+  }
+  .mobileSnap {
+    display: flex;
+  }
+  .panels .line,
+  .panels h2,
+  .panels h3,
+  .panels .tools {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .panels .line.alignTools {
+    gap: 4px;
+    justify-content: center;
+  }
+  .panels .numeric {
+    gap: 6px;
+  }
+  .panels .coords .numeric {
+    gap: 3px;
+  }
+  .panels .numeric.slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 74px auto 44px;
+    gap: 0 6px;
+    margin: 6px 0;
+  }
+  .panels .slider span {
+    grid-row: 1;
+    grid-column: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .panels .slider input[type="number"] {
+    grid-row: 1;
+    grid-column: 2;
+    width: 100%;
+  }
+  .panels .slider input[type="range"] {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    touch-action: pan-y;
+  }
+  .panels .slider button {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .panels .slider small {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .panels .numeric button {
+    background: #f2f6f6;
+  }
+  .panels .numeric button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .panels .numeric:not(.slider) input {
+    min-width: 0;
+  }
+  .panels .photoFields .line input:not([type="checkbox"]) {
+    flex: 1;
+  }
+  .app .finishTool {
+    bottom: 2px;
+    white-space: nowrap;
+  }
+  .app .modeLabel {
+    font-size: 11px;
+    bottom: 2px;
+    left: 2px;
+  }
+  .app .imageTabs {
+    gap: 6px;
+  }
+  .panels .part {
+    padding-inline: 9px;
+  }
+  .app .panels .line label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panels .sourceInfo small {
+    font-size: 12px;
+  }
+  .app .tabbar > button {
+    font-size: 11px;
+  }
+  .viewbar .zoomText {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .app .top .brand,
+  .app .top .export svg {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .app:not([data-level="0"]) .deck {
+    min-width: 320px;
+  }
+  .app[data-level="2"] .deck {
+    max-width: calc(100% - 280px);
+  }
+  .app .board {
+    min-width: 0;
+  }
+  .app .viewbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    gap: 2px;
+    padding: 1px;
+  }
+  .app .viewbar .quality {
+    flex-basis: 68px;
+    font-size: 14px;
+  }
+  .app .viewbar div {
+    gap: 2px;
+  }
+  .app[data-level="0"] .tabbar {
+    height: auto;
+    overflow-y: auto;
+    align-items: start;
+  }
+}
+@media (max-height: 440px) and (max-width: 500px) {
+  .app .workspace {
+    flex-direction: column;
+  }
+  .app .deck,
+  .app[data-level="2"] .deck,
+  .app[data-level="0"] .deck {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 50%;
+  }
+  .app .tabbar div {
+    flex-direction: row;
+  }
+  .app[data-level="0"] .deck {
+    height: 50px;
+  }
+}

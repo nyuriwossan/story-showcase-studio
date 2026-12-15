@@ -191,12 +191,57 @@ export class Studio {
   }
   open = (key: string, manual = false) =>
     this.change(() => restore(key, manual));
-  create = () =>
-    this.change(async () => ({
-      session: initialState(blank()),
-      lib: new Map(),
-      revision: 0,
-    }));
+  create = (width = 800, height = 1120, file?: File) =>
+    this.change(async () => {
+      const project = blank(),
+        page = project.pages[0],
+        session = initialState(project),
+        lib: Library = new Map();
+      if (file) {
+        const media = await prepare(file, file.name);
+        const a = media.asset;
+        width = a.width;
+        height = a.height;
+        if (Math.min(width, height) < 64 || Math.max(width, height) > 8192)
+          throw Error(
+            "画像原寸での新規作成は各辺64〜8192pxです。通常の追加をお使いください。",
+          );
+        lib.set(a.id, media);
+        project.assets.push(a);
+        const layer = makeLayer(
+          "image",
+          a.name.slice(0, 80),
+          { x: width / 2, y: height / 2, w: width, h: height },
+          a.id,
+        );
+        layer.photo = defaults();
+        insert(session, layer);
+      }
+      Object.assign(page, { width, height });
+      verifyProject(project);
+      return { session, lib, revision: 0 };
+    });
+  positionImage = (original: boolean) => {
+    this.setTool("frame");
+    this.photo((ph, l, s) => {
+      const page = current(s),
+        asset = this.lib.get(l.assetId!)!.asset,
+        b = parent(page, l);
+      const W = page.width,
+        H = b ? blockHeight(b) : layout(page).height;
+      const k = original ? 1 : Math.min(W / asset.width, H / asset.height);
+      const w = Math.max(1, asset.width * k),
+        h = Math.max(1, asset.height * k);
+      Object.assign(l, {
+        x: original ? Math.round((W - w) / 2) + w / 2 : W / 2,
+        y: original ? Math.round((H - h) / 2) + h / 2 : H / 2,
+        w,
+        h,
+        angle: 0,
+      });
+      ph.content = { ...defaults().content, detail: ph.content.detail };
+    });
+  };
   import = (f: File) => this.change(() => importWork(f));
   select(k: string, additive = this.multi) {
     if (this.busy) return;
@@ -401,13 +446,17 @@ export class Studio {
     const p = current(s),
       b = scopeOf(p, s.scope),
       h = b ? blockHeight(b) : layout(p).height;
-    const k = Math.min((p.width * 0.76) / a.width, (h * 0.76) / a.height);
+    const k = Math.min(1, (p.width * 0.76) / a.width, (h * 0.76) / a.height);
     const l = makeLayer(
       "image",
       a.name.slice(0, 80),
       {
-        x: p.width / 2 + (n % 6) * p.width * 0.023,
-        y: h / 2 + (n % 6) * h * 0.023,
+        x:
+          Math.round((p.width - a.width * k) / 2 + (n % 6) * p.width * 0.023) +
+          (a.width * k) / 2,
+        y:
+          Math.round((h - a.height * k) / 2 + (n % 6) * h * 0.023) +
+          (a.height * k) / 2,
         w: Math.max(1, a.width * k),
         h: Math.max(1, a.height * k),
       },

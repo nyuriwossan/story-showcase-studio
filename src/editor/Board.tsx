@@ -87,7 +87,9 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     0.001,
     Math.min(
       (size.width - space) / page.width,
-      (size.height - (size.width < 520 ? 40 : 74)) / h,
+      (size.height -
+        (size.width < 520 ? Math.min(88, size.height * 0.3) : 74)) /
+        h,
     ),
   );
   const k = fit * camera.zoom;
@@ -113,13 +115,16 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
   } | null>(null);
   const latest = useRef(v);
   latest.current = v;
-  const idle = useRef(0);
+  const idle = useRef(0),
+    lastFrame = useRef(-Infinity);
   function draw(p: Page, fast = false) {
     const v = latest.current,
       height = layout(p).height,
       max = Math.max(p.width, height);
     const draft = fast || a.quality === "軽量";
-    const native = Math.min(1, 1800 / max);
+    // Align mobile still frames with physical display pixels. Avoid leaving
+    // fractional downsampling of small previews entirely to the CSS compositor.
+    const native = v.width < 520 ? 0 : Math.min(1, 1800 / max);
     const k = draft
       ? Math.min(1, 1100 / max)
       : Math.max(
@@ -217,8 +222,11 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     controls.current?.update(v, pan);
   }, [a.s, pan, camera, size, a.toolMode]);
   useLayoutEffect(() => {
+    const recent = performance.now() - lastFrame.current < 150;
+    lastFrame.current = performance.now();
     const frame = requestAnimationFrame(() => {
       const fast =
+        recent &&
         a.quality !== "軽量" &&
         (a.single?.photo !== undefined ||
           page.width * h > 2400000 ||
@@ -256,7 +264,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
             name="手のひらツール"
             icon={Hand}
             active={pan}
-            onClick={() => setPan(true)}
+            onClick={() => setPan((x) => !x)}
           />
           <IconButton
             name="中央にスナップ"
@@ -375,6 +383,21 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           ))}
         </div>
         <div className="hit" ref={host} />
+        {a.single?.type === "image" && !pan && !a.single.locked && (
+          <span className="modeLabel">
+            {
+              {
+                frame: "外枠",
+                content: "内部画像",
+                mask: "マスク",
+                erase: "消しゴム",
+                restore: "復元ブラシ",
+                polygon: "自由形状",
+              }[a.toolMode]
+            }
+            を操作中
+          </span>
+        )}
         {!pan &&
           a.single &&
           ["erase", "restore", "polygon"].includes(a.toolMode) && (

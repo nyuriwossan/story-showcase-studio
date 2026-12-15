@@ -69,8 +69,9 @@ export function Info({ a, l }: { a: Studio; l: Layer }) {
         {asset.mime.slice(6).toUpperCase()}　{asset.width} × {asset.height} px
       </strong>
       <small>
-        枠 {Math.round(l.w)} × {Math.round(l.h)}　·　{c?.fit ?? "全体"}{" "}
-        {Math.round(c?.zoom ?? 100)}%
+        配置 {Math.round(l.w)} × {Math.round(l.h)} px　·　{c?.fit ?? "全体"}{" "}
+        {Math.round(c?.zoom ?? 100)}%<br />
+        1倍出力 {w} × {h}px ・ 原本比 {Math.round(factor * 100)}%
       </small>
       {factor > 1.001 && (
         <p className="warning">

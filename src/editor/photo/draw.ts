@@ -33,7 +33,7 @@ function place(
       g.globalAlpha = ph.double.opacity / 100;
       g.globalCompositeOperation = ph.double.blend;
     }
-    raster(g, media, box.w, box.h, pass, ph.legacy);
+    raster(g, media, box.w, box.h, pass, ph.legacy, c.detail);
   } finally {
     g.restore();
   }
@@ -203,6 +203,49 @@ function decorate(g: C, l: Layer, src: C, ph: Photo, k: number) {
     }
   g.drawImage(src.canvas, -w / 2, -h / 2, w, h);
 }
+// Render point filters in the destination pixel grid. Unlike a local layer
+// texture this never rescales or rotates the filtered pixels on composition.
+function direct(g: C, l: Layer, ph: Photo, lib: Library, pass: Pass) {
+  const c = ph.content;
+  if (c.x || c.y || c.zoom !== 100 || c.angle || c.fit === "切り抜き") {
+    g.beginPath();
+    g.rect(-l.w / 2, -l.h / 2, l.w, l.h);
+    g.clip();
+  }
+  place(g, l, lib, ph, pass);
+}
+function pointFilter(
+  g: C,
+  l: Layer,
+  ph: Photo,
+  lib: Library,
+  bg: string,
+  pass: Pass,
+) {
+  const m = g.getTransform();
+  const dx = (Math.abs(m.a) * l.w + Math.abs(m.c) * l.h) / 2;
+  const dy = (Math.abs(m.b) * l.w + Math.abs(m.d) * l.h) / 2;
+  const left = Math.max(0, Math.floor(m.e - dx) - 1),
+    top = Math.max(0, Math.floor(m.f - dy) - 1);
+  const w = Math.min(g.canvas.width, Math.ceil(m.e + dx) + 1) - left;
+  const h = Math.min(g.canvas.height, Math.ceil(m.f + dy) + 1) - top;
+  if (w <= 0 || h <= 0) return;
+  const a = surface(w, h);
+  try {
+    a.setTransform(m.a, m.b, m.c, m.d, m.e - left, m.f - top);
+    direct(a, l, ph, lib, pass);
+    filterPixels(a, ph, bg, 1);
+    g.save();
+    try {
+      g.resetTransform();
+      g.drawImage(a.canvas, left, top);
+    } finally {
+      g.restore();
+    }
+  } finally {
+    release(a);
+  }
+}
 export function drawPhoto(
   g: C,
   l: Layer,
@@ -211,24 +254,48 @@ export function drawPhoto(
   pass: Pass,
 ) {
   const ph = l.photo ?? normal;
-  // With no pixel operations, draw directly into the destination (also on v1 import).
+  const f = ph.fx;
   if (
-    !l.photo ||
-    (!ph.double.asset &&
-      !ph.cut.key &&
-      !ph.cut.strokes.length &&
-      !ph.cut.polygon.length &&
-      ph.fade.direction === "なし" &&
-      JSON.stringify(ph.mask) === JSON.stringify(normal.mask) &&
-      JSON.stringify(ph.fx) === JSON.stringify(normal.fx))
+    !ph.double.asset &&
+    !ph.cut.key &&
+    !ph.cut.strokes.length &&
+    !ph.cut.polygon.length &&
+    ph.fade.direction === "なし" &&
+    JSON.stringify(ph.mask) === JSON.stringify(normal.mask) &&
+    !(
+      f.blur ||
+      f.partial ||
+      f.sharpen ||
+      f.soft ||
+      f.vignette ||
+      f.grain ||
+      f.shadow ||
+      f.stroke ||
+      f.glow ||
+      f.reflection ||
+      f.echo ||
+      f.shift ||
+      f.glitch ||
+      f.silhouette ||
+      f.mosaic ||
+      f.scratch ||
+      f.local
+    )
   ) {
-    const c = ph.content;
-    if (c.x || c.y || c.zoom !== 100 || c.angle || c.fit === "切り抜き") {
-      g.beginPath();
-      g.rect(-l.w / 2, -l.h / 2, l.w, l.h);
-      g.clip();
-    }
-    place(g, l, lib, ph, pass);
+    if (
+      f.brightness ||
+      f.contrast ||
+      f.saturation ||
+      f.hue ||
+      f.temperature ||
+      f.tint ||
+      f.mono ||
+      f.sepia ||
+      f.duo ||
+      f.invert
+    )
+      pointFilter(g, l, ph, lib, bg, pass);
+    else direct(g, l, ph, lib, pass);
     return;
   }
   const [kx, ky] = axes(g),

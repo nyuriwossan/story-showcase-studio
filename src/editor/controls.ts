@@ -33,7 +33,11 @@ export function mount(
     enabledAnchors: ["top-left", "top-right", "bottom-left", "bottom-right"],
     anchorSize: 12,
     anchorCornerRadius: 6,
-    rotateAnchorOffset: 29,
+    rotateAnchorOffset: matchMedia(
+      "(max-width:860px),(orientation:landscape) and (max-height:540px)",
+    ).matches
+      ? 31
+      : 29,
     keepRatio: true,
     flipEnabled: false,
     borderStroke: "#35cab1",
@@ -41,7 +45,15 @@ export function mount(
     anchorFill: "#fff",
     anchorStroke: "#087e72",
     anchorStrokeWidth: 2,
-    anchorStyleFunc: (n) => n.hitStrokeWidth(20),
+    anchorStyleFunc: (n) => {
+      // Shrink the hit region on tiny objects to leave room for direct dragging.
+      const w = Math.abs(tr.width()),
+        h = Math.abs(tr.height());
+      const touch = matchMedia(
+        "(max-width:860px),(orientation:landscape) and (max-height:540px)",
+      ).matches;
+      n.hitStrokeWidth(touch ? Math.max(2, Math.min(32, w - 16, h - 16)) : 20);
+    },
     boundBoxFunc: (old, b) => (Math.min(b.width, b.height) < 5 ? old : b),
   });
   stage.add(layer);

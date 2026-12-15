@@ -175,6 +175,22 @@ export function Export({ a, close }: Props) {
               </option>
             </select>
           </label>
+          <div className="bands">
+            {[1, 2, 3].map((k) => (
+              <button
+                key={k}
+                aria-pressed={+w === page.width * k && +h === size.height * k}
+                onClick={() => {
+                  result(undefined);
+                  error("");
+                  width(String(page.width * k));
+                  height(String(size.height * k));
+                }}
+              >
+                {k}倍
+              </button>
+            ))}
+          </div>
           <div className="line">
             <label>
               幅
@@ -278,6 +294,8 @@ export function Export({ a, close }: Props) {
 }
 
 export function Files({ a, close }: Props) {
+  const [preset, setPreset] = useState("800×1120");
+  const source = useRef<HTMLInputElement>(null);
   const ref = useRef<HTMLInputElement>(null);
   const [works, list] = useState<Version[]>([]),
     [message, say] = useState(""),
@@ -323,8 +341,50 @@ export function Files({ a, close }: Props) {
               </a>
             </p>
           )}
+          <label>
+            新規作品のサイズ
+            <select
+              aria-label="新規作品のサイズ"
+              value={preset}
+              onChange={(e) => setPreset(e.target.value)}
+            >
+              {[
+                "800×1120",
+                "1080×1920",
+                "1440×2560",
+                "2160×3840",
+                "1080×1080",
+                "1920×1080",
+                "1440×1080",
+                "1080×6000",
+              ].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <input
+            ref={source}
+            aria-label="新規作品の元画像"
+            hidden
+            type="file"
+            accept="image/png,image/webp,image/jpeg,image/gif"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) ready(a.create(undefined, undefined, f));
+            }}
+          />
+          <button className="wide" onClick={() => source.current?.click()}>
+            <Photo />
+            画像と同じサイズで新規作成
+          </button>
           <div className="fileGrid">
-            <button onClick={() => ready(a.create())}>
+            <button
+              onClick={() => {
+                const [w, h] = preset.split("×").map(Number);
+                ready(a.create(w, h));
+              }}
+            >
               <FilePlus2 />
               作品を新規作成
             </button>

@@ -1,3 +1,4 @@
+import { resample } from "./kernels";
 import type { Media } from "../storage";
 export type C = CanvasRenderingContext2D;
 export function surface(w: number, h: number, read = false) {
@@ -82,11 +83,14 @@ export function raster(
   h: number,
   pass: Pass,
   legacy = false,
+  detail = false,
 ) {
   const [kx, ky] = axes(g),
     { width: sw, height: sh } = media.asset;
-  const tw = Math.min(sw, Math.max(1, Math.round(w * kx))),
-    th = Math.min(sh, Math.max(1, Math.round(h * ky)));
+  // Canvas transform round trips can move 542.5 to either side of a tie.
+  const nearest = (n: number) => Math.round(n + Math.max(1, n) * 1e-7);
+  const tw = Math.min(sw, Math.max(1, nearest(w * kx))),
+    th = Math.min(sh, Math.max(1, nearest(h * ky)));
   g.imageSmoothingEnabled = true;
   if ("imageSmoothingQuality" in g)
     g.imageSmoothingQuality = legacy || pass === "draft" ? "low" : "high";
@@ -98,7 +102,9 @@ export function raster(
       (tw / sw < 0.85 || th / sh < 0.85) &&
       tw * th <= 16777216
     )
-      sampled = areaSample(media, tw, th);
+      sampled = detail
+        ? resample(media, tw, th, "lanczos")
+        : areaSample(media, tw, th);
     g.drawImage(sampled?.canvas ?? media.image, -w / 2, -h / 2, w, h);
   } finally {
     if (sampled) release(sampled);

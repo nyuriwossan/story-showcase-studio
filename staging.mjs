@@ -1,3 +1,4 @@
+import { build } from "vite";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const root = "staging-dist/";
@@ -16,7 +17,18 @@ const licenses = [
   .join("\n");
 fs.writeFileSync(root + "LICENSES.txt", licenses);
 fs.writeFileSync(root + ".nojekyll", "");
+await build({
+  configFile: false,
+  mode: "staging",
+  publicDir: false,
+  build: {
+    emptyOutDir: false,
+    outDir: root + "quality",
+    lib: { entry: "quality/lab.ts", formats: ["es"], fileName: () => "lab.js" },
+  },
+});
 const qualityFiles = {
+  "reference.html": "quality/reference.html",
   "index.html": "quality/index.html",
   "check.js": "quality/check.js",
   "detail.png": "tests/media/detail.png",
@@ -35,6 +47,7 @@ const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
     f === "quality" ||
+      f === "quality/lab.js" ||
       Object.keys(qualityFiles).some((n) => f === "quality/" + n) ||
       /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
         f,

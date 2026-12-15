@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>画質の比較｜作品紹介画像工房</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f5;
+        color: #203637;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 18px;
+      }
+      header,
+      nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 10px;
+        border-bottom: 1px solid #d7dfdd;
+      }
+      a,
+      summary {
+        color: #006e61;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 15px 0 5px;
+      }
+      p {
+        margin: 6px 0 16px;
+      }
+      select,
+      button {
+        background: white;
+        color: #153f3a;
+        border: 1px solid #cadbd6;
+        border-radius: 8px;
+        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 15px;
+        max-width: 100%;
+      }
+      button[aria-pressed="true"] {
+        background: #086e63;
+        color: white;
+      }
+      #pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: clamp(220px, 44vh, 460px);
+        cursor: move;
+        touch-action: none;
+        background: repeating-conic-gradient(#dde7e3 0 25%, white 0 50%) 0/16px
+          16px;
+        border-radius: 8px;
+      }
+      figcaption {
+        font-weight: 600;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+      }
+      small {
+        display: block;
+        color: #496160;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        margin: 6px 0;
+      }
+      #stats {
+        font-size: 14px;
+        white-space: pre-line;
+      }
+      details {
+        padding: 14px;
+        background: white;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      input {
+        width: 100%;
+        margin: 8px auto;
+      }
+      #message {
+        color: #8c430e;
+      }
+      nav > div {
+        display: flex;
+        gap: 4px;
+      }
+      @media (max-width: 550px) {
+        main {
+          padding: 12px;
+        }
+        header,
+        p,
+        figcaption {
+          font-size: 13px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        button,
+        select {
+          font-size: 14px;
+          padding: 4px 7px;
+        }
+        #pair {
+          gap: 6px;
+        }
+        #scene {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>作品紹介画像工房　/　Phase 2</strong
+        ><a href="../">編集画面に戻る</a>
+      </header>
+      <h1>同じ場所を拡大して比較</h1>
+      <p>
+        左右をドラッグすると表示位置が連動します。比較画像はLinux版WebKitの試験結果です。100%は画像の1pxを画面の1
+        CSS pxで表示します。
+      </p>
+      <nav>
+        <select id="scene" aria-label="比較内容">
+          <option>等倍　原本と出力PNG</option>
+          <option>25%縮小　標準補間と面積平均</option>
+          <option>透過　原本と出力PNG</option>
+        </select>
+        <select id="spot" aria-label="注目箇所">
+          <option>睫毛</option>
+          <option>髪の毛</option>
+          <option>衣装</option>
+          <option>細線</option>
+          <option>文字</option>
+          <option>グラデーション</option>
+          <option>中央</option>
+        </select>
+        <div>
+          <button>100%</button><button>200%</button><button>400%</button>
+        </div>
+      </nav>
+      <div id="message" role="status"></div>
+      <div id="pair">
+        <figure>
+          <figcaption></figcaption>
+          <canvas></canvas><small></small>
+        </figure>
+        <figure>
+          <figcaption></figcaption>
+          <canvas></canvas><small></small>
+        </figure>
+      </div>
+      <div id="stats"></div>
+      <details open>
+        <summary>保存したファイルを端末内で照合</summary>
+        <p>
+          同一の出力から、左にダウンロードしたPNG、右に長押しまたは共有で保存した画像を選びます。選んだファイルは送信・保存しません。写真アプリでの選択時に変換されることもあります。
+        </p>
+        <label>左　基準ファイル<input type="file" accept="image/*" /></label
+        ><label>右　比較ファイル<input type="file" accept="image/*" /></label>
+        <p>
+          ファイルのハッシュが異なっても、画素は一致する場合があります。寸法が同じ場合のみ、ブラウザーで読み込んだRGBAの差を表示します。iOSやブラウザーによる色管理・丸めの影響を含みます。
+        </p>
+      </details>
+      <p>
+        <a download href="detail.png">細線の原本をダウンロード</a>　<a
+          download
+          href="alpha.png"
+          >透過原本をダウンロード</a
+        >
+      </p>
+      <script type="module" src="check.js"></script>
+    </main>
+  </body>
+</html>

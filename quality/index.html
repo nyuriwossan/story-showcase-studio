@@ -2,139 +2,181 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>画質の比較｜作品紹介画像工房</title>
+    <title>画質をくらべる ｜ 作品紹介画像工房</title>
     <style>
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        background: #f3f6f5;
-        color: #203637;
+        background: #f2f6f5;
+        color: #183439;
         font:
           15px/1.6 system-ui,
           sans-serif;
       }
       main {
-        max-width: 1080px;
+        max-width: 960px;
         margin: auto;
-        padding: 18px;
+        padding: 14px;
       }
       header,
-      nav {
+      .row {
         display: flex;
-        justify-content: space-between;
-        gap: 8px;
         align-items: center;
+        justify-content: space-between;
         flex-wrap: wrap;
+        gap: 6px;
       }
       header {
-        padding-bottom: 10px;
-        border-bottom: 1px solid #d7dfdd;
+        font-size: 13px;
+        font-weight: bold;
       }
-      a,
-      summary {
-        color: #006e61;
+      a {
+        color: #00685d;
       }
       h1 {
-        font-size: 26px;
-        margin: 15px 0 5px;
+        margin: 16px 0 5px;
+        font-size: 25px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
       }
       p {
-        margin: 6px 0 16px;
+        margin: 5px 0 12px;
       }
-      select,
-      button {
+      section {
         background: white;
-        color: #153f3a;
-        border: 1px solid #cadbd6;
-        border-radius: 8px;
-        min-height: 40px;
+        padding: 14px;
+        border: 1px solid #dfe9e6;
+        border-radius: 16px;
+        margin: 14px 0;
+      }
+      button,
+      .btn,
+      select {
+        font: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        min-width: 44px;
         padding: 6px 10px;
-        font-size: 15px;
+        border: 1px solid #c3d8d3;
+        background: white;
+        border-radius: 10px;
+        color: #06574f;
+        cursor: pointer;
+        text-decoration: none;
+        flex: 1;
+        text-align: center;
         max-width: 100%;
       }
-      button[aria-pressed="true"] {
-        background: #086e63;
+      button[aria-pressed="true"],
+      .primary {
+        background: #086f62;
+        border-color: #086f62;
         color: white;
       }
-      #pair {
+      button:disabled {
+        opacity: 0.5;
+      }
+      label.btn {
+        position: relative;
+        overflow: hidden;
+      }
+      input[type="file"] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      small,
+      #meta,
+      #original,
+      #results {
+        display: block;
+        color: #46625d;
+        white-space: pre-line;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        margin: 7px 0;
+      }
+      #status {
+        color: #85511d;
+        font-weight: bold;
+      }
+      #tiles {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin: 12px 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
       }
       figure {
         margin: 0;
         min-width: 0;
+        background: white;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      figcaption {
+        font-size: 13px;
+        padding: 5px 7px;
+        font-weight: bold;
       }
       canvas {
         display: block;
         width: 100%;
-        height: clamp(220px, 44vh, 460px);
-        cursor: move;
+        height: clamp(100px, 24vw, 190px);
         touch-action: none;
-        background: repeating-conic-gradient(#dde7e3 0 25%, white 0 50%) 0/16px
-          16px;
-        border-radius: 8px;
+        cursor: move;
+        background: repeating-conic-gradient(#ebefef 0 25%, #fff 0 50%) 0/14px
+          14px;
       }
-      figcaption {
-        font-weight: 600;
-        margin-bottom: 5px;
-        overflow-wrap: anywhere;
-      }
-      small {
+      #output {
         display: block;
-        color: #496160;
-        overflow-wrap: anywhere;
-        font-size: 12px;
-        margin: 6px 0;
+        max-height: 42vh;
+        max-width: 100%;
+        margin: 12px auto;
+        background: #e1eeeb;
+        -webkit-touch-callout: default;
       }
-      #stats {
-        font-size: 14px;
-        white-space: pre-line;
-      }
-      details {
-        padding: 14px;
-        background: white;
-        border-radius: 8px;
-        margin: 12px 0;
-      }
-      input {
+      #summary {
         width: 100%;
-        margin: 8px auto;
+        height: 140px;
+        font: 13px monospace;
       }
-      #message {
-        color: #8c430e;
+      #size button {
+        font-size: 14px;
+        padding: 6px 3px;
       }
-      nav > div {
-        display: flex;
-        gap: 4px;
+      #zoom {
+        position: sticky;
+        top: 0;
+        background: #f2f6f5;
+        z-index: 2;
+        padding: 5px 0;
       }
-      @media (max-width: 550px) {
-        main {
-          padding: 12px;
+      @media (max-width: 640px) {
+        #tiles {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        header,
-        p,
-        figcaption {
-          font-size: 13px;
-        }
-        h1 {
-          font-size: 20px;
-        }
-        button,
-        select {
+        body {
           font-size: 14px;
-          padding: 4px 7px;
         }
-        #pair {
-          gap: 6px;
+        main {
+          padding: 10px;
         }
-        #scene {
-          width: 100%;
+        section {
+          padding: 11px;
+        }
+        figcaption {
+          font-size: 12px;
         }
       }
     </style>
@@ -142,64 +184,81 @@
   <body>
     <main>
       <header>
-        <strong>作品紹介画像工房　/　Phase 2</strong
-        ><a href="../">編集画面に戻る</a>
+        作品紹介画像工房　/　Phase 2 <a href="../">編集画面に戻る</a>
       </header>
-      <h1>同じ場所を拡大して比較</h1>
+      <h1>画質をくらべる</h1>
       <p>
-        左右をドラッグすると表示位置が連動します。比較画像はLinux版WebKitの試験結果です。100%は画像の1pxを画面の1
-        CSS pxで表示します。
+        画像を1枚選ぶと、同じ場所を並べて確認できます。処理は端末内で完結します。
       </p>
-      <nav>
-        <select id="scene" aria-label="比較内容">
-          <option>等倍　原本と出力PNG</option>
-          <option>25%縮小　標準補間と面積平均</option>
-          <option>透過　原本と出力PNG</option>
-        </select>
-        <select id="spot" aria-label="注目箇所">
-          <option>睫毛</option>
-          <option>髪の毛</option>
-          <option>衣装</option>
-          <option>細線</option>
-          <option>文字</option>
-          <option>グラデーション</option>
-          <option>中央</option>
-        </select>
-        <div>
-          <button>100%</button><button>200%</button><button>400%</button>
+      <section>
+        <div class="row">
+          <label class="btn primary"
+            >画像を選ぶ<input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              id="source" /></label
+          ><button id="sample">試験画像を使う</button>
         </div>
-      </nav>
-      <div id="message" role="status"></div>
-      <div id="pair">
-        <figure>
-          <figcaption></figcaption>
-          <canvas></canvas><small></small>
-        </figure>
-        <figure>
-          <figcaption></figcaption>
-          <canvas></canvas><small></small>
-        </figure>
-      </div>
-      <div id="stats"></div>
-      <details open>
-        <summary>保存したファイルを端末内で照合</summary>
-        <p>
-          同一の出力から、左にダウンロードしたPNG、右に長押しまたは共有で保存した画像を選びます。選んだファイルは送信・保存しません。写真アプリでの選択時に変換されることもあります。
-        </p>
-        <label>左　基準ファイル<input type="file" accept="image/*" /></label
-        ><label>右　比較ファイル<input type="file" accept="image/*" /></label>
-        <p>
-          ファイルのハッシュが異なっても、画素は一致する場合があります。寸法が同じ場合のみ、ブラウザーで読み込んだRGBAの差を表示します。iOSやブラウザーによる色管理・丸めの影響を含みます。
-        </p>
-      </details>
-      <p>
-        <a download href="detail.png">細線の原本をダウンロード</a>　<a
-          download
-          href="alpha.png"
-          >透過原本をダウンロード</a
+        <small>PNG・JPEG・WebP・GIF先頭　20 MBまで</small>
+        <div id="size" class="row">
+          <button data-value="1">等倍</button
+          ><button data-value=".425">縮小 42.5%</button
+          ><button data-value="2">高解像度 2倍</button>
+        </div>
+        <div id="meta"></div>
+        <div id="status" role="status">まず画像を選んでください。</div>
+      </section>
+      <div id="work" hidden>
+        <small
+          >左右または上下になぞると、すべての表示が一緒に動きます。原本の1画素を基準にした表示倍率です。</small
         >
+        <div class="row" id="zoom">
+          <button data-value="1">100%</button
+          ><button data-value="2">200%</button
+          ><button data-value="4">400%</button>
+        </div>
+        <div id="tiles"></div>
+        <small
+          >等倍では補間の差はありません。細線の違いは「縮小」で、輪郭の縁取りは「高解像度」で確認できます。色調は明るさだけを変更しています。</small
+        >
+        <section>
+          <h2>同じPNGを保存</h2>
+          <p>工房の無加工出力です。下の画像を長押しして写真に保存できます。</p>
+          <img id="output" alt="長押し保存用の完成PNG" />
+          <div class="row">
+            <a id="download" class="btn primary">ダウンロード</a
+            ><button id="share">共有</button>
+          </div>
+          <div id="original"></div>
+        </section>
+        <section>
+          <h2>保存した結果を確かめる</h2>
+          <p>
+            写真やファイルから選び直すと、上のPNGとの違いを測ります。保存経路ごとに記録を追加できます。
+          </p>
+          <div class="row">
+            <select id="route" aria-label="保存方法">
+              <option>長押し</option>
+              <option>ダウンロード</option>
+              <option>共有</option>
+            </select>
+            <label class="btn"
+              >再読み込み<input type="file" id="saved" accept="image/*"
+            /></label>
+          </div>
+          <small
+            >写真の選択時にも形式が変わることがあります。ハッシュが異なっても画素が一致する場合があります。</small
+          >
+          <div id="results"></div>
+          <button id="copy">結果をコピー</button>
+          <p role="status" id="notice"></p>
+          <textarea readonly hidden id="summary"></textarea>
+        </section>
+      </div>
+      <p>
+        <a href="./reference.html">従来の比較画像・任意の2ファイルの照合</a>
       </p>
-      <script type="module" src="check.js"></script>
+      <script type="module" src="./lab.js"></script>
     </main>
   </body>
 </html>
