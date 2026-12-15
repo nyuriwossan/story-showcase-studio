@@ -65,7 +65,7 @@ try {
     fs.statSync(await png.path()).size,
   ]);
   await tap("‹ 比較に戻る", dialog);
-  await tap("試作に戻る");
+  await tap("編集画面に戻る");
   await p.locator("canvas[data-drawn]").waitFor();
   assert.deepEqual(report.errors, []);
   fs.mkdirSync(dir, { recursive: true });

@@ -6,13 +6,7 @@ import { initial } from "../model";
 import { draw, surface } from "../render";
 import { download } from "../io";
 
-export function Lab({
-  img,
-  close,
-}: {
-  img: HTMLImageElement;
-  close: () => void;
-}) {
+export function Lab({ img }: { img: HTMLImageElement }) {
   const [mode, choose] = useState("Canvas 2D"),
     [selected, select] = useState<number[]>([]),
     [memory, bytes] = useState(0),
@@ -72,6 +66,7 @@ export function Lab({
     draw(c, { ...initial, ...v[0] }, img, v[1]);
     c.canvas.toBlob((b) => {
       c.canvas.width = 0;
+      if (!adapter.current) return;
       if (b) {
         const image = new File([b], "compare.png", { type: b.type });
         if (v === model.current) setFile(image);
@@ -126,7 +121,6 @@ export function Lab({
           固定素材による比較専用です。元の試作に戻ると比較用の変更は破棄されます。
         </p>
         <button onClick={save}>比較PNG</button>
-        <button onClick={close}>試作に戻る</button>
         {file && <Finished pages={[file]} back="比較に戻る" />}
       </section>
     </main>

@@ -220,7 +220,7 @@ for (const engine of [chromium, webkit, firefox]) {
       }
       console.log(name, mode, "OK");
     }
-    await click("試作に戻る");
+    await click("編集画面に戻る");
     await p.locator("canvas").waitFor();
     // Flat opaque source of known RGB, no external files or user content.
     const rgb = [190, 74, 33];

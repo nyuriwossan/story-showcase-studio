@@ -36,6 +36,24 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
     test(on);
   }
   const [lab, compare] = useState(false);
+  const savedScroll = useRef({ panel: 0, page: 0 });
+  function showComparison() {
+    savedScroll.current = {
+      panel: document.querySelector(".settings")?.scrollTop ?? 0,
+      page: window.scrollY,
+    };
+    points.current.clear();
+    compare(true);
+  }
+  useLayoutEffect(() => {
+    if (lab) window.scrollTo(0, 0);
+    else {
+      document
+        .querySelector(".settings")
+        ?.scrollTo(0, savedScroll.current.panel);
+      window.scrollTo(0, savedScroll.current.page);
+    }
+  }, [lab]);
   const historyTrial = useTrial(start);
   const { current, patch, edit, undo, redo } = historyTrial;
   const { work: w, dim, guide } = current;
@@ -243,7 +261,11 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
     >
       <header>
         <b>✧　作品紹介画像工房</b>
-        {!lab && !testing ? (
+        {lab ? (
+          <button className="goTest" onClick={() => compare(false)}>
+            編集画面に戻る
+          </button>
+        ) : !testing ? (
           <button
             className="goTest"
             disabled={busy || switching}
@@ -267,7 +289,7 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
           close={() => openTest(false)}
         />
       ) : lab ? (
-        <Lab img={img} close={() => compare(false)} />
+        <Lab img={img} />
       ) : (
         <main>
           <article>
@@ -323,10 +345,7 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
               <button onClick={() => expand(!full)}>
                 {full ? "元に戻す" : "全画面"}
               </button>
-              <button
-                disabled={busy || switching}
-                onClick={() => compare(true)}
-              >
+              <button disabled={busy || switching} onClick={showComparison}>
                 操作比較
               </button>
               <label>

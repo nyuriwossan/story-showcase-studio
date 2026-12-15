@@ -592,3 +592,6 @@ strong {
     padding-right: 10px;
   }
 }
+.comparing header {position:sticky;top:0;z-index:8;padding:6px 10px;font-size:13px;letter-spacing:0}
+.comparing header .goTest {padding:7px 10px;font-size:13px}
+.comparing article {top:65px}
