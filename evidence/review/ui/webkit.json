@@ -1,0 +1,116 @@
+{
+  "base": "http://127.0.0.1:4354/phase-2/",
+  "sizes": [
+    {
+      "width": 320,
+      "height": 568,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 240
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 395
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 444
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 175
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 291
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "targets": 101,
+      "problem": [],
+      "overlap": [],
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": 331
+    }
+  ],
+  "errors": [],
+  "restore": true,
+  "placement": true,
+  "outputs": [
+    "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc",
+    "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc",
+    "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc"
+  ],
+  "JSON": 5270,
+  "作品ZIP": 1493759,
+  "keyboard": [
+    195,
+    188,
+    392.484375
+  ],
+  "lab": [
+    "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc",
+    "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc"
+  ],
+  "縮小 42.5%": [
+    612,
+    459
+  ],
+  "高解像度 2倍": [
+    2880,
+    2160
+  ]
+}

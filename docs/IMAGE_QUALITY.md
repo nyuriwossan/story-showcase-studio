@@ -1,5 +1,7 @@
 # 画像品質調査　原本から写真ライブラリまで
 
+**追加レビュー後の現状**　[画質と操作の再調査](PHASE_2_REVIEW.md) ・ [短縮実機票](PHASE_2_QUICK_CHECK.md) ・ [現在の状況](PROJECT_STATUS.md)。以下は初回提出時の記録。利用者集計は正常39・問題あり1・未確認3。一部確認省略、画像編集のみ暫定承認。Phase 2の正式承認は保留。
+
 **最終PNGは独立した受入項目。写真への保存後は判定保留。** iPhone 16eで長押し保存後に写真を拡大すると、挿入した画像だけが粗く、追加文字は鮮明だった。報告時の原本・作品ZIP・保存した写真・倍率・OS版は入手していない。以下は合成した試験素材による切り分け。
 
 [端末内で2ファイルを比較する](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/)　[実機での手順](PHASE_2_DEVICE_CHECKLIST.md)　[試験コード](../tests/photo.mjs)

@@ -235,6 +235,7 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
     assert.ok(+(await val("マスクX")) < 0);
     await click("操作を終了");
     await click("色調");
+    await p.locator(".photoFields details summary").filter({ hasText: "色温度" }).click();
     await change("色温度", 28);
     await field("自作設定名").fill("試験色");
     await click("作品に保存");

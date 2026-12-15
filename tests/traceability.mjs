@@ -13,12 +13,12 @@ const rows = (file) =>
     );
 const spec = rows("01_MASTER_SPECIFICATION"),
   matrix = rows("REQUIREMENTS_TRACEABILITY");
-assert.equal(new Set(matrix.map((row) => row[0])).size, 175);
+assert.equal(new Set(matrix.map((row) => row[0])).size, 182);
 assert.deepEqual(
   spec,
   matrix.map((row) => row.slice(0, 2)),
 );
 assert.ok(matrix.every((row) => row.length === 7 && row.every(Boolean)));
 console.log(
-  "175 unique IDs, all original texts and ordering match. All seven columns populated.",
+  "182 unique IDs, all original texts and ordering match. All seven columns populated.",
 );

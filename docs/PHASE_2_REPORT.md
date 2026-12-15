@@ -1,5 +1,7 @@
 # Phase 2 実装報告　画像編集エンジン
 
+**追加レビュー後の現状**　[画質と操作の再調査](PHASE_2_REVIEW.md) ・ [短縮実機票](PHASE_2_QUICK_CHECK.md) ・ [現在の状況](PROJECT_STATUS.md)。以下は初回提出時の記録。利用者集計は正常39・問題あり1・未確認3。一部確認省略、画像編集のみ暫定承認。Phase 2の正式承認は保留。
+
 2026年12月16日。**ステージング配信済み。Phase 2の実機確認とレビュー待ち。**
 
 [編集画面を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/)　[2ファイルの画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/)　[iPhoneでの確認手順](PHASE_2_DEVICE_CHECKLIST.md)

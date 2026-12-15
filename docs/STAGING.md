@@ -1,6 +1,10 @@
 # GitHub Pages 検証環境
 
-## 現在の配信　Phase 2 実機確認用
+## Phase 2 追加修正版
+
+[編集](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) ・ [新しい画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) ・ [旧2ファイル比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/reference.html)。開発実装81d3c83、配信c0b344e。[実バイト照合](../evidence/review/pages/files.json)と[配信後の試験](../evidence/review/pages/webkit.json)。以降は過去の記録。
+
+## Phase 2 初回配信
 
 - [画像編集](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) と [画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) を配信。iPhoneのホーム画面へ追加するときは画像編集のURLを使う。
 - [作業ブランチ](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-2-images)の実装 cdcc2d9 を npm ci、npm run staging で再現。staging-dist の内容だけを検証用 gh-pages の phase-2/ に配置。既存ルートと phase-1/ はそのまま維持する。

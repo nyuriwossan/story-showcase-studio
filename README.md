@@ -1,10 +1,14 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
+**Phase 2 追加修正版　正式承認待ち**　[3点だけの実機確認](docs/PHASE_2_QUICK_CHECK.md) ｜ [追加調査・比較画像](docs/PHASE_2_REVIEW.md) ｜ [現在の状況](docs/PROJECT_STATUS.md) ｜ [新しいチャットへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)
+
+元画像と同じサイズで始めるときは、左上のフォルダーから「画像と同じサイズで新規作成」を選んでください。細い縞が気になる場合は、選択画像の「内部」→「詳細設定」でLanczos3を試せます。
+
 [Phase 2 検証版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) ｜ [画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) ｜ [iPhone 確認票](docs/PHASE_2_DEVICE_CHECKLIST.md) ｜ [実装報告](docs/PHASE_2_REPORT.md)
 
 画像・文字・図形をページや縦積みブロックに配置するブラウザー編集ツールです。現在は画像編集エンジンの実機確認・レビュー段階です。端末内で動作し、アカウントは不要です。検証には公開可能な試験画像を使ってください。
 
-![PCの画像編集画面](evidence/phase2/pages/webkit-pc.png)
+![PCの画像編集画面](evidence/review/images/webkit-pc.png)
 
 ## 画像を編集する
 
@@ -28,7 +32,7 @@ PC のショートカットは Ctrl（Mac は ⌘）と Z で取消、Shift+Z �
 
 [正式仕様](docs/01_MASTER_SPECIFICATION.md) ｜ [画像加工エンジン](docs/04_RENDERING_ENGINE.md) ｜ [画質比較](docs/IMAGE_QUALITY.md) ｜ [承認済み Phase 1](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-1-approved)
 
-[データモデル](docs/03_DATA_MODEL.md) ｜ [技術選定](docs/ARCHITECTURE_DECISION.md) ｜ [全175要求](docs/REQUIREMENTS_TRACEABILITY.md) ｜ [試験結果](docs/PHASE_2_TEST_RESULTS.md) ｜ [制約と申し送り](docs/PHASE_2_LIMITATIONS.md) ｜ [配信情報](docs/STAGING.md)
+[データモデル](docs/03_DATA_MODEL.md) ｜ [技術選定](docs/ARCHITECTURE_DECISION.md) ｜ [全182要求](docs/REQUIREMENTS_TRACEABILITY.md) ｜ [試験結果](docs/PHASE_2_TEST_RESULTS.md) ｜ [制約と申し送り](docs/PHASE_2_LIMITATIONS.md) ｜ [配信情報](docs/STAGING.md)
 
 ## ローカル起動
 
