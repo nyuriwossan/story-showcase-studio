@@ -10,6 +10,7 @@ export const initial = {
   offset: 0,
   mask: "円形",
   fade: 22,
+  opacity: 94,
   blend: "source-over",
   blur: false,
   portable: false,
@@ -26,6 +27,8 @@ export const initial = {
 export type Scene = typeof initial;
 export type Work = { scene: Scene; image: Blob; font?: Blob };
 export function validate(s: Scene) {
+  // The original Phase 0 stored 94% as a renderer constant.
+  if (s && !Object.hasOwn(s, "opacity")) s = { ...s, opacity: 94 };
   for (const k of Object.keys(initial) as (keyof Scene)[]) {
     const v = s[k];
     if (
@@ -35,10 +38,17 @@ export function validate(s: Scene) {
       throw Error("設定値不正");
   }
   if (
+    s.asset !== "dusk" ||
+    JSON.stringify(s.refs) !== JSON.stringify(initial.refs)
+  )
+    throw Error("画像の参照IDが一致しません。元のファイルを確認してください。");
+  if (
     s.schemaVersion !== 1 ||
     s.rendererVersion !== 1 ||
-    s.asset !== "dusk" ||
-    JSON.stringify(s.refs) !== JSON.stringify(initial.refs) ||
+    !["円形", "斜め", "複合"].includes(s.mask) ||
+    !["source-over", "multiply", "screen", "overlay"].includes(s.blend) ||
+    s.opacity < 0 ||
+    s.opacity > 100 ||
     s.body.length > 120 ||
     s.size <= 0 ||
     s.size > 3 ||

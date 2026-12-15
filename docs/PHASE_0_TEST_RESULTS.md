@@ -1,7 +1,65 @@
 # Phase 0 試験記録
 2026-12-15、Debian 13 x86_64 クラウド、Node 24.22.3、Playwright 1.66.0 headless。C＝Chromium 156.0.8078.79、W＝Playwright WebKit 27.2、F＝Firefox 162.0。390×844、タッチ有効。iOS端末ではない。
 
-## GitHub Pages 公開後の確認
+## 最終追加試験　保存・出力とスマートフォンUI
+
+### 利用者の実機報告と今後の確認
+前版に対するiPhone 16e／Safariでの [確認済み項目](DEVICE_CHECKLIST.md) は起動、画像・書体、両操作方式での選択・変形・複数選択、スクロールとの両立、日本語・縦書き・ルビ、画像マスクとフェード、血飛沫の切替と再配置。回転・フェードの調整中にプレビューが見切れる問題が報告された。A〜Dは案内が分かりにくく未確認。以下は新しい試作に対する自動試験で、iPhoneへの実際の保存、Safariの終了と再起動、システム共有、ソフトキーボードは実機確認待ち。
+
+### 実行と測定条件
+配信コミット9a014aa。npm run staging と npm run standalone が成功。下記は再現例。ローカル試験は検証ビルドを配信したループバック上で実行した。実行ファイルはCHROMIUM=/usr/bin/chromium、WEBKIT=/tmp/wkt。Playwright標準導入時は指定不要。
+
+    npm ci
+    npm run staging
+    node device-model.mjs
+    npx vite preview --mode staging --base /story-showcase-studio-staging/ --outDir staging-dist --port 4173 --host 127.0.0.1
+    # 別ターミナルでローカル試験
+    export BASE=http://127.0.0.1:4173/story-showcase-studio-staging/
+    EVIDENCE=/tmp/phase0/device node device-test.mjs
+    EVIDENCE=/tmp/phase0/device node device-layout.mjs
+    mkdir -p /tmp/phase0/core /tmp/phase0/lab
+    EVIDENCE=/tmp/phase0/core/ npm test
+    OUTPUT_DIR=/tmp/phase0/lab/ node additional.mjs
+    node probe.mjs
+    # 検証専用Pagesで再確認
+    export BASE=https://nyuriwossan.github.io/story-showcase-studio-staging-/
+    EVIDENCE=/tmp/phase0/pages node device-links.mjs
+    EVIDENCE=/tmp/phase0/pages ENGINE=webkit node device-test.mjs
+    node mobile-webkit.cjs "$BASE" /tmp/phase0/pages/comparison
+
+device-test.mjs は390×844、DPR 2、タッチ有効。Fはモバイルエミュレーションを使わず同寸。ローカルは3エンジンを並列実行。公開先はWebKit単独で保存・出力試験時のみURLに ?phase=0-final を付けた。下表は各条件を1回ずつ実行した生成時間。表示用の待機とダウンロード操作を除き、描画、PNG変換、ヘッダー検査を含む。iPhoneの所要時間や推奨上限の根拠には使用しない。
+
+|自動試験の実寸|C ローカル ms|W ローカル ms|F ローカル ms|W 公開先 ms|
+|---|---:|---:|---:|---:|
+|A 通常 720×1280|526|440|51|217|
+|A 透過 720×1280|93|353|105|205|
+|B 1080×1920|342|811|192|391|
+|B 1440×2560|724|1150|371|571|
+|B 2160×3840|832|2836|722|1365|
+|B 1080×6000|406|1043|466|582|
+
+### 判定と証跡
+保存先は evidence/device/。各ブラウザー名.json と pages/webkit.json で全4走が completed、未捕捉エラー0。公開先の試験画面は pages/webkit-*.png。
+
+|試験|結果と限界|
+|---|---|
+|A・B|全24件で生成と再デコード寸法が一致。AはダウンロードしたPNGのファイル名とヘッダー、プレビュー左上αが通常255・透過0であることも確認。toBlobの失敗を注入してエラー・時間が表示され、本人の成功記録が無効になることを確認した。|
+|C1・C2|再読込と同じブラウザー内でタブを閉じ再度開いた後に設定と素材が一致。C・FはBlob、WはArrayBuffer代替。別途Chromiumのプロセスを終了し同じプロファイルで再起動して一致。iOSのSafari終了は自動判定していない。|
+|D|JSON、ZIPをダウンロードし、見た目を変えて読み戻した。各形式で画像参照2/2、本文・効果・設定・画像の比較一致。参照を壊したJSONは拒否。試験書体のバイナリは両形式の対象外。|
+|記録と初期化|10件とも自動試験後の本人確認は未確認。本人の選択と取り消しを確認。初期化後、試験記録が消え、試験枠からの復元は失敗、通常枠は画素一致。共有キャンセルとコピー拒否から手動コピーへの移行はモックで確認。|
+|UI|3環境でスライダー連続入力後の回転21°・不透明度65%・フェード27%と数値欄の一致、回転17°の逆方向同期、画素変化、全画面往復と設定欄独立スクロールを確認。|
+|画面寸法|layout.json。Wで320×568、390×844、430×932、844×390、390×536に切り替え、各3段階の計15条件で横あふれなし、作品が画面内。設定欄のある10条件でスクロール前後のCanvas座標・寸法が一致。低い表示領域での試験は実キーボードを再現しない。|
+|配信後|Pagesがbuilt、HTTPS強制有効。本開発用はhas_pages=false。配信8件がHTTP 200かつ原本一致。pages/sha256.txt、pages/links.json に照合記録と幅320でA・B・C1・C2・Dの直接リンクを確認した結果を収録。|
+|以前の機能|pages/comparison/test.json。Wで公開URLを開き、3画面寸法×両操作方式で選択成功。血飛沫と試験書体を含む通常保存を復元し画素一致、PNGは1080×1920。ステージングDBのみ使用。|
+
+初回はFirefoxで試験用の変更中に自動試験がファイルを選択し、待機が18秒でタイムアウトした（first-round.log）。変更処理後にファイル選択欄が有効になるまで待つよう試験を修正し、3環境で再実行した。
+
+### 回帰・負荷
+- 旧形式の不透明度を94%に補って元の入力に書き戻さないこと、0〜100の代表値を受け入れ、範囲外・非数・nullを拒否することを確認した（regression/model.txt）。
+- regression/ 配下の3環境のtxtは全件END、jsonは両方式とも完了。比較用の表示元と出力をRGBAで照合し6組すべて差0。合成の期待値は12件で最大差1（comparison.txt）。従来試験のWebKit透過再読込では非乗算RGB最大差63を再確認した。[乗算済み成分の許容差](RENDERING_COMPARISON.md) は暫定扱いを維持。
+- regression/panel-probe.log にChromiumのタッチ、IMEと従来出力のRSSを記録。キャンバス操作中のパネル移動0、設定欄スワイプで184px移動、変換確定前の再描画なし。2160×3840でrendererの観測値は処理前302868 KiB、最大343444 KiB、処理後303504 KiB。増分は約39.6 MiB。GPU・サンプル間のピークを含まない。端末強制終了ではアプリがエラーを返せないことがある。
+
+## 前版の記録　GitHub Pages 公開後の確認
 2026-12-15、配信コミット bb7ddef。認証なしのHTTPSで公開ページと静的リソース計8件のHTTP 200を確認した。取得した各ファイルをローカルの配布物と照合し、全件一致。GitHub API の Pages 状態は built、https_enforced は true。本開発用リポジトリの has_pages は false。
 
     WEBKIT=/tmp/wkt node mobile-webkit.cjs https://nyuriwossan.github.io/story-showcase-studio-staging-/ /tmp/phase0-webkit-live

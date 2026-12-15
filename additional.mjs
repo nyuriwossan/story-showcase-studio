@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 const base =
   process.env.BASE || "http://127.0.0.1:3000/story-showcase-studio-staging/";
 const sha = (d) => createHash("sha256").update(d).digest("hex");
-const dir = "evidence/extra/";
+const dir = process.env.OUTPUT_DIR || "evidence/extra/";
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const engine of [chromium, webkit, firefox]) {
   const name = engine.name();

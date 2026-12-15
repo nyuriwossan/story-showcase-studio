@@ -1,7 +1,11 @@
 # 作品紹介画像工房 — Story Showcase Studio
 [iPhone Safari で Phase 0 の検証版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/) ｜ [実機確認票](docs/DEVICE_CHECKLIST.md)
 
-Phase 0 技術検証専用です。公開された検証サイトでは試験データを使用してください。
+Phase 0 技術検証専用です。[保存・出力テスト](https://nyuriwossan.github.io/story-showcase-studio-staging-/#test-A) から試験用素材でPNG・高解像度・IndexedDB・JSON／ZIPを試し、画面下の「試験結果をコピー」で結果を取り出せます。端末への保存とSafari再起動は実際に確認した場合だけ記録してください。
+
+[実装報告](docs/PHASE_0_REPORT.md) ｜ [試験記録](docs/PHASE_0_TEST_RESULTS.md) ｜ [技術選定](docs/ARCHITECTURE_DECISION.md) ｜ [スマートフォンUI仕様](docs/02_UI_UX_SPECIFICATION.md) ｜ [全164件の対応表](docs/REQUIREMENTS_TRACEABILITY.md) ｜ [引き継ぎ](docs/PHASE_1_HANDOFF.md)
+
+## ローカル確認
 
 Node 24、npmで次を実行します。
 
@@ -9,7 +13,7 @@ Node 24、npmで次を実行します。
     npm run build
     npm run preview -- --host 127.0.0.1
 
-http://127.0.0.1:4173/story-showcase-studio/ を開きます。開発時は npx vite でも起動できます。本文は変換確定またはフォーカスを外した時点で反映します。キャンバス内は画像移動とピンチ、外側はページスクロールです。保存は試験用1枠を上書きします。復元は手動です。作品ZIPとJSONは同じ試作で作成した信頼できるファイルだけを使用してください。書体はZIPに含まれません。
+http://127.0.0.1:4173/story-showcase-studio/ を開きます。開発時は npx vite でも起動できます。本文は変換確定またはフォーカスを外した時点で反映します。スマートフォンはキャンバス内で画像を移動・ピンチし、設定欄で独立スクロールします。通常の保存は1枠を上書きします。実機試験C1・C2は別枠です。復元は手動です。作品ZIPとJSONは同じ試作で作成した信頼できるファイルだけを使用してください。書体はZIPに含まれません。
 
 別ターミナルで npx playwright install --with-deps chromium firefox webkit の後 npm test を実行します。既存ブラウザーは CHROMIUM、WEBKIT、FIREFOX 環境変数で実行ファイルを指定可能。evidence/ の同名ファイルは更新されます。詳細は docs/PHASE_0_TEST_RESULTS.md を参照してください。
 

@@ -10,7 +10,9 @@ try {
   });
   const cd = await p.context().newCDPSession(p),
     sys = await b.newBrowserCDPSession();
-  await p.goto("http://127.0.0.1:4173/story-showcase-studio/");
+  await p.goto(
+    process.env.BASE || "http://127.0.0.1:4173/story-showcase-studio/",
+  );
   const canvas = p.locator("canvas"),
     label = (t) => p.getByText(t, { exact: true });
   await canvas.waitFor();
@@ -21,17 +23,23 @@ try {
       type,
       touchPoints: type === "touchEnd" ? [] : [{ x, y }],
     });
-  for (const x of [170, 16]) {
-    await touch("touchStart", x, 380);
-    for (let y = 360; y > 210; y -= 20) {
-      await touch("touchMove", x, y);
+  const settings = p.locator(".settings");
+  const originalBox = await canvas.boundingBox();
+  for (const isCanvas of [true, false]) {
+    const box = await (isCanvas ? canvas : settings).boundingBox();
+    const x = box.x + (isCanvas ? box.width / 2 : 8),
+      start = box.y + box.height - 26;
+    await touch("touchStart", x, start);
+    for (let step = 1; step <= 8; step++) {
+      await touch("touchMove", x, start - 18 * step);
       await pause(25);
     }
     await touch("touchEnd");
     await pause(600);
-    const scroll = await p.evaluate(() => scrollY);
-    console.log("touch x", x, "scroll", scroll);
-    assert.equal(scroll === 0, x === 170);
+    const scroll = await settings.evaluate((e) => e.scrollTop);
+    console.log(isCanvas ? "image" : "settings", "panel scroll", scroll);
+    assert.equal(scroll === 0, isCanvas);
+    assert.deepEqual(await canvas.boundingBox(), originalBox);
   }
   await p.reload();
   await canvas.waitFor();

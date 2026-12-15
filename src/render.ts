@@ -45,7 +45,7 @@ function group(c: C, s: Scene, img: HTMLImageElement, k: number) {
     c.rotate((s.turn * Math.PI) / 180);
     c.scale(s.size, s.size);
     c.globalCompositeOperation = s.blend as GlobalCompositeOperation;
-    c.globalAlpha = 0.94;
+    c.globalAlpha = s.opacity / 100;
     if (fallback) {
       const small = surface(52, 52);
       small.drawImage(g.canvas, 0, 0, 52, 52);

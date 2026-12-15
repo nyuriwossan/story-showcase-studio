@@ -1,5 +1,7 @@
+import { Device } from "./device/Device";
+import { Adjust, useViewport } from "./Adjust";
 import { Lab } from "./lab/Lab";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initial, type Work, type Scene } from "./model";
 import { draw, surface } from "./render";
@@ -17,6 +19,19 @@ async function decode(blob: Blob) {
   }
 }
 function App({ start, img }: { start: Work; img: HTMLImageElement }) {
+  useViewport();
+  const [testing, test] = useState(() => /^#test-[ABCD]/.test(location.hash));
+  const [panel, setPanel] = useState("標準");
+  const [full, expand] = useState(false);
+  function openTest(on: boolean) {
+    history.replaceState(
+      null,
+      "",
+      on ? "#test-A" : location.pathname + location.search,
+    );
+    window.scrollTo(0, 0);
+    test(on);
+  }
   const [lab, compare] = useState(false);
   const [w, set] = useState(start),
     [bitmap, setImage] = useState(img),
@@ -35,16 +50,38 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
   function patch(p: Partial<Scene>) {
     set((a) => ({ ...a, scene: { ...a.scene, ...p } }));
   }
-  useEffect(() => {
-    if (lab) return;
-    const stage = surface(720, 1280);
-    draw(stage, s, bitmap);
-    const target = canvas.current!.getContext("2d")!;
-    target.clearRect(0, 0, 720, 1280);
-    target.drawImage(stage.canvas, 0, 0);
-    stage.canvas.width = 0;
+  const frame = useRef<number | null>(null);
+  const latest = useRef({ s, bitmap });
+  useLayoutEffect(() => {
+    if (lab || testing) return;
+    latest.current = { s, bitmap };
     output(undefined);
-  }, [w, bitmap, lab]);
+    const drawPreview = () => {
+      frame.current = null;
+      const target = canvas.current;
+      if (!target) return;
+      const stage = surface(720, 1280);
+      try {
+        draw(stage, latest.current.s, latest.current.bitmap);
+        const display = target.getContext("2d")!;
+        display.clearRect(0, 0, 720, 1280);
+        display.drawImage(stage.canvas, 0, 0);
+        target.dataset.drawn = "yes";
+      } finally {
+        stage.canvas.width = 0;
+      }
+    };
+    if (!canvas.current?.dataset.drawn) drawPreview();
+    else if (frame.current === null)
+      frame.current = requestAnimationFrame(drawPreview);
+  }, [w, bitmap, lab, testing]);
+  useLayoutEffect(
+    () => () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = null;
+    },
+    [lab, testing],
+  );
   async function safe(job: () => Promise<void>) {
     try {
       await job();
@@ -112,22 +149,17 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
     }
   }
   const slider = (
-    key: "size" | "turn" | "offset" | "fade" | "range",
+    key: "opacity" | "size" | "turn" | "offset" | "fade" | "range",
     label: string,
     min: number,
     max: number,
     step = 1,
   ) => (
-    <label>
-      {label}
-      <input
-        type="range"
-        {...{ min, max, step }}
-        value={s[key]}
-        onChange={(e) => patch({ [key]: +e.target.value })}
-      />
-      <small>{s[key]}</small>
-    </label>
+    <Adjust
+      {...{ label, min, max, step }}
+      value={s[key]}
+      change={(n) => patch({ [key]: n })}
+    />
   );
   const check = (key: keyof Scene, label: string) => (
     <label>
@@ -140,20 +172,47 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
     </label>
   );
   return (
-    <>
+    <div
+      className={
+        lab
+          ? "comparing"
+          : testing
+            ? "checking"
+            : "studio" + (full ? " full" : "")
+      }
+      data-level={panel}
+    >
       <header>
         <b>✧　作品紹介画像工房</b>
-        <small>PHASE 0　/　技術検証</small>
+        {!lab && !testing ? (
+          <button
+            className="goTest"
+            disabled={busy}
+            onClick={() => openTest(true)}
+          >
+            保存・出力テスト
+          </button>
+        ) : (
+          <small>PHASE 0　/　技術検証</small>
+        )}
       </header>
       {import.meta.env.MODE === "staging" && (
         <div className="notice">ステージング　｜　Phase 0 実機検証専用</div>
       )}
-      {lab ? (
+      {testing ? (
+        <Device
+          work={w}
+          original={start}
+          img={bitmap}
+          apply={apply}
+          close={() => openTest(false)}
+        />
+      ) : lab ? (
         <Lab img={img} close={() => compare(false)} />
       ) : (
         <main>
           <article>
-            <div className={guide ? "guide" : ""}>
+            <div className={guide ? "paper guide" : "paper"}>
               <canvas
                 width="720"
                 height="1280"
@@ -192,7 +251,10 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
               />
             </div>
             <footer>
-              720 × 1280{" "}
+              <span className="px">720 × 1280</span>
+              <button onClick={() => expand(!full)}>
+                {full ? "元に戻す" : "全画面"}
+              </button>
               <button disabled={busy} onClick={() => compare(true)}>
                 操作比較
               </button>
@@ -207,234 +269,253 @@ function App({ start, img }: { start: Work; img: HTMLImageElement }) {
             </footer>
           </article>
           <section>
-            <output>{msg}</output>
-            <fieldset disabled={busy}>
-              <h2>01　画像と合成</h2>
-              <div className="row">
-                {check("visible", "画像表示")}
-                {check("blur", "ぼかし")}
-                {check("portable", "縮小方式")}
-              </div>
-              <div className="row">
-                <select
-                  aria-label="マスク"
-                  value={s.mask}
-                  onChange={(e) => patch({ mask: e.target.value })}
-                >
-                  {["円形", "斜め", "複合"].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-                <select
-                  aria-label="合成"
-                  value={s.blend}
-                  onChange={(e) => patch({ blend: e.target.value })}
-                >
-                  {["通常", "乗算", "スクリーン", "オーバーレイ"].map(
-                    (v, i) => (
-                      <option
-                        key={v}
-                        value={
-                          ["source-over", "multiply", "screen", "overlay"][i]
-                        }
-                      >
-                        {v}
-                      </option>
-                    ),
-                  )}
-                </select>
-              </div>
-              {slider("size", "倍率", 0.4, 2, 0.01)}
-              {slider("turn", "回転", -180, 180)}
-              {slider("offset", "画像内 X", -140, 140)}
-              {slider("fade", "上下フェード", 0, 48)}
-              <h2>02　日本語組版</h2>
-              <input
-                aria-label="本文"
-                maxLength={45}
-                key={s.body + String(ime.current)}
-                defaultValue={s.body}
-                onCompositionStart={() => (ime.current = true)}
-                onCompositionEnd={(e) => {
-                  ime.current = false;
-                  patch({ body: e.currentTarget.value });
-                }}
-                onBlur={(e) => patch({ body: e.target.value })}
-              />
-              <div className="row">
-                {check("vertical", "縦書き")}
-                <button
-                  onClick={() =>
-                    safe(async () =>
-                      apply({
-                        ...w,
-                        scene: { ...s, font: true },
-                        font: await (await fetch("./test.ttf")).blob(),
-                      }),
-                    )
-                  }
-                >
-                  欧文試験書体
-                </button>
-                <button
-                  onClick={() =>
-                    safe(() =>
-                      apply({
-                        ...w,
-                        scene: { ...s, font: false },
-                        font: undefined,
-                      }),
-                    )
-                  }
-                >
-                  標準
-                </button>
-              </div>
-              <label>
-                欧文書体を追加（保存許諾済みのみ）
-                <input
-                  type="file"
-                  accept=".woff,.woff2,.ttf,.otf"
-                  onChange={(e) => {
-                    const font = e.target.files?.[0];
-                    if (font)
-                      safe(() =>
-                        apply({ ...w, scene: { ...s, font: true }, font }),
-                      );
-                  }}
-                />
-              </label>
-              {missing && <strong>書体欠落・再導入または標準を選択</strong>}
-              <h2>03　粒子</h2>
-              <div className="row">
-                {check("blood", "血飛沫")}
-                {check("front", "前面")}
-                <button onClick={() => patch({ seed: s.seed + 1 })}>
-                  再配置 #{s.seed}
-                </button>
-              </div>
-              {slider("range", "範囲", 5, 100)}
-              <h2>04　端末内保存</h2>
-              <div className="row">
-                <button
-                  onClick={() =>
-                    safe(async () => {
-                      note("保存完了 " + (await save(w)));
-                    })
-                  }
-                >
-                  保存
-                </button>
-                <button
-                  onClick={() => safe(async () => apply(await database()))}
-                >
-                  復元
-                </button>
-                <button
-                  onClick={() =>
-                    safe(async () => {
-                      const a = await navigator.storage.estimate();
-                      note(
-                        "推定 " +
-                          a.usage +
-                          " / " +
-                          a.quota +
-                          " B 永続化応答待ち",
-                      );
-                      note(
-                        "推定 " +
-                          a.usage +
-                          " / " +
-                          a.quota +
-                          " B 永続 " +
-                          ((await navigator.storage.persist?.()) ?? "非対応"),
-                      );
-                    })
-                  }
-                >
-                  容量・永続化
-                </button>
-              </div>
-              <button
-                onClick={() =>
-                  download(new Blob([JSON.stringify(s)]), "scene.json")
-                }
-              >
-                JSON
-              </button>
-              <button
-                onClick={() =>
-                  safe(async () => download(await pack(w), "story.zip"))
-                }
-              >
-                作品ZIP
-              </button>
-              <p>
-                JSONは設定のみ。ZIPは書体を除外します。読込はこの試作の自作データ限定。
-              </p>
-              <input
-                type="file"
-                aria-label="復元ファイル"
-                accept=".json,.zip"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) safe(async () => apply(await unpack(f, w)));
-                }}
-              />
-              <h2>05　出力試験</h2>
-              <div className="row">
-                <select value={dim} onChange={(e) => size(e.target.value)}>
-                  {[
-                    "720×1280",
-                    "1080×1920",
-                    "1440×2560",
-                    "2160×3840",
-                    "1080×6000",
-                  ].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-                {check("transparent", "背景透過")}
-              </div>
-              <p>
-                JPEGは背景あり。長尺は上下余白。10枚試験は同じ作品を繰り返し、最後の1枚を保持。
-              </p>
-              {["png", "jpeg", "webp"].map((v) => (
+            <div className="panelButtons" aria-label="設定パネルの高さ">
+              <b>調整</b>
+              {["最小", "標準", "展開"].map((v) => (
                 <button
                   key={v}
-                  disabled={missing}
-                  onClick={() => safe(() => render(1, v))}
+                  aria-label={"パネル" + v}
+                  aria-pressed={panel === v}
+                  onClick={() => setPanel(v)}
                 >
-                  {v.toUpperCase()}
+                  {v}
                 </button>
               ))}
-              <button disabled={missing} onClick={() => safe(() => render(10))}>
-                10枚試験
-              </button>
-            </fieldset>
-            {busy && (
-              <button onClick={() => (stop.current = true)}>取消</button>
-            )}
-            {result && (
-              <>
-                <button onClick={() => download(result, result.name)}>
-                  画像保存
-                </button>
-                {navigator.canShare?.({ files: [result] }) && (
+            </div>
+            <output>{msg}</output>
+            <div className="settings">
+              <fieldset disabled={busy}>
+                <h2>01　画像と合成</h2>
+                <div className="row">
+                  {check("visible", "画像表示")}
+                  {check("blur", "ぼかし")}
+                  {check("portable", "縮小方式")}
+                </div>
+                <div className="row">
+                  <select
+                    aria-label="マスク"
+                    value={s.mask}
+                    onChange={(e) => patch({ mask: e.target.value })}
+                  >
+                    {["円形", "斜め", "複合"].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label="合成"
+                    value={s.blend}
+                    onChange={(e) => patch({ blend: e.target.value })}
+                  >
+                    {["通常", "乗算", "スクリーン", "オーバーレイ"].map(
+                      (v, i) => (
+                        <option
+                          key={v}
+                          value={
+                            ["source-over", "multiply", "screen", "overlay"][i]
+                          }
+                        >
+                          {v}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                </div>
+                {slider("turn", "回転", -180, 180)}
+                {slider("opacity", "不透明度 %", 0, 100)}
+                {slider("fade", "上下フェード", 0, 48)}
+                {slider("size", "倍率", 0.4, 2, 0.01)}
+                {slider("offset", "画像内 X", -140, 140)}
+                <h2>02　日本語組版</h2>
+                <input
+                  aria-label="本文"
+                  maxLength={45}
+                  key={s.body + String(ime.current)}
+                  defaultValue={s.body}
+                  onCompositionStart={() => (ime.current = true)}
+                  onCompositionEnd={(e) => {
+                    ime.current = false;
+                    patch({ body: e.currentTarget.value });
+                  }}
+                  onBlur={(e) => patch({ body: e.target.value })}
+                />
+                <div className="row">
+                  {check("vertical", "縦書き")}
                   <button
                     onClick={() =>
-                      safe(() => navigator.share({ files: [result] }))
+                      safe(async () =>
+                        apply({
+                          ...w,
+                          scene: { ...s, font: true },
+                          font: await (await fetch("./test.ttf")).blob(),
+                        }),
+                      )
                     }
                   >
-                    共有
+                    欧文試験書体
                   </button>
-                )}
-              </>
-            )}
+                  <button
+                    onClick={() =>
+                      safe(() =>
+                        apply({
+                          ...w,
+                          scene: { ...s, font: false },
+                          font: undefined,
+                        }),
+                      )
+                    }
+                  >
+                    標準
+                  </button>
+                </div>
+                <label>
+                  欧文書体を追加（保存許諾済みのみ）
+                  <input
+                    type="file"
+                    accept=".woff,.woff2,.ttf,.otf"
+                    onChange={(e) => {
+                      const font = e.target.files?.[0];
+                      if (font)
+                        safe(() =>
+                          apply({ ...w, scene: { ...s, font: true }, font }),
+                        );
+                    }}
+                  />
+                </label>
+                {missing && <strong>書体欠落・再導入または標準を選択</strong>}
+                <h2>03　粒子</h2>
+                <div className="row">
+                  {check("blood", "血飛沫")}
+                  {check("front", "前面")}
+                  <button onClick={() => patch({ seed: s.seed + 1 })}>
+                    再配置 #{s.seed}
+                  </button>
+                </div>
+                {slider("range", "範囲", 5, 100)}
+                <h2>04　端末内保存</h2>
+                <div className="row">
+                  <button
+                    onClick={() =>
+                      safe(async () => {
+                        note("保存完了 " + (await save(w)));
+                      })
+                    }
+                  >
+                    保存
+                  </button>
+                  <button
+                    onClick={() => safe(async () => apply(await database()))}
+                  >
+                    復元
+                  </button>
+                  <button
+                    onClick={() =>
+                      safe(async () => {
+                        const a = await navigator.storage.estimate();
+                        note(
+                          "推定 " +
+                            a.usage +
+                            " / " +
+                            a.quota +
+                            " B 永続化応答待ち",
+                        );
+                        note(
+                          "推定 " +
+                            a.usage +
+                            " / " +
+                            a.quota +
+                            " B 永続 " +
+                            ((await navigator.storage.persist?.()) ?? "非対応"),
+                        );
+                      })
+                    }
+                  >
+                    容量・永続化
+                  </button>
+                </div>
+                <button
+                  onClick={() =>
+                    download(new Blob([JSON.stringify(s)]), "scene.json")
+                  }
+                >
+                  JSON
+                </button>
+                <button
+                  onClick={() =>
+                    safe(async () => download(await pack(w), "story.zip"))
+                  }
+                >
+                  作品ZIP
+                </button>
+                <p>
+                  JSONは設定のみ。ZIPは書体を除外します。読込はこの試作の自作データ限定。
+                </p>
+                <input
+                  type="file"
+                  aria-label="復元ファイル"
+                  accept=".json,.zip"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) safe(async () => apply(await unpack(f, w)));
+                  }}
+                />
+                <h2>05　出力試験</h2>
+                <div className="row">
+                  <select value={dim} onChange={(e) => size(e.target.value)}>
+                    {[
+                      "720×1280",
+                      "1080×1920",
+                      "1440×2560",
+                      "2160×3840",
+                      "1080×6000",
+                    ].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                  {check("transparent", "背景透過")}
+                </div>
+                <p>
+                  JPEGは背景あり。長尺は上下余白。10枚試験は同じ作品を繰り返し、最後の1枚を保持。
+                </p>
+                {["png", "jpeg", "webp"].map((v) => (
+                  <button
+                    key={v}
+                    disabled={missing}
+                    onClick={() => safe(() => render(1, v))}
+                  >
+                    {v.toUpperCase()}
+                  </button>
+                ))}
+                <button
+                  disabled={missing}
+                  onClick={() => safe(() => render(10))}
+                >
+                  10枚試験
+                </button>
+              </fieldset>
+              {busy && (
+                <button onClick={() => (stop.current = true)}>取消</button>
+              )}
+              {result && (
+                <>
+                  <button onClick={() => download(result, result.name)}>
+                    画像保存
+                  </button>
+                  {navigator.canShare?.({ files: [result] }) && (
+                    <button
+                      onClick={() =>
+                        safe(() => navigator.share({ files: [result] }))
+                      }
+                    >
+                      共有
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
           </section>
         </main>
       )}
-    </>
+    </div>
   );
 }
 async function start() {

@@ -1,0 +1,15 @@
+chromium PNG OK
+chromium IDB OK
+firefox PNG OK
+webkit PNG OK
+chromium END
+firefox IDB OK
+webkit IDB OK
+webkit END
+firefox page.waitForFunction: Timeout 18000ms exceeded.
+    at wait (/workspace/story-showcase-studio/device-test.mjs:25:20)
+    at trial (/workspace/story-showcase-studio/device-test.mjs:123:8)
+    at async file:///workspace/story-showcase-studio/device-test.mjs:162:1 {
+  log: [],
+  name: 'TimeoutError'
+}

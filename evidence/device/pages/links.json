@@ -1,0 +1,43 @@
+{
+  "url": "https://nyuriwossan.github.io/story-showcase-studio-staging-/",
+  "version": "27.2",
+  "links": [
+    {
+      "target": "A",
+      "title": "A　PNGを保存する",
+      "mode": [],
+      "width": 320
+    },
+    {
+      "target": "B",
+      "title": "B　高解像度で書き出す",
+      "mode": [],
+      "width": 320
+    },
+    {
+      "target": "C",
+      "title": "C　端末に保存して復元",
+      "mode": [
+        "C1　再読み込み"
+      ],
+      "width": 320
+    },
+    {
+      "target": "C-restart",
+      "title": "C　端末に保存して復元",
+      "mode": [
+        "C2　Safari再起動"
+      ],
+      "width": 320
+    },
+    {
+      "target": "D",
+      "title": "D　ファイルを往復する",
+      "mode": [
+        "JSON試験"
+      ],
+      "width": 320
+    }
+  ],
+  "errors": []
+}
