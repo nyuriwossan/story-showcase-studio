@@ -1,7 +1,15 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const root = "staging-dist/";
-const licenses = ["react", "react-dom", "scheduler", "fflate", "konva"]
+const licenses = [
+  "react",
+  "react-dom",
+  "scheduler",
+  "fflate",
+  "konva",
+  "zod",
+  "lucide-react",
+]
   .map(
     (n) => n + "\n" + fs.readFileSync("node_modules/" + n + "/LICENSE", "utf8"),
   )
@@ -11,7 +19,7 @@ fs.writeFileSync(root + ".nojekyll", "");
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
-    /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
+    /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
       f,
     ),
     f,
@@ -25,6 +33,6 @@ for (const f of files) {
     );
   }
 }
-for (const f of ["dusk.png", "test.ttf", "OFL.txt"])
+for (const f of ["lake.webp", "dusk.png", "test.ttf", "OFL.txt"])
   assert(fs.readFileSync(root + f).equals(fs.readFileSync("public/" + f)));
 console.log(files);

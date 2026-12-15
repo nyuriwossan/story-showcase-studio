@@ -1,0 +1,14 @@
+{
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/",
+  "time": "2026-12-15T12:07:21.018Z",
+  "sha256": {
+    "LICENSES.txt": "57f3882574a45b2f901198c843b959bebdbe03eda5d02511f347b362b1f681a8",
+    "OFL.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
+    "dusk.png": "5198ae42a70509fbdeaee67198774c824dae251eec261352de138c5e4ca3e7de",
+    "index.html": "d7f16ce7a807a1d24b232f0427fbd8c2cf19b425d321bd6d57bfa1f99c040209",
+    "lake.webp": "565eb6a199ab75d40e163826ad5520e206061b527ba28270c28b8c737c2d8abd",
+    "test.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "assets/index-B5k5Ih8v.css": "9b7f1f030a44884c5507d07089ccae50f4577f9b9bce7a2438e280e11e7d48aa",
+    "assets/index-Cp7w93mL.js": "c6bd6afc7ada449f7d010e02790576751679bbee41f1e328e3cd3fe8f15ac19c"
+  }
+}

@@ -1,0 +1,30 @@
+162.0 true 390
+720×1280 1枚 image/png 75 ms 248830
+-cover {"max":0,"n":0,"alpha":0}
+720×1280 1枚 image/png 71 ms 178460
+-alpha {"max":0,"n":0,"alpha":326542}
+multiply 333628
+screen 355400
+overlay 346192
+ぼかし 391216
+縮小方式 383872
+血飛沫 419192
+前面 419608
+1080×1920 1枚 image/png 94 ms 428080
+1440×2560 1枚 image/png 260 ms 614897
+2160×3840 1枚 image/png 487 ms 1022449
+1080×6000 1枚 image/png 93 ms 398693
+JPEG 1枚 image/jpeg 43 ms
+WEBP 1枚 image/webp 205 ms
+取消 2件完了
+10枚 image/png 926 ms
+失敗・再試行またはZIP退避　Error: 画像出力失敗 3枚目
+推定 0 / 841740697 B 永続化応答待ち
+保存完了 Blob
+JSON {"schemaVersion":1,"rendererVersion":1,"asset":"dusk","refs":["dusk","dusk"],"x":167,"y":285,"size":1,"turn":0,"offset":0,"mask":"円形","fade":22,"opacity":94,"blend":"source-over","blur":false,"portable":false,"visible":true,"front":true,"transparent":false,"seed":77,"range":100,"blood":false,"vertical":true,"body":"冬の夜に君と『約束』ー🌙12月、A。","font":true} ZIP 37606
+restore pixels true
+zip missing blocked true true
+json missing blocked true true
+失敗・再試行またはZIP退避　QuotaExceededError: test
+gesture {"schemaVersion":1,"rendererVersion":1,"asset":"dusk","refs":["dusk","dusk"],"x":205.9189189189189,"y":304.4594594594595,"size":1,"turn":0,"offset":0,"mask":"円形","fade":22,"opacity":94,"blend":"source-over","blur":false,"portable":false,"visible":true,"front":true,"transparent":false,"seed":77,"range":100,"blood":false,"vertical":true,"body":"12月、君と『約束』を交わす。","font":false} 0
+END

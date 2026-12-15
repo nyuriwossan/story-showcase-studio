@@ -1,1 +1,13 @@
-{"compilerOptions":{"noEmit":true,"strict":true,"jsx":"react-jsx","module":"ESNext","moduleResolution":"bundler","target":"es2022","types":["vite/client"],"skipLibCheck":true},"include":["src"]}
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "es2023",
+    "types": ["vite/client"],
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

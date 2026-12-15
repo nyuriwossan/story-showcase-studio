@@ -1,0 +1,79 @@
+{
+  "base": "http://127.0.0.1:4351/",
+  "engine": "webkit",
+  "version": "27.2",
+  "time": "2026-12-15T12:05:05.443Z",
+  "passed": [
+    {
+      "id": "E01",
+      "details": [
+        "ArrayBuffer"
+      ]
+    },
+    {
+      "id": "E02",
+      "details": true
+    },
+    {
+      "id": "E03",
+      "details": true
+    },
+    {
+      "id": "E04",
+      "details": true
+    },
+    {
+      "id": "E05",
+      "details": {
+        "rgbaSHA256": "993140b0f8e118f271ce30d9b90ccc136575e4ae6e5b0d4ccd16a90894f69de4",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "details": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "E07",
+      "details": true
+    },
+    {
+      "id": "E08",
+      "details": {
+        "json": 18813,
+        "zip": 787195
+      }
+    },
+    {
+      "id": "E09",
+      "details": true
+    },
+    {
+      "id": "E12",
+      "details": true
+    },
+    {
+      "id": "E13",
+      "details": true
+    },
+    {
+      "id": "E10",
+      "details": true
+    },
+    {
+      "id": "E11",
+      "details": {
+        "width": 390,
+        "height": 844,
+        "pinchAndTouchDrag": "not tested"
+      }
+    }
+  ],
+  "errors": []
+}

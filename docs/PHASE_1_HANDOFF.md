@@ -1,3 +1,7 @@
+# Phase 1 着手時の記録
+
+Phase 0 は実機19項目とレビューで正式承認された。比較画面の復帰修正・回帰試験後に phase-0-approved で固定した。以下は承認前の記録。対応結果は [Phase 1報告](PHASE_1_REPORT.md)、現在の課題は [次工程への申し送り](PHASE_2_HANDOFF.md) にまとめた。
+
 # Phase 1以降への引き継ぎ
 
 ## Phase 0の残確認

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 async function test(engine) {
   const name = engine.name(),
-    base = (process.env.EVIDENCE || "evidence/") + name;
+    base = (process.env.EVIDENCE || "dist/phase-0-") + name;
   const log = (...args) => {
     console.log(name, ...args);
     fs.appendFileSync(base + ".txt", args.join(" ") + "\n");
@@ -22,7 +22,8 @@ async function test(engine) {
     p.setDefaultTimeout(12000);
     p.on("pageerror", (e) => log("ERROR", e.message));
     await p.goto(
-      process.env.BASE || "http://127.0.0.1:4173/story-showcase-studio/",
+      process.env.BASE ||
+        "http://127.0.0.1:4173/story-showcase-studio/phase-0.html",
     );
     const canvas = p.locator("canvas"),
       btn = (t) => p.getByRole("button", { name: t, exact: true }),

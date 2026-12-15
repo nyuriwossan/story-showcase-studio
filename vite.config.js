@@ -3,6 +3,13 @@ export default ({ mode }) => ({
   base: mode === "staging" ? "./" : "/story-showcase-studio/",
   build:
     mode === "standalone"
-      ? { rolldownOptions: { output: { codeSplitting: false } } }
-      : {},
+      ? {
+          rolldownOptions: {
+            input: "phase-0.html",
+            output: { codeSplitting: false },
+          },
+        }
+      : mode === "production"
+        ? { rolldownOptions: { input: ["index.html", "phase-0.html"] } }
+        : {},
 });

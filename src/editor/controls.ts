@@ -1,0 +1,212 @@
+import Konva from "konva/lib/Core";
+import { Rect } from "konva/lib/shapes/Rect";
+import { Transformer } from "konva/lib/shapes/Transformer";
+import {
+  current,
+  angle,
+  layout,
+  now,
+  find,
+  type Page,
+  type Box,
+} from "./model";
+import type { Studio } from "./studio";
+export type View = {
+  x: number;
+  y: number;
+  k: number;
+  width: number;
+  height: number;
+};
+type Pose = Omit<Box, "opacity">;
+export function mount(
+  el: HTMLDivElement,
+  app: Studio,
+  redraw: (p: Page) => void,
+) {
+  const stage = new Konva.Stage({ container: el, width: 1, height: 1 });
+  const layer = new Konva.Layer(),
+    nodes = new Map<string, Rect>();
+  const tr = new Transformer({
+    enabledAnchors: ["top-left", "top-right", "bottom-left", "bottom-right"],
+    anchorSize: 12,
+    anchorCornerRadius: 6,
+    rotateAnchorOffset: 29,
+    keepRatio: true,
+    flipEnabled: false,
+    borderStroke: "#35cab1",
+    borderStrokeWidth: 1.8,
+    anchorFill: "#fff",
+    anchorStroke: "#087e72",
+    anchorStrokeWidth: 2,
+    anchorStyleFunc: (n) => n.hitStrokeWidth(20),
+    boundBoxFunc: (old, b) => (Math.min(b.width, b.height) < 5 ? old : b),
+  });
+  stage.add(layer);
+  layer.add(tr);
+  let view: View,
+    active = false,
+    aborting = false,
+    base: Page,
+    raf = 0;
+
+  function selected() {
+    tr.nodes(
+      app.s.selection.flatMap((id) => {
+        const n = nodes.get(id);
+        return n && n.draggable() ? [n] : [];
+      }),
+    );
+  }
+  function update(v: View, pan: boolean) {
+    if (active) return;
+    view = v;
+    stage.size({
+      width: Math.max(1, Math.round(v.width)),
+      height: Math.max(1, Math.round(v.height)),
+    });
+    const { entries } = layout(app.page);
+    const visible = new Set(
+      entries.filter((o) => o.l.visible).map(({ l }) => l.id),
+    );
+    nodes.forEach((n, id) => {
+      if (!visible.has(id)) {
+        n.destroy();
+        nodes.delete(id);
+      }
+    });
+    for (const { l, dy } of entries) {
+      if (!l.visible) continue;
+      let n = nodes.get(l.id);
+      if (!n) {
+        n = new Rect({ id: l.id, fill: "transparent" });
+        nodes.set(l.id, n);
+        layer.add(n);
+      }
+      const w = l.w * v.k,
+        h = l.h * v.k;
+      n.setAttrs({
+        x: v.x + v.k * l.x,
+        y: v.y + v.k * (l.y + dy),
+        width: w,
+        height: h,
+        offsetX: w / 2,
+        offsetY: h / 2,
+        scaleX: 1,
+        scaleY: 1,
+        rotation: l.angle,
+        draggable: !l.locked,
+        listening: !l.locked,
+      });
+      n.moveToTop();
+    }
+    tr.moveToTop();
+    selected();
+    tr.visible(!pan);
+    stage.listening(!pan);
+    layer.draw();
+  }
+  stage.on("mousedown touchstart", (e) => {
+    if (e.target === stage) {
+      app.select("");
+      tr.nodes([]);
+      return;
+    }
+    const node = nodes.get(e.target.id());
+    if (!node) return;
+    const add = app.multi || ("shiftKey" in e.evt && e.evt.shiftKey);
+    if (add || !app.s.selection.includes(node.id())) app.select(node.id(), add);
+    selected();
+  });
+  function read() {
+    const byId = new Map<string, Pose>();
+    for (const { l, dy } of layout(base).entries) {
+      const n = nodes.get(l.id);
+      if (!n || l.locked || !app.s.selection.includes(l.id)) continue;
+      byId.set(l.id, {
+        x: (n.x() - view.x) / view.k,
+        y: (n.y() - view.y) / view.k - dy,
+        w: (n.width() * n.scaleX()) / view.k,
+        h: (n.height() * n.scaleY()) / view.k,
+        angle: angle(n.rotation()),
+        ...(l.type === "text"
+          ? { fontSize: Math.min(600, Math.max(4, l.fontSize * n.scaleY())) }
+          : {}),
+      });
+    }
+    return byId;
+  }
+  function start() {
+    if (!active) {
+      base = app.page;
+      active = true;
+    }
+  }
+  function move() {
+    if (aborting) return;
+    start();
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const p = structuredClone(base);
+      for (const [id, pose] of read()) Object.assign(find(p, id)!, pose);
+      redraw(p);
+    });
+  }
+  function end() {
+    if (!active || aborting) return;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    active = false;
+    const values = read();
+    app.edit((s) => {
+      const p = current(s);
+      for (const [id, pose] of values) {
+        const l = find(p, id);
+        if (l) Object.assign(l, pose, { updatedAt: now() });
+      }
+    });
+    update(view, false);
+    redraw(app.page);
+  }
+  layer.on("dragstart", start);
+  layer.on("dragmove", (e) => {
+    if (!nodes.has(e.target.id())) return;
+    const n = e.target;
+    if (app.snap && tr.nodes().length === 1) {
+      const centerX = view.x + (app.page.width * view.k) / 2,
+        centerY = view.y + (layout(app.page).height * view.k) / 2;
+      if (Math.abs(n.x() - centerX) < 6) n.x(centerX);
+      if (Math.abs(n.y() - centerY) < 6) n.y(centerY);
+    }
+    move();
+  });
+  layer.on("dragend", end);
+  tr.on("transformstart", start);
+  tr.on("transform", move);
+  tr.on("transformend", end);
+  function cancel() {
+    aborting = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (tr.isTransforming()) tr.stopTransform();
+    for (const n of nodes.values()) if (n.isDragging()) n.stopDrag();
+    active = false;
+    aborting = false;
+    if (view) {
+      update(view, false);
+      redraw(app.page);
+    }
+  }
+  return {
+    update,
+    cancel,
+    destroy() {
+      aborting = true;
+      cancelAnimationFrame(raf);
+      tr.detach();
+      stage.destroy();
+      nodes.clear();
+    },
+  };
+}

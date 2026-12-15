@@ -1,3 +1,17 @@
+# GitHub Pages 検証環境
+
+## 現在の配信　Phase 1 レビュー用
+
+- [Phase 1 編集・保存基盤](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/) は新しいサブディレクトリ。初回はオリジナルのサンプル表紙を開く。Safariの共有メニューからホーム画面へ追加する場合はこのURLを使う。
+- [Phase 0 承認版](https://nyuriwossan.github.io/story-showcase-studio-staging-/) は従来のルート。末尾ハイフンを維持。[復帰修正の配信](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/806244eebd49a25357102575be071b6ec2a54fd1) は旧URLと保存領域を引き継いだ。
+- [配布コミット 4acd65a](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/4acd65aa456926a6120d9ea6d381a173d9dff451) は gh-pages の phase-1/ のみに9ファイルを追加。GitHub APIで built と HTTPS強制を確認。staging-dist を再生成し全9ファイルを照合、.nojekyll を除く8ファイルはHTTPSでも[実バイトを確認](../evidence/phase1/pages/files.json)。[操作試験](PHASE_1_TEST_RESULTS.md)。
+- 開発用は [独立した作業ブランチ](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-1-editor)。アプリは静的配布、ログイン不要。機密画像を使わない。試験データ以外の画像や端末保存データは配布しない。DBは story-showcase-studio:editor:staging:v1。Phase 0のspike用DBを開かない。同一オリジンでの容量共有に注意。
+- 再作成は npm ci → npm run staging。配信元の phase-1/ のみに staging-dist の内容を配置する。旧版ルートは [タグ](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-0-approved) から別に再現できる。開発用Pagesと本番公開は無効のまま。
+
+---
+
+以下はPhase 0での過去の配信記録。
+
 # ステージングの引き渡し
 
 ## 本開発用の反映

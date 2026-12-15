@@ -1,0 +1,36 @@
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+const base =
+  "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/";
+const dir = "staging-dist/";
+const report = { base, time: new Date().toISOString(), sha256: {} };
+for (const f of fs
+  .readdirSync(dir, { recursive: true })
+  .filter((x) => x !== ".nojekyll" && fs.statSync(dir + x).isFile())) {
+  const url = base + (f === "index.html" ? "" : f);
+  const data = execFileSync(
+    "curl",
+    [
+      "--fail",
+      "--silent",
+      "--show-error",
+      "--retry",
+      "3",
+      "--max-time",
+      "50",
+      url,
+    ],
+    { maxBuffer: 2000000 },
+  );
+  const expected = fs.readFileSync(dir + f);
+  assert.ok(data.equals(expected), f);
+  report.sha256[f] = createHash("sha256").update(data).digest("hex");
+  console.log(f, data.length, "OK");
+}
+fs.mkdirSync("evidence/phase1/pages", { recursive: true });
+fs.writeFileSync(
+  "evidence/phase1/pages/files.json",
+  JSON.stringify(report, null, 2) + "\n",
+);

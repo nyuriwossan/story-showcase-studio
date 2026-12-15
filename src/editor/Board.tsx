@@ -1,0 +1,280 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  ZoomIn,
+  ZoomOut,
+  Maximize,
+  MousePointer2,
+  Hand,
+  Magnet,
+  ScanEye,
+} from "lucide-react";
+import { layout, type Page } from "./model";
+import { paint } from "./render";
+import { mount } from "./controls";
+import type { Studio } from "./studio";
+import { IconButton } from "./ui";
+
+export function Picture({
+  a,
+  page,
+  limit = 1800,
+  alpha = false,
+  width = page.width,
+  height = layout(page).height,
+}: {
+  a: Studio;
+  page: Page;
+  width?: number;
+  height?: number;
+  limit?: number;
+  alpha?: boolean;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current!,
+      k = Math.min(1, limit / Math.max(height, width));
+    try {
+      paint(
+        el,
+        a.p,
+        page,
+        a.lib,
+        Math.max(1, Math.round(width * k)),
+        Math.max(1, Math.round(height * k)),
+        alpha,
+      );
+    } catch (e) {
+      a.fail(e);
+    }
+    return () => {
+      el.width = el.height = 0;
+    };
+  }, [a.p, page, limit, alpha, width, height]);
+  return <canvas ref={ref} aria-label="作品プレビュー" />;
+}
+export function Board({ a, preview }: { a: Studio; preview: () => void }) {
+  const area = useRef<HTMLDivElement>(null),
+    paper = useRef<HTMLCanvasElement>(null),
+    host = useRef<HTMLDivElement>(null),
+    controls = useRef<ReturnType<typeof mount> | null>(null);
+  const [size, setSize] = useState({ width: 1, height: 1 }),
+    [pan, setPan] = useState(false);
+  const initial = { zoom: 1, x: 0, y: 0 };
+  const camera = a.s.camera;
+  const setCamera = (
+    value: typeof camera | ((previous: typeof camera) => typeof camera),
+  ) => {
+    if (a.busy) return;
+    a.s = {
+      ...a.s,
+      camera: typeof value === "function" ? value(a.s.camera) : value,
+    };
+    a.schedule();
+  };
+  const page = a.page,
+    h = layout(page).height;
+  const space = size.width < 520 ? 36 : 78;
+  const fit = Math.max(
+    0.001,
+    Math.min(
+      (size.width - space) / page.width,
+      (size.height - (size.width < 520 ? 40 : 74)) / h,
+    ),
+  );
+  const k = fit * camera.zoom;
+  const v = {
+    ...size,
+    k,
+    x: (size.width - k * page.width) / 2 + camera.x,
+    y: (size.height - k * h) / 2 + camera.y,
+  };
+  const zoom = (factor: number) =>
+    setCamera((c) => {
+      const z = Math.max(0.3, Math.min(8, c.zoom * factor));
+      return { x: (c.x * z) / c.zoom, y: (c.y * z) / c.zoom, zoom: z };
+    });
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(
+    null,
+  );
+  const pinch = useRef<{
+    d: number;
+    cx: number;
+    cy: number;
+    c: typeof camera;
+  } | null>(null);
+  function draw(p: Page) {
+    const height = layout(p).height,
+      ratio = Math.min(1, 1800 / Math.max(p.width, height));
+    try {
+      paint(
+        paper.current!,
+        a.p,
+        p,
+        a.lib,
+        Math.max(1, Math.round(p.width * ratio)),
+        Math.max(1, Math.round(height * ratio)),
+      );
+    } catch (e) {
+      a.fail(e);
+    }
+  }
+  useLayoutEffect(() => {
+    const el = area.current!,
+      canvas = paper.current!;
+    const observer = new ResizeObserver(() =>
+      setSize({ width: el.clientWidth, height: el.clientHeight }),
+    );
+    observer.observe(el);
+    const m = mount(host.current!, a, draw);
+    controls.current = m;
+    return () => {
+      observer.disconnect();
+      m.destroy();
+      canvas.width = canvas.height = 0;
+    };
+  }, [a]);
+
+  useLayoutEffect(() => {
+    controls.current?.update(v, pan);
+  }, [a.s, pan, camera, size]);
+  useLayoutEffect(() => {
+    const frame = requestAnimationFrame(() => draw(page));
+    return () => cancelAnimationFrame(frame);
+  }, [a.p, page]);
+  const midpoint = (t: React.TouchList) => {
+    const rect = area.current!.getBoundingClientRect();
+    return {
+      d: Math.max(
+        1,
+        Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY),
+      ),
+      cx: (t[0].clientX + t[1].clientX) / 2 - rect.left - size.width / 2,
+      cy: (t[0].clientY + t[1].clientY) / 2 - rect.top - size.height / 2,
+    };
+  };
+  return (
+    <div className="board">
+      <div className="viewbar">
+        <div>
+          <IconButton
+            name="選択ツール"
+            icon={MousePointer2}
+            active={!pan}
+            onClick={() => setPan(false)}
+          />
+          <IconButton
+            name="手のひらツール"
+            icon={Hand}
+            active={pan}
+            onClick={() => setPan(true)}
+          />
+          <IconButton
+            name="中央にスナップ"
+            icon={Magnet}
+            active={a.snap}
+            onClick={() => {
+              a.snap = !a.snap;
+              a.notify();
+            }}
+          />
+        </div>
+        <div>
+          <IconButton name="縮小" icon={ZoomOut} onClick={() => zoom(0.8)} />
+          <button
+            className="zoomText"
+            title="フィット"
+            onClick={() => setCamera(initial)}
+          >
+            {Math.round(camera.zoom * 100)}%
+          </button>
+          <IconButton name="拡大" icon={ZoomIn} onClick={() => zoom(1.25)} />
+          <IconButton
+            name="全体を表示"
+            icon={Maximize}
+            onClick={() => setCamera(initial)}
+          />
+        </div>
+        <button onClick={preview} aria-label="完成プレビュー">
+          <ScanEye />
+          <span>プレビュー</span>
+        </button>
+      </div>
+      <div
+        className={"workplane" + (pan ? " panning" : "")}
+        ref={area}
+        onWheel={(e) => {
+          if (!e.ctrlKey && !e.metaKey) zoom(Math.exp(-e.deltaY / 650));
+        }}
+        onPointerDownCapture={(e) => {
+          if (pan) {
+            drag.current = {
+              x: e.clientX,
+              y: e.clientY,
+              ox: camera.x,
+              oy: camera.y,
+            };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }
+        }}
+        onPointerMoveCapture={(e) => {
+          const d = drag.current;
+          if (d && pan && !pinch.current)
+            setCamera((c) => ({
+              ...c,
+              x: d.ox + e.clientX - d.x,
+              y: d.oy + e.clientY - d.y,
+            }));
+        }}
+        onPointerUpCapture={() => (drag.current = null)}
+        onPointerCancelCapture={() => (drag.current = null)}
+        onTouchStartCapture={(e) => {
+          if (e.touches.length === 2) {
+            controls.current?.cancel();
+            pinch.current = { ...midpoint(e.touches), c: camera };
+            drag.current = null;
+            e.stopPropagation();
+          }
+        }}
+        onTouchMoveCapture={(e) => {
+          const t = pinch.current;
+          if (!t || e.touches.length < 2) return;
+          e.stopPropagation();
+          const { cx, cy, d } = midpoint(e.touches),
+            z = Math.max(0.3, Math.min(8, (t.c.zoom * d) / t.d));
+          setCamera({
+            zoom: z,
+            x: cx + ((t.c.x - t.cx) * z) / t.c.zoom,
+            y: cy + ((t.c.y - t.cy) * z) / t.c.zoom,
+          });
+        }}
+        onTouchEndCapture={(e) => {
+          if (e.touches.length < 2) pinch.current = null;
+        }}
+        onTouchCancelCapture={() => {
+          pinch.current = null;
+          controls.current?.cancel();
+        }}
+      >
+        <div
+          className="sheetPaper"
+          style={{ width: k * page.width, height: k * h, left: v.x, top: v.y }}
+        >
+          <canvas ref={paper} aria-label="編集中のページ" />
+          {page.blocks.map((b, i) => (
+            <div
+              key={b.id}
+              className={"delimiter" + (a.s.scope === b.id ? " active" : "")}
+              style={{ top: (layout(page).offsets.get(b.id) ?? 0) * k }}
+            >
+              <span>{i + 1}</span>
+            </div>
+          ))}
+        </div>
+        <div className="hit" ref={host} />
+      </div>
+      <div className="pageInfo">
+        {page.name}　·　{page.width} × {h} px
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,79 @@
+{
+  "base": "http://127.0.0.1:4351/",
+  "engine": "chromium",
+  "version": "156.0.8078.79",
+  "time": "2026-12-15T12:05:06.083Z",
+  "passed": [
+    {
+      "id": "E01",
+      "details": [
+        "Blob"
+      ]
+    },
+    {
+      "id": "E02",
+      "details": true
+    },
+    {
+      "id": "E03",
+      "details": true
+    },
+    {
+      "id": "E04",
+      "details": true
+    },
+    {
+      "id": "E05",
+      "details": {
+        "rgbaSHA256": "281a06e1cb07aca17c2b63ff007e4da2896ddf40222b7f67bea99bd195ec38ef",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "details": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "E07",
+      "details": true
+    },
+    {
+      "id": "E08",
+      "details": {
+        "json": 18813,
+        "zip": 787195
+      }
+    },
+    {
+      "id": "E09",
+      "details": true
+    },
+    {
+      "id": "E12",
+      "details": true
+    },
+    {
+      "id": "E13",
+      "details": true
+    },
+    {
+      "id": "E10",
+      "details": true
+    },
+    {
+      "id": "E11",
+      "details": {
+        "width": 390,
+        "height": 844,
+        "pinchAndTouchDrag": "tested"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,221 @@
+import { createRoot } from "react-dom/client";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  BookOpenText,
+  Check,
+  CloudOff,
+  Download,
+  FolderOpen,
+  Layers,
+  Plus,
+  Redo2,
+  Save,
+  SlidersHorizontal,
+  Undo2,
+  X,
+  ChevronDown,
+  ChevronUp,
+  Minus,
+  FileStack,
+} from "lucide-react";
+import { restore } from "./storage";
+import { sample } from "./sample";
+import { Studio } from "./studio";
+import { Board } from "./Board";
+import { Pages, LayersPane, Inspector, Add } from "./Panels";
+import { Preview, Export, Files } from "./Dialogs";
+import { TextField, IconButton } from "./ui";
+import { useViewport } from "../Adjust";
+import "./studio.css";
+
+const tabs = [
+  ["追加", Plus],
+  ["レイヤー", Layers],
+  ["編集", SlidersHorizontal],
+  ["ページ", FileStack],
+] as const;
+function Editor({ a }: { a: Studio }) {
+  useSyncExternalStore(a.subscribe, a.snapshot);
+  useViewport();
+  const [tab, setTab] = useState(2),
+    [level, setLevel] = useState(1);
+  const [modal, show] = useState<"files" | "export" | "preview" | null>(null);
+  const close = () => show(null);
+  const panel = useRef<HTMLDivElement>(null);
+  function switchTo(i: number) {
+    setTab(i);
+    if (!level) setLevel(1);
+    panel.current?.scrollTo(0, 0);
+  }
+  const props = { a, done: () => switchTo(2) };
+  useEffect(() => {
+    const flush = () => {
+      const el = document.activeElement;
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)
+        el.blur();
+      if (a.dirty) a.save();
+    };
+    const hidden = () => {
+      if (document.hidden) flush();
+    };
+    window.addEventListener("keydown", a.shortcut);
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", hidden);
+    a.start();
+    return () => {
+      window.removeEventListener("keydown", a.shortcut);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", hidden);
+    };
+  }, [a]);
+  return (
+    <div className={"app tab" + tab} data-level={level}>
+      <header className="top">
+        <div className="brand">
+          <div>
+            <BookOpenText size={25} />
+          </div>
+          <div>
+            作品紹介画像工房<small>STORY SHOWCASE STUDIO</small>
+          </div>
+        </div>
+        <button
+          className="fileOpen"
+          onClick={() => show("files")}
+          aria-label="作品と保存"
+        >
+          <FolderOpen />
+          <span>ファイル</span>
+        </button>
+        <div className="projectName">
+          <TextField
+            label="作品名"
+            key={a.p.id}
+            value={a.p.name}
+            commit={(name) =>
+              a.edit((s) => (s.project.name = name.trim() || "無題の作品"))
+            }
+          />
+        </div>
+        <button
+          className={"saveState" + (a.error ? " bad" : "")}
+          onClick={() => a.save(true)}
+          aria-label="手動保存"
+          title={"手動保存 · " + a.status}
+        >
+          {a.error ? <CloudOff /> : a.dirty ? <Save /> : <Check />}
+          <span>{a.status}</span>
+        </button>
+        <div className="history">
+          <IconButton
+            icon={Undo2}
+            name="元に戻す"
+            disabled={!a.past.length}
+            onClick={() => a.travel(true)}
+          />
+          <IconButton
+            icon={Redo2}
+            name="やり直す"
+            disabled={!a.future.length}
+            onClick={() => a.travel(false)}
+          />
+        </div>
+        <button className="primary export" onClick={() => show("export")}>
+          <Download />
+          書き出し
+        </button>
+      </header>
+      {(a.warning || a.error) && (
+        <div role="alert" className="errorLine">
+          {a.error || a.warning}
+          {a.error ? (
+            <button onClick={() => a.save()}>再試行</button>
+          ) : (
+            <IconButton
+              name="警告を閉じる"
+              icon={X}
+              onClick={() => {
+                a.warning = "";
+                a.notify();
+              }}
+            />
+          )}
+        </div>
+      )}
+      <div className="workspace">
+        <Board a={a} preview={() => show("preview")} />
+        <div className="deck">
+          <div className="tabbar">
+            {tabs.map(([title, Icon], i) => (
+              <button
+                key={title}
+                aria-pressed={i === tab}
+                onClick={() => switchTo(i)}
+              >
+                <Icon />
+                {title}
+              </button>
+            ))}
+            <div>
+              {(
+                [
+                  ["最小", ChevronDown],
+                  ["標準", Minus],
+                  ["展開", ChevronUp],
+                ] as const
+              ).map(([name, Icon], i) => (
+                <IconButton
+                  key={name}
+                  name={"パネル" + name}
+                  icon={Icon}
+                  active={level === i}
+                  onClick={() => setLevel(i)}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="panels" ref={panel}>
+            <aside className="left">
+              <Add {...props} />
+              <div className="pagePart">
+                <Pages {...props} />
+              </div>
+              <small className="staging">Phase 1　検証版</small>
+            </aside>
+            <aside className="right">
+              <LayersPane {...props} />
+              <Inspector {...props} />
+            </aside>
+          </div>
+        </div>
+      </div>
+      {modal === "files" && <Files a={a} close={close} />}
+      {modal === "preview" && <Preview a={a} close={close} />}
+      {modal === "export" && <Export a={a} close={close} />}
+    </div>
+  );
+}
+const root = createRoot(document.getElementById("root")!);
+async function boot() {
+  try {
+    const data = (await restore()) ?? (await sample());
+    root.render(<Editor a={new Studio(data)} />);
+  } catch (e) {
+    root.render(
+      <div className="boot">
+        <h2>作品を開けませんでした</h2>
+        <p>{String(e)}</p>
+        <p>
+          保存内容は上書きしていません。Safariのサイトデータ設定と空き容量を確認してください。
+        </p>
+        <button onClick={() => location.reload()}>再試行</button>
+      </div>,
+    );
+  }
+}
+root.render(
+  <div className="boot">
+    <BookOpenText /> 作品を開いています…
+  </div>,
+);
+void boot();
