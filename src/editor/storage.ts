@@ -10,11 +10,19 @@ import {
   cameraSchema,
   fitCamera,
 } from "./model";
+import { dimensions } from "./photo/input";
+import { photoSchema } from "./photo/settings";
+import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v1";
-export type Media = { blob: Blob; image: HTMLImageElement; asset: Asset };
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v2";
+export type Media = {
+  raw: number[];
+  blob: Blob;
+  image: HTMLImageElement;
+  asset: Asset;
+};
 export type Library = Map<string, Media>;
 export async function prepare(blob: Blob, name: string): Promise<Media> {
   if (!blob.size || blob.size > 20000000)
@@ -32,8 +40,19 @@ export async function prepare(blob: Blob, name: string): Promise<Media> {
       ? "image/jpeg"
       : signature.startsWith("RIFF") && signature.endsWith("WEBP")
         ? "image/webp"
-        : null;
-  if (!mime) throw Error("PNG・JPEG・WebPの画像を選んでください");
+        : /^GIF8[79]a/.test(signature)
+          ? "image/gif"
+          : null;
+  if (!mime)
+    throw Error("PNG・JPEG・WebP・GIFの画像を選んでください。HEICは未対応です");
+  const raw = dimensions(h, mime);
+  if (
+    !raw[0] ||
+    !raw[1] ||
+    raw[0] * raw[1] > 25000000 ||
+    Math.max(...raw) > 16384
+  )
+    throw Error("元画像は2500万画素、長辺16384px以内にしてください");
   const file = blob.type === mime ? blob : new Blob([bytes], { type: mime });
   const image = new Image(),
     url = URL.createObjectURL(file);
@@ -64,7 +83,8 @@ export async function prepare(blob: Blob, name: string): Promise<Media> {
     mime,
     name: name.slice(0, 150),
   };
-  return { blob: file, image, asset };
+  // HTML canvas uses the default still frame for animated image sources.
+  return { blob: file, image, asset, raw };
 }
 let connection: Promise<IDBDatabase> | undefined;
 function db() {
@@ -216,8 +236,19 @@ export async function persist(
     return write(true);
   }
 }
+export function migrate(raw: unknown) {
+  const old = raw as { schemaVersion?: number; rendererVersion?: number };
+  if (old?.schemaVersion !== 1) return raw;
+  if (old.rendererVersion !== 1) throw Error("未対応の描画版です");
+  const p = verifyProject({ ...old, schemaVersion: 2, rendererVersion: 2 });
+  for (const page of p.pages)
+    for (const l of descendants(roots(page)))
+      if (l.type === "image")
+        l.photo = photoSchema.parse({ legacy: true, content: { fit: "伸縮" } });
+  return p;
+}
 export async function hydrate(raw: unknown, zip?: Record<string, Uint8Array>) {
-  const p = verifyProject(raw),
+  const p = verifyProject(migrate(raw)),
     lib: Library = new Map();
   for (const a of p.assets) {
     let blob: Blob;

@@ -60,6 +60,8 @@ import {
 import { Picture } from "./Board";
 import { IconButton, NumberField, TextField } from "./ui";
 
+import { ImageTools, Assets } from "./photo/Tools";
+import { composites, blendLabels } from "./photo/settings";
 type Props = { a: Studio; done: () => void };
 export function Add({ a, done }: Props) {
   const ref = useRef<HTMLInputElement>(null);
@@ -70,13 +72,14 @@ export function Add({ a, done }: Props) {
         type="file"
         hidden
         ref={ref}
-        accept="image/png,image/jpeg,image/webp"
+        multiple
+        accept="image/png,image/jpeg,image/webp,image/gif"
         aria-label="画像ファイル"
         onChange={async (e) => {
-          const f = e.target.files?.[0];
+          const f = Array.from(e.target.files ?? []);
           e.target.value = "";
-          if (f) {
-            await a.addImage(f);
+          if (f.length) {
+            await a.addImages(f);
             done();
           }
         }}
@@ -119,6 +122,7 @@ export function Add({ a, done }: Props) {
           </button>
         ))}
       </div>
+      <Assets a={a} done={done} />
       {a.page.blocks.length > 0 && (
         <label>
           追加先
@@ -650,6 +654,26 @@ export function Inspector({ a }: Props) {
         </button>
       ) : (
         <>
+          {l?.type === "image" && <ImageTools l={l} a={a} />}
+          {l?.type === "group" && (
+            <label>
+              グループの透明度
+              <select
+                aria-label="グループの透明度"
+                value={l.isolate ? "isolate" : "children"}
+                onChange={(e) =>
+                  a.edit((s) => {
+                    const item = find(current(s), l.id)!;
+                    item.isolate = e.target.value === "isolate";
+                    item.updatedAt = new Date().toISOString();
+                  })
+                }
+              >
+                <option value="children">子ごとに適用</option>
+                <option value="isolate">合成後に適用</option>
+              </select>
+            </label>
+          )}
           {l?.type === "text" && (
             <TextField
               label="文字内容"
@@ -736,10 +760,11 @@ export function Inspector({ a }: Props) {
                       a.patch({ blend: e.target.value as Values["blend"] })
                     }
                   >
-                    <option value="source-over">通常</option>
-                    <option value="multiply">乗算</option>
-                    <option value="screen">スクリーン</option>
-                    <option value="overlay">オーバーレイ</option>
+                    {composites.map((v, i) => (
+                      <option value={v} key={v}>
+                        {blendLabels[i]}
+                      </option>
+                    ))}
                   </select>
                 </label>
               )}

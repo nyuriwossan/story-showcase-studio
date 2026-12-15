@@ -1,3 +1,4 @@
+import { photoSchema, effects, composites } from "./photo/settings";
 import { z } from "zod";
 
 export const uid = () => crypto.randomUUID();
@@ -31,7 +32,7 @@ const values = box.extend({
   fontSize: z.number().min(4).max(600),
   font: z.enum(["serif", "sans-serif"]),
   shape: z.enum(["rect", "ellipse", "triangle", "line"]),
-  blend: z.enum(["source-over", "multiply", "screen", "overlay"]),
+  blend: z.enum(composites),
   visible: z.boolean(),
   locked: z.boolean(),
 });
@@ -51,6 +52,9 @@ const base = values.extend({
   type: z.enum(types),
   name,
   assetId: id.optional(),
+  photo: photoSchema.optional(),
+  isolate: z.boolean().optional(),
+  gradient: z.boolean().optional(),
   binding: z.enum(["fixed", "linked"]),
   initial: values,
   template: values.optional(),
@@ -86,7 +90,7 @@ const asset = z.strictObject({
   name,
   hash: z.string().regex(/^[a-f0-9]{64}$/),
   bytes: z.int().positive().max(20000000),
-  mime: z.enum(["image/png", "image/jpeg", "image/webp"]),
+  mime: z.enum(["image/png", "image/jpeg", "image/webp", "image/gif"]),
   width: z.int().positive().max(16384),
   height: z.int().positive().max(16384),
 });
@@ -94,10 +98,14 @@ export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
   ...meta,
   kind: z.literal("story-showcase-studio"),
-  schemaVersion: z.literal(1),
-  rendererVersion: z.literal(1),
+  schemaVersion: z.literal(2),
+  rendererVersion: z.literal(2),
   name,
   pages: z.array(page).min(1).max(50),
+  looks: z
+    .array(z.strictObject({ name, fx: effects }))
+    .max(50)
+    .default([]),
   assets: z.array(asset).max(300),
   theme: z.strictObject({ ...meta, background: color, ink: color }),
   publication: z.strictObject({ ...meta, pages: z.array(id), profile: name }),
@@ -164,12 +172,13 @@ export function blank(name = "無題の作品"): Project {
   return {
     ...identity(),
     kind: "story-showcase-studio",
-    schemaVersion: 1,
-    rendererVersion: 1,
+    schemaVersion: 2,
+    rendererVersion: 2,
     name,
     theme: { ...identity(), background: "#ffffff", ink: "#16394c" },
     pages: [p],
     assets: [],
+    looks: [],
     publication: { ...identity(), profile: "default", pages: [p.id] },
   };
 }
@@ -288,11 +297,15 @@ function sameKeys(keys: string[], ids: string[]) {
 export const used = (p: Project) =>
   new Set(
     p.pages.flatMap((page) =>
-      descendants(roots(page)).flatMap((l) => (l.assetId ? [l.assetId] : [])),
+      descendants(roots(page)).flatMap((l) =>
+        [l.assetId, l.photo?.mask.asset, l.photo?.double.asset].filter(
+          (id): id is string => !!id,
+        ),
+      ),
     ),
   );
 export function verifyProject(raw: unknown): Project {
-  if ((raw as Project)?.schemaVersion !== 1)
+  if ((raw as Project)?.schemaVersion !== 2)
     throw Error("対応していないデータ版です。元データを保管してください。");
   // Limit recursive input before schema parsing.
   const stack: [[unknown, number]] = [[raw, 0]];
@@ -331,6 +344,14 @@ export function verifyProject(raw: unknown): Project {
     if (ls.length > 300) throw Error("ページの上限は300レイヤーです");
     for (const l of ls) {
       check(l);
+      if (
+        l.photo &&
+        (l.type !== "image" ||
+          [l.photo.mask.asset, l.photo.double.asset].some(
+            (k) => k && !assets.has(k),
+          ))
+      )
+        throw Error("画像参照が不正です");
       if (!["text", "shape", "image", "group"].includes(l.type))
         throw Error("未対応のレイヤーです");
       if ((l.type === "group") !== !!l.children)

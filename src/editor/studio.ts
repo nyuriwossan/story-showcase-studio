@@ -28,6 +28,8 @@ import {
   type Values,
 } from "./model";
 import { persist, prepare, restore, importWork, type Library } from "./storage";
+import { defaults, type Photo, type Quality } from "./photo/settings";
+import type { Layer, Asset } from "./model";
 export type Loaded = { session: Session; lib: Library; revision: number };
 type Edit = (s: Session) => void;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -48,6 +50,29 @@ export class Studio {
   warning = "";
   busy = false;
   dirty = false;
+  quality: Quality = "自動";
+  tool: "frame" | "content" | "mask" | "erase" | "restore" | "polygon" =
+    "frame";
+  brushSize = 8;
+  get toolMode() {
+    return this.single?.type === "image" &&
+      this.single.visible &&
+      !this.single.locked
+      ? this.tool
+      : "frame";
+  }
+  setTool(t: Studio["tool"]) {
+    this.tool = t;
+    this.notify();
+  }
+  photo = (action: (ph: Photo, l: Layer, s: Session) => void, token?: object) =>
+    this.edit((s) => {
+      const l = editable(s)[0];
+      if (l?.type !== "image") return;
+      l.photo ??= defaults();
+      action(l.photo, l, s);
+      l.updatedAt = now();
+    }, token);
   multi = false;
   snap = true;
   constructor(data: Loaded) {
@@ -148,6 +173,7 @@ export class Studio {
       this.lib = data.lib;
       this.revision = version.revision;
       this.multi = false;
+      this.tool = "frame";
       this.past = [];
       this.future = [];
       this.warning = "";
@@ -174,6 +200,7 @@ export class Studio {
   import = (f: File) => this.change(() => importWork(f));
   select(k: string, additive = this.multi) {
     if (this.busy) return;
+    this.tool = "frame";
     const l = find(this.page, k),
       sel = this.s.selection;
     this.s = {
@@ -288,7 +315,12 @@ export class Studio {
             l.w = l.initial.w;
             l.h = l.initial.h;
           }
-        } else Object.assign(l, l.initial);
+        } else {
+          Object.assign(l, l.initial);
+          if (l.type === "image") l.photo = defaults();
+          if (l.type === "group") l.isolate = false;
+          if (l.type === "shape") l.gradient = false;
+        }
         if (!keys || keys.includes("fill")) l.binding = "fixed";
         l.updatedAt = now();
       }
@@ -361,30 +393,54 @@ export class Studio {
         }),
       );
     });
-  addImage = async (file: File) => {
+  reuse = (a: Asset) => {
+    this.tool = "frame";
+    this.edit((s) => this.insertImage(s, a, 0));
+  };
+  private insertImage(s: Session, a: Asset, n: number) {
+    const p = current(s),
+      b = scopeOf(p, s.scope),
+      h = b ? blockHeight(b) : layout(p).height;
+    const k = Math.min((p.width * 0.76) / a.width, (h * 0.76) / a.height);
+    const l = makeLayer(
+      "image",
+      a.name.slice(0, 80),
+      {
+        x: p.width / 2 + (n % 6) * p.width * 0.023,
+        y: h / 2 + (n % 6) * h * 0.023,
+        w: Math.max(1, a.width * k),
+        h: Math.max(1, a.height * k),
+      },
+      a.id,
+    );
+    l.photo = defaults();
+    insert(s, l);
+  }
+  addImages = async (files: File[], replace?: string) => {
+    if (!files.length || this.busy) return;
     const key = this.p.id,
       pg = this.page.id;
     try {
-      const item = await prepare(file, file.name);
+      const items: Awaited<ReturnType<typeof prepare>>[] = [];
+      for (const f of files) {
+        items.push(await prepare(f, f.name));
+      }
       if (this.p.id !== key || this.page.id !== pg || this.busy) return;
-      const a = item.asset;
-      if (!this.lib.has(a.id)) this.lib.set(a.id, item);
+      for (const item of items)
+        if (!this.lib.has(item.asset.id)) this.lib.set(item.asset.id, item);
+      this.tool = "frame";
       this.edit((s) => {
-        if (!s.project.assets.some((x) => x.id === a.id))
-          s.project.assets.push(a);
-        const p = current(s),
-          b = scopeOf(p, s.scope),
-          h = b ? blockHeight(b) : layout(p).height;
-        const k = Math.min((p.width * 0.76) / a.width, (h * 0.76) / a.height);
-        insert(
-          s,
-          makeLayer(
-            "image",
-            file.name.slice(0, 80),
-            { x: p.width / 2, y: h / 2, w: a.width * k, h: a.height * k },
-            a.id,
-          ),
-        );
+        items.forEach(({ asset: a }, n) => {
+          if (!s.project.assets.some((x) => x.id === a.id))
+            s.project.assets.push(a);
+          if (replace) {
+            const l = find(current(s), replace);
+            if (!l || l.locked || l.type !== "image")
+              throw Error("差し替え対象を確認してください");
+            l.assetId = a.id;
+            l.updatedAt = now();
+          } else this.insertImage(s, a, n);
+        });
       });
     } catch (e) {
       this.fail(e);

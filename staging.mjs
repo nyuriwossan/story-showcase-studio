@@ -16,12 +16,29 @@ const licenses = [
   .join("\n");
 fs.writeFileSync(root + "LICENSES.txt", licenses);
 fs.writeFileSync(root + ".nojekyll", "");
+const qualityFiles = {
+  "index.html": "quality/index.html",
+  "check.js": "quality/check.js",
+  "detail.png": "tests/media/detail.png",
+  "alpha.png": "tests/media/alpha.png",
+  ...Object.fromEntries(
+    ["identity", "alpha", "native", "area"].map((n) => [
+      "webkit-" + n + ".png",
+      "evidence/phase2/webkit-" + n + ".png",
+    ]),
+  ),
+};
+fs.mkdirSync(root + "quality", { recursive: true });
+for (const [name, path] of Object.entries(qualityFiles))
+  fs.copyFileSync(path, root + "quality/" + name);
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
-    /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
-      f,
-    ),
+    f === "quality" ||
+      Object.keys(qualityFiles).some((n) => f === "quality/" + n) ||
+      /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
+        f,
+      ),
     f,
   );
   if (f.endsWith(".js") || f.endsWith(".html")) {

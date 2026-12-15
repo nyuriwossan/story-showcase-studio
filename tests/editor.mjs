@@ -2,9 +2,9 @@ import * as engines from "playwright";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 const base = process.env.BASE || "http://127.0.0.1:4351/";
-const out = process.env.EVIDENCE || "evidence/phase1";
+const out = process.env.EVIDENCE || "evidence/phase2/regression";
 await fs.mkdir(out, { recursive: true });
-const idb = "story-showcase-studio:editor:staging:v1";
+const idb = "story-showcase-studio:editor:staging:v2";
 async function read(page) {
   return page.evaluate(
     (name) =>
@@ -249,6 +249,7 @@ async function test(name) {
       assert.equal(await hash(img), h);
       await click("‹ 出力に戻る");
       await input("出力サイズ").selectOption("2160×3840");
+      await input("縦横比").selectOption("余白を追加");
       await click("PNGを生成");
       await click("完成画像を表示");
       const dimensions = await img.evaluate(async (el) => {

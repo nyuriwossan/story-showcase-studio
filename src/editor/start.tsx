@@ -61,15 +61,45 @@ function Editor({ a }: { a: Studio }) {
     window.addEventListener("keydown", a.shortcut);
     window.addEventListener("pagehide", flush);
     document.addEventListener("visibilitychange", hidden);
+    function paste(e: ClipboardEvent) {
+      if (
+        document.querySelector("dialog[open]") ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return;
+      const files = Array.from(e.clipboardData?.files ?? []).filter((f) =>
+        f.type.startsWith("image/"),
+      );
+      if (files.length) {
+        e.preventDefault();
+        void a.addImages(files);
+        setTab(2);
+        setLevel(1);
+      }
+    }
+    window.addEventListener("paste", paste);
     a.start();
     return () => {
+      window.removeEventListener("paste", paste);
       window.removeEventListener("keydown", a.shortcut);
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", hidden);
     };
   }, [a]);
   return (
-    <div className={"app tab" + tab} data-level={level}>
+    <div
+      className={"app tab" + tab}
+      data-level={level}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        if (!modal) {
+          void a.addImages(Array.from(e.dataTransfer.files));
+          switchTo(2);
+        }
+      }}
+    >
       <header className="top">
         <div className="brand">
           <div>
@@ -180,7 +210,7 @@ function Editor({ a }: { a: Studio }) {
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 1　検証版</small>
+              <small className="staging">Phase 2　画像編集・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />

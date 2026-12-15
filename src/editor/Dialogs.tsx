@@ -21,6 +21,8 @@ import { Finished } from "../Finished";
 import { layout, type Version } from "./model";
 import { archive, json, listWorks } from "./storage";
 import { download } from "../io";
+import { sizing, fits, type Fit } from "./photo/settings";
+import { OutputInfo } from "./photo/Info";
 import { exportPNG } from "./render";
 import { Picture } from "./Board";
 import type { Studio } from "./studio";
@@ -83,6 +85,8 @@ export function Export({ a, close }: Props) {
     [file, result] = useState<File>(),
     [working, work] = useState(false),
     [err, error] = useState("");
+  const [fit, setFit] = useState<Fit>("比率を維持");
+  const target = sizing(+w, +h, page.width, size.height, fit);
   const dimensions = [
     page.width + "×" + size.height,
     "1080×1920",
@@ -102,7 +106,7 @@ export function Export({ a, close }: Props) {
     result(undefined);
     error("");
     try {
-      result(await exportPNG(a.p, page, a.lib, +w, +h, alpha));
+      result(await exportPNG(a.p, page, a.lib, +w, +h, alpha, fit));
     } catch (e) {
       error(String(e));
     } finally {
@@ -140,8 +144,9 @@ export function Export({ a, close }: Props) {
           </label>
           <div className="exportPreview">
             <Picture
-              width={valid ? +w : undefined}
-              height={valid ? +h : undefined}
+              width={valid ? target.width : undefined}
+              fit={fit}
+              height={valid ? target.height : undefined}
               a={a}
               page={page}
               alpha={alpha}
@@ -191,6 +196,26 @@ export function Export({ a, close }: Props) {
               />
             </label>
           </div>
+          <label>
+            縦横比
+            <select
+              aria-label="縦横比"
+              value={fit}
+              onChange={(e) => setFit(e.target.value as Fit)}
+            >
+              {fits.map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </label>
+          {valid && (
+            <>
+              <strong>
+                実際の出力　{target.width} × {target.height} px
+              </strong>
+              <OutputInfo a={a} page={page} sx={target.sx} sy={target.sy} />
+            </>
+          )}
           {!valid ? (
             <p role="alert">
               各辺1〜16,384pxの整数、合計16,777,216画素以内で指定してください。
@@ -198,7 +223,13 @@ export function Export({ a, close }: Props) {
           ) : (
             Math.abs(+w / +h - page.width / size.height) > 0.001 && (
               <p className="caution">
-                縦横比が変わり、作品が指定サイズに伸縮します。
+                {fit === "伸縮"
+                  ? "作品が指定サイズに伸縮します。"
+                  : fit === "比率を維持"
+                    ? "指定範囲に収まるように出力寸法を調整します。"
+                    : fit === "切り抜き"
+                      ? "中央を基準に枠外を切り抜きます。"
+                      : "上下または左右に余白を追加します。"}
               </p>
             )
           )}
@@ -225,7 +256,8 @@ export function Export({ a, close }: Props) {
           <div className="result">
             <Finished pages={[file]} back="出力に戻る" />
             <p>
-              {file.name}　{w} × {h}px　{file.size.toLocaleString()} バイト
+              {file.name}　{target.width} × {target.height}px　
+              {file.size.toLocaleString()} バイト
             </p>
             <button className="wide" onClick={() => download(file, file.name)}>
               <Download />
@@ -282,8 +314,15 @@ export function Files({ a, close }: Props) {
   return (
     <Modal title="作品と保存" close={close}>
       <div className="modalBody">
-        <p role="status">Phase 1 検証版　·　{a.error || a.status}</p>
+        <p role="status">Phase 2 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
+          {import.meta.env.MODE === "staging" && (
+            <p>
+              <a href="./quality/" target="_blank" rel="noreferrer">
+                画質比較と保存ファイルの照合 ↗
+              </a>
+            </p>
+          )}
           <div className="fileGrid">
             <button onClick={() => ready(a.create())}>
               <FilePlus2 />
@@ -383,6 +422,17 @@ export function Files({ a, close }: Props) {
           rel="noreferrer"
         >
           Phase 0 検証版を開く ↗
+        </a>
+        <p>
+          Phase
+          1からの移行は、旧版で作品ZIPを出力し、こちらの「読み込み」で開いてください。旧版の保存内容は変わりません。
+        </p>
+        <a
+          href="https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Phase 1 承認版を開く ↗
         </a>
       </div>
     </Modal>

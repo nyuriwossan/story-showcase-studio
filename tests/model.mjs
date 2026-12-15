@@ -5,9 +5,7 @@ import { test } from "node:test";
 registerHooks({
   resolve(id, ctx, next) {
     return next(
-      id === "./model" && ctx.parentURL.endsWith("/editor/commands.ts")
-        ? id + ".ts"
-        : id,
+      ["./model", "./photo/settings"].includes(id) ? id + ".ts" : id,
       ctx,
     );
   },
@@ -26,7 +24,7 @@ test("U1 project validation and JSON", () => {
     p = s.project;
   assert.deepEqual(m.verifyProject(JSON.parse(JSON.stringify(p))), p);
   for (const mutate of [
-    (p) => (p.schemaVersion = 2),
+    (p) => (p.schemaVersion = 3),
     (p) => (p.rendererVersion = 0),
     (p) => p.pages[0].order.reverse().pop(),
     (p) => (p.pages[0].layers[0].w = Infinity),

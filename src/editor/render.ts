@@ -1,3 +1,6 @@
+import { drawPhoto } from "./photo/draw";
+import { surface, release, type Pass } from "./photo/sampling";
+import { sizing, type Fit } from "./photo/settings";
 import { layout, type Layer, type Project, type Page } from "./model";
 import type { Library } from "./storage";
 type C = CanvasRenderingContext2D;
@@ -16,7 +19,14 @@ export function pixels(c: HTMLCanvasElement, w: number, h: number) {
   if (!g) throw Error("描画メモリ不足です。サイズを小さくしてください");
   return g;
 }
-function draw(g: C, l: Layer, lib: Library, p: Project) {
+function draw(
+  g: C,
+  l: Layer,
+  lib: Library,
+  p: Project,
+  bg: string,
+  pass: Pass,
+) {
   if (!l.visible || !l.opacity) return;
   g.save();
   try {
@@ -29,15 +39,30 @@ function draw(g: C, l: Layer, lib: Library, p: Project) {
     switch (l.type) {
       case "group":
         g.scale(w / l.initial.w, h / l.initial.h);
-        for (const c of l.children!) draw(g, c, lib, p);
+        if (l.isolate) {
+          const isolated = surface(g.canvas.width, g.canvas.height);
+          try {
+            isolated.setTransform(g.getTransform());
+            for (const child of l.children!)
+              draw(isolated, child, lib, p, bg, pass);
+            g.resetTransform();
+            g.drawImage(isolated.canvas, 0, 0);
+          } finally {
+            release(isolated);
+          }
+        } else
+          for (const child of l.children!) draw(g, child, lib, p, bg, pass);
         break;
-      case "image": {
-        const media = lib.get(l.assetId!);
-        if (!media) throw Error("参照している画像がありません");
-        g.drawImage(media.image, -w / 2, -h / 2, w, h);
+      case "image":
+        drawPhoto(g, l, lib, bg, pass);
         break;
-      }
       case "shape":
+        if (l.gradient) {
+          const t = g.createLinearGradient(0, -h / 2, 0, h / 2);
+          t.addColorStop(0, "transparent");
+          t.addColorStop(1, l.fill);
+          g.fillStyle = t;
+        }
         g.beginPath();
         if (l.shape === "ellipse")
           g.ellipse(0, 0, w / 2, h / 2, 0, 0, 2 * Math.PI);
@@ -77,6 +102,9 @@ export function paint(
   width: number,
   height: number,
   alpha = false,
+  fit: Fit = "伸縮",
+  pass: Pass = "proof",
+  viewport?: { left: number; top: number; scale: number },
 ) {
   const g = pixels(canvas, width, height);
   g.save();
@@ -88,12 +116,35 @@ export function paint(
       g.fillRect(0, 0, width, height);
     }
     const area = layout(page);
-    g.scale(width / page.width, height / area.height);
+    const { sx, sy, dx, dy } = sizing(
+      width,
+      height,
+      page.width,
+      area.height,
+      fit,
+    );
+    if (viewport) {
+      g.translate(-viewport.left, -viewport.top);
+      g.scale(viewport.scale, viewport.scale);
+    } else {
+      g.translate(dx, dy);
+      g.scale(sx, sy);
+    }
+    g.beginPath();
+    g.rect(0, 0, page.width, area.height);
+    g.clip();
     for (const { l, dy } of area.entries) {
       g.save();
       try {
         g.translate(0, dy);
-        draw(g, l, lib, p);
+        draw(
+          g,
+          l,
+          lib,
+          p,
+          page.linked ? p.theme.background : page.background,
+          pass,
+        );
       } finally {
         g.restore();
       }
@@ -119,10 +170,14 @@ export async function exportPNG(
   w: number,
   h: number,
   transparent: boolean,
+  fit: Fit = "比率を維持",
 ) {
   const c = document.createElement("canvas");
   try {
-    paint(c, p, page, lib, w, h, transparent);
+    const out = sizing(w, h, page.width, layout(page).height, fit);
+    w = out.width;
+    h = out.height;
+    paint(c, p, page, lib, w, h, transparent, fit, "output");
     const blob = await encode(c),
       view = new DataView(await blob.slice(0, 24).arrayBuffer());
     if (

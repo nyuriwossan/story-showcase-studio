@@ -1,3 +1,5 @@
+import { turn, type Layer } from "./model";
+import { defaults, geometry } from "./photo/settings";
 import Konva from "konva/lib/Core";
 import { Rect } from "konva/lib/shapes/Rect";
 import { Transformer } from "konva/lib/shapes/Transformer";
@@ -50,6 +52,22 @@ export function mount(
     base: Page,
     raf = 0;
 
+  function inner(l: Layer) {
+    const part = app.toolMode;
+    if (
+      l.type !== "image" ||
+      l.id !== app.single?.id ||
+      (part !== "content" && part !== "mask")
+    )
+      return;
+    const media = app.lib.get(l.assetId!)!.asset;
+    const ph = l.photo ?? defaults();
+    return {
+      part,
+      ph,
+      box: geometry(l.w, l.h, media.width, media.height, ph, part),
+    };
+  }
   function selected() {
     tr.nodes(
       app.s.selection.flatMap((id) => {
@@ -83,20 +101,23 @@ export function mount(
         nodes.set(l.id, n);
         layer.add(n);
       }
-      const w = l.w * v.k,
-        h = l.h * v.k;
+      const box = inner(l)?.box,
+        shift = box ? turn(box.x, box.y, l.angle) : { x: 0, y: 0 };
+      const w = (box?.w ?? l.w) * v.k,
+        h = (box?.h ?? l.h) * v.k;
+      const active = !l.locked && (app.toolMode === "frame" || !!box);
       n.setAttrs({
-        x: v.x + v.k * l.x,
-        y: v.y + v.k * (l.y + dy),
+        x: v.x + v.k * (l.x + shift.x),
+        y: v.y + v.k * (l.y + dy + shift.y),
         width: w,
         height: h,
         offsetX: w / 2,
         offsetY: h / 2,
         scaleX: 1,
         scaleY: 1,
-        rotation: l.angle,
-        draggable: !l.locked,
-        listening: !l.locked,
+        rotation: l.angle + (box?.angle ?? 0),
+        draggable: active,
+        listening: active,
       });
       n.moveToTop();
     }
@@ -107,6 +128,7 @@ export function mount(
     layer.draw();
   }
   stage.on("mousedown touchstart", (e) => {
+    if (app.toolMode !== "frame") return;
     if (e.target === stage) {
       app.select("");
       tr.nodes([]);
@@ -136,6 +158,25 @@ export function mount(
     }
     return byId;
   }
+  function apply(l: Layer, pose: Pose) {
+    const detail = inner(l);
+    if (!detail) {
+      Object.assign(l, pose);
+      return;
+    }
+    const { part, ph, box } = detail,
+      t = ph[part],
+      v = turn(pose.x - l.x, pose.y - l.y, -l.angle);
+    t.x = (v.x * 100) / l.w;
+    t.y = (v.y * 100) / l.h;
+    t.angle = angle(pose.angle - l.angle);
+    if (part === "content") ph.content.zoom *= pose.w / box.w;
+    else {
+      ph.mask.width = (pose.w * 100) / l.w;
+      ph.mask.height = (pose.h * 100) / l.h;
+    }
+    l.photo = ph;
+  }
   function start() {
     if (!active) {
       base = app.page;
@@ -149,7 +190,7 @@ export function mount(
     raf = requestAnimationFrame(() => {
       raf = 0;
       const p = structuredClone(base);
-      for (const [id, pose] of read()) Object.assign(find(p, id)!, pose);
+      for (const [id, pose] of read()) apply(find(p, id)!, pose);
       redraw(p);
     });
   }
@@ -163,7 +204,10 @@ export function mount(
       const p = current(s);
       for (const [id, pose] of values) {
         const l = find(p, id);
-        if (l) Object.assign(l, pose, { updatedAt: now() });
+        if (l) {
+          apply(l, pose);
+          l.updatedAt = now();
+        }
       }
     });
     update(view, false);
@@ -173,7 +217,7 @@ export function mount(
   layer.on("dragmove", (e) => {
     if (!nodes.has(e.target.id())) return;
     const n = e.target;
-    if (app.snap && tr.nodes().length === 1) {
+    if (app.snap && app.toolMode === "frame" && tr.nodes().length === 1) {
       const centerX = view.x + (app.page.width * view.k) / 2,
         centerY = view.y + (layout(app.page).height * view.k) / 2;
       if (Math.abs(n.x() - centerX) < 6) n.x(centerX);

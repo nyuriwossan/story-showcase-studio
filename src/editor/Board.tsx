@@ -14,10 +14,13 @@ import { mount } from "./controls";
 import type { Studio } from "./studio";
 import { IconButton } from "./ui";
 
+import { Brush } from "./photo/Brush";
+import type { Fit, Quality } from "./photo/settings";
 export function Picture({
   a,
   page,
   limit = 1800,
+  fit = "伸縮",
   alpha = false,
   width = page.width,
   height = layout(page).height,
@@ -27,6 +30,7 @@ export function Picture({
   width?: number;
   height?: number;
   limit?: number;
+  fit?: Fit;
   alpha?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -42,6 +46,8 @@ export function Picture({
         Math.max(1, Math.round(width * k)),
         Math.max(1, Math.round(height * k)),
         alpha,
+        fit,
+        limit <= 120 ? "draft" : "proof",
       );
     } catch (e) {
       a.fail(e);
@@ -49,7 +55,7 @@ export function Picture({
     return () => {
       el.width = el.height = 0;
     };
-  }, [a.p, page, limit, alpha, width, height]);
+  }, [a.p, page, limit, alpha, width, height, fit]);
   return <canvas ref={ref} aria-label="作品プレビュー" />;
 }
 export function Board({ a, preview }: { a: Studio; preview: () => void }) {
@@ -59,6 +65,9 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     controls = useRef<ReturnType<typeof mount> | null>(null);
   const [size, setSize] = useState({ width: 1, height: 1 }),
     [pan, setPan] = useState(false);
+  useLayoutEffect(() => {
+    if (a.toolMode !== "frame") setPan(false);
+  }, [a.toolMode]);
   const initial = { zoom: 1, x: 0, y: 0 };
   const camera = a.s.camera;
   const setCamera = (
@@ -102,18 +111,84 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     cy: number;
     c: typeof camera;
   } | null>(null);
-  function draw(p: Page) {
-    const height = layout(p).height,
-      ratio = Math.min(1, 1800 / Math.max(p.width, height));
+  const latest = useRef(v);
+  latest.current = v;
+  const idle = useRef(0);
+  function draw(p: Page, fast = false) {
+    const v = latest.current,
+      height = layout(p).height,
+      max = Math.max(p.width, height);
+    const draft = fast || a.quality === "軽量";
+    const native = Math.min(1, 1800 / max);
+    const k = draft
+      ? Math.min(1, 1100 / max)
+      : Math.max(
+          native,
+          v.k *
+            (window.devicePixelRatio || 1) *
+            (a.quality === "高精細" ? 1.5 : 1),
+        );
+    const crop =
+      !draft && (max * k > 3600 || p.width * height * k * k > 6500000);
+    const ratio = crop
+      ? Math.min(
+          k / v.k,
+          Math.sqrt(6000000 / (v.width * v.height)),
+          4096 / Math.max(v.width, v.height),
+        )
+      : k / v.k;
+    const scale = v.k * ratio;
+    const left = crop
+      ? Math.max(0, Math.min(p.width * scale - 1, Math.floor(-v.x * ratio)))
+      : 0;
+    const top = crop
+      ? Math.max(0, Math.min(height * scale - 1, Math.floor(-v.y * ratio)))
+      : 0;
+    const W = Math.max(
+        1,
+        Math.round(
+          Math.min(
+            p.width * scale - left,
+            crop ? v.width * ratio + 2 : Infinity,
+          ),
+        ),
+      ),
+      H = Math.max(
+        1,
+        Math.round(
+          Math.min(
+            height * scale - top,
+            crop ? v.height * ratio + 2 : Infinity,
+          ),
+        ),
+      );
+    const c = paper.current!;
     try {
+      Object.assign(
+        c.style,
+        crop
+          ? {
+              position: "absolute",
+              left: left / ratio + "px",
+              top: top / ratio + "px",
+              width: W / ratio + "px",
+              height: H / ratio + "px",
+            }
+          : { position: "static", width: "100%", height: "100%" },
+      );
       paint(
-        paper.current!,
+        c,
         a.p,
         p,
         a.lib,
-        Math.max(1, Math.round(p.width * ratio)),
-        Math.max(1, Math.round(height * ratio)),
+        W,
+        H,
+        false,
+        "伸縮",
+        draft ? "draft" : "proof",
+        crop ? { left, top, scale } : undefined,
       );
+      c.dataset.pass = draft ? "draft" : "proof";
     } catch (e) {
       a.fail(e);
     }
@@ -125,22 +200,37 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
       setSize({ width: el.clientWidth, height: el.clientHeight }),
     );
     observer.observe(el);
-    const m = mount(host.current!, a, draw);
+    const m = mount(host.current!, a, (p) => {
+      clearTimeout(idle.current);
+      draw(p, p !== a.page);
+    });
     controls.current = m;
     return () => {
       observer.disconnect();
       m.destroy();
+      clearTimeout(idle.current);
       canvas.width = canvas.height = 0;
     };
   }, [a]);
 
   useLayoutEffect(() => {
     controls.current?.update(v, pan);
-  }, [a.s, pan, camera, size]);
+  }, [a.s, pan, camera, size, a.toolMode]);
   useLayoutEffect(() => {
-    const frame = requestAnimationFrame(() => draw(page));
-    return () => cancelAnimationFrame(frame);
-  }, [a.p, page]);
+    const frame = requestAnimationFrame(() => {
+      const fast =
+        a.quality !== "軽量" &&
+        (a.single?.photo !== undefined ||
+          page.width * h > 2400000 ||
+          camera.zoom !== 1);
+      draw(page, fast);
+      if (fast) idle.current = window.setTimeout(() => draw(page), 140);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(idle.current);
+    };
+  }, [a.p, page, camera, size, a.quality]);
   const midpoint = (t: React.TouchList) => {
     const rect = area.current!.getBoundingClientRect();
     return {
@@ -194,6 +284,20 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
             onClick={() => setCamera(initial)}
           />
         </div>
+        <select
+          className="quality"
+          aria-label="プレビュー画質"
+          title="プレビュー画質"
+          value={a.quality}
+          onChange={(e) => {
+            a.quality = e.target.value as Quality;
+            a.notify();
+          }}
+        >
+          {["自動", "高精細", "軽量"].map((q) => (
+            <option key={q}>{q}</option>
+          ))}
+        </select>
         <button onClick={preview} aria-label="完成プレビュー">
           <ScanEye />
           <span>プレビュー</span>
@@ -271,6 +375,16 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           ))}
         </div>
         <div className="hit" ref={host} />
+        {!pan &&
+          a.single &&
+          ["erase", "restore", "polygon"].includes(a.toolMode) && (
+            <Brush a={a} l={a.single} v={v} />
+          )}
+        {a.toolMode !== "frame" && (
+          <button className="finishTool" onClick={() => a.setTool("frame")}>
+            操作を終了
+          </button>
+        )}
       </div>
       <div className="pageInfo">
         {page.name}　·　{page.width} × {h} px
