@@ -1,0 +1,25 @@
+{
+  width: 320,
+  mode: 'Canvas 2D',
+  scrollWidth: 320,
+  size: 0.8428570384235404,
+  turn: 0
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(r.size > 0.76 && Math.abs(r.turn) > 5)
+
+    at file:///workspace/story-showcase-studio/touch.mjs:70:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

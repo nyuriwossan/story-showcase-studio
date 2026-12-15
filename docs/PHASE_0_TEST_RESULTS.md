@@ -1,7 +1,34 @@
 # Phase 0 試験記録
 2026-12-15、Debian 13 x86_64 クラウド、Node 24.22.3、Playwright 1.66.0 headless。C＝Chromium 156.0.8078.79、W＝Playwright WebKit 27.2、F＝Firefox 162.0。390×844、タッチ有効。iOS端末ではない。
 
-## 再現
+## 追加検証と回帰試験
+初回の承認後に実施。以下は再現例。ステージングビルドをサブパスで提供し、Playwright導入済みの環境で実行する。
+
+    npm ci
+    npm run staging
+    npx vite preview --mode staging --outDir staging-dist --port 4173 --host 127.0.0.1
+    # 別ターミナル
+    export BASE=http://127.0.0.1:4173/story-showcase-studio-staging/
+    EVIDENCE=evidence/extra/regression/ npm test
+    node additional.mjs
+    node touch.mjs
+    node memory.mjs
+    python compare-extra.py
+
+実行環境は初回と同じLinuxとブラウザー版。実際は一時プレビューのローカル待受 127.0.0.1:3000 をBASEに使用し、CHROMIUM=/usr/bin/chromium、WEBKIT=/tmp/wkt を設定。memory.mjs はLinuxの /proc が必要。結果は evidence/extra/ 下。プロセス試験を除き、時間はブラウザー並行実行の影響を受ける。
+
+|追加項目|実行内容・結果|証跡|
+|---|---|---|
+|操作比較|390×844、DPR 2。3エンジン×2方式で2対象の選択、単独・複数移動、拡縮、回転、方式切替の正本一致を確認。全6組でPNGとプレビュー画素一致|各ブラウザー名.json、*-Canvas.png、*-Konva.png、*-view.png、*-out.png、summary.txt|
+|タッチ|3環境でタップ、Chromiumで指の移動を模擬。別途ChromiumでDPR 3、320×568・390×844・430×844の両方式で拡縮・回転成功。いずれも横のはみ出しなし|touch.json、touch-first.log|
+|期待画素|通常・乗算・スクリーン・オーバーレイの計12条件で差1以内|各.jsonのblend、RENDERING_COMPARISON.md|
+|メモリ|Chromiumの各方式3回を独立プロセスで測定。中央値は比較報告書に記載|memory.json、summary.txt|
+|血飛沫と保存|金粉から変更、seed更新による画素変化と保存復元を確認。DB名の観測は全件 staging 専用|各.jsonのdbとblood、*-blood.png|
+|従来試験|3環境でEND。通常PNG、透過、4高解像度、10枚、取消、意図的失敗、書体とZIP・JSONの復元を再実行。WebKit透過の非乗算差63を再確認|regression/ 配下のログと画像|
+
+初回のKonva変形失敗とテスト座標のずれは [比較報告](RENDERING_COMPARISON.md) に記録。実機、OS標準共有、Pages配信後の端末動作は自動試験の対象外。初回の記録を以下に残す。
+
+## 初回試験の再現
 READMEの依存導入後に以下を実行。WebKitは不足ライブラリを一時展開し、ローカル起動ラッパー /tmp/wkt でライブラリパスを補った。本機固有の環境変数は標準のPlaywright導入環境では省略可能。最初のネットワーク・待受制限とFirefox起動失敗は許可された環境で再実行した。
 
     npm run build

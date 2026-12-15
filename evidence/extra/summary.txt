@@ -1,0 +1,15 @@
+chromium [('source-over', 1), ('multiply', 1), ('screen', 0), ('overlay', 1)]
+chromium Canvas max RGBA [0, 0, 0, 0]
+chromium Konva max RGBA [0, 0, 0, 0]
+webkit [('source-over', 1), ('multiply', 0), ('screen', 0), ('overlay', 0)]
+webkit Canvas max RGBA [0, 0, 0, 0]
+webkit Konva max RGBA [0, 0, 0, 0]
+firefox [('source-over', 1), ('multiply', 1), ('screen', 0), ('overlay', 1)]
+firefox Canvas max RGBA [0, 0, 0, 0]
+firefox Konva max RGBA [0, 0, 0, 0]
+Canvas 2D loaded MiB [12.640625, 12.78515625, 12.7265625] median 12.73
+Canvas 2D peak MiB [28.8203125, 28.9921875, 28.87109375] median 28.87
+Canvas 2D end MiB [21.81640625, 22.00390625, 21.984375] median 21.98
+Konva loaded MiB [15.8984375, 19.44921875, 16.265625] median 16.27
+Konva peak MiB [29.49609375, 30.15234375, 30.0078125] median 30.01
+Konva end MiB [29.49609375, 30.15234375, 30.0078125] median 30.01

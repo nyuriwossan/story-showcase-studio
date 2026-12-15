@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "Canvas 2D",
+    "before": 239740,
+    "loaded": 252684,
+    "peak": 269252,
+    "end": 262080,
+    "delta": 29512,
+    "finalX": 199.23384264913864
+  },
+  {
+    "mode": "Konva",
+    "before": 243708,
+    "loaded": 259988,
+    "peak": 273912,
+    "end": 273912,
+    "delta": 30204,
+    "finalX": 199.47081511956802
+  },
+  {
+    "mode": "Konva",
+    "before": 242284,
+    "loaded": 262200,
+    "peak": 273160,
+    "end": 273160,
+    "delta": 30876,
+    "finalX": 199.47081511956802
+  },
+  {
+    "mode": "Canvas 2D",
+    "before": 242876,
+    "loaded": 255968,
+    "peak": 272564,
+    "end": 265408,
+    "delta": 29688,
+    "finalX": 199.23384264913864
+  },
+  {
+    "mode": "Canvas 2D",
+    "before": 242328,
+    "loaded": 255360,
+    "peak": 271892,
+    "end": 264840,
+    "delta": 29564,
+    "finalX": 199.23384264913864
+  },
+  {
+    "mode": "Konva",
+    "before": 242848,
+    "loaded": 259504,
+    "peak": 273576,
+    "end": 273576,
+    "delta": 30728,
+    "finalX": 199.47081511956802
+  }
+]

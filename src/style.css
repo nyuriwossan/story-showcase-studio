@@ -164,3 +164,51 @@ strong {
     padding: 14px;
   }
 }
+.notice {
+  text-align: center;
+  background: #f6e1b9;
+  color: #513614;
+  padding: 7px;
+  font-weight: 600;
+}
+.lab article {
+  width: min(87vw, 36vh, 360px);
+}
+.frame {
+  position: relative;
+  margin-top: 8px;
+}
+.control .konvajs-content {
+  transform-origin: top left;
+}
+.control {
+  position: absolute !important;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.control canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent;
+  box-shadow: none;
+  touch-action: none;
+}
+.lab button[aria-pressed="true"] {
+  background: #175d55;
+  color: white;
+}
+.lab h2 {
+  border: 0;
+  padding: 0;
+  margin-top: 0;
+}
+@media (max-width: 390px) {
+  footer {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .lab button {
+    padding: 6px;
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "mode": "Canvas 2D",
+    "scrollWidth": 320,
+    "size": 0.8428570384235404,
+    "sizeScroll": 332,
+    "turn": 19.836926697475956,
+    "turnScroll": 332
+  },
+  {
+    "width": 320,
+    "mode": "Konva",
+    "scrollWidth": 320,
+    "size": 0.8428570469087892,
+    "sizeScroll": 332,
+    "turn": 19.836926697476006,
+    "turnScroll": 332
+  },
+  {
+    "width": 390,
+    "mode": "Canvas 2D",
+    "scrollWidth": 390,
+    "size": 0.8428571111342272,
+    "sizeScroll": 0,
+    "turn": 19.836926671408346,
+    "turnScroll": 0
+  },
+  {
+    "width": 390,
+    "mode": "Konva",
+    "scrollWidth": 390,
+    "size": 0.8428552738913527,
+    "sizeScroll": 0,
+    "turn": 19.83647315881189,
+    "turnScroll": 0
+  },
+  {
+    "width": 430,
+    "mode": "Canvas 2D",
+    "scrollWidth": 430,
+    "size": 0.8428571111342272,
+    "sizeScroll": 0,
+    "turn": 19.836926671408346,
+    "turnScroll": 0
+  },
+  {
+    "width": 430,
+    "mode": "Konva",
+    "scrollWidth": 430,
+    "size": 0.8428552738913527,
+    "sizeScroll": 0,
+    "turn": 19.83647315881189,
+    "turnScroll": 0
+  }
+]

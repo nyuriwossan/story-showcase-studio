@@ -1,0 +1,39 @@
+chromium Canvas 2D OK
+chromium AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(r.scaled[0].size>.74)
+
+    at file:///workspace/story-showcase-studio/additional.mjs:88:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+webkit Canvas 2D OK
+webkit AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(r.scaled[0].size>.74)
+
+    at file:///workspace/story-showcase-studio/additional.mjs:88:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+firefox Canvas 2D OK
+firefox AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(r.scaled[0].size>.74)
+
+    at file:///workspace/story-showcase-studio/additional.mjs:88:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

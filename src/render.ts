@@ -1,3 +1,4 @@
+import type { Pose } from "./lab/common";
 import type { Scene } from "./model";
 type C = CanvasRenderingContext2D;
 export function surface(w: number, h: number) {
@@ -110,7 +111,7 @@ export function columns(body: string) {
   }
   return rows;
 }
-function type(c: C, s: Scene, k: number) {
+function type(c: C, s: Scene, k: number, name?: Pose) {
   const jp = '"Noto Serif CJK JP","Hiragino Mincho ProN",serif',
     latin = s.font ? "StudioLatin" : "Georgia,serif";
   c.save();
@@ -122,12 +123,20 @@ function type(c: C, s: Scene, k: number) {
   c.fillRect(159, 72, 42, 0.7);
   c.shadowColor = "#051426";
   c.shadowBlur = 6 * k;
+  c.save();
+  if (name) {
+    c.translate(name.x, name.y);
+    c.rotate((name.turn * Math.PI) / 180);
+    c.scale(name.size, name.size);
+    c.translate(-180, -514);
+  }
   c.font = "27px " + jp;
   c.fillStyle = "#fff9ed";
   c.fillText("花房  紫苑", 180, 525);
   c.font = "10px " + jp;
   c.fillText("はなふさ", 148, 497);
   c.fillText("しおん", 212, 497);
+  c.restore();
   c.font = "italic 17px " + latin;
   c.fillStyle = "#ebc994";
   c.fillText("A winter promise", 180, 574);
@@ -154,7 +163,7 @@ function type(c: C, s: Scene, k: number) {
   }
   c.restore();
 }
-export function draw(c: C, s: Scene, img: HTMLImageElement) {
+export function draw(c: C, s: Scene, img: HTMLImageElement, name?: Pose) {
   const { width: w, height: h } = c.canvas,
     k = w / 360;
   c.save();
@@ -183,6 +192,6 @@ export function draw(c: C, s: Scene, img: HTMLImageElement) {
     c.fillRect(-3, -3, 6, 6);
     c.restore();
   }
-  type(c, s, k);
+  type(c, s, k, name);
   c.restore();
 }

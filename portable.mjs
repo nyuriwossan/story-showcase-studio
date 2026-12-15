@@ -18,7 +18,7 @@ for (const [file, mime] of [
   code = code.replaceAll("./" + file, url);
 }
 const notices =
-  ["react", "react-dom", "scheduler", "fflate"]
+  ["react", "react-dom", "scheduler", "fflate", "konva"]
     .map((n) => n + "\n" + read("node_modules/" + n + "/LICENSE"))
     .join("\n") + read("public/OFL.txt");
 fs.writeFileSync(
