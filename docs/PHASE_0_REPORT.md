@@ -1,6 +1,9 @@
 # 作品紹介画像工房 — Phase 0 実装報告
 2026-12-15 ｜ feature/phase-0-spike ｜ **初回成果承認済み、追加検証は実機確認・レビュー待ち**
 
+## ステージング公開
+[Phase 0 検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/) を GitHub Pages でHTTPS公開した。リネーム権限がないため、末尾にハイフンが付いた検証用リポジトリを使用している。配布物照合と公開ページのモバイルWebKit自動試験が完了した。実機確認は [操作票](DEVICE_CHECKLIST.md) を参照。本開発用のPagesは無効。Phase 1以降は未着手。
+
 ## 追加検証の結論
 共通描画にCanvas 2Dを用いる暫定方針は承認済み。正式構成案として、選択と変形のみKonva.jsの単一操作面へ分離し、独自モデル・プレビュー・PNG出力は共通のCanvas 2Dに維持する。3エンジンと両方式の6組で同寸PNG差0。Chromiumの操作中の観測最大RSS増分の中央値は自前28.87 MiB、Konva 30.01 MiB。操作の拡張時に自前で維持する変形処理を減らせる利点を重視した。iPhone実機での負荷と誤操作の比較が採否の条件。
 

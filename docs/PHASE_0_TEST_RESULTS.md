@@ -1,6 +1,17 @@
 # Phase 0 試験記録
 2026-12-15、Debian 13 x86_64 クラウド、Node 24.22.3、Playwright 1.66.0 headless。C＝Chromium 156.0.8078.79、W＝Playwright WebKit 27.2、F＝Firefox 162.0。390×844、タッチ有効。iOS端末ではない。
 
+## GitHub Pages 公開後の確認
+2026-12-15、配信コミット bb7ddef。認証なしのHTTPSで公開ページと静的リソース計8件のHTTP 200を確認した。取得した各ファイルをローカルの配布物と照合し、全件一致。GitHub API の Pages 状態は built、https_enforced は true。本開発用リポジトリの has_pages は false。
+
+    WEBKIT=/tmp/wkt node mobile-webkit.cjs https://nyuriwossan.github.io/story-showcase-studio-staging-/ /tmp/phase0-webkit-live
+
+Linux Playwright WebKit 27.2、モバイル表示、DPR 3、タッチ有効、ja-JP。実際の公開URLで以下を確認した。ログ・画面とハッシュ一覧を evidence/extra/pages-webkit/ に保存した。
+
+- 320×568、844×390、390×844 の順で切り替え、Canvas 2D・Konva両方式で画像と名前のタップ選択が全6条件で成功。横方向のはみ出しなし。
+- 書体の遅延取得、血飛沫の再配置後に作品を保存。ステージング専用DBのみを使用し、Blob保存失敗後のArrayBuffer経路で復元。再読込前後のCanvas画像が一致。
+- PNGダウンロード成功。画像ヘッダーで1080×1920を確認した。実機でのSafari、OS標準共有、写真保存、ホーム画面追加は未確認。
+
 ## 配信前のモバイルWebKit追加試験
 2026-12-15、Linux Playwright WebKit 27.2、isMobile・タッチ有効、DPR 3、ja-JP。専用リポジトリと同一の9ファイルをローカル配信し、次を実行した。WebKitが標準導入済みの場合は環境変数を省略できる。
 
@@ -16,7 +27,7 @@
 
     npm ci
     npm run staging
-    npx vite preview --mode staging --outDir staging-dist --port 4173 --host 127.0.0.1
+    npx vite preview --mode staging --base /story-showcase-studio-staging/ --outDir staging-dist --port 4173 --host 127.0.0.1
     # 別ターミナル
     export BASE=http://127.0.0.1:4173/story-showcase-studio-staging/
     EVIDENCE=evidence/extra/regression/ npm test

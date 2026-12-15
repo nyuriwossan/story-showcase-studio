@@ -1,5 +1,7 @@
 # 作品紹介画像工房 — Story Showcase Studio
-Phase 0 技術検証専用。公開・実作品の保管には使用しないでください。
+[iPhone Safari で Phase 0 の検証版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/) ｜ [実機確認票](docs/DEVICE_CHECKLIST.md)
+
+Phase 0 技術検証専用です。公開された検証サイトでは試験データを使用してください。
 
 Node 24、npmで次を実行します。
 
