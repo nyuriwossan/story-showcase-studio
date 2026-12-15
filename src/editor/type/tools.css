@@ -1,0 +1,80 @@
+.typography {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr));
+  gap: 5px;
+  margin: 9px 0;
+}
+.typography :is(button, select, input, summary) {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  font-size: 13px;
+}
+.typography :is(textarea, input:not([type="range"]), select) {
+  font-size: 16px;
+}
+.typography button {
+  padding: 6px;
+  white-space: normal;
+}
+.typography :is(select, input[type="search"]) {
+  max-width: 63%;
+}
+.typography button[aria-pressed="true"],
+.typography button.applyType {
+  background: #146c62;
+  color: white;
+}
+.typography .numeric button {
+  min-width: 44px;
+}
+.typography details {
+  border: 1px solid #d1dedb;
+  border-radius: 9px;
+  margin: 9px 0;
+  padding: 0 9px 3px;
+}
+.typography summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #1c5d57;
+  font-weight: 600;
+}
+.typeTarget {
+  font-weight: 600;
+  color: #11675f;
+  background: #eef7f5;
+  padding: 8px 10px;
+  border-radius: 7px;
+  margin-bottom: 7px;
+}
+.typography [role="alert"] {
+  background: #fff4d9;
+  color: #794500;
+  padding: 9px;
+}
+.specimen {
+  font-size: 28px;
+  padding: 16px 10px;
+  background: #f7f3ea;
+  border-radius: 10px;
+  margin: 9px 0;
+}
+.fontList {
+  display: grid;
+  gap: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.typography a {
+  align-self: center;
+  text-align: center;
+  color: #146c62;
+}

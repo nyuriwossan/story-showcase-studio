@@ -16,7 +16,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v2";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v3";
 export type Media = {
   raw: number[];
   blob: Blob;
@@ -238,9 +238,13 @@ export async function persist(
 }
 export function migrate(raw: unknown) {
   const old = raw as { schemaVersion?: number; rendererVersion?: number };
+  if (old?.schemaVersion === 2) {
+    if (old.rendererVersion !== 2) throw Error("未対応の描画版です");
+    return verifyProject({ ...old, schemaVersion: 3, rendererVersion: 3 });
+  }
   if (old?.schemaVersion !== 1) return raw;
   if (old.rendererVersion !== 1) throw Error("未対応の描画版です");
-  const p = verifyProject({ ...old, schemaVersion: 2, rendererVersion: 2 });
+  const p = verifyProject({ ...old, schemaVersion: 3, rendererVersion: 3 });
   for (const page of p.pages)
     for (const l of descendants(roots(page)))
       if (l.type === "image")
@@ -298,7 +302,7 @@ export async function restore(key?: string, manual = false) {
   return { session, lib, revision: current.revision };
 }
 export function json(p: Project) {
-  return new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+  return new Blob([JSON.stringify(p)], { type: "application/json" });
 }
 export async function archive(p: Project, lib: Library) {
   const files: Record<string, Uint8Array> = {

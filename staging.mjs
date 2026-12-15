@@ -3,6 +3,15 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 const root = "staging-dist/";
 const licenses = [
+  "@swc/helpers",
+  "base64-js",
+  "clone",
+  "fast-deep-equal",
+  "pako",
+  "restructure",
+  "tiny-inflate",
+  "unicode-properties",
+  "unicode-trie",
   "react",
   "react-dom",
   "scheduler",
@@ -15,7 +24,14 @@ const licenses = [
     (n) => n + "\n" + fs.readFileSync("node_modules/" + n + "/LICENSE", "utf8"),
   )
   .join("\n");
-fs.writeFileSync(root + "LICENSES.txt", licenses);
+fs.writeFileSync(
+  root + "LICENSES.txt",
+  licenses +
+    "\nfontkit, dfa, brotli.js (Devon Govett, MIT)\n" +
+    fs.readFileSync("licenses/fontkit.txt", "utf8") +
+    "\n" +
+    fs.readFileSync("licenses/brotli.txt", "utf8"),
+);
 fs.writeFileSync(root + ".nojekyll", "");
 await build({
   configFile: false,
@@ -24,6 +40,7 @@ await build({
   build: {
     emptyOutDir: false,
     outDir: root + "quality",
+    rolldownOptions: { output: { codeSplitting: false } },
     lib: { entry: "quality/lab.ts", formats: ["es"], fileName: () => "lab.js" },
   },
 });
@@ -46,7 +63,11 @@ for (const [name, path] of Object.entries(qualityFiles))
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
-    f === "quality" ||
+    f === "fonts" ||
+      /^fonts\/(ShipporiMincho|ZenKakuGothicNew|ZenMaruGothic|YujiSyuku|GreatVibes|Lora|Montserrat|Orbitron)\.(ttf|txt)$/.test(
+        f,
+      ) ||
+      f === "quality" ||
       f === "quality/lab.js" ||
       Object.keys(qualityFiles).some((n) => f === "quality/" + n) ||
       /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(

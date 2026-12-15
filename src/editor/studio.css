@@ -1022,7 +1022,7 @@ fieldset {
     min-height: 38px;
   }
   @media (orientation: portrait) {
-    .app:has(input:focus:not([type="range"], [type="checkbox"]), textarea:focus)
+    .app:not(.tab2:has(.typography)):has(input:focus:not([type="range"], [type="checkbox"]), textarea:focus)
       .deck {
       height: 55%;
     }

@@ -1,3 +1,5 @@
+import { restoreCatalog, prepareFonts } from "./type/fonts";
+import { roots, descendants } from "./model";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -37,6 +39,19 @@ const tabs = [
 function Editor({ a }: { a: Studio }) {
   useSyncExternalStore(a.subscribe, a.snapshot);
   useViewport();
+  useEffect(() => {
+    window.addEventListener("sss-fonts", a.notify);
+    void restoreCatalog().catch(a.fail);
+    return () => window.removeEventListener("sss-fonts", a.notify);
+  }, [a]);
+  useEffect(() => {
+    void prepareFonts(descendants(roots(a.page)))
+      .then((list) => {
+        if (list.length && list.some((m) => m.includes("失敗")))
+          a.fail(list[0]);
+      })
+      .catch(a.fail);
+  }, [a.page]);
   const [tab, setTab] = useState(2),
     [level, setLevel] = useState(1);
   const [modal, show] = useState<"files" | "export" | "preview" | null>(null);
@@ -210,7 +225,7 @@ function Editor({ a }: { a: Studio }) {
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 2　画像編集・検証版</small>
+              <small className="staging">Phase 3　文字編集・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />

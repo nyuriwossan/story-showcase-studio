@@ -1,3 +1,5 @@
+import { rich, preset, validate } from "./type/settings";
+import { frame } from "./type/layout";
 import { photoSchema, effects, composites } from "./photo/settings";
 import { z } from "zod";
 
@@ -28,6 +30,7 @@ const box = z.strictObject({
 export type Box = z.infer<typeof box>;
 const values = box.extend({
   fill: color,
+  rich: rich.optional(),
   text: z.string().max(2000),
   fontSize: z.number().min(4).max(600),
   font: z.enum(["serif", "sans-serif"]),
@@ -98,8 +101,8 @@ export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
   ...meta,
   kind: z.literal("story-showcase-studio"),
-  schemaVersion: z.literal(2),
-  rendererVersion: z.literal(2),
+  schemaVersion: z.literal(3),
+  rendererVersion: z.literal(3),
   name,
   pages: z.array(page).min(1).max(50),
   looks: z
@@ -108,7 +111,19 @@ const project = z.strictObject({
     .default([]),
   assets: z.array(asset).max(300),
   theme: z.strictObject({ ...meta, background: color, ink: color }),
-  publication: z.strictObject({ ...meta, pages: z.array(id), profile: name }),
+  fonts: z
+    .array(
+      z.strictObject({ id: z.string().regex(/^local_[a-f0-9]{64}$/), name }),
+    )
+    .max(300)
+    .optional(),
+  styles: z.array(preset).max(50).optional(),
+  publication: z.strictObject({
+    ...meta,
+    markdown: z.array(z.string().max(30000)).max(50).optional(),
+    pages: z.array(id),
+    profile: name,
+  }),
 });
 export type Project = z.infer<typeof project>;
 export type Theme = Project["theme"];
@@ -172,8 +187,8 @@ export function blank(name = "無題の作品"): Project {
   return {
     ...identity(),
     kind: "story-showcase-studio",
-    schemaVersion: 2,
-    rendererVersion: 2,
+    schemaVersion: 3,
+    rendererVersion: 3,
     name,
     theme: { ...identity(), background: "#ffffff", ink: "#16394c" },
     pages: [p],
@@ -261,7 +276,7 @@ export function bounds(ls: Pick<Box, "x" | "y" | "w" | "h" | "angle">[]) {
 export const blockHeight = (b: Block) =>
   b.mode === "fixed"
     ? b.height
-    : Math.max(b.height, Math.ceil(bounds(b.layers).bottom));
+    : Math.max(b.height, Math.ceil(bounds(b.layers.map(frame)).bottom));
 export function layout(p: Page) {
   let total = 0;
   const offsets = new Map<string, number>();
@@ -280,7 +295,11 @@ export function layout(p: Page) {
     offsets,
     height:
       p.mode === "auto"
-        ? Math.max(p.height, total, Math.ceil(bounds(p.layers).bottom))
+        ? Math.max(
+            p.height,
+            total,
+            Math.ceil(bounds(p.layers.map(frame)).bottom),
+          )
         : p.height,
   };
 }
@@ -305,14 +324,14 @@ export const used = (p: Project) =>
     ),
   );
 export function verifyProject(raw: unknown): Project {
-  if ((raw as Project)?.schemaVersion !== 2)
+  if ((raw as Project)?.schemaVersion !== 3)
     throw Error("対応していないデータ版です。元データを保管してください。");
   // Limit recursive input before schema parsing.
   const stack: [[unknown, number]] = [[raw, 0]];
   let count = 0;
   while (stack.length) {
     const [v, d] = stack.pop()!;
-    if (d > 22 || ++count > 150000) throw Error("データが大きすぎます");
+    if (d > 28 || ++count > 150000) throw Error("データが大きすぎます");
     if (v && typeof v === "object")
       for (const x of Object.values(v)) stack.push([x, d + 1]);
   }
@@ -344,6 +363,11 @@ export function verifyProject(raw: unknown): Project {
     if (ls.length > 300) throw Error("ページの上限は300レイヤーです");
     for (const l of ls) {
       check(l);
+      for (const v of [l, l.initial, l.template])
+        if (v?.rich) {
+          if (l.type !== "text") throw Error("文字設定の参照が不正です");
+          validate(v.text, v.rich);
+        }
       if (
         l.photo &&
         (l.type !== "image" ||

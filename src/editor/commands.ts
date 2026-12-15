@@ -1,3 +1,4 @@
+import { frame } from "./type/layout";
 import {
   angle,
   blockHeight,
@@ -122,7 +123,7 @@ export function group(s: Session) {
   const b = parent(p, ls[0]);
   if (ls.some((l) => parent(p, l) !== b))
     throw Error("同じ配置先に移してからグループ化してください");
-  const { x, y, w, h } = bounds(ls);
+  const { x, y, w, h } = bounds(ls.map(frame));
   const g = makeLayer("group", "グループ", { x, y, w, h });
   const arr = b ? b.layers : p.order;
   const at =
@@ -179,7 +180,7 @@ export function align(s: Session, axis: "x" | "y", side: number) {
     { entries, height } = layout(p),
     world = entries
       .filter((v) => ls.includes(v.l))
-      .map(({ l, dy }) => ({ ...l, y: l.y + dy }));
+      .map(({ l, dy }) => frame({ ...l, y: l.y + dy }));
   const box =
     ls.length === 1
       ? { x: p.width / 2, y: height / 2, w: p.width, h: height }

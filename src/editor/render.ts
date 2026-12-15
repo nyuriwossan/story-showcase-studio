@@ -1,3 +1,8 @@
+import { drawText } from "./type/draw";
+import { prepareFonts } from "./type/fonts";
+import { bounds } from "./model";
+import { compose, frame } from "./type/layout";
+import { descendants, roots } from "./model";
 import { drawPhoto } from "./photo/draw";
 import { surface, release, type Pass } from "./photo/sampling";
 import { sizing, type Fit } from "./photo/settings";
@@ -75,6 +80,10 @@ function draw(
         g.fill();
         break;
       case "text": {
+        if (l.rich) {
+          drawText(g, l);
+          break;
+        }
         const lines = l.text.split("\n"),
           f = Math.min(l.fontSize, h / ((lines.length - 1) * 1.28 + 1));
         g.font =
@@ -171,7 +180,32 @@ export async function exportPNG(
   h: number,
   transparent: boolean,
   fit: Fit = "比率を維持",
+  accept?: (messages: string[]) => boolean,
 ) {
+  const texts = descendants(roots(page)).filter((l) => l.visible && l.rich);
+  const issues = await prepareFonts(texts, true);
+  for (const l of texts)
+    if (compose(l).over) issues.push(l.name + " が文字枠を超えています");
+  const area = layout(page);
+  for (const { l, dy } of area.entries)
+    if (l.rich && l.visible) {
+      const b = bounds([frame(l)]);
+      if (
+        b.left < -0.01 ||
+        b.right > page.width + 0.01 ||
+        b.top + dy < -0.01 ||
+        b.bottom + dy > area.height + 0.01
+      )
+        issues.push(
+          l.name + " の文字枠がページ外です。ページの外は出力されません",
+        );
+      if (l.rich.path !== "標準" && !compose(l).path)
+        issues.push(
+          "特殊配置は横書き1行・ルビなしで有効です。標準配置を使用します",
+        );
+    }
+  if (issues.length && !accept?.(issues))
+    throw Error("書き出しを中止しました。" + issues.slice(0, 5).join(" / "));
   const c = document.createElement("canvas");
   try {
     const out = sizing(w, h, page.width, layout(page).height, fit);

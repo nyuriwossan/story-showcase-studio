@@ -1,7 +1,7 @@
 import { webkit, chromium } from "playwright";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-const dir = "evidence/review/";
+const dir = process.env.EVIDENCE ?? "evidence/review/";
 function rss() {
   const r = execFileSync("ps", ["-eo", "pid=,ppid=,rss="], { encoding: "utf8" })
     .trim()
@@ -389,7 +389,7 @@ for (const [engine, driver] of Object.entries({ webkit, chromium })) {
           }
           return log;
         },
-        { base, target, old: port === 4355 },
+        { base, target, old: port === 4355 && !process.env.PHASE2_BASE },
       );
       out[port === 4355 ? "before" : "after"] = report;
       console.log(

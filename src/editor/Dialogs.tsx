@@ -18,7 +18,8 @@ import {
   History,
 } from "lucide-react";
 import { Finished } from "../Finished";
-import { layout, type Version } from "./model";
+import { prepareFonts } from "./type/fonts";
+import { layout, descendants, roots, type Version } from "./model";
 import { archive, json, listWorks } from "./storage";
 import { download } from "../io";
 import { sizing, fits, type Fit } from "./photo/settings";
@@ -85,6 +86,9 @@ export function Export({ a, close }: Props) {
     [file, result] = useState<File>(),
     [working, work] = useState(false),
     [err, error] = useState("");
+  useEffect(() => {
+    void prepareFonts(descendants(roots(page))).catch(a.fail);
+  }, [page]);
   const [fit, setFit] = useState<Fit>("比率を維持");
   const target = sizing(+w, +h, page.width, size.height, fit);
   const dimensions = [
@@ -106,7 +110,14 @@ export function Export({ a, close }: Props) {
     result(undefined);
     error("");
     try {
-      result(await exportPNG(a.p, page, a.lib, +w, +h, alpha, fit));
+      result(
+        await exportPNG(a.p, page, a.lib, +w, +h, alpha, fit, (issues) =>
+          confirm(
+            issues.slice(0, 8).join("\n") +
+              "\n代替表示・枠外の内容を確認し、このまま出力しますか？",
+          ),
+        ),
+      );
     } catch (e) {
       error(String(e));
     } finally {
@@ -332,7 +343,7 @@ export function Files({ a, close }: Props) {
   return (
     <Modal title="作品と保存" close={close}>
       <div className="modalBody">
-        <p role="status">Phase 2 検証版　·　{a.error || a.status}</p>
+        <p role="status">Phase 3 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>
@@ -452,8 +463,14 @@ export function Files({ a, close }: Props) {
             自動保存とは別に、作品ごとに手動保存した版を1つ残します。手動保存のたびにその版を更新します。
           </p>
           <p>
-            JSONは設定と画像の参照だけを含み、この端末の保存済み画像を使います。ZIPは元画像を同梱します。どちらも読み込み時は別作品になります。履歴・手動版は含みません。
+            持ち込み書体は同梱しません。別端末では同じフォントファイルを読み込んでください。JSONは設定と画像の参照だけを含み、この端末の保存済み画像を使います。ZIPは元画像を同梱します。どちらも読み込み時は別作品になります。履歴・手動版は含みません。
           </p>
+          {a.p.fonts?.length ? (
+            <p>
+              作品で使用した持ち込み書体　
+              {a.p.fonts.map((f) => f.name).join("、")}（フォント追加で再導入）
+            </p>
+          ) : null}
           <h3>この端末の作品</h3>
           {works.map((w) => (
             <button
@@ -485,7 +502,7 @@ export function Files({ a, close }: Props) {
         </a>
         <p>
           Phase
-          1からの移行は、旧版で作品ZIPを出力し、こちらの「読み込み」で開いてください。旧版の保存内容は変わりません。
+          1・2からの移行は、旧版で作品ZIPを出力し、こちらの「読み込み」で開いてください。旧版の保存内容は変わりません。
         </p>
         <a
           href="https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/"

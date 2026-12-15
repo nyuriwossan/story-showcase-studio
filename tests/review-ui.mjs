@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 const base = process.env.BASE || "http://127.0.0.1:4354/phase-2/",
   local = base.includes("127.0.0.1");
-const dir = "evidence/review/" + (local ? "ui" : "pages") + "/";
+const dir = (process.env.EVIDENCE ?? "evidence/review/") + (local ? "ui" : "pages") + "/";
 await fs.mkdir(dir, { recursive: true });
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 for (const [name, browser] of Object.entries(
@@ -61,7 +61,7 @@ for (const [name, browser] of Object.entries(
       await f();
       return fs.readFile(await (await ev).path());
     };
-    if (local) {
+    if (local && !process.env.ISOLATED) {
       await p.goto(new URL("../old/", base).href);
       await save();
       await field("画像ファイル").setInputFiles(fixture);
@@ -73,7 +73,7 @@ for (const [name, browser] of Object.entries(
     }
     await p.goto(base);
     await save();
-    if (local) {
+    if (local && !process.env.ISOLATED) {
       await click("色調");
       assert.equal(await field("明るさ").inputValue(), "13");
       await click("マスク");

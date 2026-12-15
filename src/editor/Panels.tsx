@@ -1,3 +1,4 @@
+import { TextTools } from "./type/Tools";
 import { useRef } from "react";
 import {
   ArrowDown,
@@ -684,17 +685,10 @@ export function Inspector({ a }: Props) {
               </select>
             </label>
           )}
-          {l?.type === "text" && (
-            <TextField
-              label="文字内容"
-              multiline
-              value={l.text}
-              commit={(text, token) => a.patch({ text }, token)}
-            />
-          )}
+          {l?.type === "text" && <TextTools a={a} l={l} />}
           {canColor && (
             <div className="line styleLine">
-              {l.type === "text" && (
+              {l.type === "text" && !l.rich && (
                 <select
                   aria-label="書体"
                   value={l.font}

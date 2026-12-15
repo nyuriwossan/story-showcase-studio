@@ -1,3 +1,6 @@
+import { rememberFaces } from "./type/fonts";
+import { roots, descendants } from "./model";
+import { defaults as defaultsText } from "./type/settings";
 import {
   clonePage,
   drop,
@@ -281,6 +284,7 @@ export class Studio {
       const next = structuredClone(this.s);
       action(next);
       normalize(next);
+      rememberFaces(next.project, descendants(roots(current(next))));
       const refs = used(next.project);
       next.project.assets = next.project.assets.filter((a) => refs.has(a.id));
       if (JSON.stringify(next.project) === JSON.stringify(this.p)) return;
@@ -361,7 +365,8 @@ export class Studio {
             l.h = l.initial.h;
           }
         } else {
-          Object.assign(l, l.initial);
+          delete l.rich;
+          Object.assign(l, structuredClone(l.initial));
           if (l.type === "image") l.photo = defaults();
           if (l.type === "group") l.isolate = false;
           if (l.type === "shape") l.gradient = false;
@@ -428,6 +433,7 @@ export class Studio {
                 ? Math.max(3, w * 0.025)
                 : w * 0.74,
           ),
+          ...(text ? { rich: defaultsText() } : {}),
           shape: text ? "rect" : kind,
           fontSize: Math.min(240, Math.max(14, p.width * 0.07)),
           fill: text

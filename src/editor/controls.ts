@@ -1,3 +1,4 @@
+import { frame } from "./type/layout";
 import { turn, type Layer } from "./model";
 import { defaults, geometry } from "./photo/settings";
 import Konva from "konva/lib/Core";
@@ -113,7 +114,18 @@ export function mount(
         nodes.set(l.id, n);
         layer.add(n);
       }
-      const box = inner(l)?.box,
+      const resolved = frame(l);
+      const box =
+          inner(l)?.box ??
+          (resolved === l
+            ? undefined
+            : {
+                w: resolved.w,
+                h: resolved.h,
+                x: (l.w - resolved.w) / 2,
+                y: (resolved.h - l.h) / 2,
+                angle: 0,
+              }),
         shift = box ? turn(box.x, box.y, l.angle) : { x: 0, y: 0 };
       const w = (box?.w ?? l.w) * v.k,
         h = (box?.h ?? l.h) * v.k;
@@ -154,14 +166,22 @@ export function mount(
   });
   function read() {
     const byId = new Map<string, Pose>();
-    for (const { l, dy } of layout(base).entries) {
+    for (const { l, dy: offset } of layout(base).entries) {
       const n = nodes.get(l.id);
       if (!n || l.locked || !app.s.selection.includes(l.id)) continue;
+      const expanded = frame(l),
+        dx = ((l.w - expanded.w) * n.scaleX()) / 2,
+        dy = ((expanded.h - l.h) * n.scaleY()) / 2,
+        shift = turn(dx, dy, n.rotation());
       byId.set(l.id, {
-        x: (n.x() - view.x) / view.k,
-        y: (n.y() - view.y) / view.k - dy,
-        w: (n.width() * n.scaleX()) / view.k,
-        h: (n.height() * n.scaleY()) / view.k,
+        x: (n.x() - view.x) / view.k - shift.x,
+        y: (n.y() - view.y) / view.k - offset - shift.y,
+        w:
+          expanded === l ? (n.width() * n.scaleX()) / view.k : l.w * n.scaleX(),
+        h:
+          expanded === l
+            ? (n.height() * n.scaleY()) / view.k
+            : l.h * n.scaleY(),
         angle: angle(n.rotation()),
         ...(l.type === "text"
           ? { fontSize: Math.min(600, Math.max(4, l.fontSize * n.scaleY())) }

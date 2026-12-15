@@ -1,3 +1,4 @@
+import { fontVersion } from "./type/fonts";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   ZoomIn,
@@ -55,7 +56,7 @@ export function Picture({
     return () => {
       el.width = el.height = 0;
     };
-  }, [a.p, page, limit, alpha, width, height, fit]);
+  }, [fontVersion, a.p, page, limit, alpha, width, height, fit]);
   return <canvas ref={ref} aria-label="作品プレビュー" />;
 }
 export function Board({ a, preview }: { a: Studio; preview: () => void }) {
@@ -220,7 +221,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
 
   useLayoutEffect(() => {
     controls.current?.update(v, pan);
-  }, [a.s, pan, camera, size, a.toolMode]);
+  }, [fontVersion, a.s, pan, camera, size, a.toolMode]);
   useLayoutEffect(() => {
     const recent = performance.now() - lastFrame.current < 150;
     lastFrame.current = performance.now();
@@ -238,7 +239,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
       cancelAnimationFrame(frame);
       clearTimeout(idle.current);
     };
-  }, [a.p, page, camera, size, a.quality]);
+  }, [fontVersion, a.p, page, camera, size, a.quality]);
   const midpoint = (t: React.TouchList) => {
     const rect = area.current!.getBoundingClientRect();
     return {
