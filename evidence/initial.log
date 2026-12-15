@@ -1,0 +1,65 @@
+
+> story-showcase-studio@1.0.0 test
+> node test.mjs
+
+webkit FAIL browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/wkt --inspector-pipe --headless --no-startup-window
+<launched> pid=2237
+[pid=2237][err] /home/agent/.cache/ms-playwright/webkit-2405/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libhidapi-hidraw.so.0: cannot open shared object file: No such file or directory
+Call log:
+[2m  - <launching> /tmp/wkt --inspector-pipe --headless --no-startup-window[22m
+[2m  - <launched> pid=2237[22m
+[2m  - [pid=2237][err] /home/agent/.cache/ms-playwright/webkit-2405/minibrowser-wpe/bin/M
+chromium 156.0.8078.79 true 390
+firefox 162.0 true 390
+firefox 720×1280 1枚 image/png 104 ms 248830
+chromium 720×1280 1枚 image/png 1176 ms 769056
+firefox -cover {"max":240,"n":35047,"alpha":0}
+chromium -cover {"max":240,"n":37424,"alpha":0}
+firefox 720×1280 1枚 image/png 64 ms 178460
+firefox -alpha {"max":255,"n":55620,"alpha":327352}
+firefox multiply 333684
+firefox screen 355400
+firefox overlay 346248
+firefox ぼかし 391356
+firefox 縮小方式 384076
+firefox 血飛沫 419160
+chromium 720×1280 1枚 image/png 1051 ms 228503
+firefox 前面 419564
+chromium -alpha {"max":255,"n":52674,"alpha":327097}
+chromium multiply 1171276
+chromium screen 1195844
+firefox 1080×1920 1枚 image/png 142 ms 428080
+chromium overlay 1229512
+chromium ぼかし 1266368
+firefox 1440×2560 1枚 image/png 158 ms 614897
+chromium 縮小方式 1252832
+chromium 血飛沫 1281948
+firefox 2160×3840 1枚 image/png 270 ms 1022449
+chromium 前面 1282568
+firefox 1080×6000 1枚 image/png 129 ms 398693
+firefox JPEG 1枚 image/jpeg 100 ms
+firefox WEBP 1枚 image/webp 340 ms
+firefox 取消 2件完了
+chromium 1080×1920 1枚 image/png 1134 ms 1473451
+firefox 10枚 image/png 1041 ms
+firefox 失敗・再試行またはZIP退避　Error: 画像出力失敗 3枚目
+chromium 1440×2560 1枚 image/png 1251 ms 2364689
+chromium 2160×3840 1枚 image/png 1407 ms 4585450
+chromium 1080×6000 1枚 image/png 1200 ms 2625750
+chromium JPEG 1枚 image/jpeg 1108 ms
+chromium WEBP 1枚 image/webp 320 ms
+chromium 取消 1件完了
+chromium 10枚 image/png 2265 ms
+chromium 失敗・再試行またはZIP退避　Error: 画像出力失敗 3枚目
+chromium 推定 0 / 10737418240 B 永続 false
+chromium JSON {"schemaVersion":1,"rendererVersion":1,"asset":"dusk","refs":["dusk","dusk"],"x":167,"y":285,"size":1,"turn":0,"offset":0,"mask":"円形","fade":22,"blend":"source-over","blur":false,"portable":false,"visible":true,"front":true,"transparent":false,"seed":77,"range":100,"blood":false,"vertical":true,"body":"冬の夜に君と『約束』ー🌙12月、A。","font":true} ZIP 37593
+chromium restore pixels true
+chromium zip missing blocked true true
+chromium json missing blocked true true
+chromium 失敗・再試行またはZIP退避　QuotaExceededError: test
+firefox FAIL page.waitForFunction: Timeout 12000ms exceeded.
+chromium gesture {"schemaVersion":1,"rendererVersion":1,"asset":"dusk","refs":["dusk","dusk"],"x":193.66666666666666,"y":298.3333333333333,"size":1.25,"turn":0,"offset":0,"mask":"円形","fade":22,"blend":"source-over","blur":false,"portable":false,"visible":true,"front":true,"transparent":false,"seed":77,"range":100,"blood":false,"vertical":true,"body":"12月、君と『約束』を交わす。","font":false} 1112
+chromium END

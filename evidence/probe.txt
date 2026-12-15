@@ -1,0 +1,15 @@
+touch x 170 scroll 0
+touch x 16 scroll 211
+画像表示 same as initial false
+画像表示 same as initial true
+縦書き same as initial false
+縦書き same as initial true
+再配置 #77 same as initial false
+diagonal alpha y=60,150,250,320,400,500 [ 0, 0, 240, 240, 171, 26 ]
+during composition unchanged true
+commit 12月、君と『約束』を交わす。紫苑 true
+1080×1920 renderer RSS KiB before/sampled max/after 297368 314440 301116 samples 32
+1440×2560 renderer RSS KiB before/sampled max/after 301168 316584 300032 samples 32
+2160×3840 renderer RSS KiB before/sampled max/after 300060 342448 300948 samples 32
+1080×6000 renderer RSS KiB before/sampled max/after 301016 326552 300228 samples 34
+1080×1920 renderer RSS KiB before/sampled max/after 299668 308000 300060 samples 28

@@ -1,0 +1,4 @@
+保存 失敗・再試行またはZIP退避　UnknownError: Error preparing Blob/File data to be stored in object store
+欧文試験書体 読込完了
+保存 失敗・再試行またはZIP退避　UnknownError: Error preparing Blob/File data to be stored in object store
+復元 失敗・再試行またはZIP退避　Error: 保存なし

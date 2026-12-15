@@ -1,0 +1,18 @@
+{
+  "version": "10.14.0",
+  "license": "MIT",
+  "dist.unpackedSize": 1958656,
+  "repository.url": "git://github.com/konvajs/konva.git"
+}
+{
+  "version": "19.3.2",
+  "license": "MIT",
+  "dist.unpackedSize": 100539,
+  "repository.url": "git+ssh://git@github.com/konvajs/react-konva.git"
+}
+{
+  "version": "7.4.0",
+  "license": "MIT",
+  "dist.unpackedSize": 22222881,
+  "repository.url": "git+https://github.com/fabricjs/fabric.js.git"
+}

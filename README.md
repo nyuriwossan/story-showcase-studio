@@ -1,0 +1,17 @@
+# 作品紹介画像工房 — Story Showcase Studio
+Phase 0 技術検証専用。公開・実作品の保管には使用しないでください。
+
+Node 24、npmで次を実行します。
+
+    npm ci
+    npm run build
+    npm run preview -- --host 127.0.0.1
+
+http://127.0.0.1:4173/story-showcase-studio/ を開きます。開発時は npx vite でも起動できます。本文は変換確定またはフォーカスを外した時点で反映します。キャンバス内は画像移動とピンチ、外側はページスクロールです。保存は試験用1枠を上書きします。復元は手動です。作品ZIPとJSONは同じ試作で作成した信頼できるファイルだけを使用してください。書体はZIPに含まれません。
+
+別ターミナルで npx playwright install --with-deps chromium firefox webkit の後 npm test を実行します。既存ブラウザーは CHROMIUM、WEBKIT、FIREFOX 環境変数で実行ファイルを指定可能。evidence/ の同名ファイルは更新されます。詳細は docs/PHASE_0_TEST_RESULTS.md を参照してください。
+
+public/dusk.png はこの試作用に作図したオリジナルの透過PNGで、同梱試験で利用・改変可能です。public/test.ttf は Liberation Serif Regular、SIL OFL 1.1（public/OFL.txt）。日本語は端末書体を利用し、ファイルの再配布はしません。素材や作品を外部へ送信する処理はありません。
+
+## 簡易確認
+preview.html は node portable.mjs でビルド後に作った単体版です。ダウンロードしてブラウザーで開けます。file URLの保存・共有権限はHTTPと異なるため、保存試験には上記サーバー版を使用してください。iPhoneのファイルプレビューでJavaScriptが動かない場合は docs/DEVICE_CHECKLIST.md のLAN手順を使います。静止画は evidence/webkit.png、書き出し例は evidence/webkit-cover.png です。

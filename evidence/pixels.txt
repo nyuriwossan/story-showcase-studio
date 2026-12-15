@@ -1,0 +1,6 @@
+chromium-alpha-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]
+chromium-cover-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]
+firefox-alpha-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]
+firefox-cover-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]
+webkit-alpha-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]
+webkit-cover-preview.png RGBA [(0, 0), (0, 0), (0, 0), (0, 0)] premultiplied [(0, 0), (0, 0), (0, 0), (0, 0)]

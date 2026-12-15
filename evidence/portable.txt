@@ -1,0 +1,18 @@
+webkit preview 作品紹介画像工房 — Phase 0 242,231,197,255
+{ alphaMax: 0, rawMax: 63, premulMax: 1.9607843137254901, n: 0 }
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/story-showcase-studio/preview.html
+Call log:
+[2m  - navigating to "file:///workspace/story-showcase-studio/preview.html", waiting until "load"[22m
+
+    at /workspace/story-showcase-studio/verify.mjs:11:13 {
+  log: [
+    '  - navigating to "file:///workspace/story-showcase-studio/preview.html", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.3

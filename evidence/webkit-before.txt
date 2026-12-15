@@ -1,0 +1,26 @@
+27.2 false 390
+720×1280 1枚 image/png 847 ms 201986
+-cover {"max":0,"n":0,"alpha":0}
+720×1280 1枚 image/png 505 ms 168801
+-alpha {"max":63,"n":452622,"alpha":329697}
+multiply 263928
+screen 281476
+overlay 273432
+ぼかし 303444
+縮小方式 303444
+血飛沫 325536
+前面 326608
+1080×1920 1枚 image/png 908 ms 346826
+1440×2560 1枚 image/png 1023 ms 495643
+2160×3840 1枚 image/png 1716 ms 821991
+1080×6000 1枚 image/png 1012 ms 355537
+JPEG 1枚 image/jpeg 293 ms
+WEBP 1枚 image/webp 718 ms
+取消 4件完了
+10枚 image/png 6361 ms
+失敗・再試行またはZIP退避　Error: 画像出力失敗 3枚目
+推定 0 / 1048576000 B 永続 false
+FAIL page.waitForFunction: Timeout 12000ms exceeded.
+    at wait (/workspace/story-showcase-studio/test.mjs:30:11)
+    at test (/workspace/story-showcase-studio/test.mjs:146:11)
+    at async file:///workspace/story-showcase-studio/test.mjs:214:1
