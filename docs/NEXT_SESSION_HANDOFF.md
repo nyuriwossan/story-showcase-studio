@@ -1,6 +1,8 @@
 # 次のCodexセッションへの引き継ぎ
 
-**Phase 2の正式承認待ち。Phase 3は着手未承認。** 目的は利用者の実機レビューを受けて判断すること。新しい指示を確認するまで追加実装・承認タグ作成・マージ・公開を行わない。
+Phase 2正式承認済み。155cee2に承認・仕様文書だけを加えた phase-2-approved から feature/phase-3-typography を作成。Phase 3のみ実装・試験・phase-3/ 配信後、レビューと実機評価を待つ。旧版のDBと配信を維持。[状況](PROJECT_STATUS.md)のQA残件を継続。[07](07_FONT_TYPOGRAPHY.md)、[09](09_STORAGE_EXPORT.md)、[12](12_TEST_ACCEPTANCE_CRITERIA.md)、[台帳](PHASE_3_HANDOFF.md)必読。
+
+## 以下はPhase 2再現用の履歴（操作先と承認状況は上記を優先）
 
 ## 読む順序と作業先
 

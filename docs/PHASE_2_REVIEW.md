@@ -1,5 +1,9 @@
 # Phase 2 追加修正　画像の粗さ・色調・指操作
 
+**Phase 2 正式承認済み**（実装基点 155cee2、文書補完後のタグ phase-2-approved）。追加修正後、利用者がiPhone 16eで原本・無加工・色調補正後の画像品質、長押し保存後の写真アプリでの画質、指の操作感をいずれも「満足」と評価。利用者の実機評価とChatGPTの技術レビューに基づく承認。実機での画素の数値比較、保存経路別の厳密な比較、大容量画像のメモリ限界は未確認で、後続QAに引き継ぐ。
+
+## 承認前の記録（以下の判定は提出当時）
+
 [更新したステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) ｜ [画像1枚で試す](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) ｜ [短い実機票](PHASE_2_QUICK_CHECK.md) ｜ [試験証跡](../evidence/review/)
 
 **正式承認は保留。** iPhone 16eのSafari・ホーム画面版で正常39、問題あり1、未確認3という利用者集計。個別に省略した試験もあるため、39項目を厳密な実機合格と数えない。画像編集の成果は暫定承認。今回の自動試験にOS保存完了を含めない。
