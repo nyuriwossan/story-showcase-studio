@@ -1,0 +1,430 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "lazy": true,
+  "font barrier": {
+    "bytes": 57232,
+    "faces": 2
+  },
+  "2x PNG decoded": [
+    1200,
+    1280
+  ],
+  "coverage": [],
+  "T01 columns": [
+    "12月、君と",
+    "『約束』を交",
+    "わす。"
+  ],
+  "T02 ruby": [
+    {
+      "text": "12",
+      "x": 72.19999999999999,
+      "y": -104,
+      "start": 0,
+      "end": 2,
+      "role": "body"
+    },
+    {
+      "text": "月",
+      "x": 72.19999999999999,
+      "y": -52,
+      "start": 2,
+      "end": 3,
+      "role": "body"
+    },
+    {
+      "text": "﹅",
+      "x": 107.56,
+      "y": -52,
+      "start": 2,
+      "end": 3,
+      "role": "mark"
+    },
+    {
+      "text": "︑",
+      "x": 72.19999999999999,
+      "y": 0,
+      "start": 3,
+      "end": 4,
+      "role": "body"
+    },
+    {
+      "text": "君",
+      "x": 72.19999999999999,
+      "y": 52,
+      "start": 4,
+      "end": 5,
+      "role": "body"
+    },
+    {
+      "text": "﹅",
+      "x": 107.56,
+      "y": 52,
+      "start": 4,
+      "end": 5,
+      "role": "mark"
+    },
+    {
+      "text": "と",
+      "x": 72.19999999999999,
+      "y": 104,
+      "start": 5,
+      "end": 6,
+      "role": "body"
+    },
+    {
+      "text": "﹅",
+      "x": 107.56,
+      "y": 104,
+      "start": 5,
+      "end": 6,
+      "role": "mark"
+    },
+    {
+      "text": "﹃",
+      "x": -24.360000000000014,
+      "y": -130,
+      "start": 6,
+      "end": 7,
+      "role": "body"
+    },
+    {
+      "text": "約",
+      "x": -24.360000000000014,
+      "y": -78,
+      "start": 7,
+      "end": 8,
+      "role": "body"
+    },
+    {
+      "text": "束",
+      "x": -24.360000000000014,
+      "y": -26,
+      "start": 8,
+      "end": 9,
+      "role": "body"
+    },
+    {
+      "text": "や",
+      "x": 18.119999999999976,
+      "y": -89.44,
+      "start": 7,
+      "end": 9,
+      "role": "ruby"
+    },
+    {
+      "text": "く",
+      "x": 18.119999999999976,
+      "y": -64.48,
+      "start": 7,
+      "end": 9,
+      "role": "ruby"
+    },
+    {
+      "text": "そ",
+      "x": 18.119999999999976,
+      "y": -39.519999999999996,
+      "start": 7,
+      "end": 9,
+      "role": "ruby"
+    },
+    {
+      "text": "く",
+      "x": 18.119999999999976,
+      "y": -14.560000000000002,
+      "start": 7,
+      "end": 9,
+      "role": "ruby"
+    },
+    {
+      "text": "﹄",
+      "x": -24.360000000000014,
+      "y": 26,
+      "start": 9,
+      "end": 10,
+      "role": "body"
+    },
+    {
+      "text": "を",
+      "x": -24.360000000000014,
+      "y": 78,
+      "start": 10,
+      "end": 11,
+      "role": "body"
+    },
+    {
+      "text": "交",
+      "x": -24.360000000000014,
+      "y": 130,
+      "start": 11,
+      "end": 12,
+      "role": "body"
+    },
+    {
+      "text": "わ",
+      "x": -91.96000000000004,
+      "y": -52,
+      "start": 12,
+      "end": 13,
+      "role": "body"
+    },
+    {
+      "text": "す",
+      "x": -91.96000000000004,
+      "y": 0,
+      "start": 13,
+      "end": 14,
+      "role": "body"
+    },
+    {
+      "text": "︒",
+      "x": -91.96000000000004,
+      "y": 52,
+      "start": 14,
+      "end": 15,
+      "role": "body"
+    }
+  ],
+  "ruby mark collision": true,
+  "T01 kinsoku true4": [
+    "冬の夜に",
+    "君と『約",
+    "束』ー🌙",
+    "12月、",
+    "A。",
+    "花房"
+  ],
+  "T01 kinsoku true5": [
+    "冬の夜に君",
+    "と『約",
+    "束』ー🌙12",
+    "月、A。",
+    "花房"
+  ],
+  "T01 kinsoku true6": [
+    "冬の夜に君と",
+    "『約束』ー🌙",
+    "12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku true7": [
+    "冬の夜に君と",
+    "『約束』ー🌙12",
+    "月、A。",
+    "花房"
+  ],
+  "T01 kinsoku true8": [
+    "冬の夜に君と『約",
+    "束』ー🌙12月、",
+    "A。",
+    "花房"
+  ],
+  "T01 kinsoku true9": [
+    "冬の夜に君と『約",
+    "束』ー🌙12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false4": [
+    "冬の夜に",
+    "君と『約",
+    "束』ー🌙",
+    "12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false5": [
+    "冬の夜に君",
+    "と『約束』ー",
+    "🌙12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false6": [
+    "冬の夜に君と",
+    "『約束』ー🌙",
+    "12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false7": [
+    "冬の夜に君と",
+    "『約束』ー🌙12",
+    "月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false8": [
+    "冬の夜に君と『約",
+    "束』ー🌙12月、A。",
+    "花房"
+  ],
+  "T01 kinsoku false9": [
+    "冬の夜に君と『約",
+    "束』ー🌙12月、A。",
+    "花房"
+  ],
+  "EXP01 alpha": {
+    "a": 0,
+    "rgb": 1.8823529411764706,
+    "ink": 8624
+  },
+  "EXP01 opaque": {
+    "a": 0,
+    "rgb": 0,
+    "ink": 384000
+  },
+  "transparent image + band + ruby": {
+    "delta": 0,
+    "pre": 1.9137254901960785
+  },
+  "mask changes opacity": {
+    "before": 57853400,
+    "after": 27168403
+  },
+  "layered alpha mask + band + ruby": {
+    "delta": 0,
+    "pre": 1.9607843137254901
+  },
+  "horizontal ruby": true,
+  "explicit tcy": true,
+  "graphemes": true,
+  "T03 insertion": true,
+  "invalid ruby rejected": true,
+  "T05 fit": 20.40625,
+  "T05 lower bound": true,
+  "Latin run": true,
+  "TXT03 Markdown": [
+    [
+      "題"
+    ],
+    [
+      "小題"
+    ],
+    [
+      "章"
+    ],
+    [
+      "強 斜 消 聖痕"
+    ],
+    [
+      "• 林"
+    ],
+    [
+      "1. 夏"
+    ],
+    [
+      "引用"
+    ],
+    [
+      ""
+    ],
+    [
+      "a",
+      "b"
+    ],
+    [
+      "<script>window.bad=1</script>"
+    ],
+    [
+      "![x](https://example.invalid/a)"
+    ]
+  ],
+  "UI03 automatic blocks": true,
+  "DATA04 json": true,
+  "DATA04 zip": true,
+  "TXT04 missing glyph": [
+    "Lora 未収録・代替候補「日」",
+    "Lora 未収録・代替候補「本」",
+    "Lora 未収録・代替候補「語」"
+  ],
+  "missing font blocks output": "Error: 書き出しを中止しました。local_unknown 読み込み失敗・代替表示 Error: 書体がありません。同じファイルを再導入してください",
+  "8 faces": [],
+  "decoration mask areas": {
+    "標準": {
+      "ink": 5034,
+      "opacity": 1050897
+    },
+    "グラデーション": {
+      "ink": 5034,
+      "opacity": 1050897
+    },
+    "金属光沢": {
+      "ink": 5034,
+      "opacity": 1050897
+    },
+    "縁取り": {
+      "ink": 9853,
+      "opacity": 2339695
+    },
+    "二重縁取り": {
+      "ink": 12880,
+      "opacity": 3195218
+    },
+    "影": {
+      "ink": 16210,
+      "opacity": 1734796
+    },
+    "外側発光": {
+      "ink": 16210,
+      "opacity": 1674941
+    },
+    "内側発光": {
+      "ink": 5034,
+      "opacity": 1050897
+    },
+    "ネオン": {
+      "ink": 16210,
+      "opacity": 2050318
+    },
+    "立体": {
+      "ink": 7456,
+      "opacity": 1704361
+    },
+    "中抜き": {
+      "ink": 6474,
+      "opacity": 1275809
+    },
+    "かすれ": {
+      "ink": 2883,
+      "opacity": 603913
+    },
+    "グリッチ": {
+      "ink": 6544,
+      "opacity": 1410844
+    },
+    "下線": {
+      "ink": 5550,
+      "opacity": 1182477
+    },
+    "上線": {
+      "ink": 5544,
+      "opacity": 1181393
+    },
+    "半透明": {
+      "ink": 5026,
+      "opacity": 473748
+    },
+    "虹色": {
+      "ink": 5034,
+      "opacity": 1050897
+    },
+    "背景付き": {
+      "ink": 16376,
+      "opacity": 2460311
+    },
+    "打ち消し": {
+      "ink": 5425,
+      "opacity": 1156563
+    }
+  },
+  "星の庭円弧": true,
+  "星の庭逆円弧": true,
+  "星の庭円形": true,
+  "星の庭波形": true,
+  "星の庭斜め": true,
+  "星の庭階段状": true,
+  "Lunar Sky円弧": true,
+  "Lunar Sky逆円弧": true,
+  "Lunar Sky円形": true,
+  "Lunar Sky波形": true,
+  "Lunar Sky斜め": true,
+  "Lunar Sky階段状": true,
+  "actual backdrop blur": 164
+}

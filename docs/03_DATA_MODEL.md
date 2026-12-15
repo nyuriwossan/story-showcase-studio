@@ -1,5 +1,18 @@
 # 共通データモデルと実装上の判断
 
+## Phase 3 の保存契約
+
+[モデル](../src/editor/model.ts)・[文字スキーマ](../src/editor/type/settings.ts)・[移行](../src/editor/storage.ts)。schemaVersionとrendererVersionは3。IndexedDBは story-showcase-studio:editor:staging:v3。書体は story-showcase-studio:fonts:staging:v3（bytes・faces）、履歴とお気に入りのキーは story-showcase-studio:staging:v3: から始まる。開発時はstagingを動作モードに置換。Phase 2以前のDBは開かない。
+
+|欄|データと検査|
+|---|---|
+|Layer.text、fill、fontSize|既存の本文・基本色・サイズを維持。rich未指定なら従来の描画を使う。|
+|Layer.rich|日欧書体ID、ウェイト、字間・行間・段落、縦横、変形、枠と縮小下限、効果列fx、背面、配置。initialとtemplateにも対応。|
+|runs、rubies、tcy|UTF-16のstart以上end未満。書記素境界で照合。ルビはreading、font、size、color、gap。親文字列は範囲から得る。ルビ同士と縦中横同士は重複不可。|
+|Project.styles、fonts|作品内の名前付き設定と持込書体の参照名。持込IDはlocal_とSHA-256。権利情報とバイト列は端末管理。書体ファイルをJSON・ZIPに入れない。|
+|publication.markdown|変換用原文の配列。変換後のブロック・レイヤーとは独立。|
+|移行と失敗|v1は互換補間を割り当て、v2は旧描画と写真設定を維持し、検証済みv3の別作品として保存。未来版・範囲不正・画像参照不正は拒否。既存の競合照合・取引完了後の切替を維持。フォント欠落は作品を壊さず再導入を促す。|
+
 ## Phase 2 の保存契約
 
 schemaVersion と rendererVersion はともに2。独立した IndexedDB 名は story-showcase-studio:editor:staging:v2。末尾のv2とIndexedDB内のストア構成版は別管理。Phase 1のDBを開かない。[保存と検証](../src/editor/storage.ts)および[形式定義](../src/editor/model.ts)を参照。

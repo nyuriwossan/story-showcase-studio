@@ -228,9 +228,11 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       log.formats = [];
       for (const file of [
         "public/test.ttf",
-        "/usr/share/fonts/opentype/urw-base35/C059-Roman.otf",
-        "/tmp/test.woff",
-        "/usr/share/blender/datafiles/fonts/Inter.woff2",
+        process.env.TEST_OTF ??
+          "/usr/share/fonts/opentype/urw-base35/C059-Roman.otf",
+        process.env.TEST_WOFF ?? "/tmp/test.woff",
+        process.env.TEST_WOFF2 ??
+          "/usr/share/blender/datafiles/fonts/Inter.woff2",
       ]) {
         const n = await page.evaluate(() => document.fonts.size);
         await input("フォント追加").setInputFiles(file);

@@ -1,0 +1,58 @@
+{
+  "base": "http://127.0.0.1:4354/",
+  "eng": "firefox",
+  "version": "162.0",
+  "test": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6"
+  ],
+  "exceptions": [],
+  "migration": {
+    "v1": "1c11353e535034c870e5f35d4aa2bc50179c67f63ed8d4fc029b72f283fbcf6a",
+    "version3": "1c11353e535034c870e5f35d4aa2bc50179c67f63ed8d4fc029b72f283fbcf6a",
+    "bytes": 1492631
+  },
+  "display": {
+    "original": [
+      703,
+      527,
+      "proof"
+    ],
+    "draft": [
+      360,
+      270,
+      "draft"
+    ],
+    "fine": [
+      2060,
+      1545,
+      "proof"
+    ]
+  },
+  "paths": {
+    "img": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96",
+    "shareInput": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96",
+    "width": 360,
+    "height": 270,
+    "callout": "API not exposed",
+    "download": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96"
+  },
+  "hq": {
+    "img": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96",
+    "shareInput": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96",
+    "width": 360,
+    "height": 270,
+    "callout": "API not exposed",
+    "download": "7897e791be5350008fdd642803af256164eeafb4e53769d0e660357f38986f96"
+  },
+  "panel": [
+    609.4166870117188,
+    390,
+    390,
+    0
+  ]
+}

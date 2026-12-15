@@ -1,0 +1,79 @@
+{
+  "engine": "webkit",
+  "base": "http://127.0.0.1:4354/phase-3/",
+  "version": "27.2",
+  "errors": [],
+  "migration": {
+    "prev": "0a73b782d61b3810604e7516d3956d5645450dff7a245b7afa9adb0f65346a3e",
+    "migrated": "0a73b782d61b3810604e7516d3956d5645450dff7a245b7afa9adb0f65346a3e",
+    "oldRevision": 1
+  },
+  "simulatedIME": {
+    "caret": 1,
+    "rubyStart": 3,
+    "undoRedo": true
+  },
+  "restore": "68dbbd0493f3c65dfea595757263f266863a6405a5d1b9840e8c597b0697c971",
+  "sizes": {
+    "基本": {
+      "count": 22,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "組版・枠": {
+      "count": 36,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "部分・ルビ": {
+      "count": 10,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "文字装飾": {
+      "count": 40,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "背面": {
+      "count": 26,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "特殊配置": {
+      "count": 22,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "スタイル": {
+      "count": 21,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "Markdown": {
+      "count": 11,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    },
+    "フォント": {
+      "count": 30,
+      "min": 44,
+      "overflow": 0,
+      "preview": 145
+    }
+  },
+  "formats": [
+    "ttf",
+    "otf",
+    "woff",
+    "woff2"
+  ]
+}

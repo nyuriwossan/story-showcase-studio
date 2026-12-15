@@ -1,6 +1,10 @@
 # 次のCodexセッションへの引き継ぎ
 
-Phase 2正式承認済み。155cee2に承認・仕様文書だけを加えた phase-2-approved から feature/phase-3-typography を作成。Phase 3のみ実装・試験・phase-3/ 配信後、レビューと実機評価を待つ。旧版のDBと配信を維持。[状況](PROJECT_STATUS.md)のQA残件を継続。[07](07_FONT_TYPOGRAPHY.md)、[09](09_STORAGE_EXPORT.md)、[12](12_TEST_ACCEPTANCE_CRITERIA.md)、[台帳](PHASE_3_HANDOFF.md)必読。
+Phase 3提出後。**Phase 4には着手しない。** [AGENTS](../AGENTS.md)、[状況](PROJECT_STATUS.md)、[報告](PHASE_3_REPORT.md)、[実機票](PHASE_3_QUICK_CHECK.md)、[残課題](PHASE_3_LIMITATIONS.md)、[設計](PHASE_3_DESIGN.md)、[再現手順](PHASE_3_TEST_RESULTS.md)、[全182要求](REQUIREMENTS_TRACEABILITY.md)を確認。利用者の追加指示と実機評価を待つ。
+
+作業ブランチ feature/phase-3-typography。実装6740bc8とステージングc8f6295。タグphase-2-approvedはeb2e8c4、Phase 3承認タグはない。変更は依頼範囲だけ。既定ブランチへ統合しない。再配信時は明示依頼を確認し、gh-pagesのphase-3/だけを更新。旧版はZIPで移行する。
+
+[Phase 4への留意点](PHASE_4_HANDOFF.md)は承認後に参照。iOS保存後の定量比較・経路別比較・大容量画像限界は引き続き保留。
 
 ## 以下はPhase 2再現用の履歴（操作先と承認状況は上記を優先）
 

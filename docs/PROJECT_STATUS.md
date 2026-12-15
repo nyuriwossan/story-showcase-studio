@@ -1,5 +1,9 @@
 # 作品紹介画像工房 — Story Showcase Studio　開発状況
 
+**Phase 3はステージング提出、レビュー・iPhone実機確認待ち。Phase 4以降は未承認。** [編集画面](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/) ｜ [実装報告](PHASE_3_REPORT.md) ｜ [実機票](PHASE_3_QUICK_CHECK.md) ｜ [試験証跡](PHASE_3_TEST_RESULTS.md) ｜ [制約](PHASE_3_LIMITATIONS.md)
+
+開発 feature/phase-3-typography。基点 phase-2-approved（eb2e8c4）。実装6740bc8、配信c8f6295。試験資料・報告は後続の提出コミットを参照。
+
 **Phase 2 正式承認済み**（実装基点 155cee2、文書補完後のタグ phase-2-approved）。追加修正後、利用者がiPhone 16eで原本・無加工・色調補正後の画像品質、長押し保存後の写真アプリでの画質、指の操作感をいずれも「満足」と評価。利用者の実機評価とChatGPTの技術レビューに基づく承認。実機での画素の数値比較、保存経路別の厳密な比較、大容量画像のメモリ限界は未確認で、後続QAに引き継ぐ。
 
 Phase 3の文字編集のみ着手承認。作業先は feature/phase-3-typography。Phase 4以降・本番公開・main統合は未承認。
@@ -13,11 +17,11 @@ Phase 3の文字編集のみ着手承認。作業先は feature/phase-3-typograp
 |Phase 0 技術検証|代表例19項目を正式承認。タグ phase-0-approved、6fbb848。[検証環境](https://nyuriwossan.github.io/story-showcase-studio-staging-/)|
 |Phase 1 編集・保存基盤|2026年12月16日 iPhone 16eで38/38、正式承認。タグ phase-1-approved、413b3cc。[承認版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/)|
 |Phase 2 画像編集|初回提出 d17bad7。利用者の回答は正常39、問題あり1、未確認3。一部の個別確認は省略。39件全件を厳密な実機合格として扱わない。画像編集成果は暫定承認。追加修正後は上記の正式承認。|
-|Phase 3 文字|着手承認。受入は別途。|
+|Phase 3 文字|検証版提出。実機受入は未了。|
 |Phase 4 効果、5 図形・装飾、6 素材拡充|いずれも着手未承認・未実装。既存の基本レイヤーや技術検証と区別。|
 |Phase 7 テーマ、8 管理・掲載・出力、9 最終受入・公開|いずれも着手未承認。計画は[ロードマップ](11_DEVELOPMENT_ROADMAP.md)参照。|
 
-## 参照する版
+## Phase 2の履歴
 
 - 開発 [feature/phase-2-images の最新コミット](https://github.com/nyuriwossan/story-showcase-studio/commits/feature/phase-2-images/)。実装 [81d3c83](https://github.com/nyuriwossan/story-showcase-studio/commit/81d3c8367e37f955244b4fdf6066596c46052d92)、仕様・試験証跡 [434c3dc](https://github.com/nyuriwossan/story-showcase-studio/commit/434c3dcbf4d4bb8a7150477cf64f2cdf37936aad)。本状況票と引き継ぎのみ後続コミット。厳密な先頭IDは git rev-parse origin/feature/phase-2-images で確認。
 - 検証専用 [gh-pages c0b344e](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/c0b344eb28ee6a54e564f221c1ba5482b18e9af1)。[編集](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/)・[画質確認](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/)。旧配信は814003b。

@@ -1,5 +1,9 @@
 # GitHub Pages 検証環境
 
+## Phase 3 文字編集・日本語組版
+
+[検証用エディター](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/) ｜ [提出資料](PHASE_3_REPORT.md) ｜ [検査結果](PHASE_3_TEST_RESULTS.md)。実装6740bc8、配信c8f6295。配信対象は phase-3/ のみ。保存先は story-showcase-studio:editor:staging:v3。Phase 2からは作品ZIPで移行する。ブラウザーの容量割当は同じオリジンで共有する。
+
 ## Phase 2 追加修正版
 
 [編集](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) ・ [新しい画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) ・ [旧2ファイル比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/reference.html)。開発実装81d3c83、配信c0b344e。[実バイト照合](../evidence/review/pages/files.json)と[配信後の試験](../evidence/review/pages/webkit.json)。以降は過去の記録。

@@ -133,6 +133,15 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
         bytes: file.size,
         faces: document.fonts.size,
       });
+      const high = new Image();
+      high.src = URL.createObjectURL(file);
+      await high.decode();
+      URL.revokeObjectURL(high.src);
+      check(
+        high.naturalWidth === 1200 && high.naturalHeight === 1280,
+        "2x PNG decoded",
+        [high.naturalWidth, high.naturalHeight],
+      );
       check(!F.warnings(l).length, "coverage", F.warnings(l));
       const { pieces, lines } = L.compose(l),
         body = pieces.filter((q) => q.role === "body"),
@@ -210,42 +219,70 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
       );
       const lib = new Map([[base.asset.id, base]]);
       scene([image, band, l]);
-      const out = document.createElement("canvas");
-      R.paint(out, p, pg, lib, 600, 640, true);
-      const file2 = await R.exportPNG(
-        p,
-        pg,
-        lib,
-        600,
-        640,
-        true,
-        "伸縮",
-        () => true,
-      );
-      const decoded = new Image();
-      decoded.src = URL.createObjectURL(file2);
-      await decoded.decode();
-      const g = out.getContext("2d"),
-        ref = g.getImageData(0, 0, 600, 640).data;
-      g.clearRect(0, 0, 600, 640);
-      g.drawImage(decoded, 0, 0);
-      URL.revokeObjectURL(decoded.src);
-      const pix = g.getImageData(0, 0, 600, 640).data;
-      let delta = 0,
-        pre = 0;
-      for (let i = 3; i < pix.length; i += 4) {
-        delta = Math.max(delta, Math.abs(pix[i] - ref[i]));
-        for (let j = 1; j < 4; j++)
-          pre = Math.max(
-            pre,
-            Math.abs(pix[i - j] * pix[i] - ref[i - j] * ref[i]) / 255,
-          );
+      async function layered(name, key) {
+        const out = document.createElement("canvas");
+        R.paint(out, p, pg, lib, 600, 640, true);
+        const file2 = await R.exportPNG(
+          p,
+          pg,
+          lib,
+          600,
+          640,
+          true,
+          "伸縮",
+          () => true,
+        );
+        const decoded = new Image();
+        decoded.src = URL.createObjectURL(file2);
+        await decoded.decode();
+        const g = out.getContext("2d"),
+          ref = g.getImageData(0, 0, 600, 640).data;
+        g.clearRect(0, 0, 600, 640);
+        g.drawImage(decoded, 0, 0);
+        URL.revokeObjectURL(decoded.src);
+        const pix = g.getImageData(0, 0, 600, 640).data;
+        let delta = 0,
+          pre = 0;
+        for (let i = 3; i < pix.length; i += 4) {
+          delta = Math.max(delta, Math.abs(pix[i] - ref[i]));
+          for (let j = 1; j < 4; j++)
+            pre = Math.max(
+              pre,
+              Math.abs(pix[i - j] * pix[i] - ref[i - j] * ref[i]) / 255,
+            );
+        }
+        check(delta === 0 && pre <= 2, name, {
+          delta,
+          pre,
+        });
+        images[key] = out.toDataURL();
       }
-      check(delta === 0 && pre <= 2, "layered alpha mask + band + ruby", {
-        delta,
-        pre,
+      await layered("transparent image + band + ruby", "composite");
+      const detail = await B.prepare(
+        await (await fetch("tests/media/detail.png")).blob(),
+        "detail.png",
+      );
+      lib.set(detail.asset.id, detail);
+      image.assetId = detail.asset.id;
+      image.photo = (await load("photo/settings")).defaults();
+      const testCanvas = document.createElement("canvas");
+      const alphaSum = () => {
+        R.paint(testCanvas, p, pg, lib, 600, 640, true);
+        const data = testCanvas
+          .getContext("2d")
+          .getImageData(0, 0, 600, 640).data;
+        let sum = 0;
+        for (let i = 3; i < data.length; i += 4) sum += data[i];
+        return sum;
+      };
+      const before = alphaSum();
+      image.photo.mask.asset = base.asset.id;
+      const after = alphaSum();
+      check(after > 0 && after < before, "mask changes opacity", {
+        before,
+        after,
       });
-      images["composite"] = out.toDataURL();
+      await layered("layered alpha mask + band + ruby", "masked");
       scene([l]);
 
       const h = create("花房の約束", {
