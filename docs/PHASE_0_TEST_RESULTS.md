@@ -1,6 +1,16 @@
 # Phase 0 試験記録
 2026-12-15、Debian 13 x86_64 クラウド、Node 24.22.3、Playwright 1.66.0 headless。C＝Chromium 156.0.8078.79、W＝Playwright WebKit 27.2、F＝Firefox 162.0。390×844、タッチ有効。iOS端末ではない。
 
+## 配信前のモバイルWebKit追加試験
+2026-12-15、Linux Playwright WebKit 27.2、isMobile・タッチ有効、DPR 3、ja-JP。専用リポジトリと同一の9ファイルをローカル配信し、次を実行した。WebKitが標準導入済みの場合は環境変数を省略できる。
+
+    WEBKIT=/tmp/wkt node mobile-webkit.cjs http://127.0.0.1:3000/story-showcase-studio-staging/
+
+- 320×568 → 844×390 → 390×844 と同じタブで画面寸法を切り替え、Canvas 2DとKonvaの両方で画像・名前をタップ。6条件で選択が成功し、横方向のはみ出しはなかった。
+- 最初に844×390で名前の選択に失敗した。キャンバスの上端が236px、名前の中心は約436pxで画面外だった。キャンバスをスクロールして見える位置で再測定すると両方式とも成功。横向きでは上部のボタンが折り返し、キャンバス全体が最初の画面に収まらない場合がある。
+- 欧文試験書体と血飛沫を有効にして再配置し、ステージング専用DBに保存。WebKitでArrayBuffer代替を使用。再読込後に復元したCanvasのデータURLが一致。通常PNGのダウンロードで1080×1920を確認。
+- 記録は evidence/extra/mobile-webkit/test.json と同フォルダーの画面画像。HTTP配信とブラウザー自動化での結果。iPhone Safariの実機、ホーム画面追加、写真への保存は未検証。
+
 ## 追加検証と回帰試験
 初回の承認後に実施。以下は再現例。ステージングビルドをサブパスで提供し、Playwright導入済みの環境で実行する。
 

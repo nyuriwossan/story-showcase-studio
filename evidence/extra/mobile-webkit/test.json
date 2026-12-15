@@ -1,0 +1,184 @@
+{
+  "url": "http://127.0.0.1:3000/story-showcase-studio-staging/",
+  "viewports": [
+    {
+      "mode": "Canvas 2D",
+      "width": 320,
+      "height": 568,
+      "sw": 320,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 57.765625,
+        "y": 213,
+        "width": 204.46875,
+        "height": 363.5
+      },
+      "box": {
+        "x": 57.765625,
+        "y": 102,
+        "width": 204.46875,
+        "height": 363.5
+      }
+    },
+    {
+      "mode": "Canvas 2D",
+      "width": 844,
+      "height": 390,
+      "sw": 844,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 119.765625,
+        "y": 236,
+        "width": 140.390625,
+        "height": 249.578125
+      },
+      "box": {
+        "x": 119.765625,
+        "y": 70,
+        "width": 140.390625,
+        "height": 249.578125
+      }
+    },
+    {
+      "mode": "Canvas 2D",
+      "width": 390,
+      "height": 844,
+      "sw": 390,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 43.078125,
+        "y": 163,
+        "width": 303.828125,
+        "height": 540.125
+      },
+      "box": {
+        "x": 43.078125,
+        "y": 163,
+        "width": 303.828125,
+        "height": 540.125
+      }
+    },
+    {
+      "mode": "Konva",
+      "width": 320,
+      "height": 568,
+      "sw": 320,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 57.765625,
+        "y": 213,
+        "width": 204.46875,
+        "height": 363.5
+      },
+      "box": {
+        "x": 57.765625,
+        "y": 102,
+        "width": 204.46875,
+        "height": 363.5
+      }
+    },
+    {
+      "mode": "Konva",
+      "width": 844,
+      "height": 390,
+      "sw": 844,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 119.765625,
+        "y": 236,
+        "width": 140.390625,
+        "height": 249.578125
+      },
+      "box": {
+        "x": 119.765625,
+        "y": 70,
+        "width": 140.390625,
+        "height": 249.578125
+      }
+    },
+    {
+      "mode": "Konva",
+      "width": 390,
+      "height": 844,
+      "sw": 390,
+      "image": "選択画像",
+      "text": "選択名前",
+      "old": {
+        "x": 43.078125,
+        "y": 163,
+        "width": 303.828125,
+        "height": 540.125
+      },
+      "box": {
+        "x": 43.078125,
+        "y": 163,
+        "width": 303.828125,
+        "height": 540.125
+      }
+    }
+  ],
+  "requests": [
+    [
+      200,
+      "/story-showcase-studio-staging/"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/assets/index-D-620zKG.js"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/assets/index-CWJ2HpB3.css"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/dusk.png"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/test.ttf"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/assets/index-D-620zKG.js"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/assets/index-CWJ2HpB3.css"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/dusk.png"
+    ],
+    [
+      200,
+      "/story-showcase-studio-staging/assets/konva-BqWFT5fD.js"
+    ]
+  ],
+  "errors": [],
+  "version": "27.2",
+  "status": 200,
+  "save": "保存完了 Blob保存不可・ArrayBuffer代替",
+  "writeDBs": [
+    "story-showcase-studio:spike:staging",
+    "story-showcase-studio:spike:staging"
+  ],
+  "readDBs": [
+    "story-showcase-studio:spike:staging"
+  ],
+  "restored": true,
+  "size": [
+    1080,
+    1920
+  ],
+  "done": true
+}

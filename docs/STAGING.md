@@ -1,7 +1,10 @@
 # ステージングの引き渡し
 
-## 提供状況
-2026-12-15 時点で GitHub Pages は未公開。GitHub 連携先で同名リポジトリを検索し、該当なし。GitHub CLI で認証アカウントを照合して POST /user/repos により専用リポジトリ作成を試みたところ、HTTP 403 Resource not accessible by integration となった。現在の接続には作成権限がない。作成後の内容書き込み・Pages設定可否は未判定。GitHub Pages の稼働URLは存在を確認できていない。既存のリポジトリへの書き込みや本番公開はしていない。
+## 本開発用の反映
+本開発用の nyuriwossan/story-showcase-studio には既存の3コミットを履歴ごと反映した。作業ブランチは feature/phase-0-spike、従来のPhase 0追加検証時点は c06f476、develop は基点 90e3afd。mainは作成せず、本開発用のPagesは無効。追加の横画面試験は PHASE_0_TEST_RESULTS.md を参照。
+
+## 検証用の提供状況
+2026-12-15 時点で GitHub Pages は未公開。GitHub 連携先で同名リポジトリを検索し、該当なし。GitHub CLI で認証アカウントを照合して POST /user/repos により専用リポジトリ作成を試みたところ、HTTP 403 Resource not accessible by integration となった。現在の接続には作成権限がない。作成後の内容書き込み・Pages設定可否は未判定。GitHub Pages の稼働URLは存在を確認できていない。検証先および他工房への書き込みや本番公開はしていない。
 
 再確認時、末尾にハイフンが1つ多い story-showcase-studio-staging- が新規作成されていた。指定先と異なるため未変更。名前をそのまま使用する場合は配信用baseも変更して再ビルドする。現時点の配布用ZIPは当初指定どおりハイフンなしの末尾を想定。
 
