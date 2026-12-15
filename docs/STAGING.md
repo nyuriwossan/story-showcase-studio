@@ -1,6 +1,13 @@
 # GitHub Pages 検証環境
 
-## 現在の配信　Phase 1 レビュー用
+## 現在の配信　Phase 2 実機確認用
+
+- [画像編集](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/) と [画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-2/quality/) を配信。iPhoneのホーム画面へ追加するときは画像編集のURLを使う。
+- [作業ブランチ](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-2-images)の実装 cdcc2d9 を npm ci、npm run staging で再現。staging-dist の内容だけを検証用 gh-pages の phase-2/ に配置。既存ルートと phase-1/ はそのまま維持する。
+- [配信コミット 814003b](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/814003b83fa30022a90d9ed78895eaf2fe6f5710)。親は4acd65a。新規17ファイル。GitHub APIで該当コミットのbuiltとHTTPS強制を確認。[制御ファイルを除く16件の照合](../evidence/phase2/pages/files.json) と[配信先の操作](../evidence/phase2/pages/webkit.json)を実施した。
+- DB名 story-showcase-studio:editor:staging:v2。旧版DBの自動読込・更新・削除は行わない。作品ZIPを使って移行する。画質比較のファイル処理も端末内で完結する。外部API、サービスワーカー、本番配信は使用しない。
+
+## Phase 1 承認版の配信記録
 
 - [Phase 1 編集・保存基盤](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/) は新しいサブディレクトリ。初回はオリジナルのサンプル表紙を開く。Safariの共有メニューからホーム画面へ追加する場合はこのURLを使う。
 - [Phase 0 承認版](https://nyuriwossan.github.io/story-showcase-studio-staging-/) は従来のルート。末尾ハイフンを維持。[復帰修正の配信](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/806244eebd49a25357102575be071b6ec2a54fd1) は旧URLと保存領域を引き継いだ。

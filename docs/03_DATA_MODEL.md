@@ -1,8 +1,17 @@
 # 共通データモデルと実装上の判断
 
+## Phase 2 の保存契約
+
+schemaVersion と rendererVersion はともに2。独立した IndexedDB 名は story-showcase-studio:editor:staging:v2。末尾のv2とIndexedDB内のストア構成版は別管理。Phase 1のDBを開かない。[保存と検証](../src/editor/storage.ts)および[形式定義](../src/editor/model.ts)を参照。
+
+- Layer.photo に content、mask、fade、cut、fx、double、legacy を保存。マスク用画像と二重露光の素材IDも参照検査・ZIPの収集対象。Assetの寸法は復号後。ヘッダー寸法は保存した原本から再取得。加工用の小さな面やKonvaの状態は保存しない。
+- cut.strokes は各筆跡の復元フラグ、太さ、枠基準の座標列。polygon は自由形状の閉領域。Project.looks は名前とfxの組を最大50件保持。レイヤーの複製では設定を独立させ、画像の原本は同じIDで参照。Group.isolate は合成後の透明度適用、Shape.gradient は透明から指定色への帯を示す。
+- 旧ZIPを展開後に参照・型・内容を検査し、v1画像には旧来の伸縮と補間を割り当てる。新規作品として保存。JSONのみの場合はv2側の同一原本が必要。互換描画から新しい補間への変更は利用者が選ぶ。戻す場合は取り消すか旧ZIPを開き直す。v2からv1への逆変換は提供しない。
+- 追加した設定の値域と座標は[画像処理仕様](04_RENDERING_ENGINE.md)を参照。履歴は端末内の作業中だけ。自動保存・手動版と原本参照のトランザクション、保存失敗時の旧版保護を継承する。
+
 ## Phase 1 の保存契約
 
-[型・検証](../src/editor/model.ts) と [描画](../src/editor/render.ts) に対応する。以下は現在の実装範囲。末尾に添付仕様の将来像を併記する。
+[型・検証](../src/editor/model.ts) と [描画](../src/editor/render.ts) に対応する。以下はPhase 1時点の実装範囲。末尾に添付仕様の将来像を併記する。
 
 |単位|正本と不変条件|
 |---|---|

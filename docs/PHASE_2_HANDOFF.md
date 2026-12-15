@@ -1,6 +1,6 @@
 # Phase 1の制約・既知の課題と次工程への申し送り
 
-この文書は課題の記録。Phase 2以降は未着手。次の判断材料は [iPhone確認票](PHASE_1_DEVICE_CHECKLIST.md) とレビュー。
+これはPhase 1提出時点の旧記録。最新の状況は[Phase 2報告](PHASE_2_REPORT.md)と[残課題](PHASE_2_LIMITATIONS.md)を参照。次の判断材料は [iPhone確認票](PHASE_1_DEVICE_CHECKLIST.md) とレビュー。
 
 ## 実機で優先して見る点
 

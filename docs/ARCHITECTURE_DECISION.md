@@ -1,5 +1,9 @@
 # 技術選定と更新履歴
 
+## Phase 2 画像編集
+
+Phase 1のiPhone 16e確認38件が承認された。Canvas 2Dを共通描画、Konvaを直接操作、独自のProjectを正本とする構成を継続。固定密度の編集面はズームとDPRで再描画する。最終出力の縮小に関しては各ブラウザーのhigh指定だけでは差が残ったため、強い縮小に乗算済みαの面積平均を採用。旧版ZIPは既定で従来の補間を保つ。端末ローカルの画質比較を配布する。根拠は[実測](IMAGE_QUALITY.md)、順序と上限は[設計](04_RENDERING_ENGINE.md)、実機の未判定項目は[確認票](PHASE_2_DEVICE_CHECKLIST.md)を参照。
+
 ## Phase 1 編集・保存基盤
 
 iPhone 16e 実機で正式承認済みの構成を継続した。導入内容は [保存契約とデータモデル](03_DATA_MODEL.md)、検証は [試験結果](PHASE_1_TEST_RESULTS.md) を参照。
