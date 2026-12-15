@@ -1,3 +1,4 @@
+import { Finished } from "../Finished";
 import { useLayoutEffect, useRef, useState } from "react";
 import { initialPair, type Adapter, type Pair } from "./common";
 import { mount } from "./canvas";
@@ -16,12 +17,14 @@ export function Lab({
     [selected, select] = useState<number[]>([]),
     [memory, bytes] = useState(0),
     [message, note] = useState("");
+  const [file, setFile] = useState<File>();
   const host = useRef<HTMLDivElement>(null),
     canvas = useRef<HTMLCanvasElement>(null),
     multi = useRef<HTMLInputElement>(null);
   const model = useRef(initialPair()),
     adapter = useRef<Adapter | null>(null);
   function render(pair: Pair) {
+    setFile(undefined);
     model.current = pair;
     const ctx = surface(720, 1280);
     try {
@@ -69,8 +72,11 @@ export function Lab({
     draw(c, { ...initial, ...v[0] }, img, v[1]);
     c.canvas.toBlob((b) => {
       c.canvas.width = 0;
-      if (b) download(b, "compare.png");
-      else note("PNG作成失敗");
+      if (b) {
+        const image = new File([b], "compare.png", { type: b.type });
+        if (v === model.current) setFile(image);
+        download(image, image.name);
+      } else note("PNG作成失敗");
     });
   }
   return (
@@ -121,6 +127,7 @@ export function Lab({
         </p>
         <button onClick={save}>比較PNG</button>
         <button onClick={close}>試作に戻る</button>
+        {file && <Finished pages={[file]} back="比較に戻る" />}
       </section>
     </main>
   );

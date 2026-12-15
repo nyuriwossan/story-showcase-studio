@@ -1,3 +1,4 @@
+import { Finished, canShare } from "../Finished";
 import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import { clearTrial, download, pack, readTrial, save, unpack } from "../io";
 import type { Work } from "../model";
@@ -45,14 +46,6 @@ function Snapshot({ work, img }: { work: Work; img: HTMLImageElement }) {
   );
 }
 type Preview = { file: File; url: string };
-function canShare(file: File) {
-  try {
-    return !!navigator.share && !!navigator.canShare?.({ files: [file] });
-  } catch {
-    return false;
-  }
-}
-
 export function Device({
   work,
   original,
@@ -405,6 +398,11 @@ export function Device({
               {auto}
               {preview && (
                 <div className="generated" key={preview.url}>
+                  <Finished
+                    pages={[preview.file]}
+                    existingURL={preview.url}
+                    back="試験に戻る"
+                  />
                   <img
                     alt="生成したPNG"
                     src={preview.url}

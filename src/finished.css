@@ -1,0 +1,97 @@
+button.viewOriginal,
+.device button.viewOriginal {
+  background: #11665d;
+  color: white;
+  font-weight: 650;
+  width: 100%;
+  border: 0;
+  margin: 12px 0 6px;
+  min-height: 48px;
+}
+body:has(.finished[open]) {
+  overflow: hidden;
+}
+.finished {
+  margin: 0;
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100%;
+  background: #f5f3ee;
+  color: #183744;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.finished::backdrop {
+  background: #152d39;
+}
+.saveBody {
+  max-width: 680px;
+  margin: auto;
+  padding: max(10px, env(safe-area-inset-top)) 16px
+    calc(24px + env(safe-area-inset-bottom));
+}
+.saveTop,
+.savePages,
+.saveActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.saveTop b {
+  font-size: 18px;
+}
+.saveTop button {
+  background: none;
+  color: #11665d;
+  border: 0;
+  font-weight: bold;
+  padding-left: 0;
+}
+.finished p {
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.finished .saveHow {
+  font-size: 15px;
+  color: #183744;
+  font-weight: 600;
+}
+.finished figure {
+  margin: 14px 0;
+}
+.finished figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(220px, 52dvh, 780px);
+  margin: auto;
+  background: conic-gradient(#e1e6e7 25%, #fff 0 50%, #e1e6e7 0 75%, #fff 0)
+    0/20px 20px;
+  box-shadow: 0 6px 18px #102e3d22;
+}
+.finished figcaption {
+  display: grid;
+  text-align: center;
+  line-height: 1.65;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.finished button {
+  margin: 0;
+  font-size: 15px;
+}
+.savePages button {
+  background: white;
+}
+.saveActions button {
+  flex: 1;
+  background: #11665d;
+  color: #fff;
+  min-height: 48px;
+}

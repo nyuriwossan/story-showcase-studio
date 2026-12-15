@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 export function Adjust({
   label,
   value,
@@ -6,14 +6,19 @@ export function Adjust({
   max,
   step,
   change,
+  reset,
+  defaultValue,
 }: {
   label: string;
   value: number;
   min: number;
   max: number;
   step: number;
-  change: (v: number) => void;
+  change: (v: number, gesture: object) => void;
+  reset: () => void;
+  defaultValue: number;
 }) {
+  const gesture = useRef({});
   const [draft, edit] = useState<string>();
   const rounded = Number(value.toFixed(2));
   return (
@@ -26,7 +31,14 @@ export function Adjust({
         max={max}
         step={step}
         value={value}
-        onChange={(e) => change(e.currentTarget.valueAsNumber)}
+        onPointerDown={() => {
+          gesture.current = {};
+          edit(undefined);
+        }}
+        onKeyDown={() => {
+          gesture.current = {};
+        }}
+        onChange={(e) => change(e.currentTarget.valueAsNumber, gesture.current)}
       />
       <input
         type="number"
@@ -36,16 +48,29 @@ export function Adjust({
         max={max}
         step={step}
         value={draft ?? rounded}
+        onFocus={() => {
+          gesture.current = {};
+        }}
         onChange={(e) => {
           edit(e.target.value);
           if (e.target.validity.valid && e.target.value !== "")
-            change(e.target.valueAsNumber);
+            change(e.target.valueAsNumber, gesture.current);
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter") e.currentTarget.blur();
         }}
         onBlur={() => edit(undefined)}
       />
+      <button
+        aria-label={label + "を初期値に戻す"}
+        title={"初期値 " + defaultValue}
+        onClick={() => {
+          edit(undefined);
+          reset();
+        }}
+      >
+        初期値
+      </button>
     </div>
   );
 }

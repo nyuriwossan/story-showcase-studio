@@ -66,7 +66,7 @@ export function trialScene(scene: Scene): Scene {
     opacity: 83,
     fade: scene.fade === 36 ? 18 : 36,
     blood: !scene.blood,
-    seed: (scene.seed + 1) % 1000000,
+    seed: (scene.seed + 1) % 1000001,
   };
 }
 export async function makePNG(

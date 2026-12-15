@@ -47,6 +47,8 @@ export function validate(s: Scene) {
     s.rendererVersion !== 1 ||
     !["円形", "斜め", "複合"].includes(s.mask) ||
     !["source-over", "multiply", "screen", "overlay"].includes(s.blend) ||
+    !Number.isInteger(s.seed) ||
+    s.seed < 0 ||
     s.opacity < 0 ||
     s.opacity > 100 ||
     s.body.length > 120 ||

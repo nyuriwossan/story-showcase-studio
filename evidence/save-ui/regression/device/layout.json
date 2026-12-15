@@ -1,0 +1,191 @@
+{
+  "base": "http://127.0.0.1:3000/story-showcase-studio-staging/",
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "state": "最小",
+      "canvas": {
+        "x": 59.3125,
+        "y": 87,
+        "width": 201.375,
+        "height": 358
+      },
+      "sw": 320
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "state": "展開",
+      "canvas": {
+        "x": 120.0625,
+        "y": 87,
+        "width": 79.875,
+        "height": 142
+      },
+      "sw": 320
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "state": "標準",
+      "canvas": {
+        "x": 97.703125,
+        "y": 87,
+        "width": 124.59375,
+        "height": 221.5
+      },
+      "sw": 320
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "最小",
+      "canvas": {
+        "x": 39,
+        "y": 89,
+        "width": 312,
+        "height": 554.65625
+      },
+      "sw": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "展開",
+      "canvas": {
+        "x": 135.65625,
+        "y": 89,
+        "width": 118.6875,
+        "height": 211
+      },
+      "sw": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "標準",
+      "canvas": {
+        "x": 102.421875,
+        "y": 89,
+        "width": 185.140625,
+        "height": 329.125
+      },
+      "sw": 390
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "最小",
+      "canvas": {
+        "x": 43,
+        "y": 89,
+        "width": 344,
+        "height": 611.546875
+      },
+      "sw": 430
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "展開",
+      "canvas": {
+        "x": 154.53125,
+        "y": 89,
+        "width": 120.9375,
+        "height": 215
+      },
+      "sw": 430
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "state": "標準",
+      "canvas": {
+        "x": 112.765625,
+        "y": 89,
+        "width": 204.453125,
+        "height": 363.46875
+      },
+      "sw": 430
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "最小",
+      "canvas": {
+        "x": 235.09375,
+        "y": 86,
+        "width": 137.8125,
+        "height": 245
+      },
+      "sw": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "展開",
+      "canvas": {
+        "x": 66.125,
+        "y": 86,
+        "width": 137.8125,
+        "height": 245
+      },
+      "sw": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "標準",
+      "canvas": {
+        "x": 91.453125,
+        "y": 86,
+        "width": 137.8125,
+        "height": 245
+      },
+      "sw": 844
+    },
+    {
+      "width": 390,
+      "height": 536,
+      "state": "最小",
+      "canvas": {
+        "x": 103.3125,
+        "y": 89,
+        "width": 183.375,
+        "height": 326
+      },
+      "sw": 390
+    },
+    {
+      "width": 390,
+      "height": 536,
+      "state": "展開",
+      "canvas": {
+        "x": 157.3125,
+        "y": 89,
+        "width": 75.375,
+        "height": 134
+      },
+      "sw": 390
+    },
+    {
+      "width": 390,
+      "height": 536,
+      "state": "標準",
+      "canvas": {
+        "x": 136.203125,
+        "y": 89,
+        "width": 117.578125,
+        "height": 209.015625
+      },
+      "sw": 390
+    }
+  ],
+  "errors": [],
+  "shareMockCancel": "OK",
+  "clipboardFallback": "OK",
+  "profileWrite": "自動判定　Safari再起動\n記録　2026/12/15 10:53:14\n\n保存済み　2026/12/15 10:53:14　Blob\n位置 141 / 302　回転 15°　不透明度 83%　フェード 36%　血飛沫 #78\n\n書き込み完了・復元は未確認",
+  "profileRead": "自動判定　Safari再起動\n記録　2026/12/15 10:53:21\n\n保存済み　2026/12/15 10:53:14　Blob\n位置 141 / 302　回転 15°　不透明度 83%　フェード 36%　血飛沫 #78\n\n復元完了　保存時と設定・画像・書体が一致",
+  "done": true
+}

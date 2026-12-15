@@ -54,7 +54,7 @@ async function run() {
     await tap("欧文試験書体");
     await wait("読込完了");
     await p.getByText("血飛沫", { exact: true }).tap();
-    await tap("再配置 #77");
+    await tap("再配置");
     await tap("保存");
     await wait("保存完了");
     log.save = await p.locator("output").innerText();

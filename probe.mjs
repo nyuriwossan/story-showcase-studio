@@ -46,7 +46,7 @@ try {
   await pause(200);
   const snap = () => canvas.evaluate((c) => c.toDataURL());
   const orig = await snap();
-  for (const t of ["画像表示", "画像表示", "縦書き", "縦書き", "再配置 #77"]) {
+  for (const t of ["画像表示", "画像表示", "縦書き", "縦書き", "再配置"]) {
     await label(t).click();
     await pause(100);
     console.log(t, "same as initial", orig === (await snap()));

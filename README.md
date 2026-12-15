@@ -3,7 +3,12 @@
 
 Phase 0 技術検証専用です。[保存・出力テスト](https://nyuriwossan.github.io/story-showcase-studio-staging-/#test-A) から試験用素材でPNG・高解像度・IndexedDB・JSON／ZIPを試し、画面下の「試験結果をコピー」で結果を取り出せます。端末への保存とSafari再起動は実際に確認した場合だけ記録してください。
 
-[実装報告](docs/PHASE_0_REPORT.md) ｜ [試験記録](docs/PHASE_0_TEST_RESULTS.md) ｜ [技術選定](docs/ARCHITECTURE_DECISION.md) ｜ [スマートフォンUI仕様](docs/02_UI_UX_SPECIFICATION.md) ｜ [全164件の対応表](docs/REQUIREMENTS_TRACEABILITY.md) ｜ [引き継ぎ](docs/PHASE_1_HANDOFF.md)
+[実装報告](docs/PHASE_0_REPORT.md) ｜ [試験記録](docs/PHASE_0_TEST_RESULTS.md) ｜ [技術選定](docs/ARCHITECTURE_DECISION.md) ｜ [スマートフォンUI仕様](docs/02_UI_UX_SPECIFICATION.md) ｜ [全167件の対応表](docs/REQUIREMENTS_TRACEABILITY.md) ｜ [引き継ぎ](docs/PHASE_1_HANDOFF.md)
+
+## 保存・リセットの追加検証
+画像生成後の「完成画像を表示」で画像を長押しできます。10枚試験は「次の画像」で確認します。「03　粒子」の「詳細設定　シード」で配置を再現できます。数値欄の「初期値」、カテゴリごとの「一括リセット」、設定上部の「全体リセット」は試験中の編集だけが対象です。保存・出力テストの「試験データを初期化」は別の操作です。
+
+[総合仕様書](docs/01_MASTER_SPECIFICATION.md) は従来の164要求と追加3件を収録しています。長押し保存はSafari通常タブとホーム画面追加版で確認してください。
 
 ## ローカル確認
 

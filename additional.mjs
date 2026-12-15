@@ -84,7 +84,7 @@ for (const engine of [chromium, webkit, firefox]) {
     const blood = await snap();
     assert.notEqual(blood, cover);
     fs.writeFileSync(dir + name + "-blood.png", Buffer.from(blood, "base64"));
-    await click("再配置 #77");
+    await click("再配置");
     await delay(120);
     assert.notEqual(blood, await snap());
     await click("保存");

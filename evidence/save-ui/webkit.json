@@ -1,0 +1,223 @@
+{
+  "name": "webkit",
+  "version": "27.2",
+  "url": "http://127.0.0.1:3000/story-showcase-studio-staging/",
+  "errors": [],
+  "networkWrites": [],
+  "viewer": [
+    {
+      "name": "story-1.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-2.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-3.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-4.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-5.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-6.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-7.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-8.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-9.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-10.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "story-9.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "studio-alpha-720x1280.png",
+      "bytes": 280425,
+      "type": "image/png",
+      "size": [
+        720,
+        1280
+      ],
+      "cornerAlpha": 0,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    },
+    {
+      "name": "studio-1440x2560.png",
+      "bytes": 830250,
+      "type": "image/png",
+      "size": [
+        1440,
+        2560
+      ],
+      "cornerAlpha": 255,
+      "tag": "IMG",
+      "native": true,
+      "touch": "auto",
+      "callout": "default",
+      "clientWidth": 247,
+      "urlActive": true
+    }
+  ],
+  "numericReset": 6,
+  "reset": "4 categories, cancel, canvas, undo/redo, saved work, trial DB and local log unchanged",
+  "seed": "copied (mock), restored seed 90210, same pixels",
+  "gallery": "10 pages, back, one active URL, zero on close",
+  "download": "same SHA-256 as displayed File, Web Share mock same File",
+  "done": true
+}

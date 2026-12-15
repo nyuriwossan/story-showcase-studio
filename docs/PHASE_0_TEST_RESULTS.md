@@ -1,7 +1,52 @@
 # Phase 0 試験記録
 2026-12-15、Debian 13 x86_64 クラウド、Node 24.22.3、Playwright 1.66.0 headless。C＝Chromium 156.0.8078.79、W＝Playwright WebKit 27.2、F＝Firefox 162.0。390×844、タッチ有効。iOS端末ではない。
 
-## 最終追加試験　保存・出力とスマートフォンUI
+## f937c2e　保存画面・シード詳細設定・リセット
+
+利用者から前版の保存操作が実機で正常だったとの報告を受領。今回追加した操作の [Safari通常タブとホーム画面版の確認票](DEVICE_CHECKLIST.md) は未記入。写真アプリに保存された結果を自動判定していない。
+
+### 実施結果
+ローカルのステージングビルドでC・W・Fを使用。390×844、DPR 2、Fを除きモバイル表示。末尾に320×568で設定欄の横幅も検査した。公開先はWで再試験。evidence/save-ui/ の各エンジン名.json、pages/webkit.json の全4走が完了し、未捕捉エラー0、試験中の外部送信を検出しなかった。
+
+|番号|確認内容|結果|
+|---|---|---|
+|P1|長押し対象が通常のimgで透過PNGを表示。元のファイルの寸法・容量・名前、左上α、contextmenu抑止の有無、touch-actionを検査|720×1280、α0。contextmenuはキャンセルされず、touch-actionはauto。実機のOSメニューは未確認|
+|P2|高解像度でファイル同一性と表示寿命を検査|1440×2560、左上α255。表示元とダウンロード後のSHA-256が一致。共有は同一Fileを渡すことをモックで確認。追加の公開URL試験は下記|
+|P3|透過720×1280の10枚試験、1→10→9、両端の操作制御、編集画面へ復帰|毎回ファイル名と実寸が一致。表示用URLは同時に1つ、閉じた後は0。復帰後の編集画素が一致|
+|E1|再配置、詳細の開閉、シード指定、コピー、個別リセット、Undoと保存・復元|77→78、手入力90210をコピー先のモックで照合。血飛沫と試験書体を含む保存状態を復元しシード・画素が一致|
+|R1|回転、不透明度、上下フェード、画像内X、倍率、範囲とシード|初期値への復帰、取り消しを確認。6つのスライダーはやり直しも確認|
+|R2|画像と合成、日本語組版、粒子、出力試験の一括リセット|他カテゴリの値が維持され、取り消し後は値または画素が一致。書体復帰を含む|
+|R3|全体の確認をキャンセル、確定、取り消し、やり直し、通常枠から復元|初期画素と変更後の画素がそれぞれ一致。通常枠・C1試験枠の設定と保存情報、専用localStorage記録に変更なし。ライブラリとバックアップ管理は未実装|
+|R4|選択レイヤーとテーマ／テンプレート適用時の復元|正式仕様と引き継ぎに記録。今回の実装・試験の対象外|
+
+追加の公開URL試験で2160×3840のPNG（821,991バイト）を生成。ダウンロード後32秒経過しても同じURLと実寸・容量で読み出せた。試験画面から編集へ戻った後はそのURLが無効になった。操作比較でも比較PNGの実寸720×1280・容量203,558バイトを照合（pages/lifetime.json）。これはURLの寿命の確認であり、iPhoneでの長時間利用時のメモリ上限は未判定。
+
+[保存画面](../evidence/save-ui/pages/save.png) ｜ [10枚表示](../evidence/save-ui/pages/gallery.png) ｜ [シード詳細](../evidence/save-ui/pages/seed.png) ｜ [全体リセット](../evidence/save-ui/pages/editor.png)
+
+### 回帰試験と再現
+npm run staging と npm run standalone は成功。最初の型検査で履歴のフレーム全体を素材読込関数に渡す型の不一致を検出し、フレーム内の作品だけを渡すよう修正した。従来試験の「再配置 #77」指定は新しい「再配置」に更新した。回帰試験の各コマンドは正常終了。
+
+- regression/ の各txt、jsonとcomparison.txt に従来の出力、意図した異常系、保存・復元、操作比較を記録。両方式×3環境で比較画像のRGBA最大差0、合成12件の最大差1。WebKit透過PNG再読込の既存許容差は暫定のまま。
+- regression/device/ に従来のA〜Dとパネル15条件の結果を収録。regression/probe.log でパネルのスクロール・IME・出力負荷を再試験した。Chromiumで2160×3840を1枚出力した際のrenderer RSSは処理前322304 KiB、観測最大349612 KiB、処理後317152 KiB。実機や10枚保持時の値は別途測定が必要。
+- GitHub Pages配信8件をHTTPSで取得し原本とバイト比較した。pages/sha256.txt が照合対象。Pagesはbuilt、HTTPS強制有効。本開発用のPagesは無効。
+
+下記は再現例。ステージングビルドをローカル配信し、空のブラウザープロファイルを使用する。実行環境ではCHROMIUM=/usr/bin/chromium、WEBKIT=/tmp/wkt。ローカルのBASEは実際に使用したURL。テスト用の出力ディレクトリは適宜変更できる。
+
+    npm run staging
+    npm run standalone
+    export BASE=http://127.0.0.1:3000/story-showcase-studio-staging/
+    mkdir -p /tmp/save-ui/core /tmp/save-ui/lab
+    EVIDENCE=/tmp/save-ui node save-ui-test.mjs
+    EVIDENCE=/tmp/save-ui/core/ npm test
+    OUTPUT_DIR=/tmp/save-ui/lab/ node additional.mjs
+    EVIDENCE=/tmp/save-ui/device node device-test.mjs
+    EVIDENCE=/tmp/save-ui/device node device-layout.mjs
+    node probe.mjs
+    export BASE=https://nyuriwossan.github.io/story-showcase-studio-staging-/
+    BASE="${BASE}?phase=0-save-ui" ENGINE=webkit EVIDENCE=/tmp/save-ui/pages node save-ui-test.mjs
+    EVIDENCE=/tmp/save-ui/pages node save-lifetime.mjs
+
+## 9a014aa の試験履歴　保存・出力とスマートフォンUI
 
 ### 利用者の実機報告と今後の確認
 前版に対するiPhone 16e／Safariでの [確認済み項目](DEVICE_CHECKLIST.md) は起動、画像・書体、両操作方式での選択・変形・複数選択、スクロールとの両立、日本語・縦書き・ルビ、画像マスクとフェード、血飛沫の切替と再配置。回転・フェードの調整中にプレビューが見切れる問題が報告された。A〜Dは案内が分かりにくく未確認。以下は新しい試作に対する自動試験で、iPhoneへの実際の保存、Safariの終了と再起動、システム共有、ソフトキーボードは実機確認待ち。

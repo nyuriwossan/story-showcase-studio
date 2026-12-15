@@ -1,0 +1,18 @@
+{
+  "url": "https://nyuriwossan.github.io/story-showcase-studio-staging-/",
+  "version": "27.2",
+  "errors": [],
+  "displayAfter32s": [
+    2160,
+    3840,
+    "image/png",
+    821991
+  ],
+  "released": true,
+  "comparison": [
+    720,
+    1280,
+    "image/png",
+    203558
+  ]
+}
