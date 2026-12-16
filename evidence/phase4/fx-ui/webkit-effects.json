@@ -1,0 +1,24 @@
+{
+  "engine": "webkit",
+  "base": "http://127.0.0.1:4354/phase-4/",
+  "version": "27.2",
+  "errors": [],
+  "v3": {
+    "before": "43b36caed0409b5fd3033863f7b9ee10ffda9575129f61cb2cd1aad211e49f32",
+    "after": "43b36caed0409b5fd3033863f7b9ee10ffda9575129f61cb2cd1aad211e49f32",
+    "zip": 744071
+  },
+  "mobile": {
+    "n": 72,
+    "min": 44,
+    "overflow": 0
+  },
+  "drag": 40,
+  "roundTrip": {
+    "expected": "01333588a65afd6b6f7bbbf751a5df3ae1c45ae820bcd18f4c6f4421042b9142",
+    "json": 7317,
+    "zip": 746517
+  },
+  "moved": 469.3259972489684,
+  "setAndUpload": true
+}

@@ -1,5 +1,14 @@
 # 共通データモデルと実装上の判断
 
+## Phase 4 保存契約
+
+Project の schemaVersion と rendererVersion は4。[スキーマ](../src/editor/model.ts)と[効果設定](../src/editor/fx/catalog.ts)を正本とする。旧1〜3の読込は同じ番号の描画版だけ受け入れ、読込先で4に変換する。旧作品に新しい効果を自動挿入しない。Values.effect は effect 型の現在値・初期値・存在するテンプレートに必須。共通の座標・回転・透明度・合成・順序・表示・ロックをそのまま利用する。
+
+- effect.id は素材定義、version は設定版1。target は page、free、同じページの画像またはブロックID。対象枠はレイアウト後に再解決し自動高さへの循環を避ける。保持した矩形は対象消失時の復帰先。
+- placement、x/y、width、focus、region は配置、hole、exclude は除外。矩形は左上からの百分率。fade は上・右・下・左の順で、strength と edge を別に持つ。seed は符号なし32ビット。角度は度、径は論理px。
+- particles は作品内の静止画像ID。mix はIDと正の重みを最大12件。sets は最大30組、各1〜24層で、名前・枠・効果設定・合成等を前後順に保持。元画像は共通 assets に一度だけ記録し、使用中の参照を検証する。
+- 編集中のガイドとドラッグ状態、描画面、生成した粒子列は永続化しない。詳細は[設計](PHASE_4_DESIGN.md)。
+
 ## Phase 3 の保存契約
 
 [モデル](../src/editor/model.ts)・[文字スキーマ](../src/editor/type/settings.ts)・[移行](../src/editor/storage.ts)。schemaVersionとrendererVersionは3。IndexedDBは story-showcase-studio:editor:staging:v3。書体は story-showcase-studio:fonts:staging:v3（bytes・faces）、履歴とお気に入りのキーは story-showcase-studio:staging:v3: から始まる。開発時はstagingを動作モードに置換。Phase 2以前のDBは開かない。

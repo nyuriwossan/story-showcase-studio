@@ -1,5 +1,9 @@
 # 開発ロードマップ — Phase 0〜9
 
+## 現在のゲート
+
+Phase 0〜3正式承認。Phase 4は[提出範囲](PHASE_4_REPORT.md)の技術レビューとiPhone・Windows PCの実機確認待ち。次工程は未承認。
+
 ## 技術選定
 基本：TypeScript、React、Vite、GitHub Pages。第一候補Konva/react-konva、比較Fabric.js／必要に応じCanvas 2D等。独自ドメインモデル。Zustand（状態）、Dexie（IndexedDB）、Zod（検証）、fflate（ZIP）、FontFace API、Web Workers、Service Worker、Vitest、Playwright、GitHub Actionsを候補とする。ライブラリ版・ライセンス・互換性は実装時に確認してロックファイルへ記録する。Phase 0で描画方式を比較し結果に基づき採用。無断で有料SDKや有料APIに依存しない。
 

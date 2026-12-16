@@ -1,0 +1,24 @@
+{
+  "engine": "firefox",
+  "base": "http://127.0.0.1:4354/phase-4/",
+  "version": "162.0",
+  "errors": [],
+  "v3": {
+    "before": "bca09392266a2a0eae5bab669cbd3bdf483a4b4c4894fe11d8d208e9b68f2f41",
+    "after": "bca09392266a2a0eae5bab669cbd3bdf483a4b4c4894fe11d8d208e9b68f2f41",
+    "zip": 744071
+  },
+  "mobile": {
+    "n": 72,
+    "min": 44,
+    "overflow": 0
+  },
+  "drag": 40,
+  "roundTrip": {
+    "expected": "eb2c349e43aae361dc838c9525d1d237d0151cebd6baba0185f96fc02b712775",
+    "json": 7317,
+    "zip": 746517
+  },
+  "moved": 469.3259972489684,
+  "setAndUpload": true
+}

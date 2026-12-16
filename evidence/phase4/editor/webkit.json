@@ -1,0 +1,79 @@
+{
+  "base": "http://127.0.0.1:4354/phase-4/",
+  "engine": "webkit",
+  "version": "27.2",
+  "time": "2026-12-16T14:45:28.132Z",
+  "passed": [
+    {
+      "id": "E01",
+      "details": [
+        "ArrayBuffer"
+      ]
+    },
+    {
+      "id": "E02",
+      "details": true
+    },
+    {
+      "id": "E03",
+      "details": true
+    },
+    {
+      "id": "E04",
+      "details": true
+    },
+    {
+      "id": "E05",
+      "details": {
+        "rgbaSHA256": "c2b865f36a49edd37c0f41faa09cf498763135424b282b5d605de59105fd1f0b",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "details": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "E07",
+      "details": true
+    },
+    {
+      "id": "E08",
+      "details": {
+        "json": 13869,
+        "zip": 790283
+      }
+    },
+    {
+      "id": "E09",
+      "details": true
+    },
+    {
+      "id": "E12",
+      "details": true
+    },
+    {
+      "id": "E13",
+      "details": true
+    },
+    {
+      "id": "E10",
+      "details": true
+    },
+    {
+      "id": "E11",
+      "details": {
+        "width": 390,
+        "height": 844,
+        "pinchAndTouchDrag": "not tested"
+      }
+    }
+  ],
+  "errors": []
+}

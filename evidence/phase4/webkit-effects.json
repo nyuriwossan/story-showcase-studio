@@ -1,0 +1,223 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "dpr": [
+    1,
+    2
+  ],
+  "widths": [
+    390,
+    685,
+    1280
+  ],
+  "catalog": [
+    "FX001",
+    "FX009",
+    "FX012",
+    "FX020",
+    "FX024",
+    "FX025",
+    "FX042",
+    "FX049",
+    "FX060",
+    "FX069",
+    "FX072",
+    "FX081",
+    "FX083",
+    "FX096"
+  ],
+  "FX001": {
+    "inkOrChangedChannels": 19330,
+    "ms": 93
+  },
+  "scale1": 19330,
+  "scale2": 74662,
+  "scale3": 165734,
+  "FX009": {
+    "inkOrChangedChannels": 16951,
+    "ms": 44
+  },
+  "FX012": {
+    "inkOrChangedChannels": 35845,
+    "ms": 143
+  },
+  "FX020": {
+    "inkOrChangedChannels": 8116,
+    "ms": 39
+  },
+  "FX024": {
+    "inkOrChangedChannels": 247777,
+    "ms": 40
+  },
+  "FX025": {
+    "inkOrChangedChannels": 313742,
+    "ms": 21
+  },
+  "FX042": {
+    "inkOrChangedChannels": 316632,
+    "ms": 149
+  },
+  "FX049": {
+    "inkOrChangedChannels": 182037,
+    "ms": 97
+  },
+  "FX060": {
+    "inkOrChangedChannels": 19976,
+    "ms": 43
+  },
+  "FX069": {
+    "inkOrChangedChannels": 145375,
+    "ms": 129
+  },
+  "FX072": {
+    "inkOrChangedChannels": 97101,
+    "ms": 211
+  },
+  "FX081": {
+    "inkOrChangedChannels": 183090,
+    "ms": 108
+  },
+  "FX083": {
+    "inkOrChangedChannels": 447949,
+    "ms": 111
+  },
+  "FX096": {
+    "inkOrChangedChannels": 3997,
+    "ms": 13
+  },
+  "全面": 500,
+  "左": 500,
+  "右": 500,
+  "上": 500,
+  "下": 500,
+  "両端": 500,
+  "四隅": 500,
+  "斜め": 471,
+  "中央集中": 500,
+  "円形": 500,
+  "外周": 500,
+  "自由範囲": 500,
+  "avoid": 436,
+  "clip": true,
+  "redistribute": true,
+  "independent": true,
+  "block": 420,
+  "image": true,
+  "retarget": true,
+  "detach": true,
+  "mix": 447,
+  "alpha and tint": true,
+  "alpha fade": [
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      7
+    ],
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      64
+    ]
+  ],
+  "background fade": [
+    [
+      26,
+      44,
+      76,
+      255
+    ],
+    [
+      26,
+      44,
+      77,
+      255
+    ],
+    [
+      26,
+      44,
+      78,
+      255
+    ],
+    [
+      26,
+      44,
+      77,
+      255
+    ],
+    [
+      21,
+      34,
+      118,
+      255
+    ]
+  ],
+  "set": true,
+  "independent copy": true,
+  "JSON": true,
+  "ZIP": true,
+  "IDB": true,
+  "reject reference": true,
+  "reject definition": true,
+  "reject target": true,
+  "reject version": true,
+  "proof1": {
+    "a": 0,
+    "pre": 0,
+    "mismatch": 0,
+    "bytes": 523700,
+    "width": 800,
+    "height": 560
+  },
+  "alpha1": {
+    "a": 0,
+    "pre": 1.8823529411764706,
+    "mismatch": 0,
+    "bytes": 636793,
+    "width": 800,
+    "height": 560
+  },
+  "alpha2": {
+    "a": 0,
+    "pre": 1.8823529411764706,
+    "mismatch": 0,
+    "bytes": 2347375,
+    "width": 1600,
+    "height": 1120
+  },
+  "alpha3": {
+    "a": 0,
+    "pre": 1.8823529411764706,
+    "mismatch": 0,
+    "bytes": 5491115,
+    "width": 2400,
+    "height": 1680
+  },
+  "blend": 938828,
+  "glass": true,
+  "reorder": true,
+  "isolated displacement": true,
+  "nonisolated displacement": true,
+  "large surface refused": true,
+  "recover after refusal": true,
+  "preset refs": true
+}
