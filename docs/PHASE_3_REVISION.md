@@ -1,5 +1,9 @@
 # Phase 3 追加修正　書字方向と指でのサイズ調整
 
+**Phase 3正式承認。利用者の再確認で8項目合格。Phase 4のみ着手許可。** [評価の内訳](PHASE_3_QUICK_CHECK.md)。開発da637174126c6bf9be171701fc13bd801b36cc53、配信acc16e0eda1518a223d48c7b107bb84cbd859e3e。実機未確認の個別機能、画素値、保存経路別比較、大容量画像のメモリ限界は後続QA。承認記録のみで実装・配信は不変。
+
+## 以下は承認前の履歴
+
 [修正版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/) ｜ [再確認は3項目](PHASE_3_QUICK_CHECK.md) ｜ [試験結果](PHASE_3_REVISION_TESTS.md) ｜ [制約](PHASE_3_LIMITATIONS.md)
 
 **正式承認保留。** 初回提出 [2bfa289](https://github.com/nyuriwossan/story-showcase-studio/commit/2bfa289e8f173deeee109a7cbb062a79a15ffce8) のiPhone 16e評価を受けた修正。日本語入力・文字編集、縦書き・ルビ・文字装飾の2項目は「問題あり」。長押し保存後の画質は「満足」。挿入画像の大幅拡大時のわずかなぼやけは実用上許容。画像エンジンや補間の変更、自動シャープ、AI拡大は行っていない。

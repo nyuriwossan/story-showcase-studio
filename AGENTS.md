@@ -4,7 +4,7 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 
 ## 着手時
 
-1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**Phase 2正式承認済み。phase-2-approved から feature/phase-3-typography でPhase 3追加修正を提出。正式承認保留、iPhone 16e再確認待ち。Phase 4以降は未承認**。[原本目次](docs/00_README.md)と文書13は初回用。最新の182要求、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
+1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**Phase 3正式承認済み（実機8項目）。phase-3-approvedを基点とするPhase 4のみ進行許可。Phase 5以降は未承認**。[原本目次](docs/00_README.md)と文書13は初回用。最新の182要求、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
 2. [正式仕様](docs/01_MASTER_SPECIFICATION.md)、[仕様対応表](docs/REQUIREMENTS_TRACEABILITY.md)、[開発ロードマップ](docs/11_DEVELOPMENT_ROADMAP.md)と担当章を参照。完成要求、試作、実装範囲、実機受入を区別する。確定仕様の無断削除、素材数の水増し、未実装機能の偽装、試験結果の捏造は禁止。困難な場合は理由・検証結果・代替案・残課題を記録する。
 3. git status、現在のブランチ、履歴とリモートの対象を確認する。開発は nyuriwossan/story-showcase-studio の該当作業ブランチで行う。既定ブランチが最新版とは限らない。承認時点のコミットとタグを保持し、履歴やタグを上書きしない。承認後だけ対応する承認タグを作る。無断のmain統合・本番公開・既存工房の変更は禁止。
 
