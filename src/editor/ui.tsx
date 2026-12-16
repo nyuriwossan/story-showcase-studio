@@ -31,6 +31,7 @@ export function NumberField({
   reset,
   step = 1,
   slider = false,
+  steppers = false,
   unit = "",
 }: {
   label: string;
@@ -41,6 +42,7 @@ export function NumberField({
   reset?: () => void;
   step?: number;
   slider?: boolean;
+  steppers?: boolean;
   unit?: string;
 }) {
   const [draft, set] = useState<string>();
@@ -49,7 +51,11 @@ export function NumberField({
     draft === undefined ||
     (draft !== "" && Number.isFinite(+draft) && +draft >= min && +draft <= max);
   return (
-    <div className={"numeric" + (slider ? " slider" : "")}>
+    <div
+      className={
+        "numeric" + (slider ? " slider" : "") + (steppers ? " steps" : "")
+      }
+    >
       <span>{label}</span>
       {slider && (
         <input
@@ -63,6 +69,16 @@ export function NumberField({
           onKeyDown={() => (token.current = {})}
           onChange={(e) => onValue(+e.target.value, token.current)}
         />
+      )}
+      {steppers && (
+        <button
+          className="down"
+          aria-label={label + "を小さく"}
+          disabled={value <= min}
+          onClick={() => onValue(Math.max(min, value - step), {})}
+        >
+          −
+        </button>
       )}
       <input
         type="number"
@@ -85,6 +101,16 @@ export function NumberField({
           if (e.key === "Enter") e.currentTarget.blur();
         }}
       />
+      {steppers && (
+        <button
+          className="up"
+          aria-label={label + "を大きく"}
+          disabled={value >= max}
+          onClick={() => onValue(Math.min(max, value + step), {})}
+        >
+          ＋
+        </button>
+      )}
       {unit && <small>{unit}</small>}
       {reset && (
         <IconButton

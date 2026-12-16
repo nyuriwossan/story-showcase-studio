@@ -31,6 +31,7 @@ export type Box = z.infer<typeof box>;
 const values = box.extend({
   fill: color,
   rich: rich.optional(),
+  textScale: z.number().min(0.01).max(100).optional(),
   text: z.string().max(2000),
   fontSize: z.number().min(4).max(600),
   font: z.enum(["serif", "sans-serif"]),

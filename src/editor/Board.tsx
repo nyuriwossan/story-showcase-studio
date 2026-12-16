@@ -1,3 +1,6 @@
+import { Handles } from "./type/Handles";
+import { scaled } from "./type/transform";
+import { find, layout, type Layer, type Values, type Page } from "./model";
 import { fontVersion } from "./type/fonts";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -9,7 +12,7 @@ import {
   Magnet,
   ScanEye,
 } from "lucide-react";
-import { layout, type Page } from "./model";
+
 import { paint } from "./render";
 import { mount } from "./controls";
 import type { Studio } from "./studio";
@@ -81,8 +84,29 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     };
     a.schedule();
   };
-  const page = a.page,
-    h = layout(page).height;
+  const chosen = a.single;
+  const text =
+    chosen?.type === "text" && chosen.visible && !chosen.locked && !pan
+      ? chosen
+      : null;
+  const [handleKey, cancelHandle] = useState(0);
+  const [mode, setMode] = useState<string | null>(null);
+  const typePinch = !!text && text.id === mode;
+  const [draft, setDraft] = useState<{
+    base: Layer;
+    patch: Partial<Values>;
+  } | null>(null);
+  const temp = draft && draft.base === text ? draft.patch : null;
+  const page = temp ? structuredClone(a.page) : a.page;
+  if (temp && text) Object.assign(find(page, text.id)!, temp);
+  const edited = text && find(page, text.id);
+  const previewType = (patch: Partial<Values> | null) =>
+    setDraft(text && patch ? { base: text, patch } : null);
+  const finishType = (patch: Partial<Values>) => {
+    setDraft(null);
+    if (text) a.patch(patch);
+  };
+  const h = layout(page).height;
   const space = size.width < 520 ? 36 : 78;
   const fit = Math.max(
     0.001,
@@ -113,7 +137,14 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     cx: number;
     cy: number;
     c: typeof camera;
+    text?: Layer;
+    patch?: Partial<Values>;
   } | null>(null);
+  useLayoutEffect(() => {
+    setDraft(null);
+    pinch.current = null;
+    if (!text || mode !== text.id) setMode(null);
+  }, [text?.id, pan]);
   const latest = useRef(v);
   latest.current = v;
   const idle = useRef(0),
@@ -220,8 +251,8 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
   }, [a]);
 
   useLayoutEffect(() => {
-    controls.current?.update(v, pan);
-  }, [fontVersion, a.s, pan, camera, size, a.toolMode]);
+    controls.current?.update(v, pan, page);
+  }, [fontVersion, a.s, pan, camera, size, a.toolMode, page]);
   useLayoutEffect(() => {
     const recent = performance.now() - lastFrame.current < 150;
     lastFrame.current = performance.now();
@@ -232,8 +263,9 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
         (a.single?.photo !== undefined ||
           page.width * h > 2400000 ||
           camera.zoom !== 1);
-      draw(page, fast);
-      if (fast) idle.current = window.setTimeout(() => draw(page), 140);
+      draw(page, fast || !!temp);
+      if (fast && !temp)
+        idle.current = window.setTimeout(() => draw(page), 140);
     });
     return () => {
       cancelAnimationFrame(frame);
@@ -281,7 +313,8 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           <IconButton name="縮小" icon={ZoomOut} onClick={() => zoom(0.8)} />
           <button
             className="zoomText"
-            title="フィット"
+            title="キャンバスをフィット"
+            aria-label="キャンバス表示倍率"
             onClick={() => setCamera(initial)}
           >
             {Math.round(camera.zoom * 100)}%
@@ -341,9 +374,16 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
         onPointerUpCapture={() => (drag.current = null)}
         onPointerCancelCapture={() => (drag.current = null)}
         onTouchStartCapture={(e) => {
+          if (typePinch) e.stopPropagation();
           if (e.touches.length === 2) {
+            cancelHandle((n) => n + 1);
+            setDraft(null);
             controls.current?.cancel();
-            pinch.current = { ...midpoint(e.touches), c: camera };
+            pinch.current = {
+              ...midpoint(e.touches),
+              c: camera,
+              text: typePinch && text ? text : undefined,
+            };
             drag.current = null;
             e.stopPropagation();
           }
@@ -354,6 +394,13 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           e.stopPropagation();
           const { cx, cy, d } = midpoint(e.touches),
             z = Math.max(0.3, Math.min(8, (t.c.zoom * d) / t.d));
+          if (t.text) {
+            if (t.text === text) {
+              t.patch = scaled(t.text, d / t.d);
+              previewType(t.patch);
+            }
+            return;
+          }
           setCamera({
             zoom: z,
             x: cx + ((t.c.x - t.cx) * z) / t.c.zoom,
@@ -361,9 +408,15 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           });
         }}
         onTouchEndCapture={(e) => {
-          if (e.touches.length < 2) pinch.current = null;
+          if (typePinch) e.stopPropagation();
+          const t = pinch.current;
+          if (e.touches.length < 2) {
+            pinch.current = null;
+            if (t?.text && t.text === text && t.patch) finishType(t.patch);
+          }
         }}
         onTouchCancelCapture={() => {
+          setDraft(null);
           pinch.current = null;
           controls.current?.cancel();
         }}
@@ -383,7 +436,37 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
             </div>
           ))}
         </div>
-        <div className="hit" ref={host} />
+        <div
+          className="hit"
+          ref={host}
+          style={typePinch ? { pointerEvents: "none" } : undefined}
+        />
+        {edited && (
+          <>
+            {!typePinch && (
+              <Handles
+                key={edited.id + ":" + handleKey}
+                l={edited}
+                page={page}
+                v={v}
+                preview={previewType}
+                finish={finishType}
+              />
+            )}
+            <span className="modeLabel textMode">
+              {edited.name} · {edited.rich?.vertical ? "縦" : "横"} ·{" "}
+              {Math.round((edited.textScale ?? 1) * 100)}%<br />
+              {typePinch ? "2本指で文字を拡縮" : "● 全体　■ 文字枠"}
+            </span>
+            <button
+              className="pinchChoice"
+              aria-pressed={typePinch}
+              onClick={() => setMode(typePinch ? null : edited.id)}
+            >
+              {typePinch ? "文字ピンチを終了" : "文字ピンチ"}
+            </button>
+          </>
+        )}
         {a.single?.type === "image" && !pan && !a.single.locked && (
           <span className="modeLabel">
             {

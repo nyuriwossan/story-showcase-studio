@@ -58,7 +58,11 @@ function compute(l: Layer, r: Rich, f: number) {
   const v = r.vertical,
     path =
       r.path !== "標準" && !v && !r.rubies.length && !l.text.includes("\n");
-  const limit = v ? l.h : l.w,
+  // Layout stays in unscaled typographic units. The shared painter scales once.
+  const scale = l.textScale ?? 1,
+    width0 = l.w / scale,
+    height0 = l.h / scale;
+  const limit = v ? height0 : width0,
     t = r.tracking;
   const lines: {
     units: Unit[];
@@ -271,8 +275,8 @@ function compute(l: Layer, r: Rich, f: number) {
     0,
   );
   const expand = r.fit === "自動拡張";
-  const w = v && expand ? Math.max(l.w, block) : l.w,
-    h = !v && expand ? Math.max(l.h, block) : l.h;
+  const w = v && expand ? Math.max(width0, block) : width0,
+    h = !v && expand ? Math.max(height0, block) : height0;
   const cross = v ? w : h;
   const shift = (space: number, align: string) =>
     align === "中央" ? space / 2 : align === "末尾" ? space : 0;
@@ -480,7 +484,15 @@ const cache = new WeakMap<
 >();
 export function compose(l: Layer) {
   const r = l.rich!,
-    key = JSON.stringify([fontVersion, l.text, l.fontSize, l.w, l.h, r]);
+    key = JSON.stringify([
+      fontVersion,
+      l.text,
+      l.fontSize,
+      l.w,
+      l.h,
+      l.textScale,
+      r,
+    ]);
   const hit = cache.get(l);
   if (hit?.key === key) return hit.result;
   let result = compute(l, r, l.fontSize);
@@ -505,7 +517,10 @@ export function compose(l: Layer) {
 export function frame(l: Layer) {
   if (!l.rich || l.rich.fit !== "自動拡張" || typeof document === "undefined")
     return l;
-  const { w, h } = compose(l),
+  const b = compose(l),
+    k = l.textScale ?? 1,
+    w = b.w * k,
+    h = b.h * k,
     a = rad(l.angle),
     dx = (l.w - w) / 2,
     dy = (h - l.h) / 2;

@@ -366,6 +366,7 @@ export class Studio {
           }
         } else {
           delete l.rich;
+          delete l.textScale;
           Object.assign(l, structuredClone(l.initial));
           if (l.type === "image") l.photo = defaults();
           if (l.type === "group") l.isolate = false;

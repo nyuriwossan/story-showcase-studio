@@ -160,8 +160,7 @@ export function ungroup(s: Session) {
     c.y = g.y + v.y;
     c.w *= k;
     c.h *= k;
-    if (c.type === "text")
-      c.fontSize = Math.min(600, Math.max(4, c.fontSize * k));
+    if (c.type === "text") c.textScale = (c.textScale ?? 1) * k;
     c.angle = angle(c.angle + g.angle);
     c.opacity *= g.opacity;
     c.visible = c.visible && g.visible;

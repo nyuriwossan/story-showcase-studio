@@ -314,7 +314,8 @@ export function drawText(g: C, l: Layer) {
   const b = compose(l),
     r = l.rich!,
     ink = String(g.fillStyle);
-  g.translate((l.w - b.w) / 2, (b.h - l.h) / 2);
+  const k = l.textScale ?? 1;
+  g.translate((l.w / k - b.w) / 2, (b.h - l.h / k) / 2);
   g.rotate(radians(r.rotation));
   back(g, r, b);
   for (const p of b.pieces) run(g, p, r, ink);

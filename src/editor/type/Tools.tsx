@@ -1,3 +1,4 @@
+import { direction, formatOf, scaled } from "./transform";
 import { useRef, useState } from "react";
 import type { Studio } from "../studio";
 import type { Layer } from "../model";
@@ -275,7 +276,13 @@ export function TextTools({ a, l }: Props) {
     token = useRef({}),
     before = useRef<Range | undefined>(undefined);
   const r = l.rich ?? { ...defaults(), ja: l.font, latin: l.font };
-  const set: Patch = (patch, g) => a.patch({ rich: { ...r, ...patch } }, g);
+  const set: Patch = (patch, g) => {
+    const layer = a.single;
+    if (!layer || layer.id !== l.id) return;
+    const rich = { ...formatOf(layer), ...patch };
+    a.patch(direction(layer, rich, a.page), g);
+  };
+  const k = l.textScale ?? 1;
   const [tab, open] = useState("基本"),
     [name, title] = useState("");
   const box = l.rich ? compose(l) : null;
@@ -291,11 +298,14 @@ export function TextTools({ a, l }: Props) {
       before.current = undefined;
       return;
     }
-    if (text !== l.text)
+    const layer = a.single;
+    if (layer && layer.id === l.id && text !== layer.text)
       a.patch(
         {
           text,
-          ...(l.rich ? { rich: revise(l.text, text, r, before.current) } : {}),
+          ...(layer.rich
+            ? { rich: revise(layer.text, text, layer.rich, before.current) }
+            : {}),
         },
         token.current,
       );
@@ -310,7 +320,7 @@ export function TextTools({ a, l }: Props) {
     <section className="typography">
       <div className="typeTarget">編集対象　{l.name}</div>
       <textarea
-        rows={3}
+        rows={2}
         aria-label="文字内容"
         value={draft ?? l.text}
         aria-invalid={!!draft && draft.length > 2000}
@@ -347,6 +357,27 @@ export function TextTools({ a, l }: Props) {
           if (!composing.current) capture(e.currentTarget);
         }}
       />
+      <div className="direction typeGrid">
+        {[false, true].map((vertical) => (
+          <button
+            key={+vertical}
+            aria-pressed={r.vertical === vertical}
+            onClick={() => r.vertical !== vertical && set({ vertical })}
+          >
+            {vertical ? "縦書き" : "横書き"}
+          </button>
+        ))}
+      </div>
+      <NumberField
+        label="文字サイズ"
+        value={l.fontSize}
+        min={4}
+        max={600}
+        slider
+        steppers
+        onValue={(fontSize, g) => a.patch({ fontSize, rich: formatOf(l) }, g)}
+        reset={() => a.reset(["fontSize"])}
+      />
       {draft && draft.length > 2000 && (
         <p role="alert">
           上限2,000文字を超えたため、この入力は未反映・未保存です。原文をコピーし、分けて入力してください。
@@ -354,8 +385,8 @@ export function TextTools({ a, l }: Props) {
       )}
       {box && (
         <small>
-          組版 {box.size.toFixed(1)} px　{Math.ceil(box.w)} × {Math.ceil(box.h)}
-          　{box.lines.length}
+          実寸 {(box.size * k).toFixed(1)} px ・ 枠 {Math.ceil(box.w * k)} ×{" "}
+          {Math.ceil(box.h * k)} ・ {box.lines.length}
           {r.vertical ? "列" : "行"}
         </small>
       )}
@@ -383,16 +414,17 @@ export function TextTools({ a, l }: Props) {
       )}
       {!l.rich && (
         <p>
-          互換表示中です。下の組版設定を使うと新しい描画に切り替わります。
+          旧書式です。方向・サイズの編集で組版が有効になります。
           <button onClick={() => set({})}>文字組版を有効化</button>
         </p>
       )}
       <nav className="typeGrid">
         {[
           "基本",
-          "組版・枠",
-          "部分・ルビ",
           "フォント",
+          "文字枠・変形",
+          "部分・ルビ",
+          "組版・枠",
           "文字装飾",
           "背面",
           "特殊配置",
@@ -410,19 +442,66 @@ export function TextTools({ a, l }: Props) {
           </button>
         ))}
       </nav>
+      {(tab === "文字枠・変形" || tab === "基本") && (
+        <div className="frameFields">
+          <strong>文字枠の寸法（px）</strong>
+          {(["w", "h"] as const).map((key) => (
+            <NumberField
+              key={key}
+              label={key === "w" ? "幅" : "高さ"}
+              min={1}
+              max={32000}
+              value={l[key]}
+              onValue={(v, g) => a.patch({ [key]: v, rich: formatOf(l) }, g)}
+              reset={() => a.reset([key])}
+            />
+          ))}
+          <NumberField
+            label="文字全体の倍率"
+            min={1}
+            max={10000}
+            unit="%"
+            value={100 * k}
+            onValue={(v, g) => a.patch(scaled(l, v / (100 * k)), g)}
+            reset={() => a.patch(scaled(l, (l.initial.textScale ?? 1) / k))}
+          />
+          {tab === "文字枠・変形" &&
+            choice("文字枠", ["固定", "自動拡張", "自動縮小"], r.fit, (fit) =>
+              set({ fit: fit as Rich["fit"] }),
+            )}
+          {r.fit !== "固定" && (
+            <small>
+              {r.fit === "自動縮小"
+                ? "自動縮小中は枠に合わせて文字の実寸が変わります。"
+                : "自動拡張中は入力した寸法を下限として広がります。"}
+            </small>
+          )}
+          <small>
+            ● 四隅で文字と枠を拡縮　■
+            辺で枠だけ変更。通常のピンチは表示倍率を変更します。「文字ピンチ」で選択文字を拡縮できます。
+          </small>
+        </div>
+      )}
       {tab === "基本" && (
         <>
-          <div className="typeGrid">
-            {[false, true].map((vertical) => (
-              <button
-                key={+vertical}
-                aria-pressed={r.vertical === vertical}
-                onClick={() => set({ vertical })}
-              >
-                {vertical ? "縦書き" : "横書き"}
-              </button>
-            ))}
-          </div>
+          <Color
+            label="文字色"
+            value={l.binding === "linked" ? a.p.theme.ink : l.fill}
+            set={(fill, g) => a.patch({ fill, binding: "fixed" }, g)}
+          />
+          {choice(
+            r.vertical ? "列内（上から）" : "行内（左から）",
+            ["先頭", "中央", "末尾", "両端"],
+            r.align,
+            (align) => set({ align: align as Rich["align"] }),
+          )}
+          {choice(
+            r.vertical ? "列配置（右から）" : "行配置（上から）",
+            ["先頭", "中央", "末尾"],
+            r.cross,
+            (cross) => set({ cross: cross as Rich["cross"] }),
+          )}
+
           <Values
             r={r}
             set={set}
@@ -593,23 +672,27 @@ export function TextTools({ a, l }: Props) {
                 key={i}
                 onClick={() =>
                   a.patch({
-                    rich: {
-                      ...r,
-                      ...s.style,
-                      ...("fontSize" in s
-                        ? {}
-                        : {
-                            vertical: r.vertical,
-                            align: r.align,
-                            cross: r.cross,
-                            fit: r.fit,
-                            min: r.min,
-                            wrap: r.wrap,
-                          }),
-                      runs: r.runs,
-                      rubies: r.rubies,
-                      tcy: r.tcy,
-                    },
+                    ...direction(
+                      l,
+                      {
+                        ...r,
+                        ...s.style,
+                        ...("fontSize" in s
+                          ? {}
+                          : {
+                              vertical: r.vertical,
+                              align: r.align,
+                              cross: r.cross,
+                              fit: r.fit,
+                              min: r.min,
+                              wrap: r.wrap,
+                            }),
+                        runs: r.runs,
+                        rubies: r.rubies,
+                        tcy: r.tcy,
+                      },
+                      a.page,
+                    ),
                     fill: s.fill,
                     binding: "fixed",
                     ...("fontSize" in s ? { fontSize: s.fontSize } : {}),

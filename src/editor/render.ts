@@ -80,12 +80,14 @@ function draw(
         g.fill();
         break;
       case "text": {
+        const k = l.textScale ?? 1;
+        g.scale(k, k);
         if (l.rich) {
           drawText(g, l);
           break;
         }
         const lines = l.text.split("\n"),
-          f = Math.min(l.fontSize, h / ((lines.length - 1) * 1.28 + 1));
+          f = Math.min(l.fontSize, h / k / ((lines.length - 1) * 1.28 + 1));
         g.font =
           l.font === "serif"
             ? "500 " +
@@ -95,7 +97,7 @@ function draw(
         g.textBaseline = "middle";
         g.textAlign = "center";
         for (const [i, line] of lines.entries())
-          g.fillText(line, 0, (i - (lines.length - 1) / 2) * f * 1.28, w);
+          g.fillText(line, 0, (i - (lines.length - 1) / 2) * f * 1.28, w / k);
         break;
       }
     }

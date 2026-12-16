@@ -82,6 +82,18 @@ export function mount(
     };
   }
   function selected() {
+    // The single text selection has separate CSS-sized scale and reflow controls.
+    const text = app.single?.type === "text";
+    tr.enabledAnchors(
+      text ? [] : ["top-left", "top-right", "bottom-left", "bottom-right"],
+    );
+    tr.rotateAnchorOffset(
+      text && matchMedia("(max-width:860px)").matches
+        ? 79
+        : matchMedia("(max-width:860px)").matches
+          ? 31
+          : 29,
+    );
     tr.nodes(
       app.s.selection.flatMap((id) => {
         const n = nodes.get(id);
@@ -89,14 +101,14 @@ export function mount(
       }),
     );
   }
-  function update(v: View, pan: boolean) {
+  function update(v: View, pan: boolean, page = app.page) {
     if (active) return;
     view = v;
     stage.size({
       width: Math.max(1, Math.round(v.width)),
       height: Math.max(1, Math.round(v.height)),
     });
-    const { entries } = layout(app.page);
+    const { entries } = layout(page);
     const visible = new Set(
       entries.filter((o) => o.l.visible).map(({ l }) => l.id),
     );
@@ -184,7 +196,7 @@ export function mount(
             : l.h * n.scaleY(),
         angle: angle(n.rotation()),
         ...(l.type === "text"
-          ? { fontSize: Math.min(600, Math.max(4, l.fontSize * n.scaleY())) }
+          ? { textScale: (l.textScale ?? 1) * n.scaleY() }
           : {}),
       });
     }

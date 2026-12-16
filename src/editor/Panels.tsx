@@ -686,7 +686,7 @@ export function Inspector({ a }: Props) {
             </label>
           )}
           {l?.type === "text" && <TextTools a={a} l={l} />}
-          {canColor && (
+          {canColor && (l.type !== "text" || !l.rich) && (
             <div className="line styleLine">
               {l.type === "text" && !l.rich && (
                 <select
@@ -700,15 +700,16 @@ export function Inspector({ a }: Props) {
                   <option value="sans-serif">ゴシック体</option>
                 </select>
               )}
-              <Color
-                label="色"
-                value={l.binding === "linked" ? a.p.theme.ink : l.fill}
-                set={(fill, g) => a.patch({ fill, binding: "fixed" }, g)}
-              />
+              {l.type !== "text" && (
+                <Color
+                  label="色"
+                  value={l.binding === "linked" ? a.p.theme.ink : l.fill}
+                  set={(fill, g) => a.patch({ fill, binding: "fixed" }, g)}
+                />
+              )}
             </div>
           )}
-          {l?.type === "text" &&
-            field("fontSize", "文字サイズ", 4, 600, "px", true)}
+
           <div className="line alignTools">
             {(
               [
@@ -732,15 +733,19 @@ export function Inspector({ a }: Props) {
             <>
               <h3>
                 位置とサイズ
-                <button onClick={() => a.reset(["x", "y", "w", "h", "angle"])}>
+                <button
+                  onClick={() =>
+                    a.reset(["x", "y", "w", "h", "angle", "textScale"])
+                  }
+                >
                   一括リセット
                 </button>
               </h3>
               <div className="coords">
                 {field("x", "X", -100000, 100000)}
                 {field("y", "Y", -100000, 100000)}
-                {field("w", "幅", 1, 32000)}
-                {field("h", "高さ", 1, 32000)}
+                {l.type !== "text" && field("w", "幅", 1, 32000)}
+                {l.type !== "text" && field("h", "高さ", 1, 32000)}
               </div>
               {field("angle", "回転", -180, 180, "°", true)}
               <h3>

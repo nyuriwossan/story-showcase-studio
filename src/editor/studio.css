@@ -1022,12 +1022,12 @@ fieldset {
     min-height: 38px;
   }
   @media (orientation: portrait) {
-    .app:not(.tab2:has(.typography)):has(input:focus:not([type="range"], [type="checkbox"]), textarea:focus)
+    .app:not(.tab2:has(.typography)):has(input:focus:not([type="range"], [type="checkbox"], [type="color"]), textarea:focus)
       .deck {
       height: 55%;
     }
   }
-  .app:has(input:focus:not([type="range"], [type="checkbox"]), textarea:focus)
+  .app:has(input:focus:not([type="range"], [type="checkbox"], [type="color"]), textarea:focus)
     .viewbar {
     display: none;
   }

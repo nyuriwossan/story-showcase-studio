@@ -78,3 +78,125 @@
   text-align: center;
   color: #146c62;
 }
+.workplane .textHandle,
+.workplane .textHandle:hover {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.textHandle span {
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  border: 2px solid #00685d;
+  box-shadow:
+    0 0 0 1px white,
+    0 1px 5px #102c37a0;
+  pointer-events: none;
+}
+.textHandle.corner span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #087e72;
+  border-color: white;
+}
+.workplane .pinchChoice {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  height: 44px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #095e56;
+  background: #fffe;
+  border: 1px solid #087e72;
+}
+.workplane .pinchChoice[aria-pressed="true"] {
+  background: #0e695e;
+  color: white;
+}
+.workplane .textMode {
+  max-width: 48%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.inspect:has(.typography) > h2 {
+  display: none;
+}
+.inspect .typography {
+  margin: 0;
+}
+.typography .typeTarget {
+  padding: 4px 9px;
+  margin-bottom: 4px;
+}
+.typography textarea[aria-label="文字内容"] {
+  display: block;
+  min-height: 48px;
+  height: 56px;
+  line-height: 1.25;
+  padding: 6px 9px;
+}
+.typography .direction {
+  grid-template-columns: 1fr 1fr;
+  margin: 5px 0;
+}
+.typography .direction button {
+  font-weight: 700;
+  font-size: 15px;
+}
+.typography .steps.numeric.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 64px 44px 44px;
+  gap: 0 4px;
+  margin: 4px 0;
+}
+.typography .steps.numeric span {
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+}
+.typography .steps.numeric button.down {
+  grid-column: 2;
+}
+.typography .steps.numeric input[type="number"] {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: center;
+  width: 100%;
+}
+.typography .steps.numeric button.up {
+  grid-column: 4;
+}
+.typography .steps.numeric button {
+  grid-column: 5;
+  grid-row: 1;
+  font-size: 19px;
+}
+.typography .steps.numeric input[type="range"] {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin: 0;
+  width: 100%;
+}
+.typography .frameFields {
+  padding: 10px;
+  border: 1px solid #c7dcd9;
+  border-radius: 10px;
+  margin: 9px 0;
+}
+.frameFields .numeric input[type="number"] {
+  width: 90px;
+}
