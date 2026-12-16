@@ -44,6 +44,8 @@ type Unit = {
 };
 let measure: CanvasRenderingContext2D;
 export function setFont(g: CanvasRenderingContext2D, p: Piece) {
+  // Measurement and glyph effects can use detached canvases too.
+  if (g.canvas.lang !== "ja") g.canvas.lang = "ja";
   g.font = p.font;
   g.fontKerning = "normal";
   if ("letterSpacing" in g) g.letterSpacing = p.spacing + "px";

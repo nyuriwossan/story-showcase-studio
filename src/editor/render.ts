@@ -80,6 +80,7 @@ function draw(
         g.fill();
         break;
       case "text": {
+        if (g.canvas.lang !== "ja") g.canvas.lang = "ja";
         const k = l.textScale ?? 1;
         g.scale(k, k);
         if (l.rich) {
@@ -117,6 +118,8 @@ export function paint(
   pass: Pass = "proof",
   viewport?: { left: number; top: number; scale: number },
 ) {
+  // Detached export canvases have no ancestor from which to inherit Japanese.
+  if (canvas.lang !== "ja") canvas.lang = "ja";
   const g = pixels(canvas, width, height);
   g.save();
   try {
