@@ -1,5 +1,13 @@
 # 作品紹介画像工房 — Story Showcase Studio　開発状況
 
+**Phase 3 追加修正提出・正式承認保留。iPhone 16e再確認待ち。** [修正報告](PHASE_3_REVISION.md) ｜ [試験と証跡](PHASE_3_REVISION_TESTS.md) ｜ [再確認3項目](PHASE_3_QUICK_CHECK.md)
+
+[開発ブランチ](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-3-typography) の追加修正42fc6dcと2abf7f0。最終配信[acc16e0](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/acc16e0eda1518a223d48c7b107bb84cbd859e3e)。[修正版エディター](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/)
+
+初回提出2bfa289の実機評価は日本語入力・文字編集、縦書き・ルビ・装飾が「問題あり」、長押し保存の画像品質は「満足」。大幅な拡大時の挿入画像の軽いぼやけは許容範囲。実機の画素比較・保存経路別比較・メモリ限界は引き続き後続QA。
+
+## 以下は初回提出までの記録
+
 **Phase 3はステージング提出、レビュー・iPhone実機確認待ち。Phase 4以降は未承認。** [編集画面](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/) ｜ [実装報告](PHASE_3_REPORT.md) ｜ [実機票](PHASE_3_QUICK_CHECK.md) ｜ [試験証跡](PHASE_3_TEST_RESULTS.md) ｜ [制約](PHASE_3_LIMITATIONS.md)
 
 開発 feature/phase-3-typography。基点 phase-2-approved（eb2e8c4）。実装6740bc8、配信c8f6295。試験資料・報告は後続の提出コミットを参照。

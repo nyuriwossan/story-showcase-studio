@@ -1,5 +1,15 @@
 # 次のCodexセッションへの引き継ぎ
 
+**Phase 3 追加修正提出・正式承認保留。iPhone 16e再確認待ち。** [修正報告](PHASE_3_REVISION.md) ｜ [試験と証跡](PHASE_3_REVISION_TESTS.md) ｜ [再確認3項目](PHASE_3_QUICK_CHECK.md)
+
+[開発ブランチ](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-3-typography) の追加修正42fc6dcと2abf7f0。最終配信[acc16e0](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/acc16e0eda1518a223d48c7b107bb84cbd859e3e)。[修正版エディター](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/)
+
+初回提出2bfa289の実機評価は日本語入力・文字編集、縦書き・ルビ・装飾が「問題あり」、長押し保存の画像品質は「満足」。大幅な拡大時の挿入画像の軽いぼやけは許容範囲。実機の画素比較・保存経路別比較・メモリ限界は引き続き後続QA。
+
+feature/phase-3-typography の最新提出履歴と [設計](PHASE_3_DESIGN.md) を確認。試験は [修正版の再現手順](PHASE_3_REVISION_TESTS.md) を優先。承認タグ作成・Phase 4・main統合・本番公開は行わず、再評価と指示を待つ。
+
+## 以下は初回提出の記録
+
 Phase 3提出後。**Phase 4には着手しない。** [AGENTS](../AGENTS.md)、[状況](PROJECT_STATUS.md)、[報告](PHASE_3_REPORT.md)、[実機票](PHASE_3_QUICK_CHECK.md)、[残課題](PHASE_3_LIMITATIONS.md)、[設計](PHASE_3_DESIGN.md)、[再現手順](PHASE_3_TEST_RESULTS.md)、[全182要求](REQUIREMENTS_TRACEABILITY.md)を確認。利用者の追加指示と実機評価を待つ。
 
 作業ブランチ feature/phase-3-typography。実装6740bc8とステージングc8f6295。タグphase-2-approvedはeb2e8c4、Phase 3承認タグはない。変更は依頼範囲だけ。既定ブランチへ統合しない。再配信時は明示依頼を確認し、gh-pagesのphase-3/だけを更新。旧版はZIPで移行する。

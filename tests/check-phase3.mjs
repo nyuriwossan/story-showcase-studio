@@ -3,10 +3,51 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const evidence = (name) =>
-  JSON.parse(readFileSync("evidence/phase3/" + name + ".json", "utf8"));
+  JSON.parse(
+    readFileSync(
+      (process.env.EVIDENCE ?? "evidence/phase3-fix/") + name + ".json",
+      "utf8",
+    ),
+  );
 
 for (const engine of ["chromium", "webkit", "firefox"]) {
   const type = evidence(engine + "-type");
+  const before = evidence(engine + "-before");
+  const updated = evidence(engine + "-after");
+  const ime = evidence(engine + "-keyboard");
+  assert.ok(before.layout.endsWith("6列") && updated.layout.endsWith("1列"));
+  assert.ok(updated.v.dy > 4 * updated.v.dx && updated.h.dx > 4 * updated.h.dy);
+  assert.ok(
+    updated.handles.length === 8 &&
+      updated.handles.every(([w, h]) => w === 44 && h === 44),
+  );
+  assert.deepEqual(updated.png, updated.final);
+  assert.deepEqual(updated.roundtrip, ["json", "zip"]);
+  assert.equal(updated.pinch.zoom, "100%");
+  assert.ok(parseFloat(updated.camera) > 120);
+  assert.ok(updated.pinch.after[3] > updated.bottom[3]);
+  assert.ok(
+    updated.edge[0] > updated.corner[0] && updated.bottom[1] < updated.edge[1],
+  );
+  assert.deepEqual(updated.bottom.slice(2), updated.corner.slice(2));
+  assert.equal(ime.caret, 4);
+  assert.equal(ime.top, ime.after);
+  assert.ok(ime.selection.endsWith("星の海") && ime.direction === "縦書き");
+  const lang = evidence(engine + "-language");
+  assert.equal(lang.length, 2);
+  assert.ok(
+    lang.every((r) => r.lang === "ja" && !r.changes && !r.alpha && r.pre <= 2),
+  );
+  console.log(
+    engine,
+    "text pixel bounds",
+    updated.h.dx,
+    updated.h.dy,
+    "horizontal",
+    updated.v.dx,
+    updated.v.dy,
+    "vertical. Handles, pinch, keyboard, PNG and round trips OK",
+  );
   const mobile = evidence("mobile/" + engine);
   const fonts = evidence(engine + "-font-cache");
   assert.equal(type.version, mobile.version);
@@ -15,7 +56,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
   assert.equal(mobile.migration.prev, mobile.migration.migrated);
   assert.deepEqual(mobile.errors, []);
   assert.deepEqual(mobile.formats, ["ttf", "otf", "woff", "woff2"]);
-  assert.equal(Object.keys(mobile.sizes).length, 9);
+  assert.equal(Object.keys(mobile.sizes).length, 10);
   for (const size of Object.values(mobile.sizes)) {
     assert.ok(size.min >= 44 && size.overflow === 0);
   }

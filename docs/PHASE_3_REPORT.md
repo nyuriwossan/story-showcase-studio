@@ -1,5 +1,9 @@
 # Phase 3　文字編集・日本語組版
 
+**Phase 3 追加修正提出・正式承認保留。iPhone 16e再確認待ち。** [修正報告](PHASE_3_REVISION.md) ｜ [試験と証跡](PHASE_3_REVISION_TESTS.md) ｜ [再確認3項目](PHASE_3_QUICK_CHECK.md)
+
+## 以下は初回提出版の報告
+
 **レビュー提出版。iPhone実機評価と利用者承認は未了。** [検証用エディター](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-3/) ｜ [3項目の実機票](PHASE_3_QUICK_CHECK.md) ｜ [試験結果](PHASE_3_TEST_RESULTS.md) ｜ [制約](PHASE_3_LIMITATIONS.md)
 
 ## 引き継いだ版

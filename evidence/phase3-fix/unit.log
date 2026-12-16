@@ -1,0 +1,17 @@
+
+> story-showcase-studio@1.0.0 unit
+> node tests/model.mjs
+
+✔ U1 project validation and JSON (161.915048ms)
+✔ U2 nested order and independent copy (11.975706ms)
+✔ U3 inverse of group with 90 degree rotation (1.811411ms)
+✔ U4 independent vertical flow and paint order (19.32921ms)
+✔ U5 locks, alignment and cross-block group guard (8.997388ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.972013

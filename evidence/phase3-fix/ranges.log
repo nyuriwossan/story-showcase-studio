@@ -1,0 +1,12 @@
+✔ Expand selection to include the full ZWJ sequence (3.896017ms)
+✔ Insertion in ruby, deletion before ruby and full replacement (0.860744ms)
+✔ Clear intersecting styles without dropping adjacent text (0.296639ms)
+✔ Use actual caret for repeated characters (0.234317ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32.752708

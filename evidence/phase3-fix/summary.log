@@ -1,0 +1,9 @@
+chromium text pixel bounds 567 89 horizontal 90 564 vertical. Handles, pinch, keyboard, PNG and round trips OK
+chromium 160.0.8195.19 typography, UI, migration, fonts, image evidence OK
+webkit text pixel bounds 567 88 horizontal 90 564 vertical. Handles, pinch, keyboard, PNG and round trips OK
+webkit 27.2 typography, UI, migration, fonts, image evidence OK
+firefox text pixel bounds 551 88 horizontal 90 566 vertical. Handles, pinch, keyboard, PNG and round trips OK
+firefox 162.0 typography, UI, migration, fonts, image evidence OK
+chromium phase-2-approved and Phase 3 image measurements agree, max reference MAE 0.00019124289669240858
+webkit phase-2-approved and Phase 3 image measurements agree, max reference MAE 0.002688147505818995
+35 local build files match the recorded Pages hashes

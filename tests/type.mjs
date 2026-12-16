@@ -2,7 +2,7 @@ import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const base = "http://127.0.0.1:4353/story-showcase-studio/",
-  dir = "evidence/phase3/";
+  dir = process.env.EVIDENCE ?? "evidence/phase3-fix/";
 fs.mkdirSync(dir, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   ",",

@@ -68,7 +68,9 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
     await ready();
     assert.deepEqual(errors, []);
     await fs.writeFile(
-      "evidence/phase3/" + engine + "-font-cache.json",
+      (process.env.EVIDENCE ?? "evidence/phase3-fix/") +
+        engine +
+        "-font-cache.json",
       JSON.stringify(
         {
           engine,

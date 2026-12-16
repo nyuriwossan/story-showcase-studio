@@ -1,5 +1,7 @@
 # Phase 3　自動試験・視覚回帰記録
 
+追加修正の結果は[再試験記録](PHASE_3_REVISION_TESTS.md)を参照。以下は初回提出時の記録。
+
 対象は [実装6740bc8](https://github.com/nyuriwossan/story-showcase-studio/commit/6740bc8643cffaa75739c9c76ec9d4b98b0cbc16) と [配信c8f6295](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/c8f6295f3c2fd30b9b56e6a12b0671a8eba325c6)。提出コミットで試験と資料を補完。Linux、Node 24.22.3、Playwright 1.66.0、Chromium 160.0.8195.19、WebKit 27.2、Firefox 162.0。[条件表](12_TEST_ACCEPTANCE_CRITERIA.md)から今回検査した範囲だけを記載する。**実機・人による受入は未了。**
 
 ## 検査の範囲と結果

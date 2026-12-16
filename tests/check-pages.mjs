@@ -29,7 +29,7 @@ for (const f of fs
   report.sha256[f] = createHash("sha256").update(data).digest("hex");
   console.log(f, data.length, "OK");
 }
-const results = process.env.EVIDENCE || "evidence/phase3/pages";
+const results = process.env.EVIDENCE || "evidence/phase3-fix/pages";
 fs.mkdirSync(results, { recursive: true });
 fs.writeFileSync(
   results + "/files.json",

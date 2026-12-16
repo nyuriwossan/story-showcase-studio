@@ -4,7 +4,8 @@ import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-3/";
 const out =
-  "evidence/phase3/" + (base.startsWith("https") ? "pages/" : "mobile/");
+  (process.env.EVIDENCE ?? "evidence/phase3-fix/") +
+  (base.startsWith("https") ? "pages/" : "mobile/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
   ",",
@@ -166,6 +167,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     await save();
     assert.equal((await layer()).rich.rubies[0].start, 3);
     assert.equal((await layer()).rich.runs[0].start, 3);
+    assert.equal((await layer()).rich.vertical, true);
     await click("元に戻す");
     assert.equal(await content.inputValue(), "冬の約束");
     await click("やり直す");
@@ -197,6 +199,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     const sizes = {};
     for (const t of [
       "基本",
+      "文字枠・変形",
       "組版・枠",
       "部分・ルビ",
       "文字装飾",
