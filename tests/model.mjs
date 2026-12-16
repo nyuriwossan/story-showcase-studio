@@ -26,7 +26,7 @@ test("U1 project validation and JSON", () => {
     p = s.project;
   assert.deepEqual(m.verifyProject(JSON.parse(JSON.stringify(p))), p);
   for (const mutate of [
-    (p) => (p.schemaVersion = 4),
+    (p) => (p.schemaVersion = 5),
     (p) => (p.rendererVersion = 0),
     (p) => p.pages[0].order.reverse().pop(),
     (p) => (p.pages[0].layers[0].w = Infinity),

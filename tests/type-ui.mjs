@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-3/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-4/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase3-fix/") +
+  (process.env.EVIDENCE ?? "evidence/phase4/") +
   (base.startsWith("https") ? "pages/" : "mobile/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = 3) =>
+  const read = async (v = 4) =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
@@ -98,7 +98,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       const migrated = await proof();
       assert.equal(migrated, prev);
       assert.deepEqual(await read(2), old);
-      assert.equal((await read()).snapshot.schemaVersion, 3);
+      assert.equal((await read()).snapshot.schemaVersion, 4);
       log.migration = { prev, migrated, oldRevision: old.revision };
       await click("レイヤー");
       await page

@@ -141,7 +141,10 @@ export function mount(
         shift = box ? turn(box.x, box.y, l.angle) : { x: 0, y: 0 };
       const w = (box?.w ?? l.w) * v.k,
         h = (box?.h ?? l.h) * v.k;
-      const active = !l.locked && (app.toolMode === "frame" || !!box);
+      const active =
+        (!l.effect || l.effect.target === "free") &&
+        !l.locked &&
+        (app.toolMode === "frame" || !!box);
       n.setAttrs({
         x: v.x + v.k * (l.x + shift.x),
         y: v.y + v.k * (l.y + dy + shift.y),
@@ -180,7 +183,8 @@ export function mount(
     const byId = new Map<string, Pose>();
     for (const { l, dy: offset } of layout(base).entries) {
       const n = nodes.get(l.id);
-      if (!n || l.locked || !app.s.selection.includes(l.id)) continue;
+      if (!n || !n.draggable() || l.locked || !app.s.selection.includes(l.id))
+        continue;
       const expanded = frame(l),
         dx = ((l.w - expanded.w) * n.scaleX()) / 2,
         dy = ((expanded.h - l.h) * n.scaleY()) / 2,

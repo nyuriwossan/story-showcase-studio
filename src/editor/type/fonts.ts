@@ -71,7 +71,7 @@ async function transaction<T>(
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const req = indexedDB.open(
-        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v3",
+        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v4",
         1,
       );
       req.onupgradeneeded = () => {

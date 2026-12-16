@@ -1,3 +1,4 @@
+import { RangeOverlay } from "./fx/Range";
 import { Handles } from "./type/Handles";
 import { scaled } from "./type/transform";
 import { find, layout, type Layer, type Values, type Page } from "./model";
@@ -441,6 +442,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
           ref={host}
           style={typePinch ? { pointerEvents: "none" } : undefined}
         />
+        {chosen?.effect && <RangeOverlay a={a} l={chosen} v={v} />}
         {edited && (
           <>
             {!typePinch && (

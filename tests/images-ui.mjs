@@ -129,7 +129,7 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
       oldProof = await proof();
     await click("作品と保存");
     const zip = await file("作品ZIP出力");
-    await p.goto(base + "phase-3/");
+    await p.goto(base + "phase-4/");
     await save();
     await click("作品と保存");
     await field("作品を読み込む").setInputFiles({
@@ -140,8 +140,8 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
     await p.locator("dialog").waitFor({ state: "hidden" });
     await save();
     assert.deepEqual(await data(1), snapshot);
-    const imported = await data(3);
-    assert.equal(imported.work.snapshot.schemaVersion, 3);
+    const imported = await data(4);
+    assert.equal(imported.work.snapshot.schemaVersion, 4);
     assert.equal(oldProof, await proof());
     result.migration = {
       v1: oldProof,
@@ -153,7 +153,7 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
     await click("内部");
     await click("旧版の補間から面積平均に変更");
     await save();
-    const canonical = (await data(3)).work.snapshot;
+    const canonical = (await data(4)).work.snapshot;
     const preview = p.locator(".sheetPaper canvas");
     const size = async () => {
       await p.waitForTimeout(480);
@@ -169,7 +169,7 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
     const fine = await size();
     assert.ok(fine[0] > draft[0] && fine[0] > original[0]);
     await save();
-    assert.deepEqual((await data(3)).work.snapshot, canonical);
+    assert.deepEqual((await data(4)).work.snapshot, canonical);
     result.display = { original, draft, fine };
     await click("全体を表示");
     await field("プレビュー画質").selectOption("自動");
@@ -249,7 +249,7 @@ for (const eng of (process.env.ENGINE || "chromium,webkit,firefox").split(
     await click("消しゴム");
     await drag(x - 60, y, 70, 0);
     await save();
-    const get = async () => (await data(3)).work.snapshot.pages[0].layers[0];
+    const get = async () => (await data(4)).work.snapshot.pages[0].layers[0];
     const l = await get();
     assert.equal(l.photo.cut.strokes.length, 1);
     await click("操作を終了");

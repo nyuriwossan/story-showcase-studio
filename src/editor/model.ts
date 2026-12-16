@@ -1,3 +1,4 @@
+import { effectSchema } from "./fx/catalog";
 import { rich, preset, validate } from "./type/settings";
 import { frame } from "./type/layout";
 import { photoSchema, effects, composites } from "./photo/settings";
@@ -29,6 +30,7 @@ const box = z.strictObject({
 });
 export type Box = z.infer<typeof box>;
 const values = box.extend({
+  effect: effectSchema.optional(),
   fill: color,
   rich: rich.optional(),
   textScale: z.number().min(0.01).max(100).optional(),
@@ -102,10 +104,23 @@ export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
   ...meta,
   kind: z.literal("story-showcase-studio"),
-  schemaVersion: z.literal(3),
-  rendererVersion: z.literal(3),
+  schemaVersion: z.literal(4),
+  rendererVersion: z.literal(4),
   name,
   pages: z.array(page).min(1).max(50),
+  particles: z.array(id).max(100).optional(),
+  sets: z
+    .array(
+      z.strictObject({
+        name,
+        layers: z
+          .array(values.extend({ name, effect: effectSchema }))
+          .min(1)
+          .max(24),
+      }),
+    )
+    .max(30)
+    .optional(),
   looks: z
     .array(z.strictObject({ name, fx: effects }))
     .max(50)
@@ -188,8 +203,8 @@ export function blank(name = "無題の作品"): Project {
   return {
     ...identity(),
     kind: "story-showcase-studio",
-    schemaVersion: 3,
-    rendererVersion: 3,
+    schemaVersion: 4,
+    rendererVersion: 4,
     name,
     theme: { ...identity(), background: "#ffffff", ink: "#16394c" },
     pages: [p],
@@ -274,10 +289,14 @@ export function bounds(ls: Pick<Box, "x" | "y" | "w" | "h" | "angle">[]) {
     bottom,
   };
 }
+export const unbound = (l: Layer) => !l.effect || l.effect.target === "free";
 export const blockHeight = (b: Block) =>
   b.mode === "fixed"
     ? b.height
-    : Math.max(b.height, Math.ceil(bounds(b.layers.map(frame)).bottom));
+    : Math.max(
+        b.height,
+        Math.ceil(bounds(b.layers.filter(unbound).map(frame)).bottom),
+      );
 export function layout(p: Page) {
   let total = 0;
   const offsets = new Map<string, number>();
@@ -299,7 +318,7 @@ export function layout(p: Page) {
         ? Math.max(
             p.height,
             total,
-            Math.ceil(bounds(p.layers.map(frame)).bottom),
+            Math.ceil(bounds(p.layers.filter(unbound).map(frame)).bottom),
           )
         : p.height,
   };
@@ -315,17 +334,41 @@ function sameKeys(keys: string[], ids: string[]) {
   );
 }
 export const used = (p: Project) =>
-  new Set(
-    p.pages.flatMap((page) =>
+  new Set([
+    ...(p.particles ?? []),
+    ...p.pages.flatMap((page) =>
       descendants(roots(page)).flatMap((l) =>
         [l.assetId, l.photo?.mask.asset, l.photo?.double.asset].filter(
           (id): id is string => !!id,
         ),
       ),
     ),
-  );
+  ]);
+// Anchored effects do not contribute to automatic height. Resolve in the owner's
+// space, independently of the target's position in the painting order.
+export function resolveEffect(p: Page, l: Layer, area = layout(p)) {
+  const k = l.effect?.target;
+  if (!k || k === "free") return l;
+  const local = area.offsets.get(parent(p, l)?.id ?? "") ?? 0;
+  const img = area.entries.find((e) => e.l.id === k && e.l.type === "image");
+  if (img) {
+    const { x, y, w, h, angle } = img.l;
+    return { ...l, x, y: y + img.dy - local, w, h, angle };
+  }
+  const b = scopeOf(p, k);
+  if (k !== "page" && !b) return l;
+  const h = b ? blockHeight(b) : area.height;
+  return {
+    ...l,
+    w: p.width,
+    h,
+    x: p.width / 2,
+    y: (area.offsets.get(k) ?? 0) + h / 2 - local,
+    angle: 0,
+  };
+}
 export function verifyProject(raw: unknown): Project {
-  if ((raw as Project)?.schemaVersion !== 3)
+  if ((raw as Project)?.schemaVersion !== 4)
     throw Error("対応していないデータ版です。元データを保管してください。");
   // Limit recursive input before schema parsing.
   const stack: [[unknown, number]] = [[raw, 0]];
@@ -351,6 +394,35 @@ export function verifyProject(raw: unknown): Project {
   [p, p.theme, p.publication, ...p.assets].forEach(check);
   if (p.publication.pages.join() !== p.pages.map((x) => x.id).join())
     throw Error("掲載ページ参照が不正です");
+  const library = new Set(p.particles);
+  if (
+    library.size !== (p.particles ?? []).length ||
+    [...library].some(
+      (k) =>
+        !assets.has(k) ||
+        p.assets.find((a) => a.id === k)?.mime === "image/gif",
+    )
+  )
+    throw Error("粒子ライブラリの参照が不正です");
+  function checkMix(v: Values) {
+    if (v.effect?.mix.some((m) => !library.has(m.asset)))
+      throw Error("粒子素材がありません");
+  }
+  const targets = new Set([
+    "page",
+    "free",
+    ...p.pages.flatMap((pg) =>
+      [...pg.blocks, ...roots(pg).filter((v) => v.type === "image")].map(
+        (v) => v.id,
+      ),
+    ),
+  ]);
+  for (const set of p.sets ?? [])
+    for (const v of set.layers) {
+      checkMix(v);
+      if (!targets.has(v.effect.target))
+        throw Error("セットの効果対象がありません");
+    }
   for (const pg of p.pages) {
     [pg, ...pg.blocks].forEach(check);
     if (
@@ -377,7 +449,26 @@ export function verifyProject(raw: unknown): Project {
           ))
       )
         throw Error("画像参照が不正です");
-      if (!["text", "shape", "image", "group"].includes(l.type))
+      for (const v of [l, l.initial, l.template])
+        if (v) {
+          if (
+            !!v.effect !== (l.type === "effect") ||
+            v.effect?.id !== l.effect?.id
+          )
+            throw Error("効果設定が不正です");
+          checkMix(v);
+          const k = v.effect?.target;
+          if (
+            k !== undefined &&
+            k !== "free" &&
+            (!roots(pg).includes(l) ||
+              (k !== "page" &&
+                !scopeOf(pg, k) &&
+                find(pg, k)?.type !== "image"))
+          )
+            throw Error("効果対象がありません");
+        }
+      if (!["text", "shape", "image", "group", "effect"].includes(l.type))
         throw Error("未対応のレイヤーです");
       if ((l.type === "group") !== !!l.children)
         throw Error("グループ構造が不正です");

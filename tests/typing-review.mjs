@@ -2,10 +2,10 @@ import * as pw from "playwright";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 const before = !!process.env.BEFORE;
-const out = "evidence/phase3-fix/";
+const out = "evidence/phase4/";
 const base =
   process.env.BASE ||
-  "http://127.0.0.1:4354/" + (before ? "before3" : "phase-3") + "/";
+  "http://127.0.0.1:4354/" + (before ? "before3" : "phase-4") + "/";
 for (const engine of (process.env.ENGINE || "webkit,chromium,firefox").split(
   ",",
 )) {

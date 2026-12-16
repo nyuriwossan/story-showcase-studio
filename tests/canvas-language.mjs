@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-const out = "evidence/phase3-fix/";
+const out = "evidence/phase4/";
 for (const engine of ["firefox", "webkit", "chromium"]) {
   const b = await pw[engine].launch({
     executablePath: process.env[engine.toUpperCase()],

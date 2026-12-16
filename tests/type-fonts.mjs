@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-const base = "http://127.0.0.1:4354/phase-3/";
+const base = "http://127.0.0.1:4354/phase-4/";
 for (const engine of ["chromium", "webkit", "firefox"]) {
   const browser = await pw[engine].launch({
     executablePath: process.env[engine.toUpperCase()],
@@ -68,7 +68,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
     await ready();
     assert.deepEqual(errors, []);
     await fs.writeFile(
-      (process.env.EVIDENCE ?? "evidence/phase3-fix/") +
+      (process.env.EVIDENCE ?? "evidence/phase4/") +
         engine +
         "-font-cache.json",
       JSON.stringify(

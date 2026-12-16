@@ -1,5 +1,6 @@
 import { frame } from "./type/layout";
 import {
+  resolveEffect,
   angle,
   blockHeight,
   bounds,
@@ -49,6 +50,13 @@ function cloneLayer(l: Layer, map: Map<string, string>): Layer {
   if (l.children) copy.children = l.children.map((c) => cloneLayer(c, map));
   return copy;
 }
+function remap(ls: Layer[], map: Map<string, string>) {
+  for (const l of ls)
+    for (const v of [l, l.initial, l.template]) {
+      const f = v?.effect;
+      if (f && map.has(f.target)) f.target = map.get(f.target)!;
+    }
+}
 export function cloneBlock(b: Block, map = new Map<string, string>()): Block {
   const c = {
     ...b,
@@ -56,6 +64,7 @@ export function cloneBlock(b: Block, map = new Map<string, string>()): Block {
     layers: b.layers.map((l) => cloneLayer(l, map)),
   };
   map.set(b.id, c.id);
+  remap(c.layers, map);
   return c;
 }
 export function clonePage(p: Page): Page {
@@ -67,6 +76,7 @@ export function clonePage(p: Page): Page {
     blocks: p.blocks.map((b) => cloneBlock(b, m)),
     layers: p.layers.map((l) => cloneLayer(l, m)),
   };
+  remap(roots(copy), m);
   copy.order = p.order.map((k) => m.get(k)!);
   return copy;
 }
@@ -74,8 +84,9 @@ export function duplicate(s: Session) {
   const list = editable(s),
     p = current(s);
   s.selection = [];
+  const copies = new Map<string, string>();
   for (const l of list) {
-    const v = cloneLayer(l, new Map());
+    const v = cloneLayer(l, copies);
     v.name = v.name.slice(0, 170) + " コピー";
     v.x += 20;
     v.y += 20;
@@ -84,6 +95,7 @@ export function duplicate(s: Session) {
     if (!b) p.order.push(v.id);
     s.selection.push(v.id);
   }
+  remap(selected(s), copies);
 }
 export function swap<T>(a: T[], i: number, d: number) {
   if (i < 0 || i + d < 0 || i + d >= a.length) return;
@@ -120,6 +132,14 @@ export function group(s: Session) {
       .filter((l) => s.selection.includes(l.id));
   if (ls.length < 2 || ls.some((l) => l.locked))
     throw Error("ロックされていないレイヤーを2つ以上選択してください");
+  if (
+    ls.some(
+      (l) =>
+        l.effect &&
+        [l.effect, l.initial.effect].some((f) => f?.target !== "free"),
+    )
+  )
+    throw Error("追従する効果はグループの外に配置してください");
   const b = parent(p, ls[0]);
   if (ls.some((l) => parent(p, l) !== b))
     throw Error("同じ配置先に移してからグループ化してください");
@@ -215,5 +235,37 @@ export function normalize(s: Session) {
   s.selection = [...new Set(s.selection)].filter((k) =>
     roots(p).some((l) => l.id === k),
   );
+  for (const set of s.project.sets ?? [])
+    for (const { effect } of set.layers) {
+      const k = effect.target;
+      if (
+        k !== "page" &&
+        k !== "free" &&
+        !s.project.pages.some(
+          (pg) => scopeOf(pg, k) || find(pg, k)?.type === "image",
+        )
+      )
+        effect.target = "free";
+    }
+  if (roots(p).some((l) => l.effect)) {
+    const area = layout(p);
+    for (const l of roots(p))
+      if (l.effect) {
+        for (const v of [l, l.initial, l.template]) {
+          const f = v?.effect,
+            k = f?.target;
+          if (
+            f &&
+            k &&
+            k !== "page" &&
+            k !== "free" &&
+            !scopeOf(p, k) &&
+            find(p, k)?.type !== "image"
+          )
+            f.target = "free";
+        }
+        Object.assign(l, resolveEffect(p, l, area));
+      }
+  }
   if (!scopeOf(p, s.scope)) s.scope = null;
 }

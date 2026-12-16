@@ -1,6 +1,7 @@
 import { drawText } from "./type/draw";
 import { prepareFonts } from "./type/fonts";
-import { bounds } from "./model";
+import { drawEffect } from "./fx/draw";
+import { resolveEffect, bounds } from "./model";
 import { compose, frame } from "./type/layout";
 import { descendants, roots } from "./model";
 import { drawPhoto } from "./photo/draw";
@@ -31,6 +32,7 @@ function draw(
   p: Project,
   bg: string,
   pass: Pass,
+  alpha: boolean,
 ) {
   if (!l.visible || !l.opacity) return;
   g.save();
@@ -49,14 +51,18 @@ function draw(
           try {
             isolated.setTransform(g.getTransform());
             for (const child of l.children!)
-              draw(isolated, child, lib, p, bg, pass);
+              draw(isolated, child, lib, p, bg, pass, alpha);
             g.resetTransform();
             g.drawImage(isolated.canvas, 0, 0);
           } finally {
             release(isolated);
           }
         } else
-          for (const child of l.children!) draw(g, child, lib, p, bg, pass);
+          for (const child of l.children!)
+            draw(g, child, lib, p, bg, pass, alpha);
+        break;
+      case "effect":
+        drawEffect(g, l, lib, bg, alpha, pass);
         break;
       case "image":
         drawPhoto(g, l, lib, bg, pass);
@@ -153,11 +159,12 @@ export function paint(
         g.translate(0, dy);
         draw(
           g,
-          l,
+          resolveEffect(page, l, area),
           lib,
           p,
           page.linked ? p.theme.background : page.background,
           pass,
+          alpha,
         );
       } finally {
         g.restore();

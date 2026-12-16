@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const base = process.env.BASE || "http://127.0.0.1:4351/";
 const out = process.env.EVIDENCE || "evidence/phase2/regression";
 await fs.mkdir(out, { recursive: true });
-const idb = "story-showcase-studio:editor:staging:v3";
+const idb = "story-showcase-studio:editor:staging:v4";
 async function read(page) {
   return page.evaluate(
     (name) =>

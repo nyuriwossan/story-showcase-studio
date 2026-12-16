@@ -1,0 +1,158 @@
+.fx {
+  font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fx.shelf {
+  margin: 12px 0 6px;
+  border: 1px solid #e0dced;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: #faf9fd;
+}
+.fx.shelf summary {
+  color: #544775;
+  font-weight: 650;
+}
+.fx summary svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.fx summary,
+.fx button,
+.fx select,
+.fx input {
+  min-height: 44px;
+  min-width: 44px;
+}
+.fx label {
+  min-height: 44px;
+  gap: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+.fx select {
+  width: 63%;
+  max-width: 68%;
+}
+.fx .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.fx .tiles button {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  line-height: 1.4;
+  background: #fff;
+  border: 1px solid #dedee8;
+  overflow: hidden;
+}
+.fx .tiles button:hover {
+  border-color: #317467;
+  background: #e9f7f6;
+}
+.fx canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.fx .shuffle {
+  background: #136d64;
+  color: white;
+  padding: 8px 13px;
+}
+.fx .line {
+  gap: 6px;
+  margin: 7px 0;
+}
+.fx .line button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.fx .line strong {
+  font-size: 15px;
+}
+.fx .line small {
+  color: #697786;
+  font-weight: 400;
+}
+.fx .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.fx .swatches input {
+  padding: 2px;
+  width: 46px;
+}
+.fx .swatches button {
+  font-size: 11px;
+}
+.fx .numeric input[type="range"] {
+  height: 44px;
+  min-width: 20px;
+  width: 20px;
+}
+.fx .numeric button {
+  min-width: 44px;
+}
+.fx .seed input {
+  width: 130px;
+}
+.fx .seed output {
+  display: block;
+}
+.fx .dashed {
+  margin: 8px 0;
+}
+.fx details {
+  border-top: 1px solid #e4eaeb;
+}
+.fx p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 6px 0;
+}
+.fxOverlay {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+  z-index: 2;
+}
+.fxOverlay div,
+.fxOverlay i {
+  position: absolute;
+  pointer-events: none;
+  outline: 1px dashed white;
+  box-shadow: 0 0 0 2px #11665c;
+}
+.fxOverlay i {
+  background: #ffc66533;
+  box-shadow: 0 0 0 2px #823f13;
+}
+.fxOverlay button {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: white;
+  background: #174c50;
+  min-height: 44px;
+}
+.fx .numeric button {
+  min-width: 44px;
+}

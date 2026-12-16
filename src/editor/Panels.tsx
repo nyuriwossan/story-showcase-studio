@@ -1,3 +1,5 @@
+import { Gallery, EffectTools } from "./fx/Tools";
+import { Sparkles } from "lucide-react";
 import { TextTools } from "./type/Tools";
 import { useRef } from "react";
 import {
@@ -100,6 +102,7 @@ export function Add({ a, done }: Props) {
           文字を追加
         </button>
       </div>
+      <Gallery a={a} done={done} />
       <h3>基本図形</h3>
       <div className="shapes">
         {(
@@ -462,7 +465,9 @@ function Row({ a, l, nested }: { a: Studio; l: Layer; nested: boolean }) {
         ? Group
         : l.type === "image"
           ? ImageIcon
-          : Square;
+          : l.effect
+            ? Sparkles
+            : Square;
   return (
     <div
       className={"layerRow" + (nested ? " nested" : "")}
@@ -640,6 +645,7 @@ export function Inspector({ a }: Props) {
                   image: "画像",
                   group: "グループ",
                   shape: "図形",
+                  effect: "エフェクト",
                 } as Record<string, string>
               )[l.type]
             }
@@ -665,6 +671,7 @@ export function Inspector({ a }: Props) {
         </button>
       ) : (
         <>
+          {l?.effect && <EffectTools l={l} a={a} />}
           {l?.type === "image" && <ImageTools key={l.id} l={l} a={a} />}
           {l?.type === "group" && (
             <label>
@@ -710,44 +717,50 @@ export function Inspector({ a }: Props) {
             </div>
           )}
 
-          <div className="line alignTools">
-            {(
-              [
-                ["x", -1, "左揃え", AlignStartVertical],
-                ["x", 0, "左右中央", AlignCenterVertical],
-                ["x", 1, "右揃え", AlignEndVertical],
-                ["y", -1, "上揃え", AlignStartHorizontal],
-                ["y", 0, "上下中央", AlignCenterHorizontal],
-                ["y", 1, "下揃え", AlignEndHorizontal],
-              ] as const
-            ).map(([axis, side, label, icon]) => (
-              <IconButton
-                key={label}
-                icon={icon}
-                name={label}
-                onClick={() => a.edit((s) => align(s, axis, side))}
-              />
-            ))}
-          </div>
+          {!all.some((x) => x.effect && x.effect.target !== "free") && (
+            <div className="line alignTools">
+              {(
+                [
+                  ["x", -1, "左揃え", AlignStartVertical],
+                  ["x", 0, "左右中央", AlignCenterVertical],
+                  ["x", 1, "右揃え", AlignEndVertical],
+                  ["y", -1, "上揃え", AlignStartHorizontal],
+                  ["y", 0, "上下中央", AlignCenterHorizontal],
+                  ["y", 1, "下揃え", AlignEndHorizontal],
+                ] as const
+              ).map(([axis, side, label, icon]) => (
+                <IconButton
+                  key={label}
+                  icon={icon}
+                  name={label}
+                  onClick={() => a.edit((s) => align(s, axis, side))}
+                />
+              ))}
+            </div>
+          )}
           {l && (
             <>
-              <h3>
-                位置とサイズ
-                <button
-                  onClick={() =>
-                    a.reset(["x", "y", "w", "h", "angle", "textScale"])
-                  }
-                >
-                  一括リセット
-                </button>
-              </h3>
-              <div className="coords">
-                {field("x", "X", -100000, 100000)}
-                {field("y", "Y", -100000, 100000)}
-                {l.type !== "text" && field("w", "幅", 1, 32000)}
-                {l.type !== "text" && field("h", "高さ", 1, 32000)}
-              </div>
-              {field("angle", "回転", -180, 180, "°", true)}
+              {(!l.effect || l.effect.target === "free") && (
+                <>
+                  <h3>
+                    位置とサイズ
+                    <button
+                      onClick={() =>
+                        a.reset(["x", "y", "w", "h", "angle", "textScale"])
+                      }
+                    >
+                      一括リセット
+                    </button>
+                  </h3>
+                  <div className="coords">
+                    {field("x", "X", -100000, 100000)}
+                    {field("y", "Y", -100000, 100000)}
+                    {l.type !== "text" && field("w", "幅", 1, 32000)}
+                    {l.type !== "text" && field("h", "高さ", 1, 32000)}
+                  </div>
+                  {field("angle", "回転", -180, 180, "°", true)}
+                </>
+              )}
               <h3>
                 外観
                 <button

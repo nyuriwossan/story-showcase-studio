@@ -16,7 +16,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v3";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v4";
 export type Media = {
   raw: number[];
   blob: Blob;
@@ -24,7 +24,25 @@ export type Media = {
   asset: Asset;
 };
 export type Library = Map<string, Media>;
-export async function prepare(blob: Blob, name: string): Promise<Media> {
+function animated(h: Uint8Array, mime: string) {
+  if (mime === "image/gif") return true;
+  if (mime === "image/webp")
+    return String.fromCharCode(...h.slice(12, 16)) === "VP8X" && !!(h[20] & 2);
+  if (mime === "image/png") {
+    const view = new DataView(h.buffer, h.byteOffset, h.length);
+    for (let i = 8; i + 12 <= h.length; i += 12 + view.getUint32(i)) {
+      const type = view.getUint32(i + 4);
+      if (type === 0x6163544c) return true; // acTL
+      if (type === 0x49444154) break; // IDAT
+    }
+  }
+  return false;
+}
+export async function prepare(
+  blob: Blob,
+  name: string,
+  staticOnly = false,
+): Promise<Media> {
   if (!blob.size || blob.size > 20000000)
     throw Error("画像は20MB以下にしてください");
   const bytes = await blob.arrayBuffer();
@@ -45,6 +63,8 @@ export async function prepare(blob: Blob, name: string): Promise<Media> {
           : null;
   if (!mime)
     throw Error("PNG・JPEG・WebP・GIFの画像を選んでください。HEICは未対応です");
+  if (staticOnly && animated(h, mime))
+    throw Error("粒子には静止PNG・JPEG・WebPを使用してください");
   const raw = dimensions(h, mime);
   if (
     !raw[0] ||
@@ -238,13 +258,14 @@ export async function persist(
 }
 export function migrate(raw: unknown) {
   const old = raw as { schemaVersion?: number; rendererVersion?: number };
-  if (old?.schemaVersion === 2) {
-    if (old.rendererVersion !== 2) throw Error("未対応の描画版です");
-    return verifyProject({ ...old, schemaVersion: 3, rendererVersion: 3 });
+  if (old?.schemaVersion === 3 || old?.schemaVersion === 2) {
+    if (old.rendererVersion !== old.schemaVersion)
+      throw Error("未対応の描画版です");
+    return verifyProject({ ...old, schemaVersion: 4, rendererVersion: 4 });
   }
   if (old?.schemaVersion !== 1) return raw;
   if (old.rendererVersion !== 1) throw Error("未対応の描画版です");
-  const p = verifyProject({ ...old, schemaVersion: 3, rendererVersion: 3 });
+  const p = verifyProject({ ...old, schemaVersion: 4, rendererVersion: 4 });
   for (const page of p.pages)
     for (const l of descendants(roots(page)))
       if (l.type === "image")
@@ -271,7 +292,7 @@ export async function hydrate(raw: unknown, zip?: Record<string, Uint8Array>) {
           ? data
           : new Blob([data.bytes], { type: data.type });
     }
-    const item = await prepare(blob, a.name);
+    const item = await prepare(blob, a.name, p.particles?.includes(a.id));
     if (
       ["id", "hash", "mime", "bytes", "width", "height"].some(
         (k) => item.asset[k as keyof Asset] !== a[k as keyof Asset],
