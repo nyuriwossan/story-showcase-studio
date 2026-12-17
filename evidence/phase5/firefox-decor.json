@@ -1,0 +1,374 @@
+{
+  "engine": "firefox",
+  "SH": [
+    {
+      "id": "SH001",
+      "ink": 18360000,
+      "ms": 9
+    },
+    {
+      "id": "SH002",
+      "ink": 18274819,
+      "ms": 3
+    },
+    {
+      "id": "SH003",
+      "ink": 11797832,
+      "ms": 5
+    },
+    {
+      "id": "SH004",
+      "ink": 14693088,
+      "ms": 2
+    },
+    {
+      "id": "SH005",
+      "ink": 9390951,
+      "ms": 2
+    },
+    {
+      "id": "SH006",
+      "ink": 9482987,
+      "ms": 3
+    },
+    {
+      "id": "SH007",
+      "ink": 11219067,
+      "ms": 4
+    },
+    {
+      "id": "SH008",
+      "ink": 12219552,
+      "ms": 4
+    },
+    {
+      "id": "SH009",
+      "ink": 13289195,
+      "ms": 2
+    },
+    {
+      "id": "SH010",
+      "ink": 6559875,
+      "ms": 4
+    },
+    {
+      "id": "SH011",
+      "ink": 13516092,
+      "ms": 32
+    },
+    {
+      "id": "SH012",
+      "ink": 535800,
+      "ms": 1
+    },
+    {
+      "id": "SH013",
+      "ink": 7735636,
+      "ms": 2
+    },
+    {
+      "id": "SH014",
+      "ink": 563491,
+      "ms": 1
+    },
+    {
+      "id": "SH015",
+      "ink": 1571990,
+      "ms": 1
+    },
+    {
+      "id": "SH016",
+      "ink": 13231424,
+      "ms": 3
+    },
+    {
+      "id": "SH017",
+      "ink": 3802445,
+      "ms": 3
+    },
+    {
+      "id": "SH018",
+      "ink": 9482348,
+      "ms": 3
+    },
+    {
+      "id": "SH019",
+      "ink": 4019453,
+      "ms": 2
+    },
+    {
+      "id": "SH020",
+      "ink": 12876519,
+      "ms": 2
+    },
+    {
+      "id": "SH021",
+      "ink": 9274430,
+      "ms": 8
+    }
+  ],
+  "SH001": true,
+  "SH002": true,
+  "SH003": true,
+  "SH004": true,
+  "SH005": true,
+  "SH006": true,
+  "SH007": true,
+  "SH008": true,
+  "SH009": true,
+  "SH010": true,
+  "SH011": true,
+  "SH012": true,
+  "SH013": true,
+  "SH014": true,
+  "SH015": true,
+  "SH016": true,
+  "SH017": true,
+  "SH018": true,
+  "SH019": true,
+  "SH020": true,
+  "SH021": true,
+  "DC": [
+    {
+      "id": "DC001",
+      "ink": 4688580,
+      "ms": 26
+    },
+    {
+      "id": "DC002",
+      "ink": 4805883,
+      "ms": 37
+    },
+    {
+      "id": "DC013",
+      "ink": 3486787,
+      "ms": 19
+    },
+    {
+      "id": "DC021",
+      "ink": 3123739,
+      "ms": 23
+    },
+    {
+      "id": "DC036",
+      "ink": 426088,
+      "ms": 3
+    },
+    {
+      "id": "DC041",
+      "ink": 1141645,
+      "ms": 1
+    },
+    {
+      "id": "DC042",
+      "ink": 1011588,
+      "ms": 2
+    },
+    {
+      "id": "DC057",
+      "ink": 15575726,
+      "ms": 36
+    },
+    {
+      "id": "DC070",
+      "ink": 16246233,
+      "ms": 5
+    },
+    {
+      "id": "DC072",
+      "ink": 9836100,
+      "ms": 2
+    },
+    {
+      "id": "DC079",
+      "ink": 9023419,
+      "ms": 0
+    },
+    {
+      "id": "DC087",
+      "ink": 11919262,
+      "ms": 5
+    },
+    {
+      "id": "DC091",
+      "ink": 1843341,
+      "ms": 6
+    },
+    {
+      "id": "DC100",
+      "ink": 6995006,
+      "ms": 4
+    },
+    {
+      "id": "DC111",
+      "ink": 5558703,
+      "ms": 2
+    },
+    {
+      "id": "DC124",
+      "ink": 8660700,
+      "ms": 3
+    },
+    {
+      "id": "DC136",
+      "ink": 10455975,
+      "ms": 3
+    },
+    {
+      "id": "DC151",
+      "ink": 15492082,
+      "ms": 2
+    },
+    {
+      "id": "DC153",
+      "ink": 16071619,
+      "ms": 2
+    },
+    {
+      "id": "DC154",
+      "ink": 17870400,
+      "ms": 4
+    },
+    {
+      "id": "DC157",
+      "ink": 16071619,
+      "ms": 31
+    },
+    {
+      "id": "DC158",
+      "ink": 16071619,
+      "ms": 3
+    },
+    {
+      "id": "DC159",
+      "ink": 18766867,
+      "ms": 3
+    },
+    {
+      "id": "DC160",
+      "ink": 19256467,
+      "ms": 4
+    },
+    {
+      "id": "DC163",
+      "ink": 116865510,
+      "ms": 14
+    },
+    {
+      "id": "DC170",
+      "ink": 5826990,
+      "ms": 15
+    }
+  ],
+  "DC001": true,
+  "DC002": true,
+  "DC013": true,
+  "DC021": true,
+  "DC036": true,
+  "DC041": true,
+  "DC042": true,
+  "DC057": true,
+  "DC070": true,
+  "DC072": true,
+  "DC079": true,
+  "DC087": true,
+  "DC091": true,
+  "DC100": true,
+  "DC111": true,
+  "DC124": true,
+  "DC136": true,
+  "DC151": true,
+  "DC153": true,
+  "DC154": true,
+  "DC157": true,
+  "DC158": true,
+  "DC159": true,
+  "DC160": true,
+  "DC163": true,
+  "DC170": true,
+  "no fill or stroke": true,
+  "gradient": true,
+  "cornerInk": 447641,
+  "cornerAlpha": 0,
+  "corner invariance": true,
+  "independence": true,
+  "clamp": true,
+  "individual": true,
+  "rule center and ends": true,
+  "editable DC057": true,
+  "editable DC087": true,
+  "editable DC091": true,
+  "opaque seam": true,
+  "period": true,
+  "card top": true,
+  "heights": [
+    132,
+    439.59999999999997
+  ],
+  "svg": true,
+  "rejected": 16,
+  "text follow": true,
+  "vertical": true,
+  "shrink": true,
+  "group": true,
+  "remap": true,
+  "missing": true,
+  "detach": true,
+  "cycles": true,
+  "set": true,
+  "block": true,
+  "page": true,
+  "effect order": true,
+  "glass over pattern": true,
+  "月下の物語": true,
+  "星詠み": true,
+  "漫画の一幕": true,
+  "ミニマル": true,
+  "stack": true,
+  "image": true,
+  "mask": true,
+  "clip": true,
+  "pngs": {
+    "normal1": {
+      "w": 800,
+      "h": 1120,
+      "ms": 98,
+      "bytes": 1118205,
+      "da": 0,
+      "pre": 0,
+      "mismatch": 0,
+      "repeat": 0
+    },
+    "alpha1": {
+      "w": 800,
+      "h": 1120,
+      "ms": 96,
+      "bytes": 1124288,
+      "da": 0,
+      "pre": 0,
+      "mismatch": 0,
+      "repeat": 0
+    },
+    "alpha2": {
+      "w": 1600,
+      "h": 2240,
+      "ms": 211,
+      "bytes": 3886133,
+      "da": 0,
+      "pre": 0,
+      "mismatch": 0,
+      "repeat": 0
+    },
+    "alpha3": {
+      "w": 2400,
+      "h": 3360,
+      "ms": 392,
+      "bytes": 7272587,
+      "da": 0,
+      "pre": 0,
+      "mismatch": 0,
+      "repeat": 0
+    }
+  },
+  "browser": "162.0"
+}

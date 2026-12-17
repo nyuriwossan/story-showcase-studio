@@ -1,0 +1,80 @@
+{
+  "base": "http://127.0.0.1:4354/phase-5/",
+  "engine": "27.2",
+  "screens": [
+    {
+      "initial": {
+        "w": 1440,
+        "h": 1080,
+        "pass": "proof",
+        "css": 657,
+        "alpha": 255
+      },
+      "zoom": {
+        "w": 1440,
+        "h": 1080,
+        "pass": "proof",
+        "css": 1027,
+        "alpha": 255
+      },
+      "crop": {
+        "w": 1105,
+        "h": 1159,
+        "pass": "proof",
+        "css": 737,
+        "alpha": 255
+      },
+      "draft": {
+        "w": 1100,
+        "h": 825,
+        "pass": "draft",
+        "css": 3916,
+        "alpha": 255
+      },
+      "comparison": {
+        "w": 1440,
+        "h": 1080,
+        "differences": 0,
+        "max": 0,
+        "dpr": 1
+      }
+    },
+    {
+      "initial": {
+        "w": 1971,
+        "h": 1478,
+        "pass": "proof",
+        "css": 657,
+        "alpha": 255
+      },
+      "zoom": {
+        "w": 2207,
+        "h": 2310,
+        "pass": "proof",
+        "css": 736,
+        "alpha": 255
+      },
+      "crop": {
+        "w": 2394,
+        "h": 2511,
+        "pass": "proof",
+        "css": 736,
+        "alpha": 255
+      },
+      "draft": {
+        "w": 1100,
+        "h": 825,
+        "pass": "draft",
+        "css": 3916,
+        "alpha": 255
+      },
+      "comparison": {
+        "w": 1440,
+        "h": 1080,
+        "differences": 0,
+        "max": 0,
+        "dpr": 3
+      }
+    }
+  ]
+}

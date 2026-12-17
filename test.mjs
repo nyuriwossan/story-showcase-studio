@@ -79,14 +79,24 @@ async function test(engine) {
             b = read(ctx);
           let max = 0,
             n = 0,
-            alpha = 0;
+            alpha = 0,
+            alphaMax = 0,
+            preMax = 0;
           for (let i = 0; i < a.length; i++) {
             const v = Math.abs(a[i] - b[i]);
             if (v) n++;
             max = Math.max(max, v);
-            if (i % 4 === 3 && a[i] > 0 && a[i] < 255) alpha++;
+            if (i % 4 === 3) {
+              if (a[i] > 0 && a[i] < 255) alpha++;
+              alphaMax = Math.max(alphaMax, v);
+              for (let j = 1; j <= 3; j++)
+                preMax = Math.max(
+                  preMax,
+                  Math.abs(a[i - j] * a[i] - b[i - j] * b[i]) / 255,
+                );
+            }
           }
-          return { max, n, alpha };
+          return { max, n, alpha, alphaMax, preMax };
         }, data.toString("base64"));
         log(label, JSON.stringify(diff));
       }

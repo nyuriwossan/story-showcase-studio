@@ -1,5 +1,11 @@
 # 共通データモデルと実装上の判断
 
+## Phase 5　保存契約
+
+schemaVersionとrendererVersionはともに5。v4以前の図形と画像、組版、効果の値は保持。新規図形はshape、装飾はdecoration。現在値・初期値のdecorに素材ID、version 1、形状、塗線、反転、光、部品、追従先と方式を保持。紋章・吹き出しの本文はtextとrich、周囲文字はdecor.around。photo.mask.vectorは適用した形状のコピー。座標・サイズは論理px。
+
+Project.artは画像の原本IDまたはsvg_始まりのIDとSVG原文、名前を保持。decorSetsは独立した設定の配列。ページ外参照、ID重複、循環、未定義素材、文字設定の矛盾を検査。自作セット、参照消失、グループ座標は[設計記録](PHASE_5_DESIGN.md)を参照。
+
 ## Phase 4 保存契約
 
 Project の schemaVersion と rendererVersion は4。[スキーマ](../src/editor/model.ts)と[効果設定](../src/editor/fx/catalog.ts)を正本とする。旧1〜3の読込は同じ番号の描画版だけ受け入れ、読込先で4に変換する。旧作品に新しい効果を自動挿入しない。Values.effect は effect 型の現在値・初期値・存在するテンプレートに必須。共通の座標・回転・透明度・合成・順序・表示・ロックをそのまま利用する。

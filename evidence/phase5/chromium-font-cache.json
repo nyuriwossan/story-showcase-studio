@@ -1,0 +1,17 @@
+{
+  "engine": "chromium",
+  "events": [
+    [
+      "ShipporiMincho.ttf",
+      true
+    ],
+    [
+      "ShipporiMincho.ttf",
+      false
+    ]
+  ],
+  "reloadedWithoutTTFRequest": true,
+  "favoritesAndHistory": true,
+  "invalidFileRejected": true,
+  "errors": []
+}

@@ -1,5 +1,15 @@
 # 作品紹介画像工房 — Story Showcase Studio　開発状況
 
+## Phase 5　検証版提出、正式承認待ち
+
+[Phase 5検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/) ｜ [報告](PHASE_5_REPORT.md) ｜ [実描画と台帳](PHASE_5_MATERIALS.md) ｜ [試験](PHASE_5_TEST_RESULTS.md) ｜ [制約](PHASE_5_LIMITATIONS.md) ｜ [確認票](PHASE_5_QUICK_CHECK.md)
+
+[phase-4-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-4-approved)（3e63b0f）から [feature/phase-5-decorations](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-5-decorations) に分岐。実装56e435c、配信40795f7。Project v5、図形21種、装飾12カテゴリ26点、4組。確定182件を維持。装飾追加は「追加」→「図形・装飾を追加」から行う。
+
+正式承認まで停止。[Phase 6への申し送り](PHASE_6_HANDOFF.md)は未着手。承認タグ作成、次工程、本番公開、main統合、旧配信先の変更は禁止。
+
+## Phase 4承認時点の記録
+
 **Phase 4正式承認。** 利用者によるiPhone 16e・Windows PCの実機確認は各3項目、計6項目が満足・合格。[評価記録](PHASE_4_QUICK_CHECK.md)。対象は開発6cb0ff60dc532c4eb8cd80da818ef68bf883ae3b、配信44ad98a708b82039e707b286ce7014420b698d4cの提出範囲。14素材・4組を承認。残り86素材・16組以上はPhase 6へ維持。未実施の個別試験、実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QA。Phase 5のみ進行許可。
 
 ## 以下はPhase 4提出時点までの記録

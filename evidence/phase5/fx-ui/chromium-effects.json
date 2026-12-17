@@ -1,0 +1,24 @@
+{
+  "engine": "chromium",
+  "base": "http://127.0.0.1:4354/phase-5/",
+  "version": "160.0.8195.19",
+  "errors": [],
+  "v3": {
+    "before": "a9510a87e209c8f692420f3809e408d0f01cc3b08479daced4682ebb84f79e5f",
+    "after": "a9510a87e209c8f692420f3809e408d0f01cc3b08479daced4682ebb84f79e5f",
+    "zip": 744071
+  },
+  "mobile": {
+    "n": 72,
+    "min": 44,
+    "overflow": 0
+  },
+  "drag": 40,
+  "roundTrip": {
+    "expected": "7fd3a6403dbae5381df9abb42cfff8ddf74b466908f5499f5b0de958003982f9",
+    "json": 7317,
+    "zip": 746517
+  },
+  "moved": 469.3259972489684,
+  "setAndUpload": true
+}

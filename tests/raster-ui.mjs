@@ -32,6 +32,14 @@ try {
     await p.locator(".sourceInfo").waitFor();
     await change("幅", 1440);
     await change("高さ", 1080);
+    console.log(
+      "original transform",
+      await label("X").inputValue(),
+      await label("Y").inputValue(),
+    );
+    await change("X", 720);
+    await change("Y", 540);
+    await click("原寸で配置");
     const paper = p.locator(".sheetPaper canvas");
     const display = async () => {
       await p.waitForTimeout(650);

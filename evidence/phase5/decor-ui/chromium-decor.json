@@ -1,0 +1,36 @@
+{
+  "engine": "chromium",
+  "base": "http://127.0.0.1:4354/phase-5/",
+  "version": "160.0.8195.19",
+  "errors": [],
+  "v4": {
+    "before": "c583593d5bc131c53dff61e8f90b28f0e119741e199c9ec3b0cbdaabbbfc4d74",
+    "after": "c583593d5bc131c53dff61e8f90b28f0e119741e199c9ec3b0cbdaabbbfc4d74",
+    "zip": 745287
+  },
+  "mobile": {
+    "x": 21,
+    "y": 542.21875,
+    "width": 348,
+    "height": 267.796875
+  },
+  "phoneLayout": {
+    "overflow": 0,
+    "min": 44
+  },
+  "roundTrip": {
+    "expected": "873694fa1f1aa87ea8cb157e2c2f34070d082382b1a0ab795af868a88480ecc5",
+    "json": 11701,
+    "zip": 750901
+  },
+  "resize": [
+    480,
+    520.0550206327368
+  ],
+  "art": [
+    "gem.svg",
+    "tile.png",
+    "tile.webp"
+  ],
+  "allAssetsZip": 760920
+}

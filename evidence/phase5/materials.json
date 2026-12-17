@@ -1,0 +1,7210 @@
+{
+  "body": [
+    {
+      "id": "SH001",
+      "name": "四角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH001",
+      "tags": [
+        "基本図形",
+        "四角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH001",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH002",
+      "name": "角丸四角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH002",
+      "tags": [
+        "基本図形",
+        "角丸四角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "角丸四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH002",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH003",
+      "name": "円",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH003",
+      "tags": [
+        "基本図形",
+        "円",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "円",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH003",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH004",
+      "name": "楕円",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH004",
+      "tags": [
+        "基本図形",
+        "楕円",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "楕円",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH004",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH005",
+      "name": "三角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH005",
+      "tags": [
+        "基本図形",
+        "三角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "三角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH005",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH006",
+      "name": "菱形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH006",
+      "tags": [
+        "基本図形",
+        "菱形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "菱形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH006",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH007",
+      "name": "五角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH007",
+      "tags": [
+        "基本図形",
+        "五角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "五角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH007",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH008",
+      "name": "六角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH008",
+      "tags": [
+        "基本図形",
+        "六角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "六角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH008",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH009",
+      "name": "八角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH009",
+      "tags": [
+        "基本図形",
+        "八角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "八角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH009",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH010",
+      "name": "星",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "sides",
+        "depth"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH010",
+      "tags": [
+        "基本図形",
+        "星",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "星",
+        "sides": 5,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH010",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH011",
+      "name": "ハート",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH011",
+      "tags": [
+        "基本図形",
+        "ハート",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "ハート",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH011",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH012",
+      "name": "直線",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "cap"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH012",
+      "tags": [
+        "基本図形",
+        "直線",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "直線",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH012",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#d19c52",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 7,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 90,
+      "text": ""
+    },
+    {
+      "id": "SH013",
+      "name": "矢印",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "depth"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH013",
+      "tags": [
+        "基本図形",
+        "矢印",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "矢印",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH013",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH014",
+      "name": "曲線",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "cap",
+        "bend"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH014",
+      "tags": [
+        "基本図形",
+        "曲線",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "曲線",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH014",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#d19c52",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 7,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 90,
+      "text": ""
+    },
+    {
+      "id": "SH015",
+      "name": "波線",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "cap",
+        "sides",
+        "bend"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH015",
+      "tags": [
+        "基本図形",
+        "波線",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "波線",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH015",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#d19c52",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 7,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 90,
+      "text": ""
+    },
+    {
+      "id": "SH016",
+      "name": "十字",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "depth"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH016",
+      "tags": [
+        "基本図形",
+        "十字",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "十字",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH016",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH017",
+      "name": "三日月",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "depth"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH017",
+      "tags": [
+        "基本図形",
+        "三日月",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "三日月",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH017",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH018",
+      "name": "リング",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "depth"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH018",
+      "tags": [
+        "基本図形",
+        "リング",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "リング",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH018",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH019",
+      "name": "扇形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "sweep"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH019",
+      "tags": [
+        "基本図形",
+        "扇形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "扇形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH019",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH020",
+      "name": "多角形",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "sides"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH020",
+      "tags": [
+        "基本図形",
+        "多角形",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "多角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH020",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "SH021",
+      "name": "自由形状",
+      "category": "基本図形",
+      "kind": "shape",
+      "license": "工房オリジナル",
+      "parts": [
+        "ベクター",
+        "マスク"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "line",
+        "part",
+        "gap",
+        "ox",
+        "oy",
+        "points"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:SH021",
+      "tags": [
+        "基本図形",
+        "自由形状",
+        "ベクター",
+        "マスク"
+      ],
+      "initial": {
+        "shape": "自由形状",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "SH021",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#16867e",
+        "second": "#254972",
+        "ink": "#ffdea1",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 240,
+      "text": ""
+    },
+    {
+      "id": "DC001",
+      "name": "アンティーク",
+      "category": "飾り枠",
+      "kind": "frame",
+      "license": "工房オリジナル",
+      "parts": [
+        "唐草",
+        "二重線",
+        "金",
+        "縁"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "radius",
+        "pad",
+        "corners",
+        "part",
+        "repeat",
+        "gap"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC001",
+      "tags": [
+        "飾り枠",
+        "アンティーク",
+        "唐草",
+        "二重線",
+        "金",
+        "縁"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC001",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 688,
+      "h": 888,
+      "text": ""
+    },
+    {
+      "id": "DC002",
+      "name": "ゴシック",
+      "category": "飾り枠",
+      "kind": "frame",
+      "license": "工房オリジナル",
+      "parts": [
+        "尖塔",
+        "百合",
+        "紋様"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "radius",
+        "pad",
+        "corners",
+        "part",
+        "repeat",
+        "gap"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC002",
+      "tags": [
+        "飾り枠",
+        "ゴシック",
+        "尖塔",
+        "百合",
+        "紋様"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC002",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#e2d5f4",
+        "accent": "#766093",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 98,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 668,
+      "h": 880,
+      "text": ""
+    },
+    {
+      "id": "DC013",
+      "name": "二重枠",
+      "category": "飾り枠",
+      "kind": "frame",
+      "license": "工房オリジナル",
+      "parts": [
+        "二重線",
+        "ミニマル"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "radius",
+        "pad"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC013",
+      "tags": [
+        "飾り枠",
+        "二重枠",
+        "二重線",
+        "ミニマル"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC013",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": false,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 690,
+      "h": 930,
+      "text": ""
+    },
+    {
+      "id": "DC021",
+      "name": "唐草",
+      "category": "コーナー装飾",
+      "kind": "corner",
+      "license": "工房オリジナル",
+      "parts": [
+        "植物",
+        "渦巻",
+        "四隅"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "pad",
+        "corners",
+        "part"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC021",
+      "tags": [
+        "コーナー装飾",
+        "唐草",
+        "植物",
+        "渦巻",
+        "四隅"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC021",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 124,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 640,
+      "h": 640,
+      "text": ""
+    },
+    {
+      "id": "DC036",
+      "name": "直線罫",
+      "category": "装飾罫線",
+      "kind": "rule",
+      "license": "工房オリジナル",
+      "parts": [
+        "直線",
+        "見出し"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "part",
+        "gap",
+        "mid",
+        "start",
+        "end",
+        "repeat"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC036",
+      "tags": [
+        "装飾罫線",
+        "直線罫",
+        "直線",
+        "見出し"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC036",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 26,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": false,
+        "start": "なし",
+        "end": "なし",
+        "mid": "なし",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 580,
+      "h": 54,
+      "text": ""
+    },
+    {
+      "id": "DC041",
+      "name": "宝石罫",
+      "category": "装飾罫線",
+      "kind": "rule",
+      "license": "工房オリジナル",
+      "parts": [
+        "ダイヤ",
+        "反復"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "part",
+        "gap",
+        "mid",
+        "start",
+        "end",
+        "repeat"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC041",
+      "tags": [
+        "装飾罫線",
+        "宝石罫",
+        "ダイヤ",
+        "反復"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC041",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 50,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "丸",
+        "end": "丸",
+        "mid": "菱形",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 600,
+      "h": 76,
+      "text": ""
+    },
+    {
+      "id": "DC042",
+      "name": "月星罫",
+      "category": "装飾罫線",
+      "kind": "rule",
+      "license": "工房オリジナル",
+      "parts": [
+        "三日月",
+        "星",
+        "夜空"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "line",
+        "part",
+        "gap",
+        "mid",
+        "start",
+        "end",
+        "repeat"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC042",
+      "tags": [
+        "装飾罫線",
+        "月星罫",
+        "三日月",
+        "星",
+        "夜空"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC042",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 55,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "星",
+        "end": "星",
+        "mid": "月",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 620,
+      "h": 80,
+      "text": ""
+    },
+    {
+      "id": "DC057",
+      "name": "盾",
+      "category": "紋章・エンブレム",
+      "kind": "badge",
+      "license": "工房オリジナル",
+      "parts": [
+        "王冠",
+        "イニシャル",
+        "リボン"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "symbol",
+        "around",
+        "txt",
+        "rim",
+        "band"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC057",
+      "tags": [
+        "紋章・エンブレム",
+        "盾",
+        "王冠",
+        "イニシャル",
+        "リボン"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC057",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#36132d",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "王冠",
+        "rim": true,
+        "band": true,
+        "around": "STELLA   •   NOCTIS",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 336,
+      "text": "A"
+    },
+    {
+      "id": "DC070",
+      "name": "円形メダリオン",
+      "category": "紋章・エンブレム",
+      "kind": "badge",
+      "license": "工房オリジナル",
+      "parts": [
+        "紋章",
+        "星",
+        "周囲文字"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "symbol",
+        "around",
+        "txt",
+        "rim",
+        "band"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC070",
+      "tags": [
+        "紋章・エンブレム",
+        "円形メダリオン",
+        "紋章",
+        "星",
+        "周囲文字"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC070",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "金属光沢",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "星",
+        "rim": true,
+        "band": false,
+        "around": "STELLA   •   NOCTIS",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 300,
+      "text": "S"
+    },
+    {
+      "id": "DC072",
+      "name": "折り返し帯",
+      "category": "リボン・ラベル",
+      "kind": "ribbon",
+      "license": "工房オリジナル",
+      "parts": [
+        "帯",
+        "見出し",
+        "折り"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "part"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC072",
+      "tags": [
+        "リボン・ラベル",
+        "折り返し帯",
+        "帯",
+        "見出し",
+        "折り"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC072",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#7f1d39",
+        "second": "#c85b54",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 52,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 102,
+      "text": ""
+    },
+    {
+      "id": "DC079",
+      "name": "角丸ラベル",
+      "category": "リボン・ラベル",
+      "kind": "ribbon",
+      "license": "工房オリジナル",
+      "parts": [
+        "ラベル",
+        "見出し",
+        "ミニマル"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC079",
+      "tags": [
+        "リボン・ラベル",
+        "角丸ラベル",
+        "ラベル",
+        "見出し",
+        "ミニマル"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC079",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 380,
+      "h": 94,
+      "text": ""
+    },
+    {
+      "id": "DC087",
+      "name": "不規則封蝋",
+      "category": "封蝋・スタンプ",
+      "kind": "badge",
+      "license": "工房オリジナル",
+      "parts": [
+        "蝋",
+        "滴",
+        "手紙",
+        "刻印"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "symbol",
+        "around",
+        "txt",
+        "rim",
+        "band"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC087",
+      "tags": [
+        "封蝋・スタンプ",
+        "不規則封蝋",
+        "蝋",
+        "滴",
+        "手紙",
+        "刻印"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC087",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#ad283f",
+        "second": "#460822",
+        "ink": "#fd947c",
+        "accent": "#891a22",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "CORRESPONDANCE",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 260,
+      "h": 260,
+      "text": "R"
+    },
+    {
+      "id": "DC091",
+      "name": "機密印",
+      "category": "封蝋・スタンプ",
+      "kind": "badge",
+      "license": "工房オリジナル",
+      "parts": [
+        "印",
+        "スタンプ",
+        "極秘"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "symbol",
+        "around",
+        "txt",
+        "rim",
+        "band"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC091",
+      "tags": [
+        "封蝋・スタンプ",
+        "機密印",
+        "印",
+        "スタンプ",
+        "極秘"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC091",
+        "version": 1,
+        "source": "",
+        "paint": "なし",
+        "edge": "単色",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ad2432",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 5,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "CLASSIFIED",
+        "txt": "#ad2432",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 320,
+      "h": 190,
+      "text": "機密"
+    },
+    {
+      "id": "DC100",
+      "name": "月桂樹",
+      "category": "植物装飾",
+      "kind": "vine",
+      "license": "工房オリジナル",
+      "parts": [
+        "葉",
+        "枝",
+        "月桂冠"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC100",
+      "tags": [
+        "植物装飾",
+        "月桂樹",
+        "葉",
+        "枝",
+        "月桂冠"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC100",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#8cae83",
+        "second": "#30594f",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 2,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 300,
+      "h": 380,
+      "text": ""
+    },
+    {
+      "id": "DC111",
+      "name": "ダイヤ",
+      "category": "宝石・アクセサリー",
+      "kind": "gem",
+      "license": "工房オリジナル",
+      "parts": [
+        "カット",
+        "結晶",
+        "光沢"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC111",
+      "tags": [
+        "宝石・アクセサリー",
+        "ダイヤ",
+        "カット",
+        "結晶",
+        "光沢"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC111",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#41e8de",
+        "second": "#25296e",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 2,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 280,
+      "h": 220,
+      "text": ""
+    },
+    {
+      "id": "DC124",
+      "name": "扇",
+      "category": "和風装飾",
+      "kind": "fan",
+      "license": "工房オリジナル",
+      "parts": [
+        "和柄",
+        "日の出",
+        "扇子"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC124",
+      "tags": [
+        "和風装飾",
+        "扇",
+        "和柄",
+        "日の出",
+        "扇子"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC124",
+        "version": 1,
+        "source": "",
+        "paint": "グラデーション",
+        "edge": "単色",
+        "color": "#8a1924",
+        "second": "#e98659",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 2,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 360,
+      "h": 230,
+      "text": ""
+    },
+    {
+      "id": "DC136",
+      "name": "歯車",
+      "category": "機械・SF装飾",
+      "kind": "gear",
+      "license": "工房オリジナル",
+      "parts": [
+        "金属",
+        "機関",
+        "ギア"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "sides"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC136",
+      "tags": [
+        "機械・SF装飾",
+        "歯車",
+        "金属",
+        "機関",
+        "ギア"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 14,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC136",
+        "version": 1,
+        "source": "",
+        "paint": "金属光沢",
+        "edge": "単色",
+        "color": "#9eaeb8",
+        "second": "#304055",
+        "ink": "#142c41",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 72,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 260,
+      "h": 260,
+      "text": ""
+    },
+    {
+      "id": "DC151",
+      "name": "丸型",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC151",
+      "tags": [
+        "吹き出し",
+        "丸型",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 60,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC151",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#f9f5ea",
+        "second": "#72b1b2",
+        "ink": "#345571",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 26,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "この物語を、あなたに。"
+    },
+    {
+      "id": "DC153",
+      "name": "思考",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC153",
+      "tags": [
+        "吹き出し",
+        "思考",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC153",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#f9f5ea",
+        "second": "#72b1b2",
+        "ink": "#345571",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 26,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "もしも、あの日に戻れたら…"
+    },
+    {
+      "id": "DC154",
+      "name": "叫び",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC154",
+      "tags": [
+        "吹き出し",
+        "叫び",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC154",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#fff0a9",
+        "second": "#72b1b2",
+        "ink": "#75232c",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 38,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "待って！"
+    },
+    {
+      "id": "DC157",
+      "name": "チャット左",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC157",
+      "tags": [
+        "吹き出し",
+        "チャット左",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC157",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#f9f5ea",
+        "second": "#72b1b2",
+        "ink": "#345571",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 26,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "左",
+        "at": 54,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "今夜、星を見に行こう。"
+    },
+    {
+      "id": "DC158",
+      "name": "チャット右",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC158",
+      "tags": [
+        "吹き出し",
+        "チャット右",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC158",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#bde7dc",
+        "second": "#72b1b2",
+        "ink": "#345571",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 26,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "右",
+        "at": 54,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "うん、いつもの場所で。"
+    },
+    {
+      "id": "DC159",
+      "name": "セリフ引用カード",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC159",
+      "tags": [
+        "吹き出し",
+        "セリフ引用カード",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC159",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#173650",
+        "second": "#72b1b2",
+        "ink": "#d4ac67",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 38,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3db",
+        "tail": "なし",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "「君にだけ、話したいことがある」"
+    },
+    {
+      "id": "DC160",
+      "name": "一問一答",
+      "category": "吹き出し",
+      "kind": "card",
+      "license": "工房オリジナル",
+      "parts": [
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "edge",
+        "width",
+        "ink",
+        "accent",
+        "direction",
+        "paint",
+        "color",
+        "second",
+        "fillOpacity",
+        "pad",
+        "txt",
+        "tail",
+        "at",
+        "part",
+        "radius"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC160",
+      "tags": [
+        "吹き出し",
+        "一問一答",
+        "会話",
+        "セリフ",
+        "自動伸縮",
+        "AIチャット"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC160",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#eff5f8",
+        "second": "#72b1b2",
+        "ink": "#31787b",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 30,
+        "part": 38,
+        "gap": 36,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#14324b",
+        "tail": "なし",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 480,
+      "h": 132,
+      "text": "Q. どこへ行くの？\nA. 湖の向こう側へ。"
+    },
+    {
+      "id": "DC163",
+      "name": "市松",
+      "category": "背景模様",
+      "kind": "pattern",
+      "license": "工房オリジナル",
+      "parts": [
+        "格子",
+        "和柄",
+        "タイル"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "part",
+        "gap",
+        "direction",
+        "ox",
+        "oy",
+        "color",
+        "second"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC163",
+      "tags": [
+        "背景模様",
+        "市松",
+        "格子",
+        "和柄",
+        "タイル"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC163",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#15344c",
+        "second": "#72b1b2",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 44,
+        "gap": 0,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 620,
+      "h": 740,
+      "text": ""
+    },
+    {
+      "id": "DC170",
+      "name": "星柄",
+      "category": "背景模様",
+      "kind": "pattern",
+      "license": "工房オリジナル",
+      "parts": [
+        "星",
+        "夜空",
+        "タイル"
+      ],
+      "parameters": [
+        "flipX",
+        "flipY",
+        "shade",
+        "glow",
+        "blur",
+        "target",
+        "anchor",
+        "dx",
+        "dy",
+        "follow",
+        "margin",
+        "part",
+        "gap",
+        "direction",
+        "ox",
+        "oy",
+        "color",
+        "second"
+      ],
+      "version": 1,
+      "thumbnail": "canvas:DC170",
+      "tags": [
+        "背景模様",
+        "星柄",
+        "星",
+        "夜空",
+        "タイル"
+      ],
+      "initial": {
+        "shape": "四角形",
+        "sides": 7,
+        "radius": 24,
+        "sweep": 120,
+        "bend": 65,
+        "depth": 46,
+        "points": [
+          [
+            4,
+            22
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            72,
+            50
+          ],
+          [
+            98,
+            94
+          ],
+          [
+            24,
+            88
+          ],
+          [
+            34,
+            53
+          ]
+        ],
+        "id": "DC170",
+        "version": 1,
+        "source": "",
+        "paint": "単色",
+        "edge": "単色",
+        "color": "#15344c",
+        "second": "#edbe72",
+        "ink": "#ffe4a3",
+        "accent": "#b77a37",
+        "fillOpacity": 100,
+        "width": 3,
+        "line": "実線",
+        "cap": "round",
+        "pad": 6,
+        "part": 22,
+        "gap": 32,
+        "direction": 65,
+        "ox": 0,
+        "oy": 0,
+        "flipX": false,
+        "flipY": false,
+        "shade": 0,
+        "glow": 0,
+        "blur": 0,
+        "dark": "#100a1c",
+        "light": "#fff1a8",
+        "corners": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "repeat": true,
+        "start": "菱形",
+        "end": "菱形",
+        "mid": "星",
+        "symbol": "なし",
+        "rim": true,
+        "band": false,
+        "around": "",
+        "txt": "#fff3cf",
+        "tail": "下",
+        "at": 28,
+        "target": "",
+        "anchor": "中央",
+        "dx": 0,
+        "dy": 0,
+        "margin": 0,
+        "follow": "移動とサイズ"
+      },
+      "w": 620,
+      "h": 740,
+      "text": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "月下の物語",
+      "ids": [
+        "SH017",
+        "SH010",
+        "DC042"
+      ]
+    },
+    {
+      "name": "星詠み",
+      "ids": [
+        "SH010",
+        "SH017",
+        "DC070"
+      ]
+    },
+    {
+      "name": "漫画の一幕",
+      "ids": [
+        "DC154",
+        "DC153",
+        "DC151"
+      ]
+    },
+    {
+      "name": "ミニマル",
+      "ids": [
+        "DC013",
+        "DC036",
+        "DC079"
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "id": "DC003",
+      "category": "飾り枠",
+      "name": "バロック"
+    },
+    {
+      "id": "DC004",
+      "category": "飾り枠",
+      "name": "ロココ"
+    },
+    {
+      "id": "DC005",
+      "category": "飾り枠",
+      "name": "アールヌーヴォー"
+    },
+    {
+      "id": "DC006",
+      "category": "飾り枠",
+      "name": "アールデコ"
+    },
+    {
+      "id": "DC007",
+      "category": "飾り枠",
+      "name": "レース"
+    },
+    {
+      "id": "DC008",
+      "category": "飾り枠",
+      "name": "薔薇"
+    },
+    {
+      "id": "DC009",
+      "category": "飾り枠",
+      "name": "蔦"
+    },
+    {
+      "id": "DC010",
+      "category": "飾り枠",
+      "name": "桜"
+    },
+    {
+      "id": "DC011",
+      "category": "飾り枠",
+      "name": "月星"
+    },
+    {
+      "id": "DC012",
+      "category": "飾り枠",
+      "name": "宝石"
+    },
+    {
+      "id": "DC014",
+      "category": "飾り枠",
+      "name": "アーチ"
+    },
+    {
+      "id": "DC015",
+      "category": "飾り枠",
+      "name": "和風"
+    },
+    {
+      "id": "DC016",
+      "category": "飾り枠",
+      "name": "組紐"
+    },
+    {
+      "id": "DC017",
+      "category": "飾り枠",
+      "name": "金属"
+    },
+    {
+      "id": "DC018",
+      "category": "飾り枠",
+      "name": "SF"
+    },
+    {
+      "id": "DC019",
+      "category": "飾り枠",
+      "name": "フィルム"
+    },
+    {
+      "id": "DC020",
+      "category": "飾り枠",
+      "name": "手書き"
+    },
+    {
+      "id": "DC022",
+      "category": "コーナー装飾",
+      "name": "薔薇"
+    },
+    {
+      "id": "DC023",
+      "category": "コーナー装飾",
+      "name": "百合"
+    },
+    {
+      "id": "DC024",
+      "category": "コーナー装飾",
+      "name": "桜"
+    },
+    {
+      "id": "DC025",
+      "category": "コーナー装飾",
+      "name": "蔦"
+    },
+    {
+      "id": "DC026",
+      "category": "コーナー装飾",
+      "name": "月桂樹"
+    },
+    {
+      "id": "DC027",
+      "category": "コーナー装飾",
+      "name": "羽根"
+    },
+    {
+      "id": "DC028",
+      "category": "コーナー装飾",
+      "name": "レース"
+    },
+    {
+      "id": "DC029",
+      "category": "コーナー装飾",
+      "name": "宝石"
+    },
+    {
+      "id": "DC030",
+      "category": "コーナー装飾",
+      "name": "幾何学"
+    },
+    {
+      "id": "DC031",
+      "category": "コーナー装飾",
+      "name": "アールデコ"
+    },
+    {
+      "id": "DC032",
+      "category": "コーナー装飾",
+      "name": "雲"
+    },
+    {
+      "id": "DC033",
+      "category": "コーナー装飾",
+      "name": "水引"
+    },
+    {
+      "id": "DC034",
+      "category": "コーナー装飾",
+      "name": "金属"
+    },
+    {
+      "id": "DC035",
+      "category": "コーナー装飾",
+      "name": "回路"
+    },
+    {
+      "id": "DC037",
+      "category": "装飾罫線",
+      "name": "二重線"
+    },
+    {
+      "id": "DC038",
+      "category": "装飾罫線",
+      "name": "点線"
+    },
+    {
+      "id": "DC039",
+      "category": "装飾罫線",
+      "name": "波線"
+    },
+    {
+      "id": "DC040",
+      "category": "装飾罫線",
+      "name": "クラシカル曲線"
+    },
+    {
+      "id": "DC043",
+      "category": "装飾罫線",
+      "name": "桜"
+    },
+    {
+      "id": "DC044",
+      "category": "装飾罫線",
+      "name": "薔薇"
+    },
+    {
+      "id": "DC045",
+      "category": "装飾罫線",
+      "name": "蔦"
+    },
+    {
+      "id": "DC046",
+      "category": "装飾罫線",
+      "name": "レース"
+    },
+    {
+      "id": "DC047",
+      "category": "装飾罫線",
+      "name": "水引"
+    },
+    {
+      "id": "DC048",
+      "category": "装飾罫線",
+      "name": "組紐"
+    },
+    {
+      "id": "DC049",
+      "category": "装飾罫線",
+      "name": "魔法陣"
+    },
+    {
+      "id": "DC050",
+      "category": "装飾罫線",
+      "name": "回路"
+    },
+    {
+      "id": "DC051",
+      "category": "装飾罫線",
+      "name": "フィルム"
+    },
+    {
+      "id": "DC052",
+      "category": "装飾罫線",
+      "name": "ハート"
+    },
+    {
+      "id": "DC053",
+      "category": "装飾罫線",
+      "name": "羽根"
+    },
+    {
+      "id": "DC054",
+      "category": "装飾罫線",
+      "name": "鍵"
+    },
+    {
+      "id": "DC055",
+      "category": "装飾罫線",
+      "name": "真珠"
+    },
+    {
+      "id": "DC056",
+      "category": "紋章・エンブレム",
+      "name": "王冠"
+    },
+    {
+      "id": "DC058",
+      "category": "紋章・エンブレム",
+      "name": "月桂冠"
+    },
+    {
+      "id": "DC059",
+      "category": "紋章・エンブレム",
+      "name": "翼"
+    },
+    {
+      "id": "DC060",
+      "category": "紋章・エンブレム",
+      "name": "剣"
+    },
+    {
+      "id": "DC061",
+      "category": "紋章・エンブレム",
+      "name": "獅子風"
+    },
+    {
+      "id": "DC062",
+      "category": "紋章・エンブレム",
+      "name": "鷲風"
+    },
+    {
+      "id": "DC063",
+      "category": "紋章・エンブレム",
+      "name": "星"
+    },
+    {
+      "id": "DC064",
+      "category": "紋章・エンブレム",
+      "name": "月"
+    },
+    {
+      "id": "DC065",
+      "category": "紋章・エンブレム",
+      "name": "太陽"
+    },
+    {
+      "id": "DC066",
+      "category": "紋章・エンブレム",
+      "name": "花"
+    },
+    {
+      "id": "DC067",
+      "category": "紋章・エンブレム",
+      "name": "鍵"
+    },
+    {
+      "id": "DC068",
+      "category": "紋章・エンブレム",
+      "name": "百合紋風"
+    },
+    {
+      "id": "DC069",
+      "category": "紋章・エンブレム",
+      "name": "双翼盾"
+    },
+    {
+      "id": "DC071",
+      "category": "リボン・ラベル",
+      "name": "直線帯"
+    },
+    {
+      "id": "DC073",
+      "category": "リボン・ラベル",
+      "name": "曲線リボン"
+    },
+    {
+      "id": "DC074",
+      "category": "リボン・ラベル",
+      "name": "斜め帯"
+    },
+    {
+      "id": "DC075",
+      "category": "リボン・ラベル",
+      "name": "二股帯"
+    },
+    {
+      "id": "DC076",
+      "category": "リボン・ラベル",
+      "name": "タグ"
+    },
+    {
+      "id": "DC077",
+      "category": "リボン・ラベル",
+      "name": "付箋"
+    },
+    {
+      "id": "DC078",
+      "category": "リボン・ラベル",
+      "name": "見出しラベル"
+    },
+    {
+      "id": "DC080",
+      "category": "リボン・ラベル",
+      "name": "旗"
+    },
+    {
+      "id": "DC081",
+      "category": "リボン・ラベル",
+      "name": "下げ札"
+    },
+    {
+      "id": "DC082",
+      "category": "リボン・ラベル",
+      "name": "マスキングテープ"
+    },
+    {
+      "id": "DC083",
+      "category": "リボン・ラベル",
+      "name": "フィルムラベル"
+    },
+    {
+      "id": "DC084",
+      "category": "リボン・ラベル",
+      "name": "章番号札"
+    },
+    {
+      "id": "DC085",
+      "category": "リボン・ラベル",
+      "name": "吹き出しタグ"
+    },
+    {
+      "id": "DC086",
+      "category": "封蝋・スタンプ",
+      "name": "円形封蝋"
+    },
+    {
+      "id": "DC088",
+      "category": "封蝋・スタンプ",
+      "name": "楕円封蝋"
+    },
+    {
+      "id": "DC089",
+      "category": "封蝋・スタンプ",
+      "name": "花形封蝋"
+    },
+    {
+      "id": "DC090",
+      "category": "封蝋・スタンプ",
+      "name": "消印"
+    },
+    {
+      "id": "DC092",
+      "category": "封蝋・スタンプ",
+      "name": "警告印"
+    },
+    {
+      "id": "DC093",
+      "category": "封蝋・スタンプ",
+      "name": "承認印"
+    },
+    {
+      "id": "DC094",
+      "category": "封蝋・スタンプ",
+      "name": "角印"
+    },
+    {
+      "id": "DC095",
+      "category": "封蝋・スタンプ",
+      "name": "丸印"
+    },
+    {
+      "id": "DC096",
+      "category": "植物装飾",
+      "name": "薔薇"
+    },
+    {
+      "id": "DC097",
+      "category": "植物装飾",
+      "name": "桜"
+    },
+    {
+      "id": "DC098",
+      "category": "植物装飾",
+      "name": "蔦"
+    },
+    {
+      "id": "DC099",
+      "category": "植物装飾",
+      "name": "百合"
+    },
+    {
+      "id": "DC101",
+      "category": "植物装飾",
+      "name": "藤"
+    },
+    {
+      "id": "DC102",
+      "category": "植物装飾",
+      "name": "彼岸花"
+    },
+    {
+      "id": "DC103",
+      "category": "植物装飾",
+      "name": "椿"
+    },
+    {
+      "id": "DC104",
+      "category": "植物装飾",
+      "name": "紫陽花"
+    },
+    {
+      "id": "DC105",
+      "category": "植物装飾",
+      "name": "紅葉"
+    },
+    {
+      "id": "DC106",
+      "category": "植物装飾",
+      "name": "銀杏"
+    },
+    {
+      "id": "DC107",
+      "category": "植物装飾",
+      "name": "オリーブ"
+    },
+    {
+      "id": "DC108",
+      "category": "植物装飾",
+      "name": "麦穂"
+    },
+    {
+      "id": "DC109",
+      "category": "植物装飾",
+      "name": "シダ"
+    },
+    {
+      "id": "DC110",
+      "category": "植物装飾",
+      "name": "花束"
+    },
+    {
+      "id": "DC112",
+      "category": "宝石・アクセサリー",
+      "name": "涙滴宝石"
+    },
+    {
+      "id": "DC113",
+      "category": "宝石・アクセサリー",
+      "name": "楕円宝石"
+    },
+    {
+      "id": "DC114",
+      "category": "宝石・アクセサリー",
+      "name": "結晶"
+    },
+    {
+      "id": "DC115",
+      "category": "宝石・アクセサリー",
+      "name": "真珠"
+    },
+    {
+      "id": "DC116",
+      "category": "宝石・アクセサリー",
+      "name": "真珠連"
+    },
+    {
+      "id": "DC117",
+      "category": "宝石・アクセサリー",
+      "name": "鎖"
+    },
+    {
+      "id": "DC118",
+      "category": "宝石・アクセサリー",
+      "name": "ペンダント"
+    },
+    {
+      "id": "DC119",
+      "category": "宝石・アクセサリー",
+      "name": "指輪風"
+    },
+    {
+      "id": "DC120",
+      "category": "宝石・アクセサリー",
+      "name": "ブローチ"
+    },
+    {
+      "id": "DC121",
+      "category": "和風装飾",
+      "name": "水引梅結び"
+    },
+    {
+      "id": "DC122",
+      "category": "和風装飾",
+      "name": "水引あわじ結び"
+    },
+    {
+      "id": "DC123",
+      "category": "和風装飾",
+      "name": "組紐"
+    },
+    {
+      "id": "DC125",
+      "category": "和風装飾",
+      "name": "折鶴"
+    },
+    {
+      "id": "DC126",
+      "category": "和風装飾",
+      "name": "和傘"
+    },
+    {
+      "id": "DC127",
+      "category": "和風装飾",
+      "name": "雲"
+    },
+    {
+      "id": "DC128",
+      "category": "和風装飾",
+      "name": "家紋風桜"
+    },
+    {
+      "id": "DC129",
+      "category": "和風装飾",
+      "name": "家紋風桐"
+    },
+    {
+      "id": "DC130",
+      "category": "和風装飾",
+      "name": "家紋風藤"
+    },
+    {
+      "id": "DC131",
+      "category": "和風装飾",
+      "name": "家紋風月"
+    },
+    {
+      "id": "DC132",
+      "category": "和風装飾",
+      "name": "短冊"
+    },
+    {
+      "id": "DC133",
+      "category": "和風装飾",
+      "name": "巻物"
+    },
+    {
+      "id": "DC134",
+      "category": "和風装飾",
+      "name": "鈴"
+    },
+    {
+      "id": "DC135",
+      "category": "和風装飾",
+      "name": "御札風"
+    },
+    {
+      "id": "DC137",
+      "category": "機械・SF装飾",
+      "name": "二重歯車"
+    },
+    {
+      "id": "DC138",
+      "category": "機械・SF装飾",
+      "name": "回路"
+    },
+    {
+      "id": "DC139",
+      "category": "機械・SF装飾",
+      "name": "HUD枠"
+    },
+    {
+      "id": "DC140",
+      "category": "機械・SF装飾",
+      "name": "照準風図形"
+    },
+    {
+      "id": "DC141",
+      "category": "機械・SF装飾",
+      "name": "計器"
+    },
+    {
+      "id": "DC142",
+      "category": "機械・SF装飾",
+      "name": "バーコード風"
+    },
+    {
+      "id": "DC143",
+      "category": "機械・SF装飾",
+      "name": "データラベル"
+    },
+    {
+      "id": "DC144",
+      "category": "機械・SF装飾",
+      "name": "六角セル"
+    },
+    {
+      "id": "DC145",
+      "category": "機械・SF装飾",
+      "name": "端子"
+    },
+    {
+      "id": "DC146",
+      "category": "機械・SF装飾",
+      "name": "金属板"
+    },
+    {
+      "id": "DC147",
+      "category": "機械・SF装飾",
+      "name": "リベット"
+    },
+    {
+      "id": "DC148",
+      "category": "機械・SF装飾",
+      "name": "警告帯"
+    },
+    {
+      "id": "DC149",
+      "category": "機械・SF装飾",
+      "name": "軌道線"
+    },
+    {
+      "id": "DC150",
+      "category": "機械・SF装飾",
+      "name": "電波"
+    },
+    {
+      "id": "DC152",
+      "category": "吹き出し",
+      "name": "角型"
+    },
+    {
+      "id": "DC155",
+      "category": "吹き出し",
+      "name": "手書き"
+    },
+    {
+      "id": "DC156",
+      "category": "吹き出し",
+      "name": "雲型"
+    },
+    {
+      "id": "DC161",
+      "category": "背景模様",
+      "name": "ダマスク"
+    },
+    {
+      "id": "DC162",
+      "category": "背景模様",
+      "name": "アーガイル"
+    },
+    {
+      "id": "DC164",
+      "category": "背景模様",
+      "name": "青海波"
+    },
+    {
+      "id": "DC165",
+      "category": "背景模様",
+      "name": "麻の葉"
+    },
+    {
+      "id": "DC166",
+      "category": "背景模様",
+      "name": "格子"
+    },
+    {
+      "id": "DC167",
+      "category": "背景模様",
+      "name": "ドット"
+    },
+    {
+      "id": "DC168",
+      "category": "背景模様",
+      "name": "ストライプ"
+    },
+    {
+      "id": "DC169",
+      "category": "背景模様",
+      "name": "六角形"
+    },
+    {
+      "id": "DC171",
+      "category": "背景模様",
+      "name": "レース"
+    },
+    {
+      "id": "DC172",
+      "category": "背景模様",
+      "name": "回路"
+    },
+    {
+      "id": "DC173",
+      "category": "背景模様",
+      "name": "唐草"
+    },
+    {
+      "id": "DC174",
+      "category": "背景模様",
+      "name": "千鳥格子"
+    },
+    {
+      "id": "DC175",
+      "category": "背景模様",
+      "name": "菱格子"
+    },
+    {
+      "id": "DC176",
+      "category": "背景模様",
+      "name": "花柄"
+    },
+    {
+      "id": "DC177",
+      "category": "背景模様",
+      "name": "波紋"
+    },
+    {
+      "id": "DC178",
+      "category": "背景模様",
+      "name": "フィルム孔"
+    },
+    {
+      "id": "DC179",
+      "category": "背景模様",
+      "name": "幾何学タイル"
+    },
+    {
+      "id": "DC180",
+      "category": "背景模様",
+      "name": "アラベスク"
+    }
+  ]
+}

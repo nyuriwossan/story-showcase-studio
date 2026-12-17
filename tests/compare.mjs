@@ -30,7 +30,7 @@ try {
   report.alpha = await stats();
   for (const [i, path] of [
     "tests/media/detail.png",
-    out + "webkit-identity.png",
+    "evidence/phase5/photo/webkit-identity.png",
   ].entries()) {
     await p.locator("input").nth(i).setInputFiles(path);
     await p.waitForFunction(

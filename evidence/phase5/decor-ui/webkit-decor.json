@@ -1,0 +1,36 @@
+{
+  "engine": "webkit",
+  "base": "http://127.0.0.1:4354/phase-5/",
+  "version": "27.2",
+  "errors": [],
+  "v4": {
+    "before": "8afe7aafe465841e90d33ede9dc32642647663ac2eae0041ed355b58201fbc60",
+    "after": "8afe7aafe465841e90d33ede9dc32642647663ac2eae0041ed355b58201fbc60",
+    "zip": 745287
+  },
+  "mobile": {
+    "x": 21,
+    "y": 542.21875,
+    "width": 348,
+    "height": 267.796875
+  },
+  "phoneLayout": {
+    "overflow": 0,
+    "min": 44
+  },
+  "roundTrip": {
+    "expected": "511d20cc8008506785401aa6a5ce7c76e5215032fdc512b2aeb0ea96fa41121d",
+    "json": 11701,
+    "zip": 750901
+  },
+  "resize": [
+    480,
+    520.0550206327368
+  ],
+  "art": [
+    "gem.svg",
+    "tile.png",
+    "tile.webp"
+  ],
+  "allAssetsZip": 760684
+}

@@ -1,5 +1,9 @@
 # 総合仕様書（確定版）
 
+## Phase 5　提出範囲
+
+Phase 4は[6項目の実機評価](PHASE_4_QUICK_CHECK.md)で正式承認。確定182件を維持。[装飾仕様](06_DECORATION_CATALOG.md)の基本図形21種、12カテゴリの代表装飾26点と4組、追従、非破壊の素材取込、Project v5移行を提出。150点以上・候補180点・30組以上の完成目標を継続。[対応表](REQUIREMENTS_TRACEABILITY.md)と[受入](12_TEST_ACCEPTANCE_CRITERIA.md)を参照。
+
 ## Phase 4 提出範囲
 
 [承認済みPhase 3](PHASE_3_QUICK_CHECK.md)を継承。両端末の共通方針は[文書02](02_UI_UX_SPECIFICATION.md)。効果レイヤーの7方式、12配置、対象追従、矩形除外、フェード、シード、粒子ライブラリ、セットの仕様は[文書05](05_EFFECT_CATALOG.md)と[実装記録](PHASE_4_DESIGN.md)を参照。収録目標は13カテゴリ100素材、組み合わせ20以上。今回の内訳は10カテゴリ14素材・4組。182要求に変更なし。以下の従来記録の実装状況は各時点のもの。

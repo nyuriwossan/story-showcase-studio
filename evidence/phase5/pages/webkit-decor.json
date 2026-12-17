@@ -1,0 +1,31 @@
+{
+  "engine": "webkit",
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/",
+  "version": "27.2",
+  "errors": [],
+  "mobile": {
+    "x": 21,
+    "y": 542.21875,
+    "width": 348,
+    "height": 267.796875
+  },
+  "phoneLayout": {
+    "overflow": 0,
+    "min": 44
+  },
+  "roundTrip": {
+    "expected": "e9cb1622c526a22f921662360fe559dc83700c941f89d2ecb021c0c000c2940a",
+    "json": 10043,
+    "zip": 749243
+  },
+  "resize": [
+    480,
+    520.0550206327368
+  ],
+  "art": [
+    "gem.svg",
+    "tile.png",
+    "tile.webp"
+  ],
+  "allAssetsZip": 759026
+}

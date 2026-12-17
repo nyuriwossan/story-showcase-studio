@@ -1,0 +1,19 @@
+{
+  "engine": "webkit",
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/",
+  "version": "27.2",
+  "errors": [],
+  "mobile": {
+    "n": 72,
+    "min": 44,
+    "overflow": 0
+  },
+  "drag": 40,
+  "roundTrip": {
+    "expected": "41de64ee23450dd87156a48972291cd404d7a6b050cd97fd0d2ed846a4b21e6a",
+    "json": 6875,
+    "zip": 746075
+  },
+  "moved": 469.3259972489684,
+  "setAndUpload": true
+}
