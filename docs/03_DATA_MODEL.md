@@ -1,5 +1,9 @@
 # 共通データモデルと実装上の判断
 
+## Phase 6A 検証範囲
+
+ProjectのschemaVersion、rendererVersionは6。FXのversionは素材固有。masksは最大16件、各3〜160頂点。featherは短辺の0〜15%。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。
+
 ## Phase 5　保存契約
 
 schemaVersionとrendererVersionはともに5。v4以前の図形と画像、組版、効果の値は保持。新規図形はshape、装飾はdecoration。現在値・初期値のdecorに素材ID、version 1、形状、塗線、反転、光、部品、追従先と方式を保持。紋章・吹き出しの本文はtextとrich、周囲文字はdecor.around。photo.mask.vectorは適用した形状のコピー。座標・サイズは論理px。

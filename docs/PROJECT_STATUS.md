@@ -1,5 +1,14 @@
 # 作品紹介画像工房 — Story Showcase Studio　開発状況
 
+## Phase 6A　レビュー待ち
+
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6a/) ｜ [報告と制約](PHASE_6A_REPORT.md) ｜ [100素材・20セット・権利](PHASE_6A_CATALOG.md) ｜ [試験](PHASE_6A_TESTS.md) ｜ [実機票](PHASE_6A_QUICK_CHECK.md) ｜ [6B申し送り](PHASE_6B_HANDOFF.md)
+
+phase-5-approved（0bd217c）→ feature/phase-6a-effects-catalog（実装43cad8d、配信f599ab2）。Project v6。iPhone 16eとWindows PCの各3項目は未判定。次はレビューと判定を待ち、明示的な許可前に6B以降に進まない。
+
+## 以下は以前の記録
+
+
 ## Phase 5　正式承認済み
 
 利用者がiPhone 16e・Windows PCで各3項目、計6項目の合格を確認し、Phase 5を正式承認した。 承認タグは[phase-5-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-5-approved)。
@@ -8,7 +17,7 @@
 
 [phase-4-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-4-approved)（3e63b0f）から [feature/phase-5-decorations](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-5-decorations) に分岐。実装56e435c、最終提出7ef1b95、配信40795f7。Project v5、図形21種、装飾12カテゴリ26点、4組。確定182件を維持。装飾追加は「追加」→「図形・装飾を追加」から行う。
 
-Phase 6Aは未着手。新規チャットで利用者の実装指示を受けてから開始する。 [残数と未解決事項](PHASE_6_HANDOFF.md)を維持する。実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QAに残す。
+Phase 6A検証版を提出。実機確認・レビュー待ち。Phase 6B・6Cは別途許可が必要。Phase 6承認タグ、main統合、本番公開は禁止。 [残数と未解決事項](PHASE_6_HANDOFF.md)を維持する。実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QAに残す。
 
 ## Phase 4承認時点の記録
 

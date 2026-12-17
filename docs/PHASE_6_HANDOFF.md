@@ -1,6 +1,15 @@
-# Phase 6への申し送り　未着手・未承認
+# Phase 6への申し送り　6Aレビュー待ち
 
-[Phase 5の実機6項目](PHASE_5_QUICK_CHECK.md)は合格。承認基点は[phase-5-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-5-approved)。Phase 6Aは未着手。新規チャットで利用者の実装指示を受けてから開始する。 以下はPhase 6全体の候補で、6Aの範囲は未確定。
+## Phase 6A　レビュー待ち
+
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6a/) ｜ [報告と制約](PHASE_6A_REPORT.md) ｜ [100素材・20セット・権利](PHASE_6A_CATALOG.md) ｜ [試験](PHASE_6A_TESTS.md) ｜ [実機票](PHASE_6A_QUICK_CHECK.md) ｜ [6B申し送り](PHASE_6B_HANDOFF.md)
+
+phase-5-approved（0bd217c）→ feature/phase-6a-effects-catalog（実装43cad8d、配信f599ab2）。Project v6。iPhone 16eとWindows PCの各3項目は未判定。次はレビューと判定を待ち、明示的な許可前に6B以降に進まない。
+
+## 以下は以前の記録
+
+
+[Phase 5の実機6項目](PHASE_5_QUICK_CHECK.md)は合格。承認基点は[phase-5-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-5-approved)。Phase 6A検証版を提出。実機確認・レビュー待ち。Phase 6B・6Cは別途許可が必要。Phase 6承認タグ、main統合、本番公開は禁止。 以下はPhase 5終了時点の記録。
 
 ## 装飾の残数
 

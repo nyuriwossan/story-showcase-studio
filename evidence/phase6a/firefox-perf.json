@@ -1,0 +1,149 @@
+{
+  "version": "162.0",
+  "rows": [
+    {
+      "name": "深海の夢",
+      "i": 0,
+      "edit": 26,
+      "repeat": 5
+    },
+    {
+      "name": "深海の夢",
+      "i": 1,
+      "edit": 10,
+      "repeat": 4
+    },
+    {
+      "name": "深海の夢",
+      "i": 2,
+      "edit": 10,
+      "repeat": 4
+    },
+    {
+      "name": "深海の夢",
+      "i": 3,
+      "edit": 10,
+      "repeat": 5
+    },
+    {
+      "name": "深海の夢",
+      "i": 4,
+      "edit": 9,
+      "repeat": 4
+    },
+    {
+      "name": "深海の夢",
+      "i": 5,
+      "edit": 10,
+      "repeat": 4
+    },
+    {
+      "name": "桜月夜",
+      "i": 0,
+      "edit": 46,
+      "repeat": 4
+    },
+    {
+      "name": "桜月夜",
+      "i": 1,
+      "edit": 9,
+      "repeat": 4
+    },
+    {
+      "name": "桜月夜",
+      "i": 2,
+      "edit": 9,
+      "repeat": 4
+    },
+    {
+      "name": "桜月夜",
+      "i": 3,
+      "edit": 9,
+      "repeat": 5
+    },
+    {
+      "name": "桜月夜",
+      "i": 4,
+      "edit": 13,
+      "repeat": 5
+    },
+    {
+      "name": "桜月夜",
+      "i": 5,
+      "edit": 12,
+      "repeat": 28
+    },
+    {
+      "name": "電脳世界",
+      "i": 0,
+      "edit": 33,
+      "repeat": 7
+    },
+    {
+      "name": "電脳世界",
+      "i": 1,
+      "edit": 14,
+      "repeat": 6
+    },
+    {
+      "name": "電脳世界",
+      "i": 2,
+      "edit": 11,
+      "repeat": 8
+    },
+    {
+      "name": "電脳世界",
+      "i": 3,
+      "edit": 12,
+      "repeat": 6
+    },
+    {
+      "name": "電脳世界",
+      "i": 4,
+      "edit": 5,
+      "repeat": 10
+    },
+    {
+      "name": "電脳世界",
+      "i": 5,
+      "edit": 9,
+      "repeat": 13
+    },
+    {
+      "name": "濃霧",
+      "i": 0,
+      "edit": 48,
+      "repeat": 4
+    },
+    {
+      "name": "濃霧",
+      "i": 1,
+      "edit": 52,
+      "repeat": 3
+    },
+    {
+      "name": "濃霧",
+      "i": 2,
+      "edit": 43,
+      "repeat": 4
+    },
+    {
+      "name": "濃霧",
+      "i": 3,
+      "edit": 45,
+      "repeat": 1
+    },
+    {
+      "name": "濃霧",
+      "i": 4,
+      "edit": 38,
+      "repeat": 1
+    },
+    {
+      "name": "濃霧",
+      "i": 5,
+      "edit": 39,
+      "repeat": 2
+    }
+  ]
+}

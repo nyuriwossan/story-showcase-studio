@@ -1,0 +1,653 @@
+{
+  "engine": "firefox",
+  "version": "162.0",
+  "dpr": [
+    1,
+    2
+  ],
+  "widths": [
+    390,
+    685,
+    1280
+  ],
+  "catalog": [
+    "FX001",
+    "FX002",
+    "FX003",
+    "FX004",
+    "FX005",
+    "FX006",
+    "FX007",
+    "FX008",
+    "FX009",
+    "FX010",
+    "FX011",
+    "FX012",
+    "FX013",
+    "FX014",
+    "FX015",
+    "FX016",
+    "FX017",
+    "FX018",
+    "FX019",
+    "FX020",
+    "FX021",
+    "FX022",
+    "FX023",
+    "FX024",
+    "FX025",
+    "FX026",
+    "FX027",
+    "FX028",
+    "FX029",
+    "FX030",
+    "FX031",
+    "FX032",
+    "FX033",
+    "FX034",
+    "FX035",
+    "FX036",
+    "FX037",
+    "FX038",
+    "FX039",
+    "FX040",
+    "FX041",
+    "FX042",
+    "FX043",
+    "FX044",
+    "FX045",
+    "FX046",
+    "FX047",
+    "FX048",
+    "FX049",
+    "FX050",
+    "FX051",
+    "FX052",
+    "FX053",
+    "FX054",
+    "FX055",
+    "FX056",
+    "FX057",
+    "FX058",
+    "FX059",
+    "FX060",
+    "FX061",
+    "FX062",
+    "FX063",
+    "FX064",
+    "FX065",
+    "FX066",
+    "FX067",
+    "FX068",
+    "FX069",
+    "FX070",
+    "FX071",
+    "FX072",
+    "FX073",
+    "FX074",
+    "FX075",
+    "FX076",
+    "FX077",
+    "FX078",
+    "FX079",
+    "FX080",
+    "FX081",
+    "FX082",
+    "FX083",
+    "FX084",
+    "FX085",
+    "FX086",
+    "FX087",
+    "FX088",
+    "FX089",
+    "FX090",
+    "FX091",
+    "FX092",
+    "FX093",
+    "FX094",
+    "FX095",
+    "FX096",
+    "FX097",
+    "FX098",
+    "FX099",
+    "FX100"
+  ],
+  "FX001": {
+    "inkOrChangedChannels": 20187,
+    "ms": 7
+  },
+  "scale1": 20187,
+  "scale2": 76039,
+  "scale3": 168095,
+  "FX002": {
+    "inkOrChangedChannels": 66616,
+    "ms": 16
+  },
+  "FX003": {
+    "inkOrChangedChannels": 28678,
+    "ms": 9
+  },
+  "FX004": {
+    "inkOrChangedChannels": 70963,
+    "ms": 16
+  },
+  "FX005": {
+    "inkOrChangedChannels": 36221,
+    "ms": 9
+  },
+  "FX006": {
+    "inkOrChangedChannels": 44140,
+    "ms": 22
+  },
+  "FX007": {
+    "inkOrChangedChannels": 24596,
+    "ms": 17
+  },
+  "FX008": {
+    "inkOrChangedChannels": 38276,
+    "ms": 12
+  },
+  "FX009": {
+    "inkOrChangedChannels": 17020,
+    "ms": 8
+  },
+  "FX010": {
+    "inkOrChangedChannels": 32891,
+    "ms": 7
+  },
+  "FX011": {
+    "inkOrChangedChannels": 39989,
+    "ms": 7
+  },
+  "FX012": {
+    "inkOrChangedChannels": 35842,
+    "ms": 51
+  },
+  "FX013": {
+    "inkOrChangedChannels": 131977,
+    "ms": 17
+  },
+  "FX014": {
+    "inkOrChangedChannels": 29812,
+    "ms": 10
+  },
+  "FX015": {
+    "inkOrChangedChannels": 36351,
+    "ms": 10
+  },
+  "FX016": {
+    "inkOrChangedChannels": 15533,
+    "ms": 11
+  },
+  "FX017": {
+    "inkOrChangedChannels": 25321,
+    "ms": 8
+  },
+  "FX018": {
+    "inkOrChangedChannels": 44418,
+    "ms": 21
+  },
+  "FX019": {
+    "inkOrChangedChannels": 35629,
+    "ms": 7
+  },
+  "FX020": {
+    "inkOrChangedChannels": 8484,
+    "ms": 9
+  },
+  "FX021": {
+    "inkOrChangedChannels": 28052,
+    "ms": 13
+  },
+  "FX022": {
+    "inkOrChangedChannels": 21416,
+    "ms": 12
+  },
+  "FX023": {
+    "inkOrChangedChannels": 39801,
+    "ms": 9
+  },
+  "FX024": {
+    "inkOrChangedChannels": 245755,
+    "ms": 9
+  },
+  "FX025": {
+    "inkOrChangedChannels": 314017,
+    "ms": 8
+  },
+  "FX026": {
+    "inkOrChangedChannels": 121090,
+    "ms": 9
+  },
+  "FX027": {
+    "inkOrChangedChannels": 21934,
+    "ms": 17
+  },
+  "FX028": {
+    "inkOrChangedChannels": 83703,
+    "ms": 55
+  },
+  "FX029": {
+    "inkOrChangedChannels": 59208,
+    "ms": 18
+  },
+  "FX030": {
+    "inkOrChangedChannels": 82275,
+    "ms": 20
+  },
+  "FX031": {
+    "inkOrChangedChannels": 20345,
+    "ms": 16
+  },
+  "FX032": {
+    "inkOrChangedChannels": 13360,
+    "ms": 18
+  },
+  "FX033": {
+    "inkOrChangedChannels": 21701,
+    "ms": 18
+  },
+  "FX034": {
+    "inkOrChangedChannels": 29060,
+    "ms": 20
+  },
+  "FX035": {
+    "inkOrChangedChannels": 254282,
+    "ms": 16
+  },
+  "FX036": {
+    "inkOrChangedChannels": 48307,
+    "ms": 18
+  },
+  "FX037": {
+    "inkOrChangedChannels": 27435,
+    "ms": 23
+  },
+  "FX038": {
+    "inkOrChangedChannels": 106868,
+    "ms": 25
+  },
+  "FX039": {
+    "inkOrChangedChannels": 5342,
+    "ms": 19
+  },
+  "FX040": {
+    "inkOrChangedChannels": 50216,
+    "ms": 18
+  },
+  "FX041": {
+    "inkOrChangedChannels": 63696,
+    "ms": 25
+  },
+  "FX042": {
+    "inkOrChangedChannels": 331584,
+    "ms": 103
+  },
+  "FX043": {
+    "inkOrChangedChannels": 430997,
+    "ms": 103
+  },
+  "FX044": {
+    "inkOrChangedChannels": 224018,
+    "ms": 29
+  },
+  "FX045": {
+    "inkOrChangedChannels": 173983,
+    "ms": 32
+  },
+  "FX046": {
+    "inkOrChangedChannels": 161784,
+    "ms": 46
+  },
+  "FX047": {
+    "inkOrChangedChannels": 432113,
+    "ms": 45
+  },
+  "FX048": {
+    "inkOrChangedChannels": 30558,
+    "ms": 15
+  },
+  "FX049": {
+    "inkOrChangedChannels": 182006,
+    "ms": 55
+  },
+  "FX050": {
+    "inkOrChangedChannels": 12101,
+    "ms": 16
+  },
+  "FX051": {
+    "inkOrChangedChannels": 50181,
+    "ms": 17
+  },
+  "FX052": {
+    "inkOrChangedChannels": 16514,
+    "ms": 15
+  },
+  "FX053": {
+    "inkOrChangedChannels": 112634,
+    "ms": 18
+  },
+  "FX054": {
+    "inkOrChangedChannels": 14297,
+    "ms": 14
+  },
+  "FX055": {
+    "inkOrChangedChannels": 15942,
+    "ms": 14
+  },
+  "FX056": {
+    "inkOrChangedChannels": 25468,
+    "ms": 14
+  },
+  "FX057": {
+    "inkOrChangedChannels": 54862,
+    "ms": 26
+  },
+  "FX058": {
+    "inkOrChangedChannels": 25091,
+    "ms": 15
+  },
+  "FX059": {
+    "inkOrChangedChannels": 18731,
+    "ms": 15
+  },
+  "FX060": {
+    "inkOrChangedChannels": 20451,
+    "ms": 19
+  },
+  "FX061": {
+    "inkOrChangedChannels": 29840,
+    "ms": 16
+  },
+  "FX062": {
+    "inkOrChangedChannels": 5597,
+    "ms": 15
+  },
+  "FX063": {
+    "inkOrChangedChannels": 10801,
+    "ms": 14
+  },
+  "FX064": {
+    "inkOrChangedChannels": 28224,
+    "ms": 8
+  },
+  "FX065": {
+    "inkOrChangedChannels": 29692,
+    "ms": 7
+  },
+  "FX066": {
+    "inkOrChangedChannels": 22137,
+    "ms": 7
+  },
+  "FX067": {
+    "inkOrChangedChannels": 22939,
+    "ms": 6
+  },
+  "FX068": {
+    "inkOrChangedChannels": 21511,
+    "ms": 6
+  },
+  "FX069": {
+    "inkOrChangedChannels": 159036,
+    "ms": 25
+  },
+  "FX070": {
+    "inkOrChangedChannels": 108100,
+    "ms": 7
+  },
+  "FX071": {
+    "inkOrChangedChannels": 33084,
+    "ms": 14
+  },
+  "FX072": {
+    "inkOrChangedChannels": 96940,
+    "ms": 30
+  },
+  "FX073": {
+    "inkOrChangedChannels": 126665,
+    "ms": 4
+  },
+  "FX074": {
+    "inkOrChangedChannels": 56610,
+    "ms": 7
+  },
+  "FX075": {
+    "inkOrChangedChannels": 21583,
+    "ms": 5
+  },
+  "FX076": {
+    "inkOrChangedChannels": 12113,
+    "ms": 6
+  },
+  "FX077": {
+    "inkOrChangedChannels": 6647,
+    "ms": 7
+  },
+  "FX078": {
+    "inkOrChangedChannels": 66585,
+    "ms": 9
+  },
+  "FX079": {
+    "inkOrChangedChannels": 20670,
+    "ms": 5
+  },
+  "FX080": {
+    "inkOrChangedChannels": 19783,
+    "ms": 6
+  },
+  "FX081": {
+    "inkOrChangedChannels": 182495,
+    "ms": 34
+  },
+  "FX082": {
+    "inkOrChangedChannels": 16019,
+    "ms": 8
+  },
+  "FX083": {
+    "inkOrChangedChannels": 447682,
+    "ms": 56
+  },
+  "FX084": {
+    "inkOrChangedChannels": 67163,
+    "ms": 9
+  },
+  "FX085": {
+    "inkOrChangedChannels": 434297,
+    "ms": 10
+  },
+  "FX086": {
+    "inkOrChangedChannels": 440268,
+    "ms": 18
+  },
+  "FX087": {
+    "inkOrChangedChannels": 9437,
+    "ms": 51
+  },
+  "FX088": {
+    "inkOrChangedChannels": 52347,
+    "ms": 14
+  },
+  "FX089": {
+    "inkOrChangedChannels": 33569,
+    "ms": 10
+  },
+  "FX090": {
+    "inkOrChangedChannels": 35333,
+    "ms": 12
+  },
+  "FX091": {
+    "inkOrChangedChannels": 32218,
+    "ms": 10
+  },
+  "FX092": {
+    "inkOrChangedChannels": 42693,
+    "ms": 7
+  },
+  "FX093": {
+    "inkOrChangedChannels": 93375,
+    "ms": 9
+  },
+  "FX094": {
+    "inkOrChangedChannels": 19315,
+    "ms": 11
+  },
+  "FX095": {
+    "inkOrChangedChannels": 44671,
+    "ms": 8
+  },
+  "FX096": {
+    "inkOrChangedChannels": 3971,
+    "ms": 7
+  },
+  "FX097": {
+    "inkOrChangedChannels": 33557,
+    "ms": 7
+  },
+  "FX098": {
+    "inkOrChangedChannels": 23403,
+    "ms": 8
+  },
+  "FX099": {
+    "inkOrChangedChannels": 63644,
+    "ms": 15
+  },
+  "FX100": {
+    "inkOrChangedChannels": 160186,
+    "ms": 29
+  },
+  "全面": 500,
+  "左": 500,
+  "右": 500,
+  "上": 500,
+  "下": 500,
+  "両端": 500,
+  "四隅": 500,
+  "斜め": 471,
+  "中央集中": 500,
+  "円形": 500,
+  "外周": 500,
+  "自由範囲": 500,
+  "avoid": 436,
+  "clip": true,
+  "redistribute": true,
+  "independent": true,
+  "block": 420,
+  "image": true,
+  "retarget": true,
+  "detach": true,
+  "mix": 447,
+  "alpha and tint": true,
+  "alpha fade": [
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      7
+    ],
+    [
+      0,
+      0,
+      255,
+      5
+    ],
+    [
+      0,
+      0,
+      255,
+      64
+    ]
+  ],
+  "background fade": [
+    [
+      26,
+      44,
+      77,
+      255
+    ],
+    [
+      26,
+      44,
+      77,
+      255
+    ],
+    [
+      26,
+      44,
+      78,
+      255
+    ],
+    [
+      26,
+      44,
+      77,
+      255
+    ],
+    [
+      21,
+      34,
+      118,
+      255
+    ]
+  ],
+  "set": true,
+  "independent copy": true,
+  "JSON": true,
+  "ZIP": true,
+  "IDB": true,
+  "reject reference": true,
+  "reject definition": true,
+  "reject target": true,
+  "reject version": true,
+  "proof1": {
+    "a": 0,
+    "pre": 0,
+    "mismatch": 0,
+    "bytes": 546173,
+    "width": 800,
+    "height": 560
+  },
+  "alpha1": {
+    "a": 0,
+    "pre": 0,
+    "mismatch": 0,
+    "bytes": 657084,
+    "width": 800,
+    "height": 560
+  },
+  "alpha2": {
+    "a": 0,
+    "pre": 0,
+    "mismatch": 0,
+    "bytes": 2342824,
+    "width": 1600,
+    "height": 1120
+  },
+  "alpha3": {
+    "a": 0,
+    "pre": 0,
+    "mismatch": 0,
+    "bytes": 5187600,
+    "width": 2400,
+    "height": 1680
+  },
+  "blend": 996582,
+  "glass": true,
+  "reorder": true,
+  "isolated displacement": true,
+  "nonisolated displacement": true,
+  "large surface refused": true,
+  "recover after refusal": true,
+  "preset refs": true
+}

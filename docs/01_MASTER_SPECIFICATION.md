@@ -1,5 +1,9 @@
 # 総合仕様書（確定版）
 
+## Phase 6A 検証範囲
+
+S03の100効果・20セット、複数領域を実装。確定182要求は維持。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。
+
 ## Phase 5　提出範囲
 
 Phase 4は[6項目の実機評価](PHASE_4_QUICK_CHECK.md)で正式承認。確定182件を維持。[装飾仕様](06_DECORATION_CATALOG.md)の基本図形21種、12カテゴリの代表装飾26点と4組、追従、非破壊の素材取込、Project v5移行を提出。150点以上・候補180点・30組以上の完成目標を継続。[対応表](REQUIREMENTS_TRACEABILITY.md)と[受入](12_TEST_ACCEPTANCE_CRITERIA.md)を参照。

@@ -1,5 +1,9 @@
 # テスト・受入基準
 
+## Phase 6A 検証範囲
+
+[追加試験](PHASE_6A_TESTS.md)と[実機票](PHASE_6A_QUICK_CHECK.md)で管理。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。
+
 ## Phase 5　受入の区別
 
 [試験手順と測定値](PHASE_5_TEST_RESULTS.md)。透明PNGの同寸比較はα差0かつ乗算済みRGB差2以下。縦横で形が異なる枠の角領域比較は別の幾何試験。図形、連動、移行、SVGの拒否、出力、UIを自動試験し、[実機6項目](PHASE_5_QUICK_CHECK.md)は利用者の判定で全項目合格。Phase 5正式承認済み。

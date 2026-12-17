@@ -1,4 +1,13 @@
-# Phase 6向け素材拡充の記録　未着手・未承認
+# Phase 6向け素材拡充の記録　6A検証版提出・未承認
+
+## Phase 6A　レビュー待ち
+
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6a/) ｜ [報告と制約](PHASE_6A_REPORT.md) ｜ [100素材・20セット・権利](PHASE_6A_CATALOG.md) ｜ [試験](PHASE_6A_TESTS.md) ｜ [実機票](PHASE_6A_QUICK_CHECK.md) ｜ [6B申し送り](PHASE_6B_HANDOFF.md)
+
+phase-5-approved（0bd217c）→ feature/phase-6a-effects-catalog（実装43cad8d、配信f599ab2）。Project v6。iPhone 16eとWindows PCの各3項目は未判定。次はレビューと判定を待ち、明示的な許可前に6B以降に進まない。
+
+## 以下は以前の記録
+
 
 [文書05](05_EFFECT_CATALOG.md)の正式目標は13カテゴリ100種、20組以上。今回の[台帳](PHASE_4_MATERIALS.md)は10カテゴリ14種、4組。残り86種と最低16組を引き継ぐ。
 
