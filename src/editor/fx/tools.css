@@ -156,3 +156,38 @@
 .fx .numeric button {
   min-width: 44px;
 }
+.fxCards > div {
+  display: flex;
+  flex-direction: column;
+}
+.fxCards button {
+  width: 100%;
+  flex: 1;
+}
+.fxCards button.fxPin {
+  flex: none;
+  font-size: 19px;
+  color: #73614a;
+}
+.fxCards button[aria-pressed="true"] {
+  background: #e2f7f0;
+  color: #076459;
+  border-color: #076459;
+}
+.fxCards:empty:after {
+  content: "該当する素材はありません";
+  grid-column: 1/-1;
+}
+.fx input[type="search"] {
+  width: 68%;
+}
+.fxOverlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fxCards:has(> div) {
+  max-height: min(48vh, 520px);
+  overflow-y: auto;
+  grid-auto-rows: max-content;
+}

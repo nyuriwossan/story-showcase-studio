@@ -103,9 +103,9 @@ function noise(x: number, y: number, seed: number) {
 }
 export function field(g: C, f: FX, w: number, h: number) {
   const paper = material(f.id).source === "paper",
-    pattern = material(f.id).source === "wave",
+    pattern = material(f.id).rendererKind === "模様",
     colors = f.colors.map(rgb);
-  if (pattern) wave(g, f, w, h);
+  if (pattern) (material(f.id).source === "wave" ? wave : tile)(g, f, w, h);
   if (pattern && f.placement === "全面") return;
   const W = g.canvas.width,
     H = g.canvas.height,
@@ -133,16 +133,23 @@ export function field(g: C, f: FX, w: number, h: number) {
               ? 0
               : Math.floor(noise(x, y, f.seed ^ 23515) * 3)
         ];
-      const stain = paper
-        ? Math.pow(Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) * 2, 4) *
-            0.56 +
-          noise(x >> 3, y, f.seed) * 0.15 +
-          (0.5 +
-            0.5 *
-              Math.sin(u * 33 + Math.sin(v * 45) * 0.8) *
-              Math.sin(v * 23 + Math.cos(u * 42))) *
-            0.17
-        : 0;
+      const stain =
+        paper && f.version === 2
+          ? 0.12 +
+            Math.pow(Math.hypot(u - 0.5, v - 0.5) * 1.4, 3) * 0.56 +
+            noise(x >> 4, y, f.seed) * 0.11 +
+            0.17 * noise(x >> 2, y >> 2, f.seed) +
+            0.07 * Math.sin(u * 21 + Math.sin(v * 19) * 3)
+          : paper
+            ? Math.pow(Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) * 2, 4) *
+                0.56 +
+              noise(x >> 3, y, f.seed) * 0.15 +
+              (0.5 +
+                0.5 *
+                  Math.sin(u * 33 + Math.sin(v * 45) * 0.8) *
+                  Math.sin(v * 23 + Math.cos(u * 42))) *
+                0.17
+            : 0;
       if (!paper && q > f.count / 500) continue;
       const value = ((t - 0.5) * f.intensity) / 100;
       for (let n = 0; n < 3; n++)
@@ -159,4 +166,77 @@ export function field(g: C, f: FX, w: number, h: number) {
         );
     }
   g.putImageData(im, 0, 0);
+}
+
+function tile(g: C, f: FX, w: number, h: number) {
+  const r = random(f.seed),
+    radius = Math.hypot(w, h) / 2,
+    hemp = f.id === "FX070",
+    scan = f.id === "FX073";
+  const size = f.max / (hemp ? 1 : 3);
+  if (size < 3 || (!scan && (radius / size) ** 2 > 60000))
+    throw Error("模様径を大きくしてください");
+  g.save();
+  g.translate(w / 2, h / 2);
+  g.rotate((f.angle * Math.PI) / 180);
+  g.translate(r() * size, r() * size);
+  const pick = (i: number) =>
+    f.colors[
+      f.palette === "単色"
+        ? 0
+        : f.palette === "順番"
+          ? Math.abs(i) % 3
+          : Math.floor(r() * 3)
+    ];
+  const count = Math.ceil(radius / size) + 3;
+  if (hemp) {
+    const path = new Path2D();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      path.addPath(
+        new Path2D(
+          "M0 0L0 -0.5 0.433013 -0.25 M0 -0.5L0.144338 -0.25 0.433013 -0.25M0.144338 -0.25L0 0",
+        ),
+        new DOMMatrix().rotate((a * 180) / Math.PI),
+      );
+    }
+    g.scale(size, size);
+    g.lineWidth = f.stroke / size;
+    for (let i = -2 * count; i <= 2 * count; i++)
+      for (let j = -2 * count; j <= 2 * count; j++) {
+        g.save();
+        g.translate(((j + (i % 2) * 0.5) * Math.sqrt(3)) / 2, i * 0.75);
+        g.strokeStyle = pick(i + j);
+        g.stroke(path);
+        g.restore();
+      }
+  } else {
+    for (let i = -count; i <= count; i++) {
+      g.fillStyle = pick(i);
+      if (scan) {
+        g.fillRect(-radius - size, i * size, 2 * (radius + size), f.stroke);
+        continue;
+      }
+      g.globalAlpha = 0.52;
+      g.fillRect(i * size, -radius - size, size * 0.68, 2 * (radius + size));
+      g.fillRect(-radius - size, i * size, 2 * (radius + size), size * 0.58);
+      g.globalAlpha = 0.86;
+      g.beginPath();
+      for (let j = -count; j <= count; j++) {
+        const x = i * size,
+          y = j * size;
+        if (f.id === "FX085") {
+          if ((i + j) % 2 === 0) g.rect(x, y, size * 0.68, size * 0.58);
+        } else {
+          g.moveTo(x, y + size);
+          g.lineTo(x + size * 0.86, y - size * 0.19);
+          g.lineTo(x + size, y);
+          g.lineTo(x + size * 0.18, y + size * 1.15);
+          g.closePath();
+        }
+      }
+      g.fill();
+    }
+  }
+  g.restore();
 }

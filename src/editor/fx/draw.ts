@@ -195,6 +195,7 @@ export function drawEffect(
       }
     }
     edges(g, f, w, h, bg, alpha);
+    clipMasks(g, f);
     back.drawImage(g.canvas, -w / 2, -h / 2, w, h);
     if (key) {
       while (retained + W * H > 3000000 || surfaces.size >= 12) evict();
@@ -208,5 +209,47 @@ export function drawEffect(
     }
   } finally {
     if (!keep) release(g);
+  }
+}
+
+// Union each class separately. Soften on the retained side only.
+function clipMasks(g: C, f: FX) {
+  const masks = f.masks?.filter((m) => m.mode !== "中心");
+  if (!masks?.length) return;
+  const { width: w, height: h } = g.canvas;
+  const m = surface(w, h, true);
+  g.save();
+  try {
+    g.resetTransform();
+    if (!masks.some((v) => v.mode === "適用")) m.fillRect(0, 0, w, h);
+    for (const include of [true, false]) {
+      m.globalCompositeOperation = include ? "source-over" : "destination-out";
+      for (const v of masks) {
+        if ((v.mode === "適用") !== include) continue;
+        m.beginPath();
+        for (const [x, y] of v.points) m.lineTo((x * w) / 100, (y * h) / 100);
+        m.closePath();
+        m.fill("evenodd");
+      }
+    }
+    g.globalCompositeOperation = "destination-in";
+    g.drawImage(m.canvas, 0, 0);
+    if (f.feather) {
+      const im = m.getImageData(0, 0, w, h);
+      sweep(
+        im.data,
+        w,
+        h,
+        Math.max(1, (Math.min(w, h) * f.feather) / 100),
+        "alpha",
+      );
+      for (let i = 3; i < im.data.length; i += 4)
+        im.data[i] = Math.max(0, im.data[i] * 2 - 255);
+      m.putImageData(im, 0, 0);
+      g.drawImage(m.canvas, 0, 0);
+    }
+  } finally {
+    g.restore();
+    release(m);
   }
 }

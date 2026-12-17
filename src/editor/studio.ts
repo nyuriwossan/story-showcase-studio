@@ -57,7 +57,15 @@ export class Studio {
   quality: Quality = "自動";
   tool: "frame" | "content" | "mask" | "erase" | "restore" | "polygon" =
     "frame";
-  range: { id: string; key: "hole" | "region" } | null = null;
+  range: {
+    id: string;
+    key: "hole" | "region";
+    mask?: {
+      mode: import("./fx/layout").Mask["mode"];
+      index: number;
+      box: boolean;
+    };
+  } | null = null;
   brushSize = 8;
   get toolMode() {
     return this.single?.type === "image" &&

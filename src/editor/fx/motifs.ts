@@ -1,3 +1,4 @@
+import { illustrate } from "./art";
 import { random, type Point } from "./layout";
 import { material, type FX } from "./catalog";
 import type { C } from "../photo/sampling";
@@ -109,6 +110,9 @@ export function motif(g: C, f: FX, p: Point) {
     k = material(f.id).source;
   g.fillStyle = g.strokeStyle = c;
   switch (k) {
+    case "illustration":
+      illustrate(g, f.id, p);
+      break;
     case "petal":
       organic(g, c, petal, r);
       break;
@@ -140,6 +144,14 @@ export function motif(g: C, f: FX, p: Point) {
       halo(g, c, 0.84, 0.32);
       break;
     case "bokeh": {
+      if (f.version === 2) {
+        g.globalAlpha *= f.intensity / 130;
+        halo(g, c, 0.94, 0.82 - 0.007 * f.soft);
+        g.scale(0.65, 0.65);
+        g.globalAlpha *= 0.42;
+        halo(g, c, 0.8, 0.4);
+        break;
+      }
       g.globalAlpha *= f.intensity / 100;
       halo(g, c, 0.98, 0.93 - 0.009 * f.soft);
       g.strokeStyle = c + "55";
@@ -164,6 +176,18 @@ export function motif(g: C, f: FX, p: Point) {
       break;
     }
     case "mist": {
+      if (f.version === 2) {
+        g.scale(1.25, f.spread / 210);
+        g.globalAlpha *= f.intensity / 340;
+        for (let i = 0; i < 12; i++) {
+          g.save();
+          g.translate((r() - 0.5) * 0.7, (r() - 0.5) * 0.42);
+          g.scale(0.56 + r() * 0.45, 0.35 + r() * 0.7);
+          halo(g, c, 0.72, 0.33 - f.soft * 0.003);
+          g.restore();
+        }
+        break;
+      }
       g.scale(1, f.spread / 240);
       g.globalAlpha *= f.intensity / 220;
       for (let i = 0; i < 9; i++) {

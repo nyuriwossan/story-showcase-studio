@@ -10,12 +10,12 @@ import {
 import { insert } from "../commands";
 import { material, type FX } from "./catalog";
 export type SetData = NonNullable<Project["sets"]>[number];
-export function add(s: Session, id: string, mix: FX["mix"] = []) {
+export function add(s: Session, id: string, mix: FX["mix"] = [], preset = "") {
   const d = material(id),
     p = current(s),
     h = layout(p).height;
   const effect = structuredClone({
-    ...d.initial,
+    ...presetFX(preset, id),
     target: s.scope ?? "page",
     mix,
   });
@@ -67,4 +67,21 @@ export function applySet(s: Session, set: SetData) {
     props.y -= layout(p).offsets.get(s.scope ?? "") ?? 0;
     insert(s, makeLayer("effect", name, props));
   }
+}
+
+export function presetFX(name: string, id: string) {
+  const f = structuredClone(material(id).initial);
+  const schemes: Record<string, string[]> = {
+    真紅の誓い: ["#ff3341", "#ff7381", "#c80036"],
+    宵闇の誘惑: ["#9d61c4", "#ebcbff", "#593296"],
+    深海の夢: ["#30abff", "#85ffff", "#3968fa"],
+    禁忌の魔術: ["#64307e", "#3b1851", "#ab50ed"],
+    春の訪れ: ["#fffadb", "#fff6b3", "#ffe3be"],
+  };
+  if (
+    (id === "FX051" || id === "FX042" || id === "FX047" || id === "FX020") &&
+    schemes[name]
+  )
+    f.colors = schemes[name];
+  return f;
 }

@@ -3,40 +3,81 @@ import { Sparkles, Shuffle, Trash2 } from "lucide-react";
 import { catalog, material, placements, presets, type FX } from "./catalog";
 import { drawEffect } from "./draw";
 import { add, applySet, saveSet } from "./actions";
-import { makeLayer, roots, type Layer, type Session } from "../model";
+import {
+  descendants,
+  makeLayer,
+  roots,
+  type Layer,
+  type Session,
+} from "../model";
 import { prepare } from "../storage";
 import type { Studio } from "../studio";
 import { NumberField, IconButton } from "../ui";
 import "./tools.css";
 
+const lightBackground = (id: string) =>
+  [39, 45, 46, 47, 48, 61, 62, 66, 87, 96, 99].includes(+id.slice(2));
+const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v6a:fx:";
+function readList(key: string): string[] {
+  try {
+    const items = JSON.parse(localStorage.getItem(storeKey + key) ?? "[]");
+    return Array.isArray(items)
+      ? items.filter((id) => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+function persist(key: string, items: string[]) {
+  try {
+    localStorage.setItem(storeKey + key, JSON.stringify(items));
+  } catch {
+    /* private browsing */
+  }
+}
+function remember(id: string) {
+  persist(
+    "recent",
+    [id, ...readList("recent").filter((x) => x !== id)].slice(0, 24),
+  );
+}
 function Thumb({ id }: { id: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const d = material(id),
       c = ref.current!,
       g = c.getContext("2d")!;
-    const bg = g.createLinearGradient(0, 0, 200, 104);
-    bg.addColorStop(0, id === "FX096" ? "#fbcabe" : "#162340");
-    bg.addColorStop(1, id === "FX096" ? "#998793" : "#53637a");
-    g.fillStyle = bg;
-    g.fillRect(0, 0, 200, 104);
-    if (id === "FX072") {
-      g.fillStyle = "#86ffe8";
-      g.font = "bold 76px sans-serif";
-      g.fillText("FX", 48, 79);
-    }
-    g.save();
-    g.translate(100, 52);
-    g.scale(0.25, 0.25);
-    drawEffect(
-      g,
-      makeLayer("effect", "", { w: 800, h: 416, effect: d.initial }),
-      new Map(),
-      "#162340",
-      false,
-      "proof",
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        const bg = g.createLinearGradient(0, 0, 200, 104);
+        bg.addColorStop(0, lightBackground(id) ? "#fbcabe" : "#162340");
+        bg.addColorStop(1, lightBackground(id) ? "#998793" : "#53637a");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 200, 104);
+        if (id === "FX072") {
+          g.fillStyle = "#86ffe8";
+          g.font = "bold 76px sans-serif";
+          g.fillText("FX", 48, 79);
+        }
+        g.save();
+        g.translate(100, 52);
+        g.scale(0.25, 0.25);
+        drawEffect(
+          g,
+          makeLayer("effect", "", { w: 800, h: 416, effect: d.initial }),
+          new Map(),
+          "#162340",
+          false,
+          "proof",
+        );
+        g.restore();
+      },
+      { rootMargin: "90px" },
     );
-    g.restore();
+    observer.observe(c);
+    return () => observer.disconnect();
   }, [id]);
   return <canvas width={200} height={104} ref={ref} aria-hidden />;
 }
@@ -87,6 +128,9 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
       a.fail(e);
     }
   }
+  const [query, search] = useState(""),
+    [pins, pin] = useState(() => readList("pins"));
+  const recent = readList("recent");
   const list = catalog.filter((d) => d.id !== "user");
   return (
     <details
@@ -103,23 +147,74 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
           value={category}
           onChange={(e) => set(e.target.value)}
         >
-          {["すべて", ...new Set(list.map((d) => d.category))].map((v) => (
+          {[
+            "すべて",
+            "お気に入り",
+            "使用履歴",
+            ...new Set(list.map((d) => d.category)),
+          ].map((v) => (
             <option key={v}>{v}</option>
           ))}
         </select>
       </label>
-      <div className="tiles">
+      <label>
+        検索
+        <input
+          aria-label="効果を検索"
+          type="search"
+          placeholder="名前・タグ・ID"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+      </label>
+      <div className="tiles fxCards">
         {list
-          .filter((d) => category === "すべて" || category === d.category)
+          .filter(
+            (d) =>
+              (category === "すべて" ||
+                category === d.category ||
+                (category === "お気に入り" && pins.includes(d.id)) ||
+                (category === "使用履歴" && recent.includes(d.id))) &&
+              [d.id, ...d.tags]
+                .join(" ")
+                .toLowerCase()
+                .includes(query.trim().toLowerCase()),
+          )
+          .sort((a, b) =>
+            category === "使用履歴"
+              ? recent.indexOf(a.id) - recent.indexOf(b.id)
+              : 0,
+          )
           .map((d) => (
-            <button
-              key={d.id}
-              title={d.id + " " + d.tags.join("・")}
-              onClick={() => perform((s) => add(s, d.id))}
-            >
-              {expanded && <Thumb id={d.id} />}
-              {d.name}
-            </button>
+            <div key={d.id}>
+              <button
+                aria-pressed={a.single?.effect?.id === d.id}
+                title={d.id + " " + d.tags.join("・")}
+                onClick={() =>
+                  perform((s) => {
+                    add(s, d.id);
+                    remember(d.id);
+                  })
+                }
+              >
+                {expanded && <Thumb id={d.id} />}
+                {d.name}
+              </button>
+              <button
+                className="fxPin"
+                aria-label={d.name + "のお気に入り"}
+                aria-pressed={pins.includes(d.id)}
+                onClick={() => {
+                  const next = pins.includes(d.id)
+                    ? pins.filter((x) => x !== d.id)
+                    : [...pins, d.id];
+                  pin(next);
+                  persist("pins", next);
+                }}
+              >
+                {pins.includes(d.id) ? "★" : "☆"}
+              </button>
+            </div>
           ))}
       </div>
       <h3>組み合わせ</h3>
@@ -127,7 +222,14 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
         {presets.map((d) => (
           <button
             key={d.name}
-            onClick={() => perform((s) => d.ids.forEach((id) => add(s, id)))}
+            onClick={() =>
+              perform((s) =>
+                d.ids.forEach((id) => {
+                  add(s, id, [], d.name);
+                  remember(id);
+                }),
+              )
+            }
           >
             {d.name}
           </button>
@@ -189,7 +291,7 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
     initial = l.initial.effect!,
     d = material(f.id),
     k = d.source,
-    pattern = k === "wave",
+    pattern = d.rendererKind === "模様",
     grain = d.rendererKind === "質感",
     warp = k === "glitch",
     stamps = !pattern && !grain;
@@ -312,6 +414,75 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
           再配置
         </button>
       </div>
+      <label>
+        素材を差し替え
+        <select
+          aria-label="素材を差し替え"
+          value={f.id}
+          onChange={(e) => {
+            const next = material(e.target.value);
+            a.edit((s) => {
+              const layer = descendants(
+                roots(s.project.pages.find((pg) => pg.id === a.page.id)!),
+              ).find((v) => v.id === l.id)!;
+              for (const v of [layer, layer.initial, layer.template])
+                if (v?.effect) {
+                  const {
+                    target,
+                    placement,
+                    region,
+                    hole,
+                    exclude,
+                    masks,
+                    feather,
+                    fade,
+                    strength,
+                    edge,
+                    x,
+                    y,
+                    width,
+                    focus,
+                  } = v.effect;
+                  const isField =
+                    next.rendererKind === "模様" ||
+                    next.rendererKind === "質感";
+                  v.effect = {
+                    ...structuredClone(next.initial),
+                    target,
+                    placement,
+                    region,
+                    hole,
+                    exclude:
+                      isField && exclude !== "なし" ? "描画を抜く" : exclude,
+                    masks: isField
+                      ? masks?.map((m) =>
+                          m.mode === "適用" ? m : { ...m, mode: "描画" },
+                        )
+                      : masks,
+                    feather,
+                    fade,
+                    strength,
+                    edge,
+                    x,
+                    y,
+                    width,
+                    focus,
+                  };
+                }
+              layer.name = next.name;
+            });
+            remember(next.id);
+          }}
+        >
+          {catalog
+            .filter((v) => v.id !== "user" || v.id === f.id)
+            .map((v) => (
+              <option value={v.id} key={v.id}>
+                {v.id} {v.name}
+              </option>
+            ))}
+        </select>
+      </label>
       <label>
         適用範囲
         <select
@@ -478,7 +649,11 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
             1,
             32,
           )}
-        {(pattern || k === "seal") && num("stroke", "線幅", 1, 20)}
+        {(k === "wave" ||
+          k === "seal" ||
+          f.id === "FX073" ||
+          f.id === "FX070") &&
+          num("stroke", "線幅", 1, 20)}
         {k === "seal" && (
           <label>
             破線
@@ -566,6 +741,7 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
           "target",
         )}
       </details>
+      <MaskTools key={l.id + f.id} a={a} l={l} stamps={stamps} patch={patch} />
       <details>
         <summary>境界フェード</summary>
         {choice("edge", "減衰方式", ["透明", "背景色"])}
@@ -602,5 +778,83 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
         効果セットを作品に保存
       </button>
     </div>
+  );
+}
+
+function MaskTools({
+  a,
+  l,
+  stamps,
+  patch,
+}: {
+  a: Studio;
+  l: Layer;
+  stamps: boolean;
+  patch: (v: Partial<FX>) => void;
+}) {
+  const f = l.effect!,
+    masks = f.masks ?? [];
+  type Mode = (typeof masks)[number]["mode"];
+  const [mode, set] = useState<Mode>("適用");
+  const start = (box: boolean, index = masks.length) => {
+    a.range = {
+      id: l.id,
+      key: "region",
+      mask: { mode: masks[index]?.mode ?? mode, index, box },
+    };
+    a.notify();
+  };
+  return (
+    <details>
+      <summary>手描き・複数範囲（{masks.length}）</summary>
+      <p>
+        現在の配置から適用範囲内だけを残します。除外は中心・描画（発光を含む）・両方から選べます。プレビューを囲んで離すと確定します。
+      </p>
+      <label>
+        範囲の種類
+        <select
+          aria-label="範囲の種類"
+          value={mode}
+          onChange={(e) => set(e.target.value as Mode)}
+        >
+          <option>適用</option>
+          <option value="描画">除外・描画</option>
+          {stamps && (
+            <>
+              <option value="中心">除外・中心</option>
+              <option value="両方">除外・両方</option>
+            </>
+          )}
+        </select>
+      </label>
+      <div className="line">
+        <button disabled={masks.length >= 16} onClick={() => start(false)}>
+          手描きで追加
+        </button>
+        <button disabled={masks.length >= 16} onClick={() => start(true)}>
+          矩形で追加
+        </button>
+      </div>
+      {masks.map((m, i) => (
+        <div key={i} className="line">
+          {i + 1} {m.mode}
+          <button onClick={() => start(false, i)}>描き直す</button>
+          <button onClick={() => start(true, i)}>矩形</button>
+          <button
+            onClick={() => patch({ masks: masks.filter((_, j) => i !== j) })}
+          >
+            削除
+          </button>
+        </div>
+      ))}
+      <NumberField
+        label="範囲フェード %"
+        min={0}
+        max={15}
+        value={f.feather ?? 0}
+        onValue={(feather) => patch({ feather })}
+        reset={() => patch({ feather: 0 })}
+      />
+    </details>
   );
 }

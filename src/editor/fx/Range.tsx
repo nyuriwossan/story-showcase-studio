@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { layout, turn, type Layer } from "../model";
 import type { Studio } from "../studio";
 
@@ -14,6 +14,8 @@ export function RangeOverlay({
   v: { x: number; y: number; k: number };
 }) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [trace, setTrace] = useState<[number, number][]>([]);
+  const mask = a.range?.mask;
   const key = a.range?.key,
     f = l.effect;
   if (
@@ -22,7 +24,8 @@ export function RangeOverlay({
     a.range?.id !== l.id ||
     l.locked ||
     !l.visible ||
-    (key === "hole" ? f.exclude === "なし" : f.placement !== "自由範囲")
+    (!mask &&
+      (key === "hole" ? f.exclude === "なし" : f.placement !== "自由範囲"))
   )
     return null;
   const b = f[key],
@@ -52,6 +55,8 @@ export function RangeOverlay({
       className="fxOverlay"
       onPointerDown={(e) => {
         if (!e.isPrimary) return;
+        const { x, y } = position(e);
+        setTrace([[x, y]]);
         drag.current = { ...position(e), id: e.pointerId };
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
@@ -59,6 +64,26 @@ export function RangeOverlay({
         const start = drag.current;
         if (start?.id !== e.pointerId) return;
         const q = position(e);
+        if (mask) {
+          setTrace((path) =>
+            mask.box
+              ? [
+                  [start.x, start.y],
+                  [q.x, start.y],
+                  [q.x, q.y],
+                  [start.x, q.y],
+                ]
+              : path.at(-1)?.[0] === q.x && path.at(-1)?.[1] === q.y
+                ? path
+                : [
+                    ...(path.length >= 160
+                      ? path.filter((_, i) => i % 2 === 0)
+                      : path),
+                    [q.x, q.y],
+                  ],
+          );
+          return;
+        }
         const rect = {
           x: Math.min(99, start.x, q.x),
           y: Math.min(99, start.y, q.y),
@@ -68,7 +93,18 @@ export function RangeOverlay({
         a.patch({ effect: { ...f, [key]: rect } }, start);
       }}
       onPointerUp={(e) => {
-        if (e.pointerId === drag.current?.id) end();
+        if (e.pointerId !== drag.current?.id) return;
+        if (
+          mask &&
+          trace.length >= 3 &&
+          new Set(trace.map((v) => v[0])).size > 1 &&
+          new Set(trace.map((v) => v[1])).size > 1
+        ) {
+          const masks = [...(f.masks ?? [])];
+          masks.splice(mask.index, 1, { mode: mask.mode, points: trace });
+          a.patch({ effect: { ...f, masks } });
+        }
+        end();
       }}
       onPointerCancel={end}
     >
@@ -81,17 +117,43 @@ export function RangeOverlay({
           transform: "rotate(" + l.angle + "deg)",
         }}
       >
-        <i
-          style={{
-            left: b.x + "%",
-            top: b.y + "%",
-            width: b.w + "%",
-            height: b.h + "%",
-          }}
-        />
+        {mask ? (
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            {[...(f.masks ?? []), { points: trace, mode: mask.mode }].map(
+              (v, i) => (
+                <polygon
+                  key={i}
+                  points={v.points.join(" ")}
+                  fillRule="evenodd"
+                  fill={v.mode === "適用" ? "#17e6bc55" : "#ff607055"}
+                  stroke={i === (f.masks?.length ?? 0) ? "white" : "#333"}
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth="2"
+                />
+              ),
+            )}
+          </svg>
+        ) : (
+          <i
+            style={{
+              left: b.x + "%",
+              top: b.y + "%",
+              width: b.w + "%",
+              height: b.h + "%",
+            }}
+          />
+        )}
       </div>
       <button onPointerDown={(e) => e.stopPropagation()} onClick={end}>
-        {key === "hole" ? "除外" : "配置"}枠をドラッグ ・ 終了
+        {mask
+          ? mask.mode + "を囲む"
+          : (key === "hole" ? "除外" : "配置") + "枠をドラッグ"}{" "}
+        ・ 終了
       </button>
     </div>
   );

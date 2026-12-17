@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-5/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6a/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase5/") +
+  (process.env.EVIDENCE ?? "evidence/phase6a/") +
   (base.startsWith("https") ? "pages/" : "decor-ui/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = 5) =>
+  const read = async (v = "6a") =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
@@ -96,24 +96,24 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       await save();
     };
     if (!base.startsWith("https")) {
-      await page.goto(new URL("../phase-4/", base).href);
+      await page.goto(new URL("../phase-5/", base).href);
       await click("追加");
       await summary("エフェクトを追加");
-      await button("桜").tap();
+      await button("薄霧").tap();
       await change("密度", 73);
       await save();
-      const old = await read(4),
+      const old = await read(5),
         before = await proof();
       await click("作品と保存");
-      const v4 = await download("作品ZIP出力");
+      const v5 = await download("作品ZIP出力");
       await page.goto(base);
       await save();
-      await load(v4, "zip");
-      assert.deepEqual(await read(4), old);
-      assert.equal((await read()).snapshot.schemaVersion, 5);
+      await load(v5, "zip");
+      assert.deepEqual(await read(5), old);
+      assert.equal((await read()).snapshot.schemaVersion, 6);
       const after = await proof();
       assert.equal(before, after);
-      log.v4 = { before, after, zip: v4.length };
+      log.v5 = { before, after, zip: v5.length };
     } else {
       await page.goto(base);
       await save();

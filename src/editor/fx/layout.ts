@@ -104,9 +104,29 @@ export function points(f: FX, w: number, h: number) {
       seed = Math.floor(r() * 4294967296);
     if (x < 0 || x > 1 || y < 0 || y > 1 || (avoids(f) && inside(f.hole, x, y)))
       continue;
+    if (f.masks?.length && !permitted(f.masks, x * 100, y * 100)) continue;
     out.push({ x: x * w, y: y * h, size, rotation, alpha, color, asset, seed });
   }
   if (cache.size >= 48) cache.delete(cache.keys().next().value!);
   cache.set(key, out);
   return out;
+}
+
+export type Mask = NonNullable<FX["masks"]>[number];
+export function permitted(masks: Mask[], x: number, y: number) {
+  let accepted = !masks.some((m) => m.mode === "適用");
+  for (const { points, mode } of masks) {
+    if (mode === "描画") continue;
+    let hit = false;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const [a, b] = points[i],
+        [c, d] = points[j];
+      if (b > y !== d > y && x < a + ((y - b) * (c - a)) / (d - b)) hit = !hit;
+    }
+    if (hit) {
+      if (mode !== "適用") return false;
+      accepted = true;
+    }
+  }
+  return accepted;
 }

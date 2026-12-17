@@ -16,7 +16,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v5";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v6a";
 export type Media = {
   raw: number[];
   blob: Blob;
@@ -259,17 +259,18 @@ export async function persist(
 export function migrate(raw: unknown) {
   const old = raw as { schemaVersion?: number; rendererVersion?: number };
   if (
+    old?.schemaVersion === 5 ||
     old?.schemaVersion === 4 ||
     old?.schemaVersion === 3 ||
     old?.schemaVersion === 2
   ) {
     if (old.rendererVersion !== old.schemaVersion)
       throw Error("未対応の描画版です");
-    return verifyProject({ ...old, schemaVersion: 5, rendererVersion: 5 });
+    return verifyProject({ ...old, schemaVersion: 6, rendererVersion: 6 });
   }
   if (old?.schemaVersion !== 1) return raw;
   if (old.rendererVersion !== 1) throw Error("未対応の描画版です");
-  const p = verifyProject({ ...old, schemaVersion: 5, rendererVersion: 5 });
+  const p = verifyProject({ ...old, schemaVersion: 6, rendererVersion: 6 });
   for (const page of p.pages)
     for (const l of descendants(roots(page)))
       if (l.type === "image")

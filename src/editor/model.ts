@@ -109,8 +109,8 @@ export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
   ...meta,
   kind: z.literal("story-showcase-studio"),
-  schemaVersion: z.literal(5),
-  rendererVersion: z.literal(5),
+  schemaVersion: z.literal(6),
+  rendererVersion: z.literal(6),
   name,
   pages: z.array(page).min(1).max(50),
   art: z
@@ -224,8 +224,8 @@ export function blank(name = "無題の作品"): Project {
   return {
     ...identity(),
     kind: "story-showcase-studio",
-    schemaVersion: 5,
-    rendererVersion: 5,
+    schemaVersion: 6,
+    rendererVersion: 6,
     name,
     theme: { ...identity(), background: "#ffffff", ink: "#16394c" },
     pages: [p],
@@ -391,7 +391,7 @@ export function resolveEffect(p: Page, l: Layer, area = layout(p)) {
   };
 }
 export function verifyProject(raw: unknown): Project {
-  if ((raw as Project)?.schemaVersion !== 5)
+  if ((raw as Project)?.schemaVersion !== 6)
     throw Error("対応していないデータ版です。元データを保管してください。");
   // Limit recursive input before schema parsing.
   const stack: [[unknown, number]] = [[raw, 0]];

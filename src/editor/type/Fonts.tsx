@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { catalog, bring, ensure, status, family, type Face } from "./fonts";
 import type { Rich } from "./settings";
-const key = "story-showcase-studio:" + import.meta.env.MODE + ":v5:";
+const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6a:";
 function read(k: string): string[] {
   try {
     return JSON.parse(localStorage.getItem(key + k) ?? "[]");
