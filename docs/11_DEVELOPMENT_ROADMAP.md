@@ -1,5 +1,9 @@
 # 開発ロードマップ — Phase 0〜9
 
+**Phase 4正式承認。** 利用者によるiPhone 16e・Windows PCの実機確認は各3項目、計6項目が満足・合格。[評価記録](PHASE_4_QUICK_CHECK.md)。対象は開発6cb0ff60dc532c4eb8cd80da818ef68bf883ae3b、配信44ad98a708b82039e707b286ce7014420b698d4cの提出範囲。14素材・4組を承認。残り86素材・16組以上はPhase 6へ維持。未実施の個別試験、実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QA。Phase 5のみ進行許可。
+
+## 以下はPhase 4提出時点までの記録
+
 ## 現在のゲート
 
 Phase 0〜3正式承認。Phase 4は[提出範囲](PHASE_4_REPORT.md)の技術レビューとiPhone・Windows PCの実機確認待ち。次工程は未承認。

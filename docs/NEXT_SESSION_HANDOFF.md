@@ -1,5 +1,9 @@
 # 次のCodexセッションへの引き継ぎ
 
+**Phase 4正式承認。** 利用者によるiPhone 16e・Windows PCの実機確認は各3項目、計6項目が満足・合格。[評価記録](PHASE_4_QUICK_CHECK.md)。対象は開発6cb0ff60dc532c4eb8cd80da818ef68bf883ae3b、配信44ad98a708b82039e707b286ce7014420b698d4cの提出範囲。14素材・4組を承認。残り86素材・16組以上はPhase 6へ維持。未実施の個別試験、実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QA。Phase 5のみ進行許可。
+
+## 以下はPhase 4提出時点までの記録
+
 **Phase 4 検証版提出。正式承認・次工程は保留。** [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-4/) ｜ [実装報告](PHASE_4_REPORT.md) ｜ [作例](PHASE_4_MATERIALS.md) ｜ [試験・再現手順](PHASE_4_TEST_RESULTS.md) ｜ [制約](PHASE_4_LIMITATIONS.md) ｜ [実機票](PHASE_4_QUICK_CHECK.md)
 
 [feature/phase-4-effects](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-4-effects) の基点は phase-3-approved（77a244d）。実装 d375f50、配信 44ad98a。Project v4、独立した保存領域、7描画方式、12配置、14素材・4組。182要求のID・本文・順序は維持。Phase 3の実機8項目は正式承認済み。Phase 4は両端末とも未判定。
