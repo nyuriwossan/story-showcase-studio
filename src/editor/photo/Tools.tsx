@@ -227,7 +227,14 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
         <select
           aria-label={label}
           value={Reflect.get(ph[part], key) as string}
-          onChange={(e) => update(part, { [key]: e.target.value })}
+          onChange={(e) =>
+            update(part, {
+              [key]: e.target.value,
+              ...(part === "mask" && key === "kind"
+                ? { vector: undefined }
+                : {}),
+            })
+          }
         >
           {opts.map((v, i) => (
             <option key={v} value={v}>
@@ -387,7 +394,15 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
                 </>
               ) : (
                 <>
-                  {select("mask", "kind", "マスク形状", masks)}
+                  {ph.mask.vector ? (
+                    <button
+                      onClick={() => update("mask", { vector: undefined })}
+                    >
+                      図形マスク「{ph.mask.vector.shape}」を解除
+                    </button>
+                  ) : (
+                    select("mask", "kind", "マスク形状", masks)
+                  )}
                   {number("mask", "width", "マスク幅", 1, 500)}
                   {number("mask", "height", "マスク高", 1, 500)}
                   {ph.mask.kind === "角丸" &&

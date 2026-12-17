@@ -71,7 +71,7 @@ async function transaction<T>(
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const req = indexedDB.open(
-        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v4",
+        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v5",
         1,
       );
       req.onupgradeneeded = () => {
@@ -198,7 +198,7 @@ export const covered = (id: string, s: string) =>
 export function usage(l: Layer) {
   const r = l.rich;
   if (!r) return [];
-  const items = split(l.text)
+  const items = split(l.text + (l.decor?.around ?? ""))
     .filter((u) => !/[\r\n]/.test(u.text))
     .map((u) => {
       let id = forChar(r, u.text),

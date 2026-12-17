@@ -1,3 +1,5 @@
+import { path as vectorPath } from "../decor/geometry";
+import { openShape } from "../decor/catalog";
 import type { Layer } from "../model";
 import type { Library } from "../storage";
 import { geometry, defaults, type Photo } from "./settings";
@@ -51,6 +53,7 @@ function crop(g: C, l: Layer, lib: Library, ph: Photo, k: number) {
     g.restore();
   };
   if (
+    m.vector ||
     m.kind !== "長方形" ||
     m.angle ||
     m.x ||
@@ -70,8 +73,17 @@ function crop(g: C, l: Layer, lib: Library, ph: Photo, k: number) {
       const mw = (l.w * m.width) / 100,
         mh = (l.h * m.height) / 100;
       a.fillStyle = "white";
-      path(a, m, mw, mh);
-      a.fill();
+      if (m.vector) {
+        const outline = vectorPath(m.vector, mw, mh);
+        if (openShape(m.vector.shape)) {
+          a.lineWidth = m.vector.stroke;
+          a.lineCap = "round";
+          a.stroke(outline);
+        } else a.fill(outline);
+      } else {
+        path(a, m, mw, mh);
+        a.fill();
+      }
       if (m.asset) {
         a.globalCompositeOperation = "destination-in";
         a.drawImage(lib.get(m.asset)!.image, -mw / 2, -mh / 2, mw, mh);

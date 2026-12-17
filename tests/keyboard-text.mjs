@@ -12,7 +12,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       hasTouch: true,
       isMobile: engine !== "firefox",
     });
-    await page.goto(process.env.BASE ?? "http://127.0.0.1:4354/phase-4/");
+    await page.goto(process.env.BASE ?? "http://127.0.0.1:4354/phase-5/");
     const field = page.getByLabel("文字内容", { exact: true });
     await field.waitFor();
     const report = await page.evaluate(async () => {
@@ -113,7 +113,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
     );
     assert.ok(report.scroll > 0 && report.top === report.after);
     await fs.writeFile(
-      "evidence/phase4/" + engine + "-keyboard.json",
+      "evidence/phase5/" + engine + "-keyboard.json",
       JSON.stringify(report, null, 2),
     );
   } finally {

@@ -85,7 +85,17 @@ export function mount(
     // The single text selection has separate CSS-sized scale and reflow controls.
     const text = app.single?.type === "text";
     tr.enabledAnchors(
-      text ? [] : ["top-left", "top-right", "bottom-left", "bottom-right"],
+      text
+        ? []
+        : [
+            ...(app.single?.decor
+              ? ["middle-left", "middle-right", "top-center", "bottom-center"]
+              : []),
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right",
+          ],
     );
     tr.rotateAnchorOffset(
       text && matchMedia("(max-width:860px)").matches
@@ -142,6 +152,7 @@ export function mount(
       const w = (box?.w ?? l.w) * v.k,
         h = (box?.h ?? l.h) * v.k;
       const active =
+        !l.decor?.target &&
         (!l.effect || l.effect.target === "free") &&
         !l.locked &&
         (app.toolMode === "frame" || !!box);

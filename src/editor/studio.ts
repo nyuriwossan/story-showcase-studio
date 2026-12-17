@@ -1,3 +1,4 @@
+import { missingLinks, detachMissing } from "./decor/link";
 import { rememberFaces } from "./type/fonts";
 import { roots, descendants } from "./model";
 import { defaults as defaultsText } from "./type/settings";
@@ -284,6 +285,26 @@ export class Studio {
     try {
       const next = structuredClone(this.s);
       action(next);
+      const pg = current(next),
+        lost = missingLinks(pg);
+      if (lost.length) {
+        const names = lost.map((v) => v.name).join("、");
+        if (
+          window.confirm(
+            "連動先がなくなります。" +
+              names +
+              " を現在位置で独立させますか？ キャンセルで削除の確認に進みます。",
+          )
+        )
+          detachMissing(pg, false);
+        else if (
+          window.confirm(
+            "連動装飾も削除しますか？ キャンセルで操作全体を取り消します。",
+          )
+        )
+          detachMissing(pg, true);
+        else return;
+      }
       normalize(next);
       rememberFaces(next.project, descendants(roots(current(next))));
       const refs = used(next.project);

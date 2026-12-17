@@ -1,8 +1,8 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const base = process.env.BASE || "http://127.0.0.1:4354/phase-2/";
-const out = "evidence/phase2/";
+const base = process.env.BASE || "http://127.0.0.1:4354/phase-5/";
+const out = "evidence/phase5/legacy/";
 const browser = await pw.webkit.launch({ executablePath: process.env.WEBKIT });
 try {
   const p = await browser.newPage({ viewport: { width: 390, height: 844 } });

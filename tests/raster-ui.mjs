@@ -1,7 +1,7 @@
 import { webkit } from "playwright";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
-const base = process.env.BASE || "http://127.0.0.1:4354/phase-2/";
+const base = process.env.BASE || "http://127.0.0.1:4354/phase-5/";
 const browser = await webkit.launch({ executablePath: process.env.WEBKIT });
 const report = { base, engine: browser.version(), screens: [] };
 try {
@@ -108,7 +108,7 @@ try {
   }
   assert(report.screens[1].initial.w > report.screens[0].initial.w);
   await fs.writeFile(
-    "evidence/phase2/raster-ui.json",
+    "evidence/phase5/legacy/raster-ui.json",
     JSON.stringify(report, null, 2) + "\n",
   );
 } finally {

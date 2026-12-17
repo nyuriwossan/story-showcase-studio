@@ -1,5 +1,9 @@
+import { material as decorMaterial } from "./decor/catalog";
+import { DecorGallery } from "./decor/Gallery";
+import { DecorTools, SaveDecor } from "./decor/Tools";
+import { descendants } from "./model";
 import { Gallery, EffectTools } from "./fx/Tools";
-import { Sparkles } from "lucide-react";
+import { Shapes, Sparkles } from "lucide-react";
 import { TextTools } from "./type/Tools";
 import { useRef } from "react";
 import {
@@ -103,7 +107,8 @@ export function Add({ a, done }: Props) {
         </button>
       </div>
       <Gallery a={a} done={done} />
-      <h3>基本図形</h3>
+      <DecorGallery a={a} done={done} />
+      <h3>基本図形（簡易）</h3>
       <div className="shapes">
         {(
           [
@@ -465,9 +470,11 @@ function Row({ a, l, nested }: { a: Studio; l: Layer; nested: boolean }) {
         ? Group
         : l.type === "image"
           ? ImageIcon
-          : l.effect
-            ? Sparkles
-            : Square;
+          : l.decor
+            ? Shapes
+            : l.effect
+              ? Sparkles
+              : Square;
   return (
     <div
       className={"layerRow" + (nested ? " nested" : "")}
@@ -631,7 +638,7 @@ export function Inspector({ a }: Props) {
       />
     );
   };
-  const canColor = l && ["text", "shape"].includes(l.type);
+  const canColor = l && !l.decor && ["text", "shape"].includes(l.type);
   return (
     <div className="part inspect" key={l?.id ?? "many"}>
       <h2>
@@ -646,6 +653,7 @@ export function Inspector({ a }: Props) {
                   group: "グループ",
                   shape: "図形",
                   effect: "エフェクト",
+                  decoration: "装飾",
                 } as Record<string, string>
               )[l.type]
             }
@@ -671,6 +679,37 @@ export function Inspector({ a }: Props) {
         </button>
       ) : (
         <>
+          {l?.type === "shape" && !l.decor && (
+            <button
+              className="dashed"
+              onClick={() =>
+                a.edit((s) => {
+                  const v = selected(s)[0];
+                  const name = {
+                    rect: "SH001",
+                    triangle: "SH005",
+                    ellipse: "SH004",
+                    line: "SH001",
+                  }[v.shape];
+                  const decor = {
+                    ...decorMaterial(name).initial,
+                    color:
+                      v.binding === "linked" ? s.project.theme.ink : v.fill,
+                    paint: "単色" as const,
+                    edge: "なし" as const,
+                  };
+                  v.decor = decor;
+                  v.initial.decor = structuredClone(decor);
+                  if (v.template) v.template.decor = structuredClone(decor);
+                  v.binding = "fixed";
+                })
+              }
+            >
+              図形の詳細編集・マスクに切り替え
+            </button>
+          )}
+          {l?.decor && <DecorTools l={l} a={a} />}
+          {descendants(all).some((v) => v.decor) && <SaveDecor a={a} />}
           {l?.effect && <EffectTools l={l} a={a} />}
           {l?.type === "image" && <ImageTools key={l.id} l={l} a={a} />}
           {l?.type === "group" && (
@@ -717,7 +756,9 @@ export function Inspector({ a }: Props) {
             </div>
           )}
 
-          {!all.some((x) => x.effect && x.effect.target !== "free") && (
+          {!all.some(
+            (x) => x.decor?.target || (x.effect && x.effect.target !== "free"),
+          ) && (
             <div className="line alignTools">
               {(
                 [
@@ -740,27 +781,28 @@ export function Inspector({ a }: Props) {
           )}
           {l && (
             <>
-              {(!l.effect || l.effect.target === "free") && (
-                <>
-                  <h3>
-                    位置とサイズ
-                    <button
-                      onClick={() =>
-                        a.reset(["x", "y", "w", "h", "angle", "textScale"])
-                      }
-                    >
-                      一括リセット
-                    </button>
-                  </h3>
-                  <div className="coords">
-                    {field("x", "X", -100000, 100000)}
-                    {field("y", "Y", -100000, 100000)}
-                    {l.type !== "text" && field("w", "幅", 1, 32000)}
-                    {l.type !== "text" && field("h", "高さ", 1, 32000)}
-                  </div>
-                  {field("angle", "回転", -180, 180, "°", true)}
-                </>
-              )}
+              {!l.decor?.target &&
+                (!l.effect || l.effect.target === "free") && (
+                  <>
+                    <h3>
+                      位置とサイズ
+                      <button
+                        onClick={() =>
+                          a.reset(["x", "y", "w", "h", "angle", "textScale"])
+                        }
+                      >
+                        一括リセット
+                      </button>
+                    </h3>
+                    <div className="coords">
+                      {field("x", "X", -100000, 100000)}
+                      {field("y", "Y", -100000, 100000)}
+                      {l.type !== "text" && field("w", "幅", 1, 32000)}
+                      {l.type !== "text" && field("h", "高さ", 1, 32000)}
+                    </div>
+                    {field("angle", "回転", -180, 180, "°", true)}
+                  </>
+                )}
               <h3>
                 外観
                 <button

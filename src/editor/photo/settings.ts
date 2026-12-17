@@ -1,3 +1,4 @@
+import { geometry as vectorMask } from "../decor/catalog";
 import { z } from "zod";
 export const masks = [
   "長方形",
@@ -158,6 +159,9 @@ export const photoSchema = z.strictObject({
   mask: z
     .strictObject({
       ...pose,
+      vector: vectorMask
+        .extend({ stroke: z.number().min(0.25).max(90) })
+        .optional(),
       kind: z.enum(masks).default("長方形"),
       width: num(1, 500, 100),
       height: num(1, 500, 100),

@@ -1,3 +1,5 @@
+import { drawDecor } from "./decor/draw";
+import { resolveLinks } from "./decor/link";
 import { drawText } from "./type/draw";
 import { prepareFonts } from "./type/fonts";
 import { drawEffect } from "./fx/draw";
@@ -33,8 +35,10 @@ function draw(
   bg: string,
   pass: Pass,
   alpha: boolean,
+  links: ReturnType<typeof resolveLinks>,
 ) {
   if (!l.visible || !l.opacity) return;
+  if (l.decor) l = frame({ ...l, ...links.get(l.id) });
   g.save();
   try {
     g.translate(l.x, l.y);
@@ -43,6 +47,10 @@ function draw(
     if (l.blend !== "source-over") g.globalCompositeOperation = l.blend;
     g.fillStyle = l.binding === "linked" ? p.theme.ink : l.fill;
     const { w, h } = l;
+    if (l.decor) {
+      drawDecor(g, l, p, lib);
+      return;
+    }
     switch (l.type) {
       case "group":
         g.scale(w / l.initial.w, h / l.initial.h);
@@ -51,7 +59,7 @@ function draw(
           try {
             isolated.setTransform(g.getTransform());
             for (const child of l.children!)
-              draw(isolated, child, lib, p, bg, pass, alpha);
+              draw(isolated, child, lib, p, bg, pass, alpha, links);
             g.resetTransform();
             g.drawImage(isolated.canvas, 0, 0);
           } finally {
@@ -59,7 +67,7 @@ function draw(
           }
         } else
           for (const child of l.children!)
-            draw(g, child, lib, p, bg, pass, alpha);
+            draw(g, child, lib, p, bg, pass, alpha, links);
         break;
       case "effect":
         drawEffect(g, l, lib, bg, alpha, pass);
@@ -153,6 +161,7 @@ export function paint(
     g.beginPath();
     g.rect(0, 0, page.width, area.height);
     g.clip();
+    const links = resolveLinks(page);
     for (const { l, dy } of area.entries) {
       g.save();
       try {
@@ -165,6 +174,7 @@ export function paint(
           page.linked ? p.theme.background : page.background,
           pass,
           alpha,
+          links,
         );
       } finally {
         g.restore();
@@ -197,7 +207,8 @@ export async function exportPNG(
   const texts = descendants(roots(page)).filter((l) => l.visible && l.rich);
   const issues = await prepareFonts(texts, true);
   for (const l of texts)
-    if (compose(l).over) issues.push(l.name + " が文字枠を超えています");
+    if (!l.decor && compose(l).over)
+      issues.push(l.name + " が文字枠を超えています");
   const area = layout(page);
   for (const { l, dy } of area.entries)
     if (l.rich && l.visible) {

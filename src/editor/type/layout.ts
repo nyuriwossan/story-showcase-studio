@@ -517,6 +517,27 @@ export function compose(l: Layer) {
   return result;
 }
 export function frame(l: Layer) {
+  if (
+    l.decor &&
+    l.rich &&
+    l.rich.fit === "自動拡張" &&
+    typeof document !== "undefined"
+  ) {
+    const d = l.decor,
+      pad = d.pad + (d.id === "DC154" ? 18 : d.id === "DC160" ? 10 : 0);
+    const q = {
+      ...l,
+      w: Math.max(l.fontSize * 2, l.w - pad * 2),
+      h: Math.max(1, l.h - pad * 2),
+    };
+    const b = compose(q),
+      w = Math.max(b.w, b.right - b.left) + pad * 2,
+      h = Math.max(b.h, b.bottom - b.top) + pad * 2;
+    const a = rad(l.angle),
+      dy = (h - l.h) / 2;
+    return { ...l, w, h, x: l.x - dy * Math.sin(a), y: l.y + dy * Math.cos(a) };
+  }
+  if (l.decor) return l;
   if (!l.rich || l.rich.fit !== "自動拡張" || typeof document === "undefined")
     return l;
   const b = compose(l),

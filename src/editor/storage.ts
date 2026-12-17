@@ -16,7 +16,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v4";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v5";
 export type Media = {
   raw: number[];
   blob: Blob;
@@ -258,14 +258,18 @@ export async function persist(
 }
 export function migrate(raw: unknown) {
   const old = raw as { schemaVersion?: number; rendererVersion?: number };
-  if (old?.schemaVersion === 3 || old?.schemaVersion === 2) {
+  if (
+    old?.schemaVersion === 4 ||
+    old?.schemaVersion === 3 ||
+    old?.schemaVersion === 2
+  ) {
     if (old.rendererVersion !== old.schemaVersion)
       throw Error("未対応の描画版です");
-    return verifyProject({ ...old, schemaVersion: 4, rendererVersion: 4 });
+    return verifyProject({ ...old, schemaVersion: 5, rendererVersion: 5 });
   }
   if (old?.schemaVersion !== 1) return raw;
   if (old.rendererVersion !== 1) throw Error("未対応の描画版です");
-  const p = verifyProject({ ...old, schemaVersion: 4, rendererVersion: 4 });
+  const p = verifyProject({ ...old, schemaVersion: 5, rendererVersion: 5 });
   for (const page of p.pages)
     for (const l of descendants(roots(page)))
       if (l.type === "image")
@@ -292,7 +296,11 @@ export async function hydrate(raw: unknown, zip?: Record<string, Uint8Array>) {
           ? data
           : new Blob([data.bytes], { type: data.type });
     }
-    const item = await prepare(blob, a.name, p.particles?.includes(a.id));
+    const item = await prepare(
+      blob,
+      a.name,
+      p.particles?.includes(a.id) || p.art?.some((v) => v.id === a.id),
+    );
     if (
       ["id", "hash", "mime", "bytes", "width", "height"].some(
         (k) => item.asset[k as keyof Asset] !== a[k as keyof Asset],

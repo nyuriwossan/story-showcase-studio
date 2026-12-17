@@ -1,6 +1,8 @@
+import { syncLinks, detachMissing, flattenDecor } from "./decor/link";
 import { frame } from "./type/layout";
 import {
   resolveEffect,
+  descendants,
   angle,
   blockHeight,
   bounds,
@@ -51,8 +53,10 @@ function cloneLayer(l: Layer, map: Map<string, string>): Layer {
   return copy;
 }
 function remap(ls: Layer[], map: Map<string, string>) {
-  for (const l of ls)
+  for (const l of descendants(ls))
     for (const v of [l, l.initial, l.template]) {
+      if (v?.decor?.target && map.has(v.decor.target))
+        v.decor.target = map.get(v.decor.target)!;
       const f = v?.effect;
       if (f && map.has(f.target)) f.target = map.get(f.target)!;
     }
@@ -180,6 +184,7 @@ export function ungroup(s: Session) {
     c.y = g.y + v.y;
     c.w *= k;
     c.h *= k;
+    flattenDecor(c, k);
     if (c.type === "text") c.textScale = (c.textScale ?? 1) * k;
     c.angle = angle(c.angle + g.angle);
     c.opacity *= g.opacity;
@@ -247,6 +252,8 @@ export function normalize(s: Session) {
       )
         effect.target = "free";
     }
+  detachMissing(p, false);
+  syncLinks(p);
   if (roots(p).some((l) => l.effect)) {
     const area = layout(p);
     for (const l of roots(p))

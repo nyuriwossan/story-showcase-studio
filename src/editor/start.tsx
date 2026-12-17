@@ -225,7 +225,7 @@ function Editor({ a }: { a: Studio }) {
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 4　エフェクト・検証版</small>
+              <small className="staging">Phase 5　図形・装飾・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />

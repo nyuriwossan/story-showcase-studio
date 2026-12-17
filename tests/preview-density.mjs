@@ -5,7 +5,7 @@ const root = process.env.ROOT || "http://127.0.0.1:4354/";
 const b = await webkit.launch({ executablePath: process.env.WEBKIT });
 const report = {};
 try {
-  for (const ver of ["old", "phase-2"]) {
+  for (const ver of ["phase-2", "phase-5"]) {
     const p = await b.newPage({
       deviceScaleFactor: 3,
       hasTouch: true,
@@ -55,7 +55,7 @@ try {
       await input("幅").inputValue(),
       await input("高さ").inputValue(),
     ];
-    await p.screenshot({ path: "evidence/review/" + ver + "-insert.png" });
+    await p.screenshot({ path: "evidence/phase5/legacy/" + ver + "-insert.png" });
     await click("色調");
     await input("明るさ スライダー").evaluate(async (el) => {
       for (const n of [5, 10, 21, 8]) {
@@ -82,7 +82,7 @@ try {
     await p.close();
   }
   await fs.writeFile(
-    "evidence/review/density.json",
+    "evidence/phase5/legacy/density.json",
     JSON.stringify(report, null, 2),
   );
   console.log(report);

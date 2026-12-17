@@ -1,0 +1,155 @@
+.dc {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.dc.gallery {
+  margin: 12px 0;
+  background: #fcf8f0;
+  border: 1px solid #ede1c5;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+.dc summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+  color: #665032;
+  line-height: 1.6;
+}
+.dc summary svg {
+  vertical-align: middle;
+  height: 19px;
+}
+.dc button,
+.dc select,
+.dc input,
+.dc textarea,
+.dc .numeric button,
+.dc .numeric input[type="range"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+.dc.gallery select,
+.dc input[type="search"],
+.dc textarea,
+.dc input:not([type]) {
+  width: 100%;
+  margin: 4px 0;
+}
+.dc label,
+.dcTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.dc select {
+  max-width: 67%;
+}
+.dc.gallery select {
+  max-width: 100%;
+}
+.dc input[type="checkbox"] {
+  width: 22px;
+  min-width: 28px;
+}
+.dcGrid,
+.dc .combos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(94px, 100%), 1fr));
+  gap: 6px;
+}
+.dcGrid > div {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #ddd5c7;
+  border-radius: 10px;
+  background: white;
+}
+.dcGrid button:first-child {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  line-height: 1.25;
+  font-size: 12px;
+  gap: 5px;
+}
+.dcGrid button span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  align-self: stretch;
+  padding-right: 40px;
+  padding-left: 2px;
+  text-align: left;
+}
+.dcGrid canvas {
+  width: 100%;
+  border-radius: 7px;
+}
+.dcGrid .pin {
+  position: absolute;
+  bottom: 3px;
+  right: 2px;
+  padding: 0;
+  background: transparent;
+  color: #857b71;
+}
+.dcGrid .pin[aria-pressed="true"] {
+  color: #aa6104;
+  background: #fff3db;
+}
+.dcTitle {
+  border-radius: 8px;
+  padding: 12px;
+  background: #eef7f5;
+  color: #165952;
+}
+.dcTitle small {
+  color: #456162;
+}
+.dc .numeric input[type="range"] {
+  width: 32px;
+  min-width: 25px;
+}
+.dc .line button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dc .line,
+.dc .dashed {
+  margin: 8px 0;
+}
+.dc .corners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 6px 0;
+}
+.dc .corners button:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.dc .vertices {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  background: #f1f7f6;
+  border-radius: 10px;
+}
+.dc p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.dc details {
+  border-top: 1px solid #e7e4e0;
+  margin-top: 8px;
+}
+.dc.edit > button {
+  margin: 4px 0;
+  border: 1px solid #dce6e4;
+}

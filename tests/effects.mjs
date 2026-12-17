@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const dir = "evidence/phase4/";
+const dir = "evidence/phase5/";
 for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   ",",
 )) {
@@ -10,7 +10,7 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   });
   try {
     const page = await b.newPage({ locale: "ja-JP", deviceScaleFactor: 2 });
-    await page.goto("http://127.0.0.1:4353/story-showcase-studio/");
+    await page.goto("http://127.0.0.1:4356/story-showcase-studio/");
     await page.getByLabel("文字内容", { exact: true }).waitFor();
     const logical = () =>
       Promise.all(

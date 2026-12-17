@@ -1,3 +1,6 @@
+import { decorSchema, material } from "./decor/catalog";
+import { parseSVG } from "./decor/svg";
+import { targets as decorTargets } from "./decor/link";
 import { effectSchema } from "./fx/catalog";
 import { rich, preset, validate } from "./type/settings";
 import { frame } from "./type/layout";
@@ -30,6 +33,7 @@ const box = z.strictObject({
 });
 export type Box = z.infer<typeof box>;
 const values = box.extend({
+  decor: decorSchema.optional(),
   effect: effectSchema.optional(),
   fill: color,
   rich: rich.optional(),
@@ -68,7 +72,8 @@ const base = values.extend({
 export type Layer = z.infer<typeof base> & { children?: Layer[] };
 export type Group = Layer & { type: "group"; children: Layer[] };
 const layer: z.ZodType<Layer> = base.extend({
-  children: z.lazy(() => z.array(layer).min(2).max(300)).optional(),
+  // Removal of the target of a linked decoration can leave one isolated child.
+  children: z.lazy(() => z.array(layer).min(1).max(300)).optional(),
 });
 const block = z.strictObject({
   ...meta,
@@ -104,10 +109,26 @@ export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
   ...meta,
   kind: z.literal("story-showcase-studio"),
-  schemaVersion: z.literal(4),
-  rendererVersion: z.literal(4),
+  schemaVersion: z.literal(5),
+  rendererVersion: z.literal(5),
   name,
   pages: z.array(page).min(1).max(50),
+  art: z
+    .array(z.strictObject({ id, name, raw: z.string().max(160000).optional() }))
+    .max(80)
+    .optional(),
+  decorSets: z
+    .array(
+      z.strictObject({
+        name,
+        layers: z
+          .array(values.extend({ name, decor: decorSchema }))
+          .min(1)
+          .max(40),
+      }),
+    )
+    .max(30)
+    .optional(),
   particles: z.array(id).max(100).optional(),
   sets: z
     .array(
@@ -203,8 +224,8 @@ export function blank(name = "無題の作品"): Project {
   return {
     ...identity(),
     kind: "story-showcase-studio",
-    schemaVersion: 4,
-    rendererVersion: 4,
+    schemaVersion: 5,
+    rendererVersion: 5,
     name,
     theme: { ...identity(), background: "#ffffff", ink: "#16394c" },
     pages: [p],
@@ -289,7 +310,8 @@ export function bounds(ls: Pick<Box, "x" | "y" | "w" | "h" | "angle">[]) {
     bottom,
   };
 }
-export const unbound = (l: Layer) => !l.effect || l.effect.target === "free";
+export const unbound = (l: Layer) =>
+  !l.decor?.target && (!l.effect || l.effect.target === "free");
 export const blockHeight = (b: Block) =>
   b.mode === "fixed"
     ? b.height
@@ -336,6 +358,7 @@ function sameKeys(keys: string[], ids: string[]) {
 export const used = (p: Project) =>
   new Set([
     ...(p.particles ?? []),
+    ...(p.art ?? []).filter((a) => !a.raw).map((a) => a.id),
     ...p.pages.flatMap((page) =>
       descendants(roots(page)).flatMap((l) =>
         [l.assetId, l.photo?.mask.asset, l.photo?.double.asset].filter(
@@ -368,7 +391,7 @@ export function resolveEffect(p: Page, l: Layer, area = layout(p)) {
   };
 }
 export function verifyProject(raw: unknown): Project {
-  if ((raw as Project)?.schemaVersion !== 4)
+  if ((raw as Project)?.schemaVersion !== 5)
     throw Error("対応していないデータ版です。元データを保管してください。");
   // Limit recursive input before schema parsing.
   const stack: [[unknown, number]] = [[raw, 0]];
@@ -423,6 +446,33 @@ export function verifyProject(raw: unknown): Project {
       if (!targets.has(v.effect.target))
         throw Error("セットの効果対象がありません");
     }
+  const art = new Set<string>();
+  for (const a of p.art ?? []) {
+    if (art.has(a.id)) throw Error("装飾素材の重複");
+    art.add(a.id);
+    if (a.raw !== undefined) {
+      if (!a.id.startsWith("svg_")) throw Error("SVG参照が不正です");
+      parseSVG(a.raw);
+    } else if (
+      !p.assets.some(
+        (v) => v.id === a.id && ["image/png", "image/webp"].includes(v.mime),
+      )
+    )
+      throw Error("装飾の原本がありません");
+  }
+  function checkDecor(v: Values) {
+    const d = v.decor!;
+    if (d.source && !art.has(d.source)) throw Error("装飾の参照が不正です");
+    if (["badge", "card"].includes(material(d.id).kind) !== !!v.rich)
+      throw Error("装飾の文字参照が不正です");
+    if (v.rich) validate(v.text, v.rich);
+  }
+  for (const set of p.decorSets ?? [])
+    for (const v of set.layers) {
+      checkDecor(v);
+      if (v.decor.target || v.effect)
+        throw Error("セットは独立した装飾のみ使用できます");
+    }
   for (const pg of p.pages) {
     [pg, ...pg.blocks].forEach(check);
     if (
@@ -434,10 +484,22 @@ export function verifyProject(raw: unknown): Project {
       throw Error("重ね順が不正です");
     const ls = descendants(roots(pg));
     if (ls.length > 300) throw Error("ページの上限は300レイヤーです");
+    const allowed = decorTargets(pg);
     for (const l of ls) {
       check(l);
       for (const v of [l, l.initial, l.template])
-        if (v?.rich) {
+        if (v?.decor) {
+          checkDecor(v);
+          if (
+            v.decor.id !== l.decor?.id ||
+            (v.decor.target &&
+              (!allowed.has(v.decor.target) || v.decor.target === l.id)) ||
+            l.type !==
+              (material(v.decor.id).kind === "shape" ? "shape" : "decoration")
+          )
+            throw Error("装飾の連動先・種類が不正です");
+        } else if (v && l.decor) throw Error("装飾設定がありません");
+        else if (v?.rich) {
           if (l.type !== "text") throw Error("文字設定の参照が不正です");
           validate(v.text, v.rich);
         }
@@ -468,7 +530,13 @@ export function verifyProject(raw: unknown): Project {
           )
             throw Error("効果対象がありません");
         }
-      if (!["text", "shape", "image", "group", "effect"].includes(l.type))
+      if (l.type === "decoration" && !l.decor)
+        throw Error("装飾設定がありません");
+      if (
+        !["text", "shape", "image", "group", "effect", "decoration"].includes(
+          l.type,
+        )
+      )
         throw Error("未対応のレイヤーです");
       if ((l.type === "group") !== !!l.children)
         throw Error("グループ構造が不正です");
