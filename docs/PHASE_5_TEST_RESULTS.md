@@ -2,7 +2,7 @@
 
 [実装56e435c](https://github.com/nyuriwossan/story-showcase-studio/commit/56e435c18edc535ae7990ee66f5c472d7532bfd1) ｜ [証跡](../evidence/phase5) ｜ [集計](../evidence/phase5/check.log) ｜ [実機確認票](PHASE_5_QUICK_CHECK.md)
 
-Linux、Node 24.22.3、Playwright 1.66.0。通常とステージングの両ビルド成功。機能別試験は開発中から順次実行し、修正対象は再試験。最終ビルドで装飾の描画、UI、実URLの操作を検査した。実端末の評価欄はすべて未確認。
+Linux、Node 24.22.3、Playwright 1.66.0。通常とステージングの両ビルド成功。機能別試験は開発中から順次実行し、修正対象は再試験。最終ビルドで装飾の描画、UI、実URLの操作を検査した。自動試験提出後に[実機6項目](PHASE_5_QUICK_CHECK.md)が合格した。
 
 ## D1　描画・測定
 
@@ -14,7 +14,7 @@ Linux、Node 24.22.3、Playwright 1.66.0。通常とステージングの両ビ�
 |[WebKit 27.2](../evidence/phase5/webkit-decor.json)|438|447|1186|2818|0|1.882353|
 |[Firefox 162.0](../evidence/phase5/firefox-decor.json)|98|96|211|392|0|0|
 
-- [描画試験](../tests/decor.mjs)では全21図形・26装飾の非透明画素、塗線なし、グラデーション両側、ぼかし・影・発光の併用、図形マスク内外、紋章の文字変更、模様の周期と隙間ゼロの市松の透明画素、効果の前後関係、すりガラスの反映を確認した。[作例一覧](PHASE_5_MATERIALS.md)の造形品質は利用者の評価を待つ。
+- [描画試験](../tests/decor.mjs)では全21図形・26装飾の非透明画素、塗線なし、グラデーション両側、ぼかし・影・発光の併用、図形マスク内外、紋章の文字変更、模様の周期と隙間ゼロの市松の透明画素、効果の前後関係、すりガラスの反映を確認した。[作例一覧](PHASE_5_MATERIALS.md)に関連するデザイン品質は両端末で合格。
 - [枠の比較](../evidence/phase5/decor-stretch.png)は304×504と504×304。角の実効サイズ一致、直線部の線幅独立性、極小時の制限、指定隅だけの描画、罫線の中央と端の画素を検査。異なる縦横比の枠で左上95×95のα絶対差総和はChromiumとFirefoxが0、WebKitが635。WebKitは完全一致しなかったため、角領域のα総量446,959に対する割合（約0.142%）を記録し、別寸法の幾何試験に限り0.5%未満と角サイズ一致を判定条件にした。
 - 同寸の連続描画は全12条件で差0。出力PNGを復号して同寸の完成プレビューと比較。通常は完全一致、透過は従来の最大α差0、最大 |R₁α₁−R₂α₂| / 255 が2以下（G・Bも同様）を全条件で満たす。初回はWebKitの封蝋で繰り返し描画に差があり、透過2倍で最大α差7、3倍で64を観測した。輪郭の線分列を48節点の滑らかな閉曲線に変更し、封蝋の作業面に読み出し向け設定を適用した後の再測定が上表。
 
@@ -31,7 +31,7 @@ Linux、Node 24.22.3、Playwright 1.66.0。通常とステージングの両ビ�
 - 3エンジンで[編集13項目](../evidence/phase5/editor)、[画像操作とv1移行](../evidence/phase5/images-ui)、[画像処理](../evidence/phase5/photo)、組版53項目、[v2移行](../evidence/phase5/mobile)、フォント、縦書き・ルビ・部分装飾、文字変形、IMEイベント、効果14種・7方式の描画・データ63記録、[粒子取込・v3移行](../evidence/phase5/fx-ui)を実施。組版初回はViteキャッシュ競合でモジュールを取得できず、キャッシュを分けて再実行。効果のシード、再配置、隔離、背後参照、重ね順、リセットを含む。各検査の範囲は[集計コード](../tests/check-phase5.mjs)と個別記録を参照。
 - [Phase 2承認版との比較](../evidence/phase5/compare)はChromiumとWebKit。画像6条件と色調6条件の測定結果が一致。[UI回帰](../evidence/phase5/ui)もこの2エンジンで実施。WebKitで過去の画質比較、表示密度、原寸試験も実施。比較用画像の参照先を今回の出力先に修正。幅と高さだけを変更する旧試験は中心が720.2、540.4のまま残り、原本と1,663,977成分が相違した。[新旧比較](../evidence/phase5/gestures.json)でこの同一座標のPhase 4と5のRGBAが一致。[原寸で配置](../evidence/phase5/legacy/raster-ui.json)で中心720、540に合わせるとDPR 1・3とも原本との差0。画像の補間方式は変更していない。
 - [Phase 0の別試作](../evidence/phase5/legacy)も3エンジンで再実行。WebKitの旧透過試験は非乗算の色成分最大差63、最大α差0、乗算済み最大差1.960785。非乗算の完全一致を主張しない。
-- [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/)では反映待ちの404後にHTTPSで応答。管理用.nojekyllを除く[35件の実バイト](../evidence/phase5/pages/files.json)をローカルと照合し、旧5 URLと各index.htmlも[照合](../evidence/phase5/pages/old-index.log)。44ad98aから40795f7の差分はphase-5/以下のみ。WebKitで実URLの[装飾](../evidence/phase5/pages/webkit-decor.json)と[効果](../evidence/phase5/pages/webkit-effects.json)を操作し、ページエラーや外部送信を検出しなかった。実機での保存後の品質は未判定。
+- [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/)では反映待ちの404後にHTTPSで応答。管理用.nojekyllを除く[35件の実バイト](../evidence/phase5/pages/files.json)をローカルと照合し、旧5 URLと各index.htmlも[照合](../evidence/phase5/pages/old-index.log)。44ad98aから40795f7の差分はphase-5/以下のみ。WebKitで実URLの[装飾](../evidence/phase5/pages/webkit-decor.json)と[効果](../evidence/phase5/pages/webkit-effects.json)を操作し、ページエラーや外部送信を検出しなかった。その後、利用者による保存品質の評価は両端末で合格。
 
 ## 再現手順
 

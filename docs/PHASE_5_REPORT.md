@@ -1,8 +1,8 @@
 # Phase 5　図形・装飾の実装報告
 
-**検証版を提出。実機評価・レビュー待ち。**
+**Phase 5正式承認済み。** 利用者がiPhone 16e・Windows PCで各3項目、計6項目の合格を確認し、Phase 5を正式承認した。
 
-[検証版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/) ｜ [実機確認票](PHASE_5_QUICK_CHECK.md) ｜ [試験と再現手順](PHASE_5_TEST_RESULTS.md) ｜ [制約](PHASE_5_LIMITATIONS.md)
+[検証版を開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/) ｜ [実機承認記録](PHASE_5_QUICK_CHECK.md) ｜ [試験と再現手順](PHASE_5_TEST_RESULTS.md) ｜ [制約](PHASE_5_LIMITATIONS.md)
 
 ## 確認の入口
 
@@ -28,4 +28,4 @@
 |Phase 5|[feature/phase-5-decorations](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-5-decorations)・[実装56e435c](https://github.com/nyuriwossan/story-showcase-studio/commit/56e435c18edc535ae7990ee66f5c472d7532bfd1)。試験の補足と資料を後続コミットに収録|
 |配信|[40795f7](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/40795f72b746d26cf70481e5cb6863e5feabdbc5)。gh-pagesのphase-5/だけを追加。Phase 0〜4のファイル、URL、保存領域を保全|
 
-[次工程への申し送り](PHASE_6_HANDOFF.md)は計画の記録。Phase 5の承認タグ作成、次工程着手、main統合、本番公開は行わない。
+[次工程への申し送り](PHASE_6_HANDOFF.md)は計画の記録。承認タグは[phase-5-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-5-approved)。Phase 6Aは未着手。新規チャットで利用者の実装指示を受けてから開始する。

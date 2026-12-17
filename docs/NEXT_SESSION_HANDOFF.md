@@ -1,14 +1,20 @@
 # 次のCodexセッションへの引き継ぎ
 
-## Phase 5　検証版提出、正式承認待ち
+## Phase 5　正式承認済み
 
-[Phase 5検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/) ｜ [報告](PHASE_5_REPORT.md) ｜ [実描画と台帳](PHASE_5_MATERIALS.md) ｜ [試験](PHASE_5_TEST_RESULTS.md) ｜ [制約](PHASE_5_LIMITATIONS.md) ｜ [確認票](PHASE_5_QUICK_CHECK.md)
+利用者がiPhone 16e・Windows PCで各3項目、計6項目の合格を確認し、Phase 5を正式承認した。 承認タグは[phase-5-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-5-approved)。
 
-[phase-4-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-4-approved)（3e63b0f）から [feature/phase-5-decorations](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-5-decorations) に分岐。実装56e435c、配信40795f7。Project v5、図形21種、装飾12カテゴリ26点、4組。確定182件を維持。装飾追加は「追加」→「図形・装飾を追加」から行う。
+[Phase 5承認版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-5/) ｜ [報告](PHASE_5_REPORT.md) ｜ [実描画と台帳](PHASE_5_MATERIALS.md) ｜ [試験](PHASE_5_TEST_RESULTS.md) ｜ [制約](PHASE_5_LIMITATIONS.md) ｜ [確認票](PHASE_5_QUICK_CHECK.md)
 
-次回は利用者の指示、iPhone 16eとWindows PCの各3項目、レビューを確認する。保存領域は分離済み。旧版作品はZIPで新規移行する。修正時はリモートの提出ブランチと配信履歴を再照合し、[再現手順](PHASE_5_TEST_RESULTS.md)を使う。過去の「次へ進む」記録を現在の許可に読み替えない。
+[phase-4-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-4-approved)（3e63b0f）から [feature/phase-5-decorations](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-5-decorations) に分岐。実装56e435c、最終提出7ef1b95、配信40795f7。Project v5、図形21種、装飾12カテゴリ26点、4組。確定182件を維持。装飾追加は「追加」→「図形・装飾を追加」から行う。
 
-正式承認まで停止。[Phase 6への申し送り](PHASE_6_HANDOFF.md)は未着手。承認タグ作成、次工程、本番公開、main統合、旧配信先の変更は禁止。
+## 新規チャットでの再開手順
+
+AGENTS.md、PROJECT_STATUS.md、[182要求対応表](REQUIREMENTS_TRACEABILITY.md)、[ロードマップ](11_DEVELOPMENT_ROADMAP.md)、[装飾](PHASE_6_HANDOFF.md)と[効果](PHASE_6_EFFECTS_HANDOFF.md)の申し送りを確認する。Phase 6Aの範囲とブランチ名は新規指示で確認し、GitHub上の承認タグと承認ブランチの履歴を照合する。mainを基点と決めつけない。Phase 0〜5の配信先と保存領域を保全する。
+
+保存領域は分離済み。旧版作品はZIPで新規移行する。修正時はリモートの提出ブランチと配信履歴を再照合し、[再現手順](PHASE_5_TEST_RESULTS.md)を使う。過去の「次へ進む」記録を現在の許可に読み替えない。
+
+Phase 6Aは未着手。新規チャットで利用者の実装指示を受けてから開始する。 [残数と未解決事項](PHASE_6_HANDOFF.md)を維持する。実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QAに残す。
 
 ## Phase 4承認時点の記録
 

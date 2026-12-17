@@ -2,7 +2,7 @@
 
 ## 現在の判定
 
-Phase 0〜4正式承認。Phase 5は[提出範囲](PHASE_5_REPORT.md)の実機確認・レビュー待ち。Phase 6は未承認。[装飾の残数](PHASE_6_HANDOFF.md)と[効果の残数](PHASE_6_EFFECTS_HANDOFF.md)を維持する。
+Phase 0〜5正式承認。Phase 5の[実機6項目](PHASE_5_QUICK_CHECK.md)は合格。Phase 6Aは未着手。新規チャットで利用者の実装指示を受けてから開始する。[装飾の残数](PHASE_6_HANDOFF.md)と[効果の残数](PHASE_6_EFFECTS_HANDOFF.md)を維持する。
 
 ## 以下はPhase 4承認までの履歴
 
