@@ -1,0 +1,1686 @@
+{
+  "version": "162.0",
+  "data": [
+    {
+      "id": "FX001",
+      "category": "花・植物",
+      "name": "桜",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "petal",
+      "tags": [
+        "花・植物",
+        "粒子",
+        "桜"
+      ],
+      "hash": -937470047,
+      "ms": 10
+    },
+    {
+      "id": "FX002",
+      "category": "花・植物",
+      "name": "薔薇",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "薔薇",
+        "ローズ"
+      ],
+      "hash": -636284320,
+      "ms": 16
+    },
+    {
+      "id": "FX003",
+      "category": "花・植物",
+      "name": "藤",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "藤",
+        "春"
+      ],
+      "hash": 1839975517,
+      "ms": 7
+    },
+    {
+      "id": "FX004",
+      "category": "花・植物",
+      "name": "彼岸花",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "彼岸花",
+        "曼珠沙華"
+      ],
+      "hash": 539712218,
+      "ms": 6
+    },
+    {
+      "id": "FX005",
+      "category": "花・植物",
+      "name": "椿",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "椿",
+        "冬"
+      ],
+      "hash": 956349069,
+      "ms": 7
+    },
+    {
+      "id": "FX006",
+      "category": "花・植物",
+      "name": "紫陽花",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "紫陽花",
+        "あじさい"
+      ],
+      "hash": 794815101,
+      "ms": 14
+    },
+    {
+      "id": "FX007",
+      "category": "花・植物",
+      "name": "紅葉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "紅葉",
+        "秋"
+      ],
+      "hash": 424319529,
+      "ms": 7
+    },
+    {
+      "id": "FX008",
+      "category": "花・植物",
+      "name": "銀杏",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "銀杏",
+        "秋"
+      ],
+      "hash": -1300164382,
+      "ms": 13
+    },
+    {
+      "id": "FX009",
+      "category": "花・植物",
+      "name": "木の葉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "leaf",
+      "tags": [
+        "花・植物",
+        "粒子",
+        "木の葉"
+      ],
+      "hash": -2041046924,
+      "ms": 8
+    },
+    {
+      "id": "FX010",
+      "category": "花・植物",
+      "name": "花びらミックス",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "花・植物",
+        "花びらミックス",
+        "春"
+      ],
+      "hash": -246098798,
+      "ms": 26
+    },
+    {
+      "id": "FX011",
+      "category": "天候・季節",
+      "name": "雪",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "雪",
+        "冬"
+      ],
+      "hash": -990463241,
+      "ms": 6
+    },
+    {
+      "id": "FX012",
+      "category": "天候・季節",
+      "name": "粉雪",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "powder",
+      "tags": [
+        "天候・季節",
+        "粒子",
+        "粉雪"
+      ],
+      "hash": 336088360,
+      "ms": 22
+    },
+    {
+      "id": "FX013",
+      "category": "天候・季節",
+      "name": "吹雪",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "吹雪",
+        "冬"
+      ],
+      "hash": 1817424691,
+      "ms": 10
+    },
+    {
+      "id": "FX014",
+      "category": "天候・季節",
+      "name": "雪の結晶",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "雪の結晶",
+        "冬"
+      ],
+      "hash": 2072299043,
+      "ms": 5
+    },
+    {
+      "id": "FX015",
+      "category": "天候・季節",
+      "name": "雨",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "雨",
+        "梅雨"
+      ],
+      "hash": -2045322062,
+      "ms": 8
+    },
+    {
+      "id": "FX016",
+      "category": "天候・季節",
+      "name": "霧雨",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "霧雨",
+        "梅雨"
+      ],
+      "hash": 57005962,
+      "ms": 8
+    },
+    {
+      "id": "FX017",
+      "category": "天候・季節",
+      "name": "雷光",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "雷光",
+        "雷"
+      ],
+      "hash": -861001877,
+      "ms": 5
+    },
+    {
+      "id": "FX018",
+      "category": "天候・季節",
+      "name": "霜",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "霜",
+        "冬"
+      ],
+      "hash": 1751346854,
+      "ms": 9
+    },
+    {
+      "id": "FX019",
+      "category": "天候・季節",
+      "name": "氷の結晶",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "天候・季節",
+        "氷の結晶",
+        "冬"
+      ],
+      "hash": -1572889300,
+      "ms": 4
+    },
+    {
+      "id": "FX020",
+      "category": "光・輝き",
+      "name": "金粉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "gold",
+      "tags": [
+        "光・輝き",
+        "粒子",
+        "金粉"
+      ],
+      "hash": 1580707386,
+      "ms": 6
+    },
+    {
+      "id": "FX021",
+      "category": "光・輝き",
+      "name": "銀粉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "銀粉",
+        "銀"
+      ],
+      "hash": 325984312,
+      "ms": 15
+    },
+    {
+      "id": "FX022",
+      "category": "光・輝き",
+      "name": "星屑",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "星屑",
+        "星空"
+      ],
+      "hash": -1287556127,
+      "ms": 8
+    },
+    {
+      "id": "FX023",
+      "category": "光・輝き",
+      "name": "蛍",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "蛍",
+        "夏"
+      ],
+      "hash": 569508239,
+      "ms": 4
+    },
+    {
+      "id": "FX024",
+      "category": "光・輝き",
+      "name": "ボケ光",
+      "version": 2,
+      "rendererKind": "光源",
+      "source": "bokeh",
+      "tags": [
+        "光・輝き",
+        "光源",
+        "ボケ光"
+      ],
+      "hash": 190385639,
+      "ms": 6
+    },
+    {
+      "id": "FX025",
+      "category": "光・輝き",
+      "name": "光芒",
+      "version": 1,
+      "rendererKind": "光源",
+      "source": "rays",
+      "tags": [
+        "光・輝き",
+        "光源",
+        "光芒"
+      ],
+      "hash": 1170508595,
+      "ms": 5
+    },
+    {
+      "id": "FX026",
+      "category": "光・輝き",
+      "name": "レンズフレア",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "レンズフレア",
+        "太陽"
+      ],
+      "hash": -45011694,
+      "ms": 7
+    },
+    {
+      "id": "FX027",
+      "category": "光・輝き",
+      "name": "十字光",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "十字光",
+        "星"
+      ],
+      "hash": -56657639,
+      "ms": 55
+    },
+    {
+      "id": "FX028",
+      "category": "光・輝き",
+      "name": "虹色光",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "虹色光",
+        "虹"
+      ],
+      "hash": 1320941502,
+      "ms": 12
+    },
+    {
+      "id": "FX029",
+      "category": "光・輝き",
+      "name": "宝石の輝き",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "光・輝き",
+        "宝石の輝き",
+        "王宮"
+      ],
+      "hash": 1295077075,
+      "ms": 5
+    },
+    {
+      "id": "FX030",
+      "category": "水・海",
+      "name": "泡",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "泡",
+        "海"
+      ],
+      "hash": -1693458588,
+      "ms": 11
+    },
+    {
+      "id": "FX031",
+      "category": "水・海",
+      "name": "水滴",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "水滴",
+        "雫"
+      ],
+      "hash": -8171444,
+      "ms": 7
+    },
+    {
+      "id": "FX032",
+      "category": "水・海",
+      "name": "水しぶき",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "水しぶき",
+        "海"
+      ],
+      "hash": -702623029,
+      "ms": 7
+    },
+    {
+      "id": "FX033",
+      "category": "水・海",
+      "name": "波紋",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "波紋",
+        "海"
+      ],
+      "hash": -1985277708,
+      "ms": 6
+    },
+    {
+      "id": "FX034",
+      "category": "水・海",
+      "name": "水面の揺らめき",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "水面の揺らめき",
+        "海"
+      ],
+      "hash": 1086158923,
+      "ms": 11
+    },
+    {
+      "id": "FX035",
+      "category": "水・海",
+      "name": "水中の光",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "水中の光",
+        "深海"
+      ],
+      "hash": -2067742282,
+      "ms": 5
+    },
+    {
+      "id": "FX036",
+      "category": "水・海",
+      "name": "波",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "水・海",
+        "波",
+        "海"
+      ],
+      "hash": 218213346,
+      "ms": 5
+    },
+    {
+      "id": "FX037",
+      "category": "炎・熱",
+      "name": "火の粉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "炎・熱",
+        "火の粉",
+        "戦闘"
+      ],
+      "hash": 779308602,
+      "ms": 7
+    },
+    {
+      "id": "FX038",
+      "category": "炎・熱",
+      "name": "炎",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "炎・熱",
+        "炎",
+        "戦闘"
+      ],
+      "hash": -1676616167,
+      "ms": 9
+    },
+    {
+      "id": "FX039",
+      "category": "炎・熱",
+      "name": "灰",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "炎・熱",
+        "灰",
+        "灰燼"
+      ],
+      "hash": 1829552304,
+      "ms": 8
+    },
+    {
+      "id": "FX040",
+      "category": "炎・熱",
+      "name": "燐火",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "炎・熱",
+        "燐火",
+        "鬼火"
+      ],
+      "hash": -198830008,
+      "ms": 7
+    },
+    {
+      "id": "FX041",
+      "category": "炎・熱",
+      "name": "溶岩の輝き",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "炎・熱",
+        "溶岩の輝き",
+        "火山"
+      ],
+      "hash": -753822754,
+      "ms": 11
+    },
+    {
+      "id": "FX042",
+      "category": "霧・煙・闇",
+      "name": "薄霧",
+      "version": 2,
+      "rendererKind": "霧・煙",
+      "source": "mist",
+      "tags": [
+        "霧・煙・闇",
+        "霧・煙",
+        "薄霧"
+      ],
+      "hash": 2057600737,
+      "ms": 34
+    },
+    {
+      "id": "FX043",
+      "category": "霧・煙・闇",
+      "name": "濃霧",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "濃霧",
+        "雲"
+      ],
+      "hash": -1015863363,
+      "ms": 42
+    },
+    {
+      "id": "FX044",
+      "category": "霧・煙・闇",
+      "name": "煙",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "煙",
+        "蒸気"
+      ],
+      "hash": -283488122,
+      "ms": 15
+    },
+    {
+      "id": "FX045",
+      "category": "霧・煙・闇",
+      "name": "黒煙",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "黒煙",
+        "戦闘"
+      ],
+      "hash": -2008604034,
+      "ms": 12
+    },
+    {
+      "id": "FX046",
+      "category": "霧・煙・闇",
+      "name": "暗雲",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "暗雲",
+        "嵐"
+      ],
+      "hash": 1586384882,
+      "ms": 29
+    },
+    {
+      "id": "FX047",
+      "category": "霧・煙・闇",
+      "name": "黒い靄",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "黒い靄",
+        "闇"
+      ],
+      "hash": 155797460,
+      "ms": 18
+    },
+    {
+      "id": "FX048",
+      "category": "霧・煙・闇",
+      "name": "影の触手",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "霧・煙・闇",
+        "影の触手",
+        "闇"
+      ],
+      "hash": 792100566,
+      "ms": 7
+    },
+    {
+      "id": "FX049",
+      "category": "魔法・幻想",
+      "name": "魔法陣",
+      "version": 1,
+      "rendererKind": "図形",
+      "source": "seal",
+      "tags": [
+        "魔法・幻想",
+        "図形",
+        "魔法陣"
+      ],
+      "hash": 1311895568,
+      "ms": 33
+    },
+    {
+      "id": "FX050",
+      "category": "魔法・幻想",
+      "name": "ルーン文字",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "ルーン文字",
+        "魔術"
+      ],
+      "hash": 2009066832,
+      "ms": 6
+    },
+    {
+      "id": "FX051",
+      "category": "魔法・幻想",
+      "name": "魔力の粒子",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "魔力の粒子",
+        "魔法"
+      ],
+      "hash": 1876107704,
+      "ms": 5
+    },
+    {
+      "id": "FX052",
+      "category": "魔法・幻想",
+      "name": "光の軌跡",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "光の軌跡",
+        "流星"
+      ],
+      "hash": 636238490,
+      "ms": 5
+    },
+    {
+      "id": "FX053",
+      "category": "魔法・幻想",
+      "name": "魔力の渦",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "魔力の渦",
+        "魔術"
+      ],
+      "hash": 458173022,
+      "ms": 5
+    },
+    {
+      "id": "FX054",
+      "category": "魔法・幻想",
+      "name": "星座",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "星座",
+        "星空"
+      ],
+      "hash": 1985715048,
+      "ms": 5
+    },
+    {
+      "id": "FX055",
+      "category": "魔法・幻想",
+      "name": "月相",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "月相",
+        "月夜"
+      ],
+      "hash": 127440449,
+      "ms": 3
+    },
+    {
+      "id": "FX056",
+      "category": "魔法・幻想",
+      "name": "浮遊クリスタル",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "浮遊クリスタル",
+        "宝石"
+      ],
+      "hash": -1248450729,
+      "ms": 10
+    },
+    {
+      "id": "FX057",
+      "category": "魔法・幻想",
+      "name": "オーロラ",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "魔法・幻想",
+        "オーロラ",
+        "夜空"
+      ],
+      "hash": 1404836469,
+      "ms": 12
+    },
+    {
+      "id": "FX058",
+      "category": "生き物・羽根",
+      "name": "蝶",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "生き物・羽根",
+        "蝶",
+        "妖精"
+      ],
+      "hash": -394630916,
+      "ms": 3
+    },
+    {
+      "id": "FX059",
+      "category": "生き物・羽根",
+      "name": "蛾",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "生き物・羽根",
+        "蛾",
+        "夜"
+      ],
+      "hash": -455864920,
+      "ms": 5
+    },
+    {
+      "id": "FX060",
+      "category": "生き物・羽根",
+      "name": "白い羽根",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "feather",
+      "tags": [
+        "生き物・羽根",
+        "粒子",
+        "白い羽根"
+      ],
+      "hash": 148311615,
+      "ms": 6
+    },
+    {
+      "id": "FX061",
+      "category": "生き物・羽根",
+      "name": "黒い羽根",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "生き物・羽根",
+        "黒い羽根",
+        "鴉"
+      ],
+      "hash": -400369276,
+      "ms": 6
+    },
+    {
+      "id": "FX062",
+      "category": "生き物・羽根",
+      "name": "鳥のシルエット",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "生き物・羽根",
+        "鳥のシルエット",
+        "空"
+      ],
+      "hash": -610010930,
+      "ms": 6
+    },
+    {
+      "id": "FX063",
+      "category": "生き物・羽根",
+      "name": "魚のシルエット",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "生き物・羽根",
+        "魚のシルエット",
+        "海"
+      ],
+      "hash": 115463811,
+      "ms": 8
+    },
+    {
+      "id": "FX064",
+      "category": "和風",
+      "name": "金箔",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "金箔",
+        "王宮"
+      ],
+      "hash": -1037154803,
+      "ms": 10
+    },
+    {
+      "id": "FX065",
+      "category": "和風",
+      "name": "銀箔",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "銀箔",
+        "銀"
+      ],
+      "hash": 1705208337,
+      "ms": 8
+    },
+    {
+      "id": "FX066",
+      "category": "和風",
+      "name": "墨飛沫",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "墨飛沫",
+        "墨"
+      ],
+      "hash": 2050631407,
+      "ms": 7
+    },
+    {
+      "id": "FX067",
+      "category": "和風",
+      "name": "霞",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "霞",
+        "雲"
+      ],
+      "hash": -284686114,
+      "ms": 6
+    },
+    {
+      "id": "FX068",
+      "category": "和風",
+      "name": "流水紋",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "流水紋",
+        "水"
+      ],
+      "hash": 1420446368,
+      "ms": 5
+    },
+    {
+      "id": "FX069",
+      "category": "和風",
+      "name": "青海波",
+      "version": 1,
+      "rendererKind": "模様",
+      "source": "wave",
+      "tags": [
+        "和風",
+        "模様",
+        "青海波"
+      ],
+      "hash": 1287336074,
+      "ms": 11
+    },
+    {
+      "id": "FX070",
+      "category": "和風",
+      "name": "麻の葉",
+      "version": 1,
+      "rendererKind": "模様",
+      "source": "tile",
+      "tags": [
+        "和風",
+        "麻の葉",
+        "和柄"
+      ],
+      "hash": -1333631998,
+      "ms": 5
+    },
+    {
+      "id": "FX071",
+      "category": "和風",
+      "name": "和紙の繊維",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "和風",
+        "和紙の繊維",
+        "紙"
+      ],
+      "hash": 2084574047,
+      "ms": 13
+    },
+    {
+      "id": "FX072",
+      "category": "SF・デジタル",
+      "name": "グリッチ",
+      "version": 1,
+      "rendererKind": "歪み",
+      "source": "glitch",
+      "tags": [
+        "SF・デジタル",
+        "歪み",
+        "グリッチ"
+      ],
+      "hash": 1838889385,
+      "ms": 8
+    },
+    {
+      "id": "FX073",
+      "category": "SF・デジタル",
+      "name": "走査線",
+      "version": 1,
+      "rendererKind": "模様",
+      "source": "tile",
+      "tags": [
+        "SF・デジタル",
+        "走査線",
+        "映像"
+      ],
+      "hash": 717579105,
+      "ms": 6
+    },
+    {
+      "id": "FX074",
+      "category": "SF・デジタル",
+      "name": "電子粒子",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "電子粒子",
+        "電脳"
+      ],
+      "hash": 1885996284,
+      "ms": 4
+    },
+    {
+      "id": "FX075",
+      "category": "SF・デジタル",
+      "name": "回路",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "回路",
+        "機械"
+      ],
+      "hash": 2119725036,
+      "ms": 5
+    },
+    {
+      "id": "FX076",
+      "category": "SF・デジタル",
+      "name": "六角形",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "六角形",
+        "蜂の巣"
+      ],
+      "hash": 1281340427,
+      "ms": 5
+    },
+    {
+      "id": "FX077",
+      "category": "SF・デジタル",
+      "name": "バイナリ文字",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "バイナリ文字",
+        "電脳"
+      ],
+      "hash": 1808194560,
+      "ms": 3
+    },
+    {
+      "id": "FX078",
+      "category": "SF・デジタル",
+      "name": "ホログラム",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "ホログラム",
+        "映像"
+      ],
+      "hash": -894670152,
+      "ms": 7
+    },
+    {
+      "id": "FX079",
+      "category": "SF・デジタル",
+      "name": "ピクセル崩壊",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "ピクセル崩壊",
+        "電脳"
+      ],
+      "hash": -1466552658,
+      "ms": 4
+    },
+    {
+      "id": "FX080",
+      "category": "SF・デジタル",
+      "name": "デジタルノイズ",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "SF・デジタル",
+        "デジタルノイズ",
+        "映像"
+      ],
+      "hash": -626275623,
+      "ms": 5
+    },
+    {
+      "id": "FX081",
+      "category": "レトロ・質感",
+      "name": "フィルムノイズ",
+      "version": 1,
+      "rendererKind": "質感",
+      "source": "grain",
+      "tags": [
+        "レトロ・質感",
+        "質感",
+        "フィルムノイズ"
+      ],
+      "hash": -1036019457,
+      "ms": 10
+    },
+    {
+      "id": "FX082",
+      "category": "レトロ・質感",
+      "name": "フィルム傷",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "レトロ・質感",
+        "フィルム傷",
+        "映画"
+      ],
+      "hash": 1395035607,
+      "ms": 6
+    },
+    {
+      "id": "FX083",
+      "category": "レトロ・質感",
+      "name": "古紙",
+      "version": 2,
+      "rendererKind": "質感",
+      "source": "paper",
+      "tags": [
+        "レトロ・質感",
+        "質感",
+        "古紙"
+      ],
+      "hash": 781869987,
+      "ms": 15
+    },
+    {
+      "id": "FX084",
+      "category": "レトロ・質感",
+      "name": "インク染み",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "レトロ・質感",
+        "インク染み",
+        "古書"
+      ],
+      "hash": -1374852238,
+      "ms": 4
+    },
+    {
+      "id": "FX085",
+      "category": "レトロ・質感",
+      "name": "キャンバス地",
+      "version": 1,
+      "rendererKind": "模様",
+      "source": "tile",
+      "tags": [
+        "レトロ・質感",
+        "キャンバス地",
+        "絵画"
+      ],
+      "hash": 1991675854,
+      "ms": 10
+    },
+    {
+      "id": "FX086",
+      "category": "レトロ・質感",
+      "name": "布地",
+      "version": 1,
+      "rendererKind": "模様",
+      "source": "tile",
+      "tags": [
+        "レトロ・質感",
+        "布地",
+        "織物"
+      ],
+      "hash": -1595980783,
+      "ms": 16
+    },
+    {
+      "id": "FX087",
+      "category": "レトロ・質感",
+      "name": "ひび割れ",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "レトロ・質感",
+        "ひび割れ",
+        "石"
+      ],
+      "hash": -647612740,
+      "ms": 7
+    },
+    {
+      "id": "FX088",
+      "category": "ポップ・キュート",
+      "name": "ハート",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "ハート",
+        "恋"
+      ],
+      "hash": 611910724,
+      "ms": 7
+    },
+    {
+      "id": "FX089",
+      "category": "ポップ・キュート",
+      "name": "星",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "星",
+        "夜空"
+      ],
+      "hash": -22277991,
+      "ms": 6
+    },
+    {
+      "id": "FX090",
+      "category": "ポップ・キュート",
+      "name": "リボン",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "リボン",
+        "贈り物"
+      ],
+      "hash": -1729587296,
+      "ms": 8
+    },
+    {
+      "id": "FX091",
+      "category": "ポップ・キュート",
+      "name": "紙吹雪",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "紙吹雪",
+        "祝い"
+      ],
+      "hash": 728191859,
+      "ms": 13
+    },
+    {
+      "id": "FX092",
+      "category": "ポップ・キュート",
+      "name": "ドット",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "ドット",
+        "水玉"
+      ],
+      "hash": 1387787202,
+      "ms": 8
+    },
+    {
+      "id": "FX093",
+      "category": "ポップ・キュート",
+      "name": "シャボン玉",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "シャボン玉",
+        "虹"
+      ],
+      "hash": -822697294,
+      "ms": 11
+    },
+    {
+      "id": "FX094",
+      "category": "ポップ・キュート",
+      "name": "音符",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ポップ・キュート",
+        "音符",
+        "音楽"
+      ],
+      "hash": 1530367040,
+      "ms": 6
+    },
+    {
+      "id": "FX095",
+      "category": "ダーク・ホラー",
+      "name": "割れたガラス",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ダーク・ホラー",
+        "割れたガラス",
+        "破片"
+      ],
+      "hash": -843042793,
+      "ms": 6
+    },
+    {
+      "id": "FX096",
+      "category": "ダーク・ホラー",
+      "name": "血飛沫",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "splash",
+      "tags": [
+        "ダーク・ホラー",
+        "粒子",
+        "血飛沫"
+      ],
+      "hash": -1631010895,
+      "ms": 6
+    },
+    {
+      "id": "FX097",
+      "category": "ダーク・ホラー",
+      "name": "鎖",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ダーク・ホラー",
+        "鎖",
+        "牢獄"
+      ],
+      "hash": 1504266536,
+      "ms": 11
+    },
+    {
+      "id": "FX098",
+      "category": "ダーク・ホラー",
+      "name": "蜘蛛の巣",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ダーク・ホラー",
+        "蜘蛛の巣",
+        "蜘蛛"
+      ],
+      "hash": -327884686,
+      "ms": 6
+    },
+    {
+      "id": "FX099",
+      "category": "ダーク・ホラー",
+      "name": "黒い茨",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ダーク・ホラー",
+        "黒い茨",
+        "棘"
+      ],
+      "hash": -593001105,
+      "ms": 24
+    },
+    {
+      "id": "FX100",
+      "category": "ダーク・ホラー",
+      "name": "赤い靄",
+      "version": 1,
+      "rendererKind": "粒子",
+      "source": "illustration",
+      "tags": [
+        "ダーク・ホラー",
+        "赤い靄",
+        "闇"
+      ],
+      "hash": -494992620,
+      "ms": 30
+    }
+  ],
+  "sets": [
+    {
+      "name": "春の訪れ",
+      "ids": [
+        "FX020",
+        "FX001"
+      ]
+    },
+    {
+      "name": "静寂の雪夜",
+      "ids": [
+        "FX024",
+        "FX012"
+      ]
+    },
+    {
+      "name": "天上の祝福",
+      "ids": [
+        "FX025",
+        "FX020",
+        "FX060"
+      ]
+    },
+    {
+      "name": "古い記憶",
+      "ids": [
+        "FX083",
+        "FX081"
+      ]
+    },
+    {
+      "name": "桜月夜",
+      "ids": [
+        "FX042",
+        "FX055",
+        "FX001"
+      ]
+    },
+    {
+      "name": "白銀の祈り",
+      "ids": [
+        "FX060",
+        "FX011",
+        "FX021"
+      ]
+    },
+    {
+      "name": "王宮の晩餐",
+      "ids": [
+        "FX025",
+        "FX020",
+        "FX029"
+      ]
+    },
+    {
+      "name": "真紅の誓い",
+      "ids": [
+        "FX051",
+        "FX002"
+      ]
+    },
+    {
+      "name": "宵闇の誘惑",
+      "ids": [
+        "FX042",
+        "FX061"
+      ]
+    },
+    {
+      "name": "深海の夢",
+      "ids": [
+        "FX035",
+        "FX030",
+        "FX051"
+      ]
+    },
+    {
+      "name": "人魚の歌",
+      "ids": [
+        "FX028",
+        "FX033",
+        "FX030"
+      ]
+    },
+    {
+      "name": "砂漠の残光",
+      "ids": [
+        "FX025",
+        "FX067",
+        "FX020"
+      ]
+    },
+    {
+      "name": "亡国の残火",
+      "ids": [
+        "FX045",
+        "FX039",
+        "FX037"
+      ]
+    },
+    {
+      "name": "禁忌の魔術",
+      "ids": [
+        "FX047",
+        "FX049",
+        "FX050"
+      ]
+    },
+    {
+      "name": "妖の森",
+      "ids": [
+        "FX042",
+        "FX058",
+        "FX023"
+      ]
+    },
+    {
+      "name": "因習の里",
+      "ids": [
+        "FX067",
+        "FX066",
+        "FX004"
+      ]
+    },
+    {
+      "name": "電脳世界",
+      "ids": [
+        "FX073",
+        "FX074",
+        "FX072"
+      ]
+    },
+    {
+      "name": "甘いひととき",
+      "ids": [
+        "FX024",
+        "FX088",
+        "FX090"
+      ]
+    },
+    {
+      "name": "星空の約束",
+      "ids": [
+        "FX054",
+        "FX022",
+        "FX027"
+      ]
+    },
+    {
+      "name": "壊れた楽園",
+      "ids": [
+        "FX100",
+        "FX099",
+        "FX095"
+      ]
+    }
+  ],
+  "times": [
+    39,
+    55,
+    42,
+    111,
+    82,
+    37,
+    47,
+    32,
+    114,
+    48,
+    60,
+    46,
+    50,
+    96,
+    92,
+    52,
+    33,
+    33,
+    36,
+    56
+  ],
+  "mask": 291452076,
+  "centers": 121
+}

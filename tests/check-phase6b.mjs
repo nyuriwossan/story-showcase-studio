@@ -22,6 +22,10 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       assert.ok(r[name].count > 0);
   }
   const trial = evidence("trial/" + engine);
+  const scroll = evidence("trial/" + engine + "-scroll");
+  assert.ok(scroll.before.every((n) => n > 0));
+  for (const name of ["added", "back", "cancelled"])
+    assert.deepEqual(scroll[name], scroll.before);
   assert.ok(trial.clean && trial.ok && trial.switchMs.length === 6);
   assert.equal(trial.preview, trial.committed);
   assert.ok(

@@ -1,0 +1,13 @@
+chromium 180 decorations & 30 sets, trial isolation, replacement, preview equality, mobile navigation OK
+chromium 21 shapes + 180 ornaments, layout, v6a migration, edits, SVG, ZIP and PNG OK
+chromium effects, masks, blend, data, migration, UI and PNG OK
+chromium 100 materials, 20 sets, masks, photo identity, timing OK
+webkit 180 decorations & 30 sets, trial isolation, replacement, preview equality, mobile navigation OK
+webkit 21 shapes + 180 ornaments, layout, v6a migration, edits, SVG, ZIP and PNG OK
+webkit effects, masks, blend, data, migration, UI and PNG OK
+webkit 100 materials, 20 sets, masks, photo identity, timing OK
+firefox 180 decorations & 30 sets, trial isolation, replacement, preview equality, mobile navigation OK
+firefox 21 shapes + 180 ornaments, layout, v6a migration, edits, SVG, ZIP and PNG OK
+firefox effects, masks, blend, data, migration, UI and PNG OK
+firefox 100 materials, 20 sets, masks, photo identity, timing OK
+35 local build files match the recorded Pages hashes

@@ -1,0 +1,109 @@
+{
+  "engine": "webkit",
+  "base": "http://127.0.0.1:4354/phase-6b/",
+  "version": "27.2",
+  "errors": [],
+  "sizes": [
+    {
+      "width": 320,
+      "height": 568,
+      "bounds": {
+        "x": 0,
+        "y": 519,
+        "width": 320,
+        "height": 49,
+        "low": 44,
+        "right": 318.28125,
+        "left": 1.703125,
+        "bottom": 568,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "bounds": {
+        "x": 0,
+        "y": 883,
+        "width": 430,
+        "height": 49,
+        "low": 44,
+        "right": 412.5625,
+        "left": 17.421875,
+        "bottom": 932,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "bounds": {
+        "x": 438.890625,
+        "y": 341,
+        "width": 405.109375,
+        "height": 49,
+        "low": 44,
+        "right": 830.125,
+        "left": 452.75,
+        "bottom": 390,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 470,
+      "bounds": {
+        "x": 0,
+        "y": 421,
+        "width": 390,
+        "height": 49,
+        "low": 44,
+        "right": 378.28125,
+        "left": 11.703125,
+        "bottom": 470,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "bounds": {
+        "x": 0,
+        "y": 795,
+        "width": 390,
+        "height": 49,
+        "low": 44,
+        "right": 378.28125,
+        "left": 11.703125,
+        "bottom": 844,
+        "overflow": 0
+      }
+    }
+  ],
+  "switchMs": [
+    134,
+    134,
+    312,
+    146,
+    692,
+    160
+  ],
+  "clean": true,
+  "preview": "d2d769cd029e80feeb280906969d7fc566bf7bd2def24820975e2e3cac66e5d9",
+  "committed": "d2d769cd029e80feeb280906969d7fc566bf7bd2def24820975e2e3cac66e5d9",
+  "positions": [
+    [
+      0,
+      701
+    ],
+    [
+      0,
+      701
+    ],
+    [
+      0,
+      701
+    ]
+  ],
+  "ok": true
+}

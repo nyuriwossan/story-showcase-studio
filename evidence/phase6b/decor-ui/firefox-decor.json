@@ -1,0 +1,36 @@
+{
+  "engine": "firefox",
+  "base": "http://127.0.0.1:4354/phase-6b/",
+  "version": "162.0",
+  "errors": [],
+  "v6a": {
+    "before": "9bf10f49b16c0ca6152eb9cbdf3cdb7b22f4eae3750b710c8a80aadcf18e0bb7",
+    "after": "9bf10f49b16c0ca6152eb9cbdf3cdb7b22f4eae3750b710c8a80aadcf18e0bb7",
+    "zip": 745295
+  },
+  "mobile": {
+    "x": 21,
+    "y": 530.1166381835938,
+    "width": 348,
+    "height": 267.79998779296875
+  },
+  "phoneLayout": {
+    "overflow": 0,
+    "min": 44
+  },
+  "roundTrip": {
+    "expected": "5bc6ea087c133e2cb07b71d4d8cb95d049914a9282e624254845dd557d2bace9",
+    "json": 11709,
+    "zip": 750909
+  },
+  "resize": [
+    480,
+    520.0550206327368
+  ],
+  "art": [
+    "gem.svg",
+    "tile.png",
+    "tile.webp"
+  ],
+  "allAssetsZip": 760301
+}

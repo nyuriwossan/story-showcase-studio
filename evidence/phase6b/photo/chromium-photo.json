@@ -1,0 +1,396 @@
+{
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "sources": [
+    {
+      "name": "detail.png",
+      "hash": "5418f000713f89ba93a4a697458b98cdde68b45838b83356a4aa4eefc001c8ab",
+      "raw": [
+        1440,
+        1080
+      ],
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "name": "alpha.png",
+      "hash": "35039a1f0c4254d066721179ed88ad633b76fcb7def48db6a563b3a957cc3e79",
+      "raw": [
+        512,
+        512
+      ],
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "vertical.jpg",
+      "hash": "8c6b51d0bbd28ed6dc6c88c6e4ab1ee0ae0f40f0b342bdd40f38166d19641a26",
+      "raw": [
+        72,
+        40
+      ],
+      "size": [
+        40,
+        72
+      ]
+    },
+    {
+      "name": "lake.webp",
+      "hash": "565eb6a199ab75d40e163826ad5520e206061b527ba28270c28b8c737c2d8abd",
+      "raw": [
+        1200,
+        1680
+      ],
+      "size": [
+        1200,
+        1680
+      ]
+    },
+    {
+      "name": "two.gif",
+      "hash": "3d931f29092f14be4f9e290c1d20489a2c4910c2d16304ef89225157c93daa95",
+      "raw": [
+        32,
+        24
+      ],
+      "size": [
+        32,
+        24
+      ]
+    }
+  ],
+  "HEIC": {
+    "decoded": false,
+    "rejected": true
+  },
+  "identity": {
+    "max": 0,
+    "n": 0,
+    "mae": 0,
+    "alpha": 0,
+    "pre": 0
+  },
+  "smoothing": {
+    "supported": true,
+    "enabled": true,
+    "off": {
+      "max": 177,
+      "n": 135073,
+      "mae": 11.55457,
+      "alpha": 0,
+      "pre": 177
+    },
+    "low": {
+      "max": 2,
+      "n": 133512,
+      "mae": 0.34355,
+      "alpha": 0,
+      "pre": 2
+    },
+    "medium": {
+      "max": 2,
+      "n": 133512,
+      "mae": 0.34355,
+      "alpha": 0,
+      "pre": 2
+    },
+    "high": {
+      "max": 2,
+      "n": 133512,
+      "mae": 0.34355,
+      "alpha": 0,
+      "pre": 2
+    },
+    "area": {
+      "max": 0,
+      "n": 0,
+      "mae": 0,
+      "alpha": 0,
+      "pre": 0
+    }
+  },
+  "forcedCache": {
+    "max": 220,
+    "n": 3247611,
+    "mae": 14.76421,
+    "alpha": 0,
+    "pre": 220
+  },
+  "enlargement": {
+    "max": 0,
+    "n": 0,
+    "mae": 0,
+    "alpha": 0,
+    "pre": 0
+  },
+  "layerScale": {
+    "up": {
+      "max": 0,
+      "n": 0,
+      "mae": 0,
+      "alpha": 0,
+      "pre": 0
+    },
+    "down": {
+      "max": 0,
+      "n": 0,
+      "mae": 0,
+      "alpha": 0,
+      "pre": 0
+    }
+  },
+  "rotation": {
+    "before": {
+      "max": 96,
+      "n": 518040,
+      "mae": 2.32582,
+      "alpha": 0,
+      "pre": 96
+    },
+    "now": {
+      "max": 96,
+      "n": 425075,
+      "mae": 2.26701,
+      "alpha": 0,
+      "pre": 96
+    },
+    "proof": {
+      "max": 0,
+      "n": 0,
+      "mae": 0,
+      "alpha": 0,
+      "pre": 0
+    }
+  },
+  "repeated": {
+    "max": 0,
+    "n": 0,
+    "mae": 0,
+    "alpha": 0,
+    "pre": 0
+  },
+  "output": {
+    "比率を維持": [
+      300,
+      225,
+      255
+    ],
+    "余白を追加": [
+      300,
+      300,
+      0
+    ],
+    "切り抜き": [
+      300,
+      300,
+      255
+    ],
+    "伸縮": [
+      300,
+      300,
+      255
+    ]
+  },
+  "alpha": {
+    "max": 0,
+    "n": 0,
+    "mae": 0,
+    "alpha": 0,
+    "pre": 0
+  },
+  "masks": 18,
+  "fx": {
+    "brightness": 56940,
+    "contrast": 55929,
+    "saturation": 56029,
+    "hue": 56569,
+    "temperature": 37742,
+    "tint": 56941,
+    "mono": 56686,
+    "sepia": 55998,
+    "duo": 56120,
+    "invert": 57600,
+    "blur": 51770,
+    "partial": 8789,
+    "soft": 53421,
+    "sharpen": 34507,
+    "vignette": 57408,
+    "grain": 56332,
+    "shift": 26692,
+    "glitch": 16446,
+    "silhouette": 57502,
+    "mosaic": 38119,
+    "scratch": 4517,
+    "local": 9992,
+    "echo": 14052,
+    "reflection": 4054,
+    "glow": 10355,
+    "stroke": 10864,
+    "shadow": 14708
+  },
+  "fade": {
+    "directions": 10,
+    "alpha": 108,
+    "under": [
+      107,
+      88,
+      226,
+      255
+    ],
+    "bg": [
+      254,
+      235,
+      226,
+      255
+    ]
+  },
+  "blends": {
+    "source-over": [
+      200,
+      100,
+      50,
+      255
+    ],
+    "multiply": [
+      50,
+      38,
+      25,
+      255
+    ],
+    "screen": [
+      214,
+      158,
+      153,
+      255
+    ],
+    "overlay": [
+      100,
+      75,
+      51,
+      255
+    ],
+    "soft-light": [
+      100,
+      83,
+      89,
+      255
+    ],
+    "hard-light": [
+      172,
+      75,
+      50,
+      255
+    ],
+    "color-dodge": [
+      255,
+      158,
+      159,
+      255
+    ],
+    "color-burn": [
+      11,
+      0,
+      0,
+      255
+    ],
+    "difference": [
+      136,
+      4,
+      78,
+      255
+    ],
+    "color": [
+      165,
+      65,
+      15,
+      255
+    ],
+    "darken": [
+      64,
+      96,
+      50,
+      255
+    ],
+    "lighten": [
+      200,
+      100,
+      128,
+      255
+    ],
+    "exclusion": [
+      164,
+      120,
+      128,
+      255
+    ],
+    "hue": [
+      122,
+      79,
+      58,
+      255
+    ],
+    "saturation": [
+      29,
+      104,
+      179,
+      255
+    ],
+    "luminosity": [
+      99,
+      131,
+      163,
+      255
+    ]
+  },
+  "group": {
+    "mul": [
+      154,
+      98,
+      76,
+      192
+    ],
+    "iso": [
+      199,
+      100,
+      50,
+      128
+    ],
+    "sem": [
+      154,
+      98,
+      74,
+      96
+    ],
+    "ind": [
+      141,
+      98,
+      84,
+      112
+    ],
+    "imgIso": [
+      250,
+      205,
+      186,
+      96
+    ],
+    "imgInd": [
+      250,
+      207,
+      184,
+      112
+    ]
+  },
+  "roundtrips": 3,
+  "layouts": 12,
+  "memory": {
+    "ms": 1143,
+    "bytes": 5365684,
+    "before": 764,
+    "peak": 861,
+    "increase": 97
+  }
+}
