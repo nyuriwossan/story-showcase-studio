@@ -1,0 +1,109 @@
+{
+  "engine": "chromium",
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/",
+  "version": "160.0.8195.19",
+  "errors": [],
+  "sizes": [
+    {
+      "width": 320,
+      "height": 568,
+      "bounds": {
+        "x": 0,
+        "y": 519,
+        "width": 320,
+        "height": 49,
+        "low": 44,
+        "right": 318.28125,
+        "left": 1.703125,
+        "bottom": 568,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "bounds": {
+        "x": 0,
+        "y": 883,
+        "width": 430,
+        "height": 49,
+        "low": 44,
+        "right": 412.5625,
+        "left": 17.421875,
+        "bottom": 932,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "bounds": {
+        "x": 438.890625,
+        "y": 341,
+        "width": 405.109375,
+        "height": 49,
+        "low": 44,
+        "right": 830.109375,
+        "left": 452.75,
+        "bottom": 390,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 470,
+      "bounds": {
+        "x": 0,
+        "y": 421,
+        "width": 390,
+        "height": 49,
+        "low": 44,
+        "right": 378.28125,
+        "left": 11.703125,
+        "bottom": 470,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "bounds": {
+        "x": 0,
+        "y": 795,
+        "width": 390,
+        "height": 49,
+        "low": 44,
+        "right": 378.28125,
+        "left": 11.703125,
+        "bottom": 844,
+        "overflow": 0
+      }
+    }
+  ],
+  "switchMs": [
+    173,
+    234,
+    143,
+    239,
+    250,
+    330
+  ],
+  "clean": true,
+  "preview": "d6cdce28613d2c6dd49b803bc243bc256173895ae4894a0685880e26c1f8210e",
+  "committed": "d6cdce28613d2c6dd49b803bc243bc256173895ae4894a0685880e26c1f8210e",
+  "positions": [
+    [
+      0,
+      696
+    ],
+    [
+      0,
+      696
+    ],
+    [
+      0,
+      696
+    ]
+  ],
+  "ok": true
+}

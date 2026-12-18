@@ -1,5 +1,7 @@
 # 共通データモデルと実装上の判断
 
+**Phase 6C 検証版**　Project v6を継続。パネル高さ、比較用ページ、書体バイト列を作品に格納しない。文字スタイルは設定に展開。端末内はv6cに分離し、旧環境から作品ZIPを読み込む。[設計](PHASE_6C_DESIGN.md)
+
 ## Phase 6A 検証範囲
 
 ProjectのschemaVersion、rendererVersionは6。FXのversionは素材固有。masksは最大16件、各3〜160頂点。featherは短辺の0〜15%。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。

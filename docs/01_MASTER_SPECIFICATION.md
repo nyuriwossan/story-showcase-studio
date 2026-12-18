@@ -1,5 +1,7 @@
 # 総合仕様書（確定版）
 
+**Phase 6C 検証版**　確定182件と追加2件を維持。下部パネル開閉と表示操作をUX6C-01、書体と文字スタイルの試し表示・確定・取消をUX6C-02として[別記](REQUIREMENTS_TRACEABILITY.md)。
+
 ## Phase 6B　追加仕様
 
 以下の2件は確定182件の外に置く。[詳細設計](PHASE_6B_DESIGN.md)・[試験](PHASE_6B_TESTS.md)を参照。

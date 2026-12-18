@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const dir = "evidence/phase6b/";
+const dir = "evidence/phase6c/";
 const spec = fs.readFileSync("docs/05_EFFECT_CATALOG.md", "utf8");
 const table = [...spec.matchAll(/^\| (FX\d+) \| (.*?) \| (.*?) \|/gm)].map(
   ([, id, category, name]) => ({ id, category, name }),

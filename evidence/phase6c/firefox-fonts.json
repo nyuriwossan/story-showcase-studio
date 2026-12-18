@@ -1,0 +1,4034 @@
+{
+  "version": "162.0",
+  "initialRequests": 0,
+  "requests": 60,
+  "fonts": [
+    {
+      "id": "ShipporiMincho",
+      "name": "Shippori Mincho",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "769b5269f0f9bc6534b352c0e6bd856a566e03ff788f107191c2d835863570b2",
+      "cold": 879,
+      "warm": 0,
+      "resident": 1,
+      "result": [
+        {
+          "count": 6360,
+          "hash": -1732913689
+        },
+        {
+          "count": 6396,
+          "hash": -59048241
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ZenKakuGothicNew",
+      "name": "Zen Kaku Gothic New",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "b840cd07a67d89cacca44249ae49aa99ee7640eb5ce623be8d8983d6aabac801",
+      "cold": 269,
+      "warm": 1,
+      "resident": 2,
+      "result": [
+        {
+          "count": 7139,
+          "hash": -2012502126
+        },
+        {
+          "count": 7167,
+          "hash": 995560802
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ZenMaruGothic",
+      "name": "Zen Maru Gothic",
+      "category": "丸文字",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "a0c0b53543e0993ae2225e629c833f3d51495ad31720694ff112ce4ce11111ef",
+      "cold": 261,
+      "warm": 1,
+      "resident": 3,
+      "result": [
+        {
+          "count": 7033,
+          "hash": 1744856381
+        },
+        {
+          "count": 7078,
+          "hash": 1887503997
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "YujiSyuku",
+      "name": "Yuji Syuku",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "82728ebafc8c97391e2dab633414a806f344b8e4e2227d307179f07b548fca61",
+      "cold": 769,
+      "warm": 0,
+      "resident": 4,
+      "result": [
+        {
+          "count": 7432,
+          "hash": 721717727
+        },
+        {
+          "count": 7480,
+          "hash": 1421242358
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Lora",
+      "name": "Lora",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 700,
+      "hash": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7",
+      "cold": 203,
+      "warm": 0,
+      "resident": 5,
+      "result": [
+        {
+          "count": 4927,
+          "hash": 46800132
+        },
+        {
+          "count": 4951,
+          "hash": -1163907796
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Montserrat",
+      "name": "Montserrat",
+      "category": "モダン",
+      "lang": "en",
+      "min": 100,
+      "max": 900,
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "cold": 110,
+      "warm": 0,
+      "resident": 6,
+      "result": [
+        {
+          "count": 1931,
+          "hash": 1054090661
+        },
+        {
+          "count": 1959,
+          "hash": 1130003736
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "GreatVibes",
+      "name": "Great Vibes",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "8d509802186f1b51572531ecf313e8098f9a5bfdfaca93f0c9b34467f9982d15",
+      "cold": 122,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 3611,
+          "hash": -1259881855
+        },
+        {
+          "count": 3646,
+          "hash": -187963765
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Orbitron",
+      "name": "Orbitron",
+      "category": "SF・レトロ",
+      "lang": "en",
+      "min": 400,
+      "max": 900,
+      "hash": "f42db2dd16e642258e35782916eceb1dcdbea06fb958d77ad71dc5963587e8fd",
+      "cold": 95,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5678,
+          "hash": -1121620369
+        },
+        {
+          "count": 5684,
+          "hash": -2141723021
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ZenOldMincho",
+      "name": "Zen Old Mincho",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "4c051a78a21c4e8e9dccf1c754776d33f356b8cc6ef95d9b64761b9bae814b84",
+      "cold": 338,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6540,
+          "hash": 1712847435
+        },
+        {
+          "count": 6578,
+          "hash": -505554708
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "HinaMincho",
+      "name": "Hina Mincho",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "8395fafa0c2721b4b5c274031e1336fea0f703d908b175ee21f8ba2f1ad566a0",
+      "cold": 700,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6598,
+          "hash": 977201985
+        },
+        {
+          "count": 6646,
+          "hash": 1758437457
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ShipporiMinchoB1",
+      "name": "Shippori Mincho B1",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "89403e4b2a9ca0db9f832b893cfbfd90506c7c674cd640ba8a0ee128c34de7a4",
+      "cold": 549,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6356,
+          "hash": -323357376
+        },
+        {
+          "count": 6403,
+          "hash": 1923417629
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "SawarabiMincho",
+      "name": "Sawarabi Mincho",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "1f27e6b0c2543a311c31d2ba3e895e50028069bd24b5e0d20a5b6e0a0b03e9c4",
+      "cold": 104,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 7413,
+          "hash": -1301780762
+        },
+        {
+          "count": 7448,
+          "hash": -18459283
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "KaiseiDecol",
+      "name": "Kaisei Decol",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "fb9202b97944fa00b5f145ad4701def5c306bcd0d26407917baef9e01b042056",
+      "cold": 326,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6715,
+          "hash": 1022933980
+        },
+        {
+          "count": 6762,
+          "hash": -190901134
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "KaiseiOpti",
+      "name": "Kaisei Opti",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "990cfb1fb00f311c8975c2c5f4778b2fe5462fd5eabf0884828a323dad3f18c0",
+      "cold": 495,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6767,
+          "hash": 1109725113
+        },
+        {
+          "count": 6809,
+          "hash": 195092968
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "KaiseiTokumin",
+      "name": "Kaisei Tokumin",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "3fbdbec539369aed11bb1fa0cdda1d19ea246e795107357383dfa561848a427d",
+      "cold": 553,
+      "warm": 0,
+      "resident": 6,
+      "result": [
+        {
+          "count": 6954,
+          "hash": 1023309685
+        },
+        {
+          "count": 6995,
+          "hash": 1018154164
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "KaiseiHarunoUmi",
+      "name": "Kaisei HarunoUmi",
+      "category": "明朝",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "176e2dac3ffb1659dd85c90666a3ee19d2bb4fce8a8a2315fe630625ac5ab6a7",
+      "cold": 506,
+      "warm": 0,
+      "resident": 6,
+      "result": [
+        {
+          "count": 6871,
+          "hash": -466864430
+        },
+        {
+          "count": 6913,
+          "hash": 1318448947
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ZenKakuGothicAntique",
+      "name": "Zen Kaku Gothic Antique",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "e79b874ef1ae0cfe5b9d750f5990d408874300b17c7a02cb6e86e73a14a33005",
+      "cold": 341,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 7331,
+          "hash": -1858188183
+        },
+        {
+          "count": 7368,
+          "hash": -1798278929
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "MPLUS1p",
+      "name": "M PLUS 1p",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
+      "cold": 180,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 8816,
+          "hash": -1429136843
+        },
+        {
+          "count": 8842,
+          "hash": -2004388128
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "MPLUS2",
+      "name": "M PLUS 2",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 100,
+      "max": 900,
+      "hash": "2e4f45c2391355fb03195da4854ffbe85fea49bfdff5cc51020238083af6b75c",
+      "cold": 243,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 4049,
+          "hash": -1735402767
+        },
+        {
+          "count": 4086,
+          "hash": 1052125742
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "SawarabiGothic",
+      "name": "Sawarabi Gothic",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "04f2f9111bb69cb8d3706c27b44879c2c0fac593a11edf5cfe8cec1efc92c789",
+      "cold": 127,
+      "warm": 1,
+      "resident": 8,
+      "result": [
+        {
+          "count": 9163,
+          "hash": -983426174
+        },
+        {
+          "count": 9191,
+          "hash": 215914448
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "BIZUDPGothic",
+      "name": "BIZ UDPGothic",
+      "category": "ゴシック",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "258d7156c165f2ff774b6efee637c22c3b950de0d8a10e501137061bc8085d01",
+      "cold": 370,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 9015,
+          "hash": 677103320
+        },
+        {
+          "count": 9055,
+          "hash": 488991429
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "MPLUSRounded1c",
+      "name": "M PLUS Rounded 1c",
+      "category": "丸文字",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "fd003ca21668b7f1ab5665accd1a785587b75e18b8edff65c663fa6facefd882",
+      "cold": 345,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 8647,
+          "hash": -882188465
+        },
+        {
+          "count": 8695,
+          "hash": 487741195
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "YujiBoku",
+      "name": "Yuji Boku",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "94fda16384f3bdac24376a000c57e99abfa314961bd89ef27badfb7410322003",
+      "cold": 953,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 7180,
+          "hash": 44931630
+        },
+        {
+          "count": 7226,
+          "hash": 1067909523
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "YujiMai",
+      "name": "Yuji Mai",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "05d83b65204a5de6fc34c222057fc082f8c6e2e44c05a0d28f4189b3e54c54c2",
+      "cold": 1199,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 7125,
+          "hash": -1609677814
+        },
+        {
+          "count": 7179,
+          "hash": 1301517261
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "KleeOne",
+      "name": "Klee One",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "bf4063f030cc2ae6adf0a11424a1888e5c0eb4438f1f6d02f52294af868e9b3a",
+      "cold": 669,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5377,
+          "hash": 697758847
+        },
+        {
+          "count": 5420,
+          "hash": 723989107
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Yomogi",
+      "name": "Yomogi",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "ec280f473a03187292905618f24fdb08a6dcbf8620b52637e3b589fe745259b9",
+      "cold": 215,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 5477,
+          "hash": -908768195
+        },
+        {
+          "count": 5521,
+          "hash": -461151345
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "HachiMaruPop",
+      "name": "Hachi Maru Pop",
+      "category": "筆・手書き",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "78408910c8f1a2f174a279cbc1484b48b71780039eba3fe1be2bfcc5d4df3f98",
+      "cold": 217,
+      "warm": 0,
+      "resident": 6,
+      "result": [
+        {
+          "count": 7405,
+          "hash": -634278129
+        },
+        {
+          "count": 7457,
+          "hash": 186749683
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "DelaGothicOne",
+      "name": "Dela Gothic One",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "4ff87a0965f1b0505e5a2c58424bc6ad3cff27e56a82f21c2fc9d6b0e3857ee2",
+      "cold": 266,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 14895,
+          "hash": 1739166559
+        },
+        {
+          "count": 14906,
+          "hash": -1142736097
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "RampartOne",
+      "name": "Rampart One",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "a4c60ee835175fa147eb483fac0dd8ff9007c37884ef77af86b0a868fa554d49",
+      "cold": 389,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 7115,
+          "hash": -1511391748
+        },
+        {
+          "count": 7166,
+          "hash": 1639850263
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "RocknRollOne",
+      "name": "RocknRoll One",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "dc0f5ff975851827f63f2c6bfed128ffbca14b6399a10fb5e1711215c0108526",
+      "cold": 220,
+      "warm": 0,
+      "resident": 7,
+      "result": [
+        {
+          "count": 10734,
+          "hash": -708723988
+        },
+        {
+          "count": 10768,
+          "hash": -850389339
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "ReggaeOne",
+      "name": "Reggae One",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "aebe62598732d76036f30ec11bb0ec5f68938e373a06d1b4ceb6b9cf1abf3db2",
+      "cold": 187,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 10172,
+          "hash": -128599473
+        },
+        {
+          "count": 10220,
+          "hash": -2123365862
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "DotGothic16",
+      "name": "DotGothic16",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1",
+      "cold": 197,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 8575,
+          "hash": 159042080
+        },
+        {
+          "count": 8579,
+          "hash": -1648204106
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Stick",
+      "name": "Stick",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "0e582d72b5125c7847d1c46b658333194f7a3f70bfa210d2f8cae1a596a17857",
+      "cold": 129,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 7960,
+          "hash": 1658123457
+        },
+        {
+          "count": 7997,
+          "hash": 286530386
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "TrainOne",
+      "name": "Train One",
+      "category": "装飾・レトロ",
+      "lang": "ja",
+      "min": 400,
+      "max": 400,
+      "hash": "07d67ad14231a4a41f0ee501b14bd6f9c7a9beada5ee6af2924114863a034623",
+      "cold": 143,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 10047,
+          "hash": 1406287338
+        },
+        {
+          "count": 10095,
+          "hash": 491422652
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Cinzel",
+      "name": "Cinzel",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 900,
+      "hash": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "cold": 87,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 4155,
+          "hash": 1380023589
+        },
+        {
+          "count": 4174,
+          "hash": -1157477297
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "CormorantGaramond",
+      "name": "Cormorant Garamond",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 300,
+      "max": 700,
+      "hash": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0",
+      "cold": 116,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 2704,
+          "hash": -770620407
+        },
+        {
+          "count": 2727,
+          "hash": -1918045456
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "PlayfairDisplay",
+      "name": "Playfair Display",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 900,
+      "hash": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6",
+      "cold": 64,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 4771,
+          "hash": 1591515086
+        },
+        {
+          "count": 4793,
+          "hash": -1278869917
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "BodoniModa",
+      "name": "Bodoni Moda",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 900,
+      "hash": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf",
+      "cold": 85,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3953,
+          "hash": 256000198
+        },
+        {
+          "count": 3981,
+          "hash": -1608635054
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "LibreBaskerville",
+      "name": "Libre Baskerville",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 700,
+      "hash": "05a95421961341c5b2556285e8415df9db27dab4f4abe22b446b3c6a8b916c5d",
+      "cold": 86,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5900,
+          "hash": 1773916139
+        },
+        {
+          "count": 5933,
+          "hash": -1936303146
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "EBGaramond",
+      "name": "EB Garamond",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 800,
+      "hash": "ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027",
+      "cold": 125,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3675,
+          "hash": 1055940646
+        },
+        {
+          "count": 3703,
+          "hash": 858204747
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "CrimsonText",
+      "name": "Crimson Text",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "48e6c5d5ad1d01599d374ecb817e15890d1feb3b8a3a88e527d44c90389e1f06",
+      "cold": 157,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3911,
+          "hash": -1106048800
+        },
+        {
+          "count": 3933,
+          "hash": 1674644550
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Spectral",
+      "name": "Spectral",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d",
+      "cold": 188,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 4317,
+          "hash": 296399346
+        },
+        {
+          "count": 4334,
+          "hash": 532666711
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "DMSerifDisplay",
+      "name": "DM Serif Display",
+      "category": "クラシカル",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+      "cold": 74,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5804,
+          "hash": 1489237625
+        },
+        {
+          "count": 5819,
+          "hash": -846799934
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Allura",
+      "name": "Allura",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6",
+      "cold": 101,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 2957,
+          "hash": 1022665401
+        },
+        {
+          "count": 2995,
+          "hash": 559733961
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "DancingScript",
+      "name": "Dancing Script",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 700,
+      "hash": "21808625578fe8d8cd10cb684be546dca077b27cd03a53a2f1ec11dc743c924c",
+      "cold": 168,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3450,
+          "hash": -2021185149
+        },
+        {
+          "count": 3498,
+          "hash": -375055974
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Parisienne",
+      "name": "Parisienne",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "bc9ee17f022e20bc700797e5f557d14bfa43af0c98d9e6c9c5c1ca4ec7aacd57",
+      "cold": 111,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3620,
+          "hash": -1000785800
+        },
+        {
+          "count": 3670,
+          "hash": -219628692
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Sacramento",
+      "name": "Sacramento",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "9341fda10adbfeb7efc94302b34507a3e227d7e7f5c432df3f5ac8753ff73d24",
+      "cold": 62,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3003,
+          "hash": 543922413
+        },
+        {
+          "count": 3034,
+          "hash": -1027221634
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "PinyonScript",
+      "name": "Pinyon Script",
+      "category": "筆記体",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "4aab130a6ed27f8b8117738c84a5602edf9300cdcc0651a9a65bf96f451ac29a",
+      "cold": 99,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3068,
+          "hash": -1224841407
+        },
+        {
+          "count": 3107,
+          "hash": 1593570582
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "UnifrakturMaguntia",
+      "name": "UnifrakturMaguntia",
+      "category": "ゴシック",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "d64afc0547059dd2e4a78da48bda0aba0a9901be58c7f8c201a8b2b6b4492cc8",
+      "cold": 83,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5213,
+          "hash": -1301727524
+        },
+        {
+          "count": 5243,
+          "hash": -1855605031
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "PirataOne",
+      "name": "Pirata One",
+      "category": "ゴシック",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "5347a2e155589ecf667d4b766613c8ee003edde9f83717fd24c09599a4b1ecc0",
+      "cold": 103,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5854,
+          "hash": 779324759
+        },
+        {
+          "count": 5865,
+          "hash": -975558612
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "MedievalSharp",
+      "name": "MedievalSharp",
+      "category": "ゴシック",
+      "lang": "en",
+      "min": 500,
+      "max": 500,
+      "hash": "74cb2e6738bd7703adf120802f68fba0c9ddb9147a08e6847f1005b1e55df5a5",
+      "cold": 80,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 4438,
+          "hash": -187641593
+        },
+        {
+          "count": 4471,
+          "hash": -931316903
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "BebasNeue",
+      "name": "Bebas Neue",
+      "category": "モダン",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+      "cold": 50,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 6109,
+          "hash": 1846645355
+        },
+        {
+          "count": 6118,
+          "hash": 493038289
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Oswald",
+      "name": "Oswald",
+      "category": "モダン",
+      "lang": "en",
+      "min": 200,
+      "max": 700,
+      "hash": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+      "cold": 40,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 3415,
+          "hash": -649259884
+        },
+        {
+          "count": 3424,
+          "hash": -1886123023
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Inter",
+      "name": "Inter",
+      "category": "モダン",
+      "lang": "en",
+      "min": 100,
+      "max": 900,
+      "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "cold": 58,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 2070,
+          "hash": -1774645705
+        },
+        {
+          "count": 2088,
+          "hash": 999658794
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Raleway",
+      "name": "Raleway",
+      "category": "モダン",
+      "lang": "en",
+      "min": 100,
+      "max": 900,
+      "hash": "8bbcc3eb8275c388f4bcd998832f8a4b943eadbaf6a595205312774b5951aefb",
+      "cold": 38,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 1974,
+          "hash": 1983868070
+        },
+        {
+          "count": 1999,
+          "hash": -1752596512
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Poppins",
+      "name": "Poppins",
+      "category": "モダン",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+      "cold": 30,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5435,
+          "hash": 1790870096
+        },
+        {
+          "count": 5455,
+          "hash": -1327315571
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Rajdhani",
+      "name": "Rajdhani",
+      "category": "SF・レトロ",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "6e1fc228a8318251a6e569502ec57bac1e4656c582f92f59ccecc4688e039b98",
+      "cold": 38,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 2968,
+          "hash": -1969640760
+        },
+        {
+          "count": 2977,
+          "hash": -1401530410
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "Audiowide",
+      "name": "Audiowide",
+      "category": "SF・レトロ",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730",
+      "cold": 59,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 7171,
+          "hash": -855601312
+        },
+        {
+          "count": 7179,
+          "hash": 378474446
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "SpaceMono",
+      "name": "Space Mono",
+      "category": "SF・レトロ",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "95837e182baeeada83368f7748db28357f0a1b75c6b84ff7065b5edf933c8e18",
+      "cold": 145,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 5083,
+          "hash": 1760508391
+        },
+        {
+          "count": 5092,
+          "hash": -245369197
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "id": "PressStart2P",
+      "name": "Press Start 2P",
+      "category": "SF・レトロ",
+      "lang": "en",
+      "min": 400,
+      "max": 400,
+      "hash": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+      "cold": 187,
+      "warm": 0,
+      "resident": 8,
+      "result": [
+        {
+          "count": 13484,
+          "hash": 962091933
+        },
+        {
+          "count": 13484,
+          "hash": -729482749
+        }
+      ],
+      "over": false,
+      "path": false
+    }
+  ],
+  "styles": [
+    {
+      "name": "王宮の金文字",
+      "fill": "#ffebae",
+      "style": {
+        "ja": "ShipporiMincho",
+        "latin": "Lora",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "縁取り",
+            "color": "#53270e",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#53270e"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "金属光沢",
+            "color": "#9f5316",
+            "second": "#ffe793",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#9f5316"
+              },
+              {
+                "at": 1,
+                "color": "#ffe793"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T01",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 10285,
+          "hash": -1435219006
+        },
+        {
+          "count": 10285,
+          "hash": -256498552
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "氷雪の銀文字",
+      "fill": "#eefcff",
+      "style": {
+        "ja": "ShipporiMincho",
+        "latin": "sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "外側発光",
+            "color": "#61c6ff",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#61c6ff"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "グラデーション",
+            "color": "#ffffff",
+            "second": "#7f99c8",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#ffffff"
+              },
+              {
+                "at": 1,
+                "color": "#7f99c8"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T02",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 17255,
+          "hash": 319802646
+        },
+        {
+          "count": 17255,
+          "hash": -1794194873
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "耽美な明朝",
+      "fill": "#ceb4e0",
+      "style": {
+        "ja": "ShipporiMincho",
+        "latin": "sans-serif",
+        "weight": 400,
+        "tracking": 6,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T03",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 4327,
+          "hash": 256573998
+        },
+        {
+          "count": 4308,
+          "hash": -2140642437
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "真紅のゴシック",
+      "fill": "#cf143d",
+      "style": {
+        "ja": "ZenKakuGothicNew",
+        "latin": "sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "縁取り",
+            "color": "#200d15",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#200d15"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T04",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 10250,
+          "hash": 183206579
+        },
+        {
+          "count": 10250,
+          "hash": -1083884860
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "和風の筆文字",
+      "fill": "#251c1a",
+      "style": {
+        "ja": "YujiSyuku",
+        "latin": "sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "かすれ",
+            "color": "#342742",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 0.22,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#342742"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T05",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 4060,
+          "hash": 903414690
+        },
+        {
+          "count": 4060,
+          "hash": -1206819615
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "幻想の水色文字",
+      "fill": "#dfffff",
+      "style": {
+        "ja": "KaiseiOpti",
+        "latin": "CormorantGaramond",
+        "weight": 400,
+        "tracking": 3,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "外側発光",
+            "color": "#068db4",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 14,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#068db4"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "グラデーション",
+            "color": "#f1fffa",
+            "second": "#57d4fb",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#f1fffa"
+              },
+              {
+                "at": 1,
+                "color": "#57d4fb"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#275683",
+            "second": "#ffd886",
+            "width": 1,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#275683"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T06",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 22420,
+          "hash": -1127376727
+        },
+        {
+          "count": 22420,
+          "hash": 31941373
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "ネオンSF",
+      "fill": "#f2ffff",
+      "style": {
+        "ja": "ZenKakuGothicNew",
+        "latin": "Orbitron",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "ネオン",
+            "color": "#01cbff",
+            "second": "#f775ff",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#01cbff"
+              },
+              {
+                "at": 1,
+                "color": "#f775ff"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T07",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 20589,
+          "hash": 1765220191
+        },
+        {
+          "count": 20589,
+          "hash": -1146658530
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "レトロゲーム",
+      "fill": "#fff685",
+      "style": {
+        "ja": "DotGothic16",
+        "latin": "PressStart2P",
+        "weight": 400,
+        "tracking": 2,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "立体",
+            "color": "#772867",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 4,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#772867"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#201333",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#201333"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T08",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 10555,
+          "hash": -505849263
+        },
+        {
+          "count": 10555,
+          "hash": -8192932
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "手紙風",
+      "fill": "#573421",
+      "style": {
+        "ja": "KleeOne",
+        "latin": "DancingScript",
+        "weight": 400,
+        "tracking": 1.5,
+        "leading": 1.7,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": -4,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [],
+        "plate": "古紙",
+        "paper": "#f8e4bf",
+        "edge": "#754e38",
+        "pad": 19,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.96,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T09",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 32949,
+          "hash": -1879449060
+        },
+        {
+          "count": 32949,
+          "hash": -1343911306
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "ポップな見出し",
+      "fill": "#f4466d",
+      "style": {
+        "ja": "MPLUSRounded1c",
+        "latin": "Poppins",
+        "weight": 400,
+        "tracking": 3,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "影",
+            "color": "#85385e",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 1,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#85385e"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#fff9dc",
+            "second": "#ffd886",
+            "width": 8,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#fff9dc"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T10",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 17932,
+          "hash": -1225946312
+        },
+        {
+          "count": 17900,
+          "hash": -2081030457
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "古書の見出し",
+      "fill": "#623a24",
+      "style": {
+        "ja": "ShipporiMincho",
+        "latin": "Lora",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "下線",
+            "color": "#905731",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#905731"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "古紙",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.94,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T11",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 27973,
+          "hash": 1981132087
+        },
+        {
+          "count": 27973,
+          "hash": -1734426457
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "映画の字幕",
+      "fill": "#ffffff",
+      "style": {
+        "ja": "ZenKakuGothicNew",
+        "latin": "Montserrat",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "影",
+            "color": "#000000",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 3,
+            "blur": 4,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#000000"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#15191f",
+            "second": "#ffd886",
+            "width": 1.3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#15191f"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T12",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 11647,
+          "hash": 191022561
+        },
+        {
+          "count": 12889,
+          "hash": -1188192885
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "王家のイニシャル",
+      "fill": "#ffdfa3",
+      "style": {
+        "ja": "KaiseiDecol",
+        "latin": "Cinzel",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1.12,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "立体",
+            "color": "#702913",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 6,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#702913"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "金属光沢",
+            "color": "#b05f1a",
+            "second": "#fff6b9",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#b05f1a"
+              },
+              {
+                "at": 1,
+                "color": "#fff6b9"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#602f13",
+            "second": "#ffd886",
+            "width": 1,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#602f13"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T13",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 4112,
+          "hash": -946455236
+        },
+        {
+          "count": 4112,
+          "hash": -73569069
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "黒薔薇",
+      "fill": "#9d153d",
+      "style": {
+        "ja": "ShipporiMinchoB1",
+        "latin": "UnifrakturMaguntia",
+        "weight": 400,
+        "tracking": 2,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "影",
+            "color": "#170b1b",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 3,
+            "angle": 132,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#170b1b"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#f2c4b9",
+            "second": "#ffd886",
+            "width": 1.4,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#f2c4b9"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T14",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 10782,
+          "hash": 938093852
+        },
+        {
+          "count": 11423,
+          "hash": -1638345434
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "月光",
+      "fill": "#eef2ff",
+      "style": {
+        "ja": "HinaMincho",
+        "latin": "BodoniModa",
+        "weight": 400,
+        "tracking": 5,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "外側発光",
+            "color": "#879cf9",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 18,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#879cf9"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "影",
+            "color": "#252c65",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 1,
+            "blur": 5,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#252c65"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T15",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 29560,
+          "hash": 1006735039
+        },
+        {
+          "count": 26648,
+          "hash": -1928121118
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "桜色の便箋",
+      "fill": "#822f50",
+      "style": {
+        "ja": "Yomogi",
+        "latin": "Parisienne",
+        "weight": 400,
+        "tracking": 3,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [],
+        "plate": "リボン",
+        "paper": "#ffd9e1",
+        "edge": "#b54d69",
+        "pad": 12,
+        "radius": 10,
+        "border": 1,
+        "alpha": 0.95,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T16",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 31238,
+          "hash": 1092245430
+        },
+        {
+          "count": 31238,
+          "hash": 289453523
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "機密印",
+      "fill": "#b82024",
+      "style": {
+        "ja": "DelaGothicOne",
+        "latin": "BebasNeue",
+        "weight": 400,
+        "tracking": 4,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": -10,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "かすれ",
+            "color": "#342742",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 0.28,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#342742"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "装飾枠",
+        "paper": "#ffe6dd",
+        "edge": "#bf2f31",
+        "pad": 10,
+        "radius": 3,
+        "border": 4,
+        "alpha": 0.94,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T17",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 15689,
+          "hash": -1835675376
+        },
+        {
+          "count": 15702,
+          "hash": -528691143
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "電子警告",
+      "fill": "#ffdc56",
+      "style": {
+        "ja": "ReggaeOne",
+        "latin": "SpaceMono",
+        "weight": 400,
+        "tracking": 2,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "二重縁取り",
+            "color": "#301837",
+            "second": "#f74244",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#301837"
+              },
+              {
+                "at": 1,
+                "color": "#f74244"
+              }
+            ]
+          },
+          {
+            "kind": "グリッチ",
+            "color": "#10e7fe",
+            "second": "#ff225e",
+            "width": 3,
+            "distance": 3,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#10e7fe"
+              },
+              {
+                "at": 1,
+                "color": "#ff225e"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T18",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 7708,
+          "hash": -2080971286
+        },
+        {
+          "count": 7708,
+          "hash": 2012834043
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "古代の碑文",
+      "fill": "#dfc391",
+      "style": {
+        "ja": "ZenOldMincho",
+        "latin": "EBGaramond",
+        "weight": 400,
+        "tracking": 6,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 0.9,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "影",
+            "color": "#281922",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#281922"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "立体",
+            "color": "#724226",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 3,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#724226"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "内側発光",
+            "color": "#fff7d1",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#fff7d1"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T19",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 8301,
+          "hash": -238677719
+        },
+        {
+          "count": 9797,
+          "hash": -2023015574
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "魔法陣の文字",
+      "fill": "#fff7b5",
+      "style": {
+        "ja": "MPLUS2",
+        "latin": "MedievalSharp",
+        "weight": 500,
+        "tracking": 4,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "外側発光",
+            "color": "#9854fa",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#9854fa"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#54279d",
+            "second": "#ffd886",
+            "width": 1.5,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#54279d"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "円形",
+        "curve": 97,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T20",
+      "text": "LUNA · STELLA · ",
+      "alerts": [],
+      "result": [
+        {
+          "count": 15248,
+          "hash": -181721858
+        },
+        {
+          "count": 15248,
+          "hash": -207793773
+        }
+      ],
+      "over": false,
+      "path": true
+    },
+    {
+      "name": "海辺の約束",
+      "fill": "#126379",
+      "style": {
+        "ja": "KaiseiHarunoUmi",
+        "latin": "Spectral",
+        "weight": 400,
+        "tracking": 2,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "グラデーション",
+            "color": "#1378af",
+            "second": "#19bda8",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#1378af"
+              },
+              {
+                "at": 1,
+                "color": "#19bda8"
+              }
+            ]
+          },
+          {
+            "kind": "下線",
+            "color": "#66dbde",
+            "second": "#ffd886",
+            "width": 2,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#66dbde"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "波形",
+        "curve": 16,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T21",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 5479,
+          "hash": -1748914721
+        },
+        {
+          "count": 5479,
+          "hash": 1160091642
+        }
+      ],
+      "over": false,
+      "path": true
+    },
+    {
+      "name": "白い手紙",
+      "fill": "#43415a",
+      "style": {
+        "ja": "YujiMai",
+        "latin": "Sacramento",
+        "weight": 400,
+        "tracking": 1,
+        "leading": 1.8,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [],
+        "plate": "半透明帯",
+        "paper": "#fffffc",
+        "edge": "#754e38",
+        "pad": 26,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.92,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T22",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 39308,
+          "hash": -234308661
+        },
+        {
+          "count": 39308,
+          "hash": -378418374
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "墨書",
+      "fill": "#171922",
+      "style": {
+        "ja": "YujiBoku",
+        "latin": "PirataOne",
+        "weight": 400,
+        "tracking": 5,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "かすれ",
+            "color": "#342742",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 0.34,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#342742"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "筆跡",
+        "paper": "#ebd9bb",
+        "edge": "#754e38",
+        "pad": 10,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.9,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T23",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 27304,
+          "hash": -257311963
+        },
+        {
+          "count": 27304,
+          "hash": -1117500548
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "新聞見出し",
+      "fill": "#171b23",
+      "style": {
+        "ja": "KaiseiTokumin",
+        "latin": "PlayfairDisplay",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "縁取り",
+            "color": "#171b23",
+            "second": "#ffd886",
+            "width": 1.4,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#171b23"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "上線",
+            "color": "#272024",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#272024"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "下線",
+            "color": "#272024",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#272024"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "半透明帯",
+        "paper": "#fff9ec",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.94,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T24",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 28608,
+          "hash": -1049257881
+        },
+        {
+          "count": 28600,
+          "hash": 950356667
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "マーカー",
+      "fill": "#232f3d",
+      "style": {
+        "ja": "BIZUDPGothic",
+        "latin": "Inter",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.6,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [],
+        "plate": "マーカー",
+        "paper": "#f8d557",
+        "edge": "#754e38",
+        "pad": 8,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.95,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T25",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 11576,
+          "hash": -1313304841
+        },
+        {
+          "count": 11590,
+          "hash": 1421020456
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "虹のリボン",
+      "fill": "#fff2ed",
+      "style": {
+        "ja": "HachiMaruPop",
+        "latin": "Allura",
+        "weight": 400,
+        "tracking": 2,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "虹色",
+            "color": "#342742",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#342742"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "縁取り",
+            "color": "#fff5ee",
+            "second": "#ffd886",
+            "width": 1.5,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#fff5ee"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "リボン",
+        "paper": "#342056",
+        "edge": "#ecbdff",
+        "pad": 14,
+        "radius": 10,
+        "border": 2,
+        "alpha": 0.96,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T26",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 30137,
+          "hash": 922134089
+        },
+        {
+          "count": 30137,
+          "hash": 599481418
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "透明な夢",
+      "fill": "#b0f4ff",
+      "style": {
+        "ja": "TrainOne",
+        "latin": "Raleway",
+        "weight": 400,
+        "tracking": 4,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "外側発光",
+            "color": "#79d4ff",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 5,
+            "blur": 10,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#79d4ff"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "中抜き",
+            "color": "#739bda",
+            "second": "#ffd886",
+            "width": 1.6,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#739bda"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T27",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 20672,
+          "hash": 270277285
+        },
+        {
+          "count": 20672,
+          "hash": 139369354
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "フィルムタイトル",
+      "fill": "#ffeac4",
+      "style": {
+        "ja": "ZenKakuGothicAntique",
+        "latin": "Oswald",
+        "weight": 400,
+        "tracking": 9,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 0.86,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "影",
+            "color": "#351427",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 4,
+            "blur": 2,
+            "angle": 120,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#351427"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          },
+          {
+            "kind": "下線",
+            "color": "#bc8351",
+            "second": "#ffd886",
+            "width": 1,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#bc8351"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T28",
+      "text": "STELLA",
+      "alerts": [],
+      "result": [
+        {
+          "count": 3829,
+          "hash": 1986208118
+        },
+        {
+          "count": 3969,
+          "hash": -1008121250
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "漫画の叫び",
+      "fill": "#ffeb46",
+      "style": {
+        "ja": "DelaGothicOne",
+        "latin": "Audiowide",
+        "weight": 400,
+        "tracking": 0,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1.12,
+        "slant": -12,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "二重縁取り",
+            "color": "#191220",
+            "second": "#faf9f0",
+            "width": 5,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#191220"
+              },
+              {
+                "at": 1,
+                "color": "#faf9f0"
+              }
+            ]
+          },
+          {
+            "kind": "影",
+            "color": "#db3316",
+            "second": "#ffd886",
+            "width": 3,
+            "distance": 6,
+            "blur": 1,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#db3316"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T29",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 21678,
+          "hash": -419812171
+        },
+        {
+          "count": 21668,
+          "hash": -763940108
+        }
+      ],
+      "over": false,
+      "path": false
+    },
+    {
+      "name": "ミニマル見出し",
+      "fill": "#32464c",
+      "style": {
+        "ja": "MPLUS2",
+        "latin": "Montserrat",
+        "weight": 500,
+        "tracking": 3,
+        "leading": 1.3,
+        "paragraph": 0,
+        "indent": 0,
+        "align": "中央",
+        "cross": "中央",
+        "vertical": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "slant": 0,
+        "rotation": 0,
+        "fit": "固定",
+        "min": 10,
+        "wrap": true,
+        "fx": [
+          {
+            "kind": "下線",
+            "color": "#51938a",
+            "second": "#ffd886",
+            "width": 1.2,
+            "distance": 5,
+            "blur": 9,
+            "angle": 90,
+            "strength": 1,
+            "stops": [
+              {
+                "at": 0,
+                "color": "#51938a"
+              },
+              {
+                "at": 1,
+                "color": "#ffd886"
+              }
+            ]
+          }
+        ],
+        "plate": "なし",
+        "paper": "#fff1ca",
+        "edge": "#754e38",
+        "pad": 14,
+        "radius": 10,
+        "border": 0,
+        "alpha": 0.7,
+        "frost": 8,
+        "path": "標準",
+        "curve": 95,
+        "startAngle": 0,
+        "tangent": true,
+        "runs": [],
+        "rubies": [],
+        "tcy": []
+      },
+      "id": "T30",
+      "text": "星降る湖  Luna",
+      "alerts": [],
+      "result": [
+        {
+          "count": 7319,
+          "hash": -103609663
+        },
+        {
+          "count": 7347,
+          "hash": 466368500
+        }
+      ],
+      "over": false,
+      "path": false
+    }
+  ]
+}

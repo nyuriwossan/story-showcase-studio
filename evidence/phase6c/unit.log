@@ -1,0 +1,44 @@
+
+> story-showcase-studio@1.0.0 unit
+> node tests/model.mjs
+
+✔ U1 project validation and JSON (31.402252ms)
+✔ U2 nested order and independent copy (5.0792ms)
+✔ U3 inverse of group with 90 degree rotation (1.375503ms)
+✔ U4 independent vertical flow and paint order (6.339334ms)
+✔ U5 locks, alignment and cross-block group guard (1.904727ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.17045
+✔ Expand selection to include the full ZWJ sequence (2.500628ms)
+✔ Insertion in ruby, deletion before ruby and full replacement (0.684953ms)
+✔ Clear intersecting styles without dropping adjacent text (0.301416ms)
+✔ Use actual caret for repeated characters (0.166046ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12.971522
+✔ Reorient old title and keep its frame inside the page (8.701166ms)
+✔ Each corner preserves the opposite corner and typography across rotations (1.376375ms)
+✔ Four frame edges resize one axis at constant layer scale (0.781636ms)
+✔ Repeated layer scaling and group release preserve effective type size (8.633836ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.721889
+SH 21, DC 180/180 (12 categories), 0 pending, 30 distinct presets. Catalog matches definitions and specification.
+All 47 original records and 4 preset definitions preserved.
+182 unique IDs, all original texts and ordering match. All seven columns populated.

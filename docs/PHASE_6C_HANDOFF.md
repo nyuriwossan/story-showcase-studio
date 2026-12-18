@@ -1,5 +1,13 @@
 # Phase 6Cへの申し送り
 
+## Phase 6C　検証版提出・承認待ち
+
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/) ｜ [実装報告](PHASE_6C_REPORT.md) ｜ [60書体・権利台帳](PHASE_6C_FONTS.md) ｜ [30スタイル](PHASE_6C_STYLES.md) ｜ [自動試験](PHASE_6C_TESTS.md) ｜ [実機票](PHASE_6C_QUICK_CHECK.md)
+
+承認タグ phase-6b-approved（623ddd0）から feature/phase-6c-fonts-styles を作成。Project v6を維持し、保存先をv6cに分離した。既存184件を維持し、UX6C-01・02を別記。次は利用者による実機確認とレビュー。6C・Phase 6全体は未承認。承認タグ追加、Phase 7以降への着手、main統合、本番公開、既存工房とPhase 0〜6Bの変更は禁止。[次工程への申し送り](PHASE_7_HANDOFF.md)は記録のみ。
+
+## 以下は以前の判断と引き継ぎ
+
 **Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
 
 **承認により6C着手可**。以下は承認前の申し送り。Phase 6Bは[提出報告](PHASE_6B_REPORT.md)と[利用者の実機確認](PHASE_6B_QUICK_CHECK.md)をレビューし、正式承認と次工程の指示を待つ。開始タグ、作業ブランチ、URLは未指定。Phase 6全体の承認・タグ・main統合・本番公開は行っていない。

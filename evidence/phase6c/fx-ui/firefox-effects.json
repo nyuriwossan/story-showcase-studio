@@ -1,0 +1,24 @@
+{
+  "engine": "firefox",
+  "base": "http://127.0.0.1:4354/phase-6c/",
+  "version": "162.0",
+  "errors": [],
+  "v3": {
+    "before": "48f84a89e691ac71bee0d98e4bcc65daf9c6b2328eca867432cdcb284df7c0e2",
+    "after": "48f84a89e691ac71bee0d98e4bcc65daf9c6b2328eca867432cdcb284df7c0e2",
+    "zip": 744071
+  },
+  "mobile": {
+    "n": 79,
+    "min": 44,
+    "overflow": 0
+  },
+  "drag": 40,
+  "roundTrip": {
+    "expected": "4faa43c8c5c198668675e3a824bede941490adfb99a37465a05b009a8e887347",
+    "json": 7317,
+    "zip": 746517
+  },
+  "moved": 469.3259972489684,
+  "setAndUpload": true
+}

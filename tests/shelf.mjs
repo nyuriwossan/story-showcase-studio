@@ -6,7 +6,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
   const browser = await pw[engine].launch({
     executablePath: process.env[engine.toUpperCase()],
   });
-  const out = "evidence/phase6b/trial/" + engine + "-";
+  const out = "evidence/phase6c/trial/" + engine + "-";
   try {
     const p = await browser.newPage({
       viewport: { width: 1440, height: 960 },
@@ -24,7 +24,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       await p.waitForTimeout(480);
       await p.screenshot({ path: out + name + ".png" });
     };
-    for (const version of ["6a", "6b"]) {
+    for (const version of ["6b", "6c"]) {
       await p.goto(base + "phase-" + version + "/");
       await p.getByLabel("文字内容", { exact: true }).waitFor();
       await gallery();
@@ -37,6 +37,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
     const height = p.getByLabel("パネル高さ");
     await height.selectOption("0");
     assert.ok(await btn("戻る").isVisible());
+    await btn("パネルを開く").tap();
     await height.selectOption("2");
     await p.getByLabel("装飾カテゴリ").selectOption("背景模様");
     const grid = p.locator(".dcGrid");

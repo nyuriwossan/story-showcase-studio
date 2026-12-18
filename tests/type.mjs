@@ -2,7 +2,7 @@ import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const base = "http://127.0.0.1:4356/story-showcase-studio/",
-  dir = process.env.EVIDENCE ?? "evidence/phase6b/";
+  dir = process.env.EVIDENCE ?? "evidence/phase6c/";
 fs.mkdirSync(dir, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   ",",
@@ -452,9 +452,19 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
       );
       rows(
         "presets",
-        P.samples.map((s) => s.name),
+        P.samples
+          .filter((x) =>
+            ["T01", "T02", "T03", "T04", "T05", "T07", "T11", "T12"].includes(
+              x.id,
+            ),
+          )
+          .map((s) => s.name),
         (i) => {
-          const v = P.samples[i];
+          const v = P.samples.find(
+            (x) =>
+              x.id ===
+              ["T01", "T02", "T03", "T04", "T05", "T07", "T11", "T12"][i],
+          );
           return create("夜空  Luna", v.style, { fill: v.fill, fontSize: 51 });
         },
       );

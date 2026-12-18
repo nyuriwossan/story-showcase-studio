@@ -1,5 +1,7 @@
 # テスト・受入基準
 
+**Phase 6C 検証版**　[6C統合試験](PHASE_6C_TESTS.md)では書体照合、取得失敗、比較の分離、表示操作と作品データの独立性を追加検証。実機の判定は[別票](PHASE_6C_QUICK_CHECK.md)。
+
 **Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
 
 ## Phase 6Bの判定

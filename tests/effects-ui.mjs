@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6b/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6c/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase6b/") +
+  (process.env.EVIDENCE ?? "evidence/phase6c/") +
   (base.startsWith("https") ? "pages/" : "fx-ui/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = "6b") =>
+  const read = async (v = "6c") =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
