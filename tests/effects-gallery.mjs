@@ -183,10 +183,10 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
       20,
     );
     for (const s of log.sets) assert.ok(spec.includes("| " + s.name + " |"));
-    fs.mkdirSync(dir + "gallery", { recursive: true });
+    fs.mkdirSync(dir + "fx-gallery", { recursive: true });
     for (const [key, v] of Object.entries(images))
       fs.writeFileSync(
-        dir + "gallery/" + key + ".jpg",
+        dir + "fx-gallery/" + key + ".jpg",
         Buffer.from(v.split(",")[1], "base64"),
       );
     fs.writeFileSync(

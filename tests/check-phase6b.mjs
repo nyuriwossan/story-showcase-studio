@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const evidence = (name) =>
@@ -10,6 +10,28 @@ const evidence = (name) =>
     ),
   );
 
+const gallery = readdirSync(
+  (process.env.EVIDENCE ?? "evidence/phase6b/") + "gallery",
+).sort();
+const names = [
+  ...Array.from(
+    { length: 180 },
+    (_, i) => "DC" + String(i + 1).padStart(3, "0") + ".jpg",
+  ),
+  ...Array.from({ length: 30 }, (_, i) => "set" + i + ".jpg"),
+].sort();
+assert.deepEqual(gallery, names);
+assert.deepEqual(
+  [
+    ...readFileSync("docs/PHASE_6B_CATALOG.md", "utf8").matchAll(
+      /gallery\/([^()]+\.jpg)/g,
+    ),
+  ]
+    .map((m) => m[1])
+    .sort(),
+  names,
+);
+console.log("180 material and 30 set images correspond to catalog links.");
 for (const engine of ["chromium", "webkit", "firefox"]) {
   const art = evidence(engine + "-art").log;
   assert.equal(art.length, 210);
