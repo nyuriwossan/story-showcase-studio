@@ -1,6 +1,27 @@
 # Phase 6C　書体・文字スタイルとモバイル操作
 
-**検証版提出。6CおよびPhase 6全体の正式承認待ち。**
+**Phase 6CおよびPhase 6全体を利用者が正式承認。** 承認対象は提出実装と実際に確認した項目に限る。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。
+
+|工程|承認した実装範囲|iPhone 16e|Windows PC|合計|
+|---|---|---:|---:|---:|
+|[6A](PHASE_6A_QUICK_CHECK.md)|エフェクト100種類・20セット、範囲指定と描画改善|3/3|3/3|6/6|
+|[6B](PHASE_6B_QUICK_CHECK.md)|装飾180種類・30セット、基本図形21種類、素材の連続比較、モバイル片手操作|4/4|4/4|8/8|
+|[6C](PHASE_6C_QUICK_CHECK.md)|日本語30書体・欧文30書体、文字スタイル30種類、書体・文字スタイルの連続比較、下部パネル開閉|4/4|4/4|8/8|
+|Phase 6|利用者の実機確認|11/11|11/11|22/22|
+
+[要求対応表](REQUIREMENTS_TRACEABILITY.md)は確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。未実施の個別試験や後続工程の要求は合格に含めない。
+
+|参照|承認時点の値|
+|---|---|
+|開発先|[nyuriwossan/story-showcase-studio](https://github.com/nyuriwossan/story-showcase-studio) の `feature/phase-6c-fonts-styles`|
+|6C最終提出|[88021b5afd992ec5c517abb5cff208d9e7f5d198](https://github.com/nyuriwossan/story-showcase-studio/commit/88021b5afd992ec5c517abb5cff208d9e7f5d198)|
+|承認コミット|6C最終提出に承認記録と引き継ぎ文書のみを追加したコミット。`git rev-parse phase-6-approved^{commit}` で完全SHAを取得できる|
+|配信先|[Phase 6C](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/)。別リポジトリ story-showcase-studio-staging- の `gh-pages`、[配信 e789601f32534a38c9d277be3f7870367f52baf9](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/e789601f32534a38c9d277be3f7870367f52baf9)|
+|保存|Project v6。検証版は作品DB `story-showcase-studio:editor:staging:v6c`、書体DB `story-showcase-studio:fonts:staging:v6c`、設定・履歴はv6c専用キー|
+
+承認時にGitHubの6A・6B承認タグから6C提出までの履歴を確認。ビルド対象から提出までに実装差分はなく、[提出時のSHA-256](../evidence/phase6c/pages/files.json)、配信コミット、再取得したHTTPS公開139ファイル（156,821,405バイト）が全件一致した。空の配信制御ファイル .nojekyll は別扱い。承認処理は文書のみで、再配信・保存データ変更は行っていない。
+
+## 6C提出資料
 
 [ステージングを開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/) ｜ [4項目の確認票](PHASE_6C_QUICK_CHECK.md) ｜ [書体見本・権利台帳](PHASE_6C_FONTS.md) ｜ [スタイル見本](PHASE_6C_STYLES.md) ｜ [設計](PHASE_6C_DESIGN.md) ｜ [試験と性能](PHASE_6C_TESTS.md)
 
@@ -27,4 +48,4 @@
 
 3ブラウザーの自動検査と配信照合を完了。Chromiumの390×844では折りたたみでキャンバスの表示領域の高さが約396pxから694pxに増えた。各書体は初回取得に時間がかかり、端末側のデータ消去や容量不足で再取得が必要になる。書体の取得不能時は出力を停止する。未収録の文字、異体字、絵文字、非対応のウェイトには代替・合成の可能性があり、端末で仕上がりの確認が必要。円形・波形はルビなしの横書き1行用。縦横混在はレイヤー単位。
 
-実機でのデザイン評価と操作・保存品質は未判定。実機画素差、保存経路別比較、メモリ限界は後続QAに維持する。[次工程への申し送り](PHASE_7_HANDOFF.md)を記録し、Phase 7の開発、Phase 6全体の承認タグ、main統合、本番公開、既存工房の変更は行っていない。
+実機での厳密な画素比較、保存経路別の比較、大容量画像のメモリ限界は未確認。スマートフォンで挿入画像を拡大した際のぼやけは原因未確定の主観報告として[後続QA](PHASE_7_HANDOFF.md#画像品質の未解決事項)に残す。 実IME、キーボード、セーフエリア、ホーム画面版の個別判定も保留。Phase 7は未着手。新しいチャットで利用者の開始指示を待つ。開発ブランチの作成、実装、main統合、本番公開、既存工房・Phase 0〜6Cの配信ファイルや保存領域の変更は許可されていない。

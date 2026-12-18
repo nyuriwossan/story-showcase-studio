@@ -1,36 +1,23 @@
 # 開発ロードマップ — Phase 0〜9
 
-**Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
-
-**Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
-
-## Phase 6の分割
-
-各工程でレビューと実機確認を行い、個別の許可後に次へ進む。Phase 6正式承認タグは全工程と利用者承認後のみ。
-
-|工程|対象|判定|
-|---|---|---|
-|6A|13カテゴリ100効果、20セット以上、描画・範囲指定|[正式承認](PHASE_6A_QUICK_CHECK.md)|
-|6B|12カテゴリ150装飾以上、30セット以上、描画品質、試し表示・片手操作|[180点・30組を正式承認](PHASE_6B_REPORT.md)|
-|6C|日本語・欧文各30書体以上、30スタイル以上、ライセンス・読込性能・組版と全体統合回帰|[30＋30書体・30スタイル、レビュー待ち](PHASE_6C_REPORT.md)|
-
 ## 現在の判定
 
-6B正式承認。6Cは実機確認とレビュー待ち。Phase 6全体の承認と7以降への進行は保留。
+Phase 0〜6正式承認済み。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。 [Phase 6承認記録](PHASE_6C_REPORT.md)の範囲で実機22項目合格。確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。
 
-## 6A承認時点
+|工程|承認した実装範囲|iPhone 16e|Windows PC|合計|
+|---|---|---:|---:|---:|
+|[6A](PHASE_6A_QUICK_CHECK.md)|エフェクト100種類・20セット、範囲指定と描画改善|3/3|3/3|6/6|
+|[6B](PHASE_6B_QUICK_CHECK.md)|装飾180種類・30セット、基本図形21種類、素材の連続比較、モバイル片手操作|4/4|4/4|8/8|
+|[6C](PHASE_6C_QUICK_CHECK.md)|日本語30書体・欧文30書体、文字スタイル30種類、書体・文字スタイルの連続比較、下部パネル開閉|4/4|4/4|8/8|
+|Phase 6|利用者の実機確認|11/11|11/11|22/22|
 
-Phase 0〜5正式承認。Phase 5の[実機6項目](PHASE_5_QUICK_CHECK.md)は合格。Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main統合、本番公開は禁止。[装飾の残数](PHASE_6_HANDOFF.md)と[効果の引き継ぎ](PHASE_6_EFFECTS_HANDOFF.md)を維持する。
+## 次工程　Phase 7
 
-## 以下はPhase 4承認までの履歴
+Phase 7は未着手。新しいチャットで利用者の開始指示を待つ。開発ブランチの作成、実装、main統合、本番公開、既存工房・Phase 0〜6Cの配信ファイルや保存領域の変更は許可されていない。 [Phase 7への申し送り](PHASE_7_HANDOFF.md)に従い、テーマとテンプレートに新規作成の発見性改善、左上付近の専用アイコン、背景色・ZETA同化色・比率・サイズ・テンプレートの初期選択を組み込む。実機での厳密な画素比較、保存経路別の比較、大容量画像のメモリ限界は未確認。スマートフォンで挿入画像を拡大した際のぼやけは原因未確定の主観報告として[後続QA](PHASE_7_HANDOFF.md#画像品質の未解決事項)に残す。
 
-**Phase 4正式承認。** 利用者によるiPhone 16e・Windows PCの実機確認は各3項目、計6項目が満足・合格。[評価記録](PHASE_4_QUICK_CHECK.md)。対象は開発6cb0ff60dc532c4eb8cd80da818ef68bf883ae3b、配信44ad98a708b82039e707b286ce7014420b698d4cの提出範囲。14素材・4組を承認。残り86素材・16組以上はPhase 6へ維持。未実施の個別試験、実機の厳密な画素比較・保存経路別比較・大容量画像のメモリ限界は後続QA。Phase 5のみ進行許可。
+## 過去の判定と当初計画
 
-## 以下はPhase 4提出時点までの記録
-
-## 現在のゲート
-
-Phase 0〜3正式承認。Phase 4は[提出範囲](PHASE_4_REPORT.md)の技術レビューとiPhone・Windows PCの実機確認待ち。次工程は未承認。
+Phase 0〜6の工程途中の判定は[11_DEVELOPMENT_ROADMAP の提出時点の記録](https://github.com/nyuriwossan/story-showcase-studio/blob/88021b5afd992ec5c517abb5cff208d9e7f5d198/docs/11_DEVELOPMENT_ROADMAP.md)を参照。以下は技術候補と当初の完了条件。承認済みの実数は冒頭を参照。
 
 ## 技術選定
 基本：TypeScript、React、Vite、GitHub Pages。第一候補Konva/react-konva、比較Fabric.js／必要に応じCanvas 2D等。独自ドメインモデル。Zustand（状態）、Dexie（IndexedDB）、Zod（検証）、fflate（ZIP）、FontFace API、Web Workers、Service Worker、Vitest、Playwright、GitHub Actionsを候補とする。ライブラリ版・ライセンス・互換性は実装時に確認してロックファイルへ記録する。Phase 0で描画方式を比較し結果に基づき採用。無断で有料SDKや有料APIに依存しない。

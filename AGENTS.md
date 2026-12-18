@@ -1,22 +1,10 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
-## Phase 6C　検証版提出・承認待ち
+## 現在の基点と作業範囲
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/) ｜ [実装報告](docs/PHASE_6C_REPORT.md) ｜ [60書体・権利台帳](docs/PHASE_6C_FONTS.md) ｜ [30スタイル](docs/PHASE_6C_STYLES.md) ｜ [自動試験](docs/PHASE_6C_TESTS.md) ｜ [実機票](docs/PHASE_6C_QUICK_CHECK.md)
+Phase 0〜6正式承認済み。6Cは両端末8項目、Phase 6全体は22項目合格。[承認記録](docs/PHASE_6C_REPORT.md)と[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を先に読む。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。次の基点は `phase-6-approved`。承認ブランチは `feature/phase-6c-fonts-styles`。
 
-承認タグ phase-6b-approved（623ddd0）から feature/phase-6c-fonts-styles を作成。Project v6を維持し、保存先をv6cに分離した。既存184件を維持し、UX6C-01・02を別記。次は利用者による実機確認とレビュー。6C・Phase 6全体は未承認。承認タグ追加、Phase 7以降への着手、main統合、本番公開、既存工房とPhase 0〜6Bの変更は禁止。[次工程への申し送り](docs/PHASE_7_HANDOFF.md)は記録のみ。
-
-## 以下は以前の判断と引き継ぎ
-
-**Phase 6B正式承認**　[両端末8項目合格](docs/PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
-
-**Phase 6B承認基点**。[報告](docs/PHASE_6B_REPORT.md)と[実機票](docs/PHASE_6B_QUICK_CHECK.md)を参照。feature/phase-6b-decorations-catalog、Project v6、v6b。6Cのみ許可。7以降・Phase 6全体タグは不可。確定182件と追加UX6B-01・02を区別する。
-
-**Phase 6A正式承認**　[実機6項目合格](docs/PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
-
-## Phase 6A 承認基点
-
-Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main統合、本番公開は禁止。 [報告・制約](docs/PHASE_6A_REPORT.md)と[試験](docs/PHASE_6A_TESTS.md)を確認。feature/phase-6a-effects-catalog、Project v6、保存領域 v6a。Phase 0〜5は配信・保存とも保全。素材版1の表示を変更しない。
+Phase 7は未着手。新しいチャットで利用者の開始指示を待つ。開発ブランチの作成、実装、main統合、本番公開、既存工房・Phase 0〜6Cの配信ファイルや保存領域の変更は許可されていない。 [Phase 7の申し送り](docs/PHASE_7_HANDOFF.md)には新規作成の改善要求と未解決の画像品質調査がある。過去の許可や試験結果は当時の範囲に限る。
 
 ## PC・スマートフォン共通の編集方針
 
@@ -36,7 +24,7 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 - 原本のバイト列・ハッシュ・寸法と参照を保ち、編集設定は独立。元画像から描画し、低解像度面の引き伸ばし・累積再圧縮・自動シャープ・AI補完を避ける。色調だけの変更で空間補間を追加しない。透過PNGの暫定基準を根拠なく緩和しない。
 - iPhone Safariを優先。上部プレビューと独立スクロールの設定パネル、44 CSS px程度の主要操作領域、明確な復帰、IME、キーボード、回転、連続変更の履歴集約、原寸img長押しを維持。PCの3列とショートカットも確認する。
 - 利用者の画像・作品・識別情報を外部へ送らない。端末で処理し、公開する試験証跡は自作・許諾済みの試験データだけにする。IndexedDBの原子性と旧データ保護、保存失敗の明示、別版の保存領域を守る。承認済み版からは作品ZIPで移行する。
-- 開発用ビルドと検証用ビルドを分ける。配信を依頼された場合だけ nyuriwossan/story-showcase-studio-staging- の gh-pages の対象ディレクトリを更新。Phase 6C検証版は配信済み。phase-6b/までの承認版を保全。[提出報告](docs/PHASE_6C_REPORT.md)参照。ルートのPhase 0、phase-1/、phase-2/、phase-3/、phase-4/、phase-5/、本番を変更しない。許可した静的ファイルのみ配信し、差分・HTTPS・実バイト・配信後の操作を確認する。
+- 開発用ビルドと検証用ビルドを分ける。配信を依頼された場合だけ nyuriwossan/story-showcase-studio-staging- の gh-pages の対象ディレクトリを更新。Phase 6Cは承認済み。phase-6c/までの承認版とv6cを含む全保存領域を保全。[提出報告](docs/PHASE_6C_REPORT.md)参照。ルートのPhase 0、phase-1/、phase-2/、phase-3/、phase-4/、phase-5/、本番を変更しない。許可した静的ファイルのみ配信し、差分・HTTPS・実バイト・配信後の操作を確認する。
 
 ## 試験・報告
 
