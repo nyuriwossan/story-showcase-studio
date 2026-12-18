@@ -1,10 +1,16 @@
 # 開発ロードマップ — Phase 0〜9
 
-**最新**　[Phase 7検証版を提出](PHASE_7_REPORT.md)。利用者の実機確認とChatGPTレビュー待ち。Phase 8未着手。以下は開始前の記録。
+## 現在の判定　Phase 0〜7正式承認済み
 
-## 現在の判定
+[Phase 7承認記録](PHASE_7_REPORT.md) ・ [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved) ・ [実機確認](PHASE_7_QUICK_CHECK.md) ・ [190件の要求表](REQUIREMENTS_TRACEABILITY.md)
 
-Phase 0〜6正式承認済み。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。 [Phase 6承認記録](PHASE_6C_REPORT.md)の範囲で実機22項目合格。確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。
+43テーマ、98レイアウト、10構成と新規作品作成UIを承認。利用者が両端末での確認、テンプレート内画像の位置・倍率調整、Windows PC保存画質の追加確認を完了。Phase 7の必須修正なし。
+
+## 次工程　Phase 8は未着手
+
+新規Codexチャットで利用者の開始指示を待つ。[再開手順](NEXT_SESSION_HANDOFF.md)と[申し送り](PHASE_8_HANDOFF.md)を参照。直接操作の優先、内部パラメータの初期非表示と共通設定、数値調整の維持を別記した。実機での保存経路別画質と大容量時の検証はPhase 9の公開前QAで扱う。
+
+## Phase 6の承認実績
 
 |工程|承認した実装範囲|iPhone 16e|Windows PC|合計|
 |---|---|---:|---:|---:|
@@ -12,10 +18,6 @@ Phase 0〜6正式承認済み。全体の承認タグ [phase-6-approved](https:/
 |[6B](PHASE_6B_QUICK_CHECK.md)|装飾180種類・30セット、基本図形21種類、素材の連続比較、モバイル片手操作|4/4|4/4|8/8|
 |[6C](PHASE_6C_QUICK_CHECK.md)|日本語30書体・欧文30書体、文字スタイル30種類、書体・文字スタイルの連続比較、下部パネル開閉|4/4|4/4|8/8|
 |Phase 6|利用者の実機確認|11/11|11/11|22/22|
-
-## 次工程　Phase 7
-
-Phase 7は未着手。新しいチャットで利用者の開始指示を待つ。開発ブランチの作成、実装、main統合、本番公開、既存工房・Phase 0〜6Cの配信ファイルや保存領域の変更は許可されていない。 [Phase 7への申し送り](PHASE_7_HANDOFF.md)に従い、テーマとテンプレートに新規作成の発見性改善、左上付近の専用アイコン、背景色・ZETA同化色・比率・サイズ・テンプレートの初期選択を組み込む。実機での厳密な画素比較、保存経路別の比較、大容量画像のメモリ限界は未確認。スマートフォンで挿入画像を拡大した際のぼやけは原因未確定の主観報告として[後続QA](PHASE_7_HANDOFF.md#画像品質の未解決事項)に残す。
 
 ## 過去の判定と当初計画
 

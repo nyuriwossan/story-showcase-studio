@@ -1,42 +1,37 @@
 # 新しいCodexチャットでの再開手順
 
-## 最新　Phase 7の実機確認・レビュー待ち
+Phase 0〜7は正式承認済み。Phase 8は未着手。新しいチャットで利用者の開始指示を待つ。次の基点は [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved)。mainの先端を基点と推定しない。今回の承認では次工程のブランチ・配信先・保存キーを指定していない。
 
-[実装報告](PHASE_7_REPORT.md)・[試験と残課題](PHASE_7_TESTS.md)と新しい利用者指示を確認する。先端は main ではなく feature/phase-7-themes-templates を照合。基点 phase-6-approved、ビルド ed1e2dc、配信52c338e、保存v7。提出後の差分は試験・文書・証跡のみであることを確認する。旧版は作品ZIPで移行。iPhoneとPCの判定、ChatGPTレビューによる指示を待つ。Phase 7未承認、Phase 8未着手。[次工程への申し送り](PHASE_8_HANDOFF.md)。以下はPhase 6承認時点の再開記録。
+## GitHubで確認する履歴
 
-## 現在の状態
+開発先は [nyuriwossan/story-showcase-studio](https://github.com/nyuriwossan/story-showcase-studio)。承認時のブランチは `feature/phase-7-themes-templates`。承認コミットの完全SHAは下記のタグ解決で取得できる。
 
-作品紹介画像工房は画像と文章を端末内で編集するReact・TypeScript・Viteのアプリ。Phase 0〜6正式承認済み。利用者がiPhone 16eとWindows PCで6Aの6項目、6Bの8項目、6Cの8項目を確認し、22項目すべて合格。確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。
-
-全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。次工程の基点は `phase-6-approved`。Phase 7は未着手。新しいチャットで利用者の開始指示を待つ。開発ブランチの作成、実装、main統合、本番公開、既存工房・Phase 0〜6Cの配信ファイルや保存領域の変更は許可されていない。
-
-|参照|承認時点の値|
+|順序|参照先|
 |---|---|
-|開発先|[nyuriwossan/story-showcase-studio](https://github.com/nyuriwossan/story-showcase-studio) の `feature/phase-6c-fonts-styles`|
-|6C最終提出|[88021b5afd992ec5c517abb5cff208d9e7f5d198](https://github.com/nyuriwossan/story-showcase-studio/commit/88021b5afd992ec5c517abb5cff208d9e7f5d198)|
-|承認コミット|6C最終提出に承認記録と引き継ぎ文書のみを追加したコミット。`git rev-parse phase-6-approved^{commit}` で完全SHAを取得できる|
-|配信先|[Phase 6C](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/)。別リポジトリ story-showcase-studio-staging- の `gh-pages`、[配信 e789601f32534a38c9d277be3f7870367f52baf9](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/e789601f32534a38c9d277be3f7870367f52baf9)|
-|保存|Project v6。検証版は作品DB `story-showcase-studio:editor:staging:v6c`、書体DB `story-showcase-studio:fonts:staging:v6c`、設定・履歴はv6c専用キー|
-
-## 再開時の照合
-
-1. [AGENTS](../AGENTS.md)、[状況](PROJECT_STATUS.md)、[Phase 6承認範囲](PHASE_6C_REPORT.md)、[Phase 7の要求・試験基準](PHASE_7_HANDOFF.md)と新しい利用者指示を確認する。
-2. 下記で作業ツリー、リモート、タグと親を確認する。承認時のブランチ先端と両タグは同一。承認コミットの親は上記6C最終提出で、差分はAGENTS.mdとdocs内の指定7文書だけ。相違があれば報告し、別基点で代行しない。
+|Phase 6承認|phase-6-approved と phase-6c-approved はともに [9dc45995a66eaa3b63cc2c1105bbc1c653bd6cd7](https://github.com/nyuriwossan/story-showcase-studio/commit/9dc45995a66eaa3b63cc2c1105bbc1c653bd6cd7)|
+|Phase 7実装・ビルド|[ed1e2dc21f5d9181ff027268472c46fb70b554b8](https://github.com/nyuriwossan/story-showcase-studio/commit/ed1e2dc21f5d9181ff027268472c46fb70b554b8)|
+|Phase 7最終提出|[afd902be61e56f583c29b51822a9700848ae05b2](https://github.com/nyuriwossan/story-showcase-studio/commit/afd902be61e56f583c29b51822a9700848ae05b2)。ビルド元に文書・試験・証跡を追加|
+|Phase 7正式承認|[phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved)。最終提出の直後。承認ブランチ先端と同一。AGENTS.mdとdocs内の7文書のみ変更|
+|ステージング|[別リポジトリ](https://github.com/nyuriwossan/story-showcase-studio-staging-) の gh-pages、[52c338e2317419aac065ebb9a84611765e6cae7f](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/52c338e2317419aac065ebb9a84611765e6cae7f)。承認に伴う再配信なし|
 
 ```sh
 git status -sb
 git remote -v
-git ls-remote origin refs/heads/feature/phase-6c-fonts-styles refs/tags/phase-6a-approved refs/tags/phase-6b-approved refs/tags/phase-6c-approved refs/tags/phase-6-approved
-git fetch origin tag phase-6-approved tag phase-6c-approved
-git rev-parse 'phase-6-approved^{commit}' 'phase-6c-approved^{commit}' 'phase-6-approved^'
-git diff --name-only phase-6-approved^ phase-6-approved
+git ls-remote origin refs/heads/feature/phase-7-themes-templates 'refs/tags/phase-*-approved'
+git fetch origin tag phase-7-approved tag phase-6-approved tag phase-6c-approved
+git rev-parse 'phase-7-approved^{commit}' 'phase-7-approved^' 'phase-7-approved^^'
+git diff --name-status phase-7-approved^ phase-7-approved
+git ls-remote https://github.com/nyuriwossan/story-showcase-studio-staging-.git refs/heads/gh-pages
 ```
 
-3. [仕様目次](00_README.md)の00〜13全14ファイルはGitHubの6C提出ツリーに存在することを確認済み。00と13の初回指示は履歴。[正式仕様](01_MASTER_SPECIFICATION.md)のS07-01〜19、[UI](02_UI_UX_SPECIFICATION.md)、[モデル](03_DATA_MODEL.md)、[描画](04_RENDERING_ENGINE.md)、[テーマ](08_TEMPLATE_THEME_CATALOG.md)、[保存](09_STORAGE_EXPORT.md)、[掲載](10_AI_CHAT_PUBLICATION.md)、[工程](11_DEVELOPMENT_ROADMAP.md)、[受入](12_TEST_ACCEPTANCE_CRITERIA.md)、[対応表](REQUIREMENTS_TRACEABILITY.md)を読む。素材は文書05〜07を参照。
-4. 次回の明示指示を受けてから承認タグを基点に作業する。Phase 7のブランチ名、配信URL、保存キー、配信許可は未指定。旧環境への上書きや自動移行はしない。旧作品は作品ZIPから移行し、持ち込み書体は同じ原本を再導入する。
+浅い取得では親まで履歴を取得してから確認する。承認差分は AGENTS.md、docs/ 内の PROJECT_STATUS、NEXT_SESSION_HANDOFF、PHASE_7_REPORT、PHASE_7_QUICK_CHECK、PHASE_8_HANDOFF、REQUIREMENTS_TRACEABILITY、11_DEVELOPMENT_ROADMAP の各 .md。参照や差分に不整合があれば基点を変更せず報告する。旧タグ phase-0-approved〜phase-5-approved、phase-6a-approved、phase-6b-approved、phase-6c-approved、phase-6-approved を保持する。
 
-## 作業の焦点
+## 読む資料
 
-テーマ・レイアウト・内容を分離し、新規作成専用アイコン、背景色、ZETA同化色、比率・サイズ、テンプレート選択を同一の導線で扱う。従来のファイル管理、下部ナビ、左右モード、PC操作を維持する。[6C設計](PHASE_6C_DESIGN.md)と[試験手順](PHASE_6C_TESTS.md)を基準にする。実機での厳密な画素比較、保存経路別の比較、大容量画像のメモリ限界は未確認。スマートフォンで挿入画像を拡大した際のぼやけは原因未確定の主観報告として[後続QA](PHASE_7_HANDOFF.md#画像品質の未解決事項)に残す。
+1. [AGENTS](../AGENTS.md)、[状況](PROJECT_STATUS.md)、[承認報告](PHASE_7_REPORT.md)、[実機記録](PHASE_7_QUICK_CHECK.md)、[Phase 8への申し送り](PHASE_8_HANDOFF.md)と最新の利用者指示。
+2. [仕様目次](00_README.md)の00〜13全14文書を保持。00と13の開始指示は初回用。[正式仕様01](01_MASTER_SPECIFICATION.md)と[対応表](REQUIREMENTS_TRACEABILITY.md)の確定182件、UX6B・6C各2件とUX7の4件、計190件が基準。[UI 02](02_UI_UX_SPECIFICATION.md)、[モデル03](03_DATA_MODEL.md)、[描画04](04_RENDERING_ENGINE.md)、[効果05](05_EFFECT_CATALOG.md)、[装飾06](06_DECORATION_CATALOG.md)、[組版07](07_FONT_TYPOGRAPHY.md)、[テンプレート08](08_TEMPLATE_THEME_CATALOG.md)、[保存09](09_STORAGE_EXPORT.md)、[掲載10](10_AI_CHAT_PUBLICATION.md)、[工程11](11_DEVELOPMENT_ROADMAP.md)、[受入12](12_TEST_ACCEPTANCE_CRITERIA.md)を参照する。旧版の判定は当時の記録。
+3. [Phase 7設計](PHASE_7_DESIGN.md)、[再現手順・画質比較](PHASE_7_TESTS.md)、[試験証跡](../evidence/phase7)を参照。実機での追加確認と未確認のQAを区別する。
 
-過去の操作先と古い再開指示は[NEXT_SESSION_HANDOFF の提出時点の記録](https://github.com/nyuriwossan/story-showcase-studio/blob/88021b5afd992ec5c517abb5cff208d9e7f5d198/docs/NEXT_SESSION_HANDOFF.md)を参照。
+## 保護する環境
+
+[Phase 7配信先](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-7/)、[公開ファイルのSHA-256](../evidence/phase7/pages/files.json)。ルートのPhase 0からphase-7/まで全版を保全する。Project schemaVersion・rendererVersionは6。検証版の作品DBは `story-showcase-studio:editor:staging:v7`、書体DBは `story-showcase-studio:fonts:staging:v7`。設定・履歴・自作デザインは `story-showcase-studio:staging:v7:` 系、利き手は `sss:v7:staging:right`。旧保存領域の変更・自動移行は行わない。作品ZIPで別作品として移行し、持込書体は同じ原本を再導入する。JSON単独には画像原本が含まれない。
