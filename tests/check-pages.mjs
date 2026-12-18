@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 const base =
-  "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6a/";
+  "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6b/";
 const dir = "staging-dist/";
 const report = { base, time: new Date().toISOString(), sha256: {} };
 for (const f of fs
@@ -29,7 +29,7 @@ for (const f of fs
   report.sha256[f] = createHash("sha256").update(data).digest("hex");
   console.log(f, data.length, "OK");
 }
-const results = process.env.EVIDENCE || "evidence/phase6a/pages";
+const results = process.env.EVIDENCE || "evidence/phase6b/pages";
 fs.mkdirSync(results, { recursive: true });
 fs.writeFileSync(
   results + "/files.json",

@@ -98,8 +98,12 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     patch: Partial<Values>;
   } | null>(null);
   const temp = draft && draft.base === text ? draft.patch : null;
-  const page = temp ? structuredClone(a.page) : a.page;
-  if (temp && text) Object.assign(find(page, text.id)!, temp);
+  const page = a.trial
+    ? a.trial.view.project.pages.find((p) => p.id === a.page.id)!
+    : temp
+      ? structuredClone(a.page)
+      : a.page;
+  if (!a.trial && temp && text) Object.assign(find(page, text.id)!, temp);
   const edited = text && find(page, text.id);
   const previewType = (patch: Partial<Values> | null) =>
     setDraft(text && patch ? { base: text, patch } : null);
@@ -259,11 +263,12 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     lastFrame.current = performance.now();
     const frame = requestAnimationFrame(() => {
       const fast =
-        recent &&
-        a.quality !== "軽量" &&
-        (a.single?.photo !== undefined ||
-          page.width * h > 2400000 ||
-          camera.zoom !== 1);
+        !!a.trial ||
+        (recent &&
+          a.quality !== "軽量" &&
+          (a.single?.photo !== undefined ||
+            page.width * h > 2400000 ||
+            camera.zoom !== 1));
       draw(page, fast || !!temp);
       if (fast && !temp)
         idle.current = window.setTimeout(() => draw(page), 140);
@@ -423,6 +428,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
         }}
       >
         <div
+          data-trial={!!a.trial}
           className="sheetPaper"
           style={{ width: k * page.width, height: k * h, left: v.x, top: v.y }}
         >

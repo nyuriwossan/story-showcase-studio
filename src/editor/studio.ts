@@ -38,6 +38,9 @@ export type Loaded = { session: Session; lib: Library; revision: number };
 type Edit = (s: Session) => void;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export class Studio {
+  direct = false;
+  trial: import("./Trial").Trial | null = null;
+
   s: Session;
   lib: Library;
   revision: number;
@@ -102,6 +105,7 @@ export class Studio {
   };
   snapshot = () => this.counter;
   notify = () => {
+    if (this.trial?.base !== this.s) this.trial = null;
     this.counter++;
     this.listeners.forEach((l) => l());
   };

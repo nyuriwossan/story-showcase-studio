@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const dir = "evidence/phase6a/";
+const dir = "evidence/phase6b/";
 for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   ",",
 )) {
@@ -84,11 +84,11 @@ for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
       );
       for (const [group, cols] of [
         ["SH", 4],
-        ["DC", 3],
+        ["DC", 12],
       ]) {
         const pack = ids.filter((m) => m.id.startsWith(group)),
-          cw = group === "SH" ? 235 : 364,
-          ch = group === "SH" ? 208 : 292;
+          cw = group === "SH" ? 235 : 192,
+          ch = group === "SH" ? 208 : 172;
         const sheet = canvas(
           cw * cols,
           ch * Math.ceil(pack.length / cols),

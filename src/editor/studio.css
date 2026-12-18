@@ -1022,12 +1022,18 @@ fieldset {
     min-height: 38px;
   }
   @media (orientation: portrait) {
-    .app:not(.tab2:has(.typography)):has(input:focus:not([type="range"], [type="checkbox"], [type="color"]), textarea:focus)
+    .app:not(.tab2:has(.typography)):has(
+        input:focus:not([type="range"], [type="checkbox"], [type="color"]),
+        textarea:focus
+      )
       .deck {
       height: 55%;
     }
   }
-  .app:has(input:focus:not([type="range"], [type="checkbox"], [type="color"]), textarea:focus)
+  .app:has(
+      input:focus:not([type="range"], [type="checkbox"], [type="color"]),
+      textarea:focus
+    )
     .viewbar {
     display: none;
   }
@@ -1484,5 +1490,194 @@ fieldset {
   }
   .app[data-level="0"] .deck {
     height: 50px;
+  }
+}
+
+.direct {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.direct input {
+  min-height: 44px;
+}
+.compactLevel,
+.hand,
+.levels {
+  display: none;
+}
+.comparing .hit,
+.comparing .sheetPaper ~ * {
+  visibility: hidden;
+}
+.trial {
+  grid-area: 1/2;
+  position: relative;
+  z-index: 6;
+  background: #f2fbf8;
+  color: #194e48;
+  align-self: end;
+  justify-self: center;
+  border: 1px solid #b3d6cc;
+  padding: 5px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  box-shadow: 0 3px 16px #1233;
+}
+.trial [role="status"] {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+.trial button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.trialActions {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+.dcGrid {
+  max-height: min(48vh, 520px);
+  overflow-y: auto;
+  grid-auto-rows: max-content;
+}
+@media (max-width: 860px), (orientation: landscape) and (max-height: 540px) {
+  .app {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .app .top .history,
+  .app .top .brand {
+    display: none;
+  }
+  .top .levels,
+  .top .hand {
+    display: flex;
+  }
+  .app .top .hand {
+    font-size: 12px;
+    padding: 1px;
+  }
+  .app .top .levels button {
+    width: 44px;
+    padding: 0;
+  }
+  .app .top .projectName {
+    min-width: 0;
+  }
+  .app .tabbar {
+    order: 3;
+    border-top: 1px solid var(--hair);
+    background: white;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .app .tabbar.reverse {
+    flex-direction: row-reverse;
+  }
+  .app .tabbar .history {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+  .app .tabbar .history button,
+  .app .tabbar > button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex: 0 0 44px;
+  }
+  .app .tabbar button[aria-label="戻る"] {
+    color: #076459;
+    background: #e6f5f0;
+  }
+  .app .trial {
+    order: 2;
+    width: 100%;
+    align-self: stretch;
+    padding: 2px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .app .trial button {
+    padding: 0 5px;
+  }
+  .trial [role="status"] {
+    display: inline-block;
+    max-width: 60%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+  .app[data-level="0"] .trial {
+    display: none;
+  }
+  .app .deck {
+    min-height: 0;
+  }
+  .app .panels {
+    overflow-anchor: none;
+  }
+}
+@media (max-width: 500px) {
+  .app .top .levels {
+    display: none;
+  }
+  .app .top .compactLevel {
+    display: block;
+    flex: 0 0 69px;
+    width: 69px;
+    padding: 0 2px;
+    height: 44px;
+    font-size: 16px;
+  }
+  .app .top .export {
+    flex-shrink: 0;
+  }
+  .app .top .hand {
+    width: 44px;
+    justify-content: center;
+  }
+  .app .top .projectName:focus-within {
+    position: absolute;
+    left: 48px;
+    right: 100px;
+    background: white;
+    z-index: 8;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 501px) {
+  .app .deck {
+    min-width: 310px;
+  }
+  .app[data-level="0"] .deck {
+    min-width: 94px;
+  }
+  .app[data-level="0"] .tabbar .history {
+    flex-direction: row;
+  }
+}
+
+.dcGrid button:first-child[aria-pressed="true"],
+.combos button[aria-pressed="true"] {
+  outline: 2px solid #137c6d;
+  outline-offset: -2px;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .app[data-level="0"] .tabbar > button[aria-label="戻る"] {
+    display: flex;
+  }
+  .app[data-level="0"] .deck {
+    justify-content: flex-end;
   }
 }

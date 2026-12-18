@@ -1,3 +1,4 @@
+import { finial, ornamentLine } from "./engraving";
 import { type Decor } from "./catalog";
 import { polygon, fill, stroke, tau, shade } from "./geometry";
 import type { C } from "../photo/sampling";
@@ -49,7 +50,10 @@ function flourish(g: C, id: string, size: number, sw: number) {
   g.scale(size / 100, size / 100);
   g.fillStyle = g.strokeStyle;
   g.lineWidth = (sw * 100) / size;
-  if (id === "DC002") {
+  if (!["DC001", "DC002", "DC021"].includes(id)) {
+    g.fillStyle = "#18324c";
+    finial(g, +id.slice(2));
+  } else if (id === "DC002") {
     line(
       g,
       "M0 96 L0 32 Q24 35 24 5 L0 0 L5 24 Q35 24 32 0 H96 M8 90 Q8 46 38 38 Q46 8 90 8 M14 62 Q30 52 33 33 Q52 30 62 14",
@@ -121,6 +125,59 @@ export function border(
         const side = Math.max(0, len / 2 - k),
           n = Math.min(150, Math.floor(side / (d.gap + 10)));
         g.fillStyle = g.strokeStyle;
+        const id = +d.id.slice(2);
+        if (id >= 3 && id <= 20 && id !== 13) {
+          const size = Math.min(38, k * 0.38);
+          if (size > 2 && side > size) {
+            const count = Math.min(90, Math.floor((2 * side) / (size + d.gap)));
+            for (let i = 0; i < Math.max(1, count); i++) {
+              g.save();
+              g.translate(
+                ((i - (count - 1) * 0.5) * 2 * side) / Math.max(1, count),
+                -cross / 2 + inset,
+              );
+              if (id === 19) {
+                g.fillRect(
+                  -size * 0.29,
+                  -size * 0.14,
+                  size * 0.58,
+                  size * 0.28,
+                );
+              } else if (id === 14) {
+                g.beginPath();
+                g.arc(0, 0, size * 0.5, 0, Math.PI);
+                g.stroke();
+              } else {
+                g.scale(size / 100, size / 100);
+                g.lineWidth = Math.min(6, (d.width * 100) / size);
+                const key = (
+                  {
+                    3: 40,
+                    4: 46,
+                    5: 45,
+                    6: 37,
+                    7: 46,
+                    8: 44,
+                    9: 45,
+                    10: 43,
+                    11: 49,
+                    12: 55,
+                    15: 47,
+                    16: 48,
+                    17: 38,
+                    18: 50,
+                    20: 39,
+                  } as Record<number, number>
+                )[id];
+                g.fillStyle = "#173449";
+                ornamentLine(g, key);
+              }
+              g.restore();
+            }
+          }
+          g.restore();
+          continue;
+        }
         if (side > 12) symbol(g, "菱形", 0, -cross / 2 + inset, 6);
         for (let i = 1; i <= n; i++)
           for (const sign of [-1, 1])
@@ -153,10 +210,28 @@ export function divider(g: C, d: Decor, w: number) {
     end = w / 2 - r;
   g.save();
   g.fillStyle = g.strokeStyle;
+  const id = +d.id.slice(2);
+  const custom = id >= 39 && id <= 55 && id !== 41 && id !== 42;
   const p = new Path2D();
+  if (custom) {
+    const size = r * 2;
+    const count = d.repeat
+      ? Math.min(80, Math.floor((end - r) / (size + d.gap)))
+      : 0;
+    for (let i = -count; i <= count; i++) {
+      if (!i && d.mid !== "なし") continue;
+      g.save();
+      g.translate((i * end) / (count + 1), 0);
+      g.scale(size / 100, size / 100);
+      g.lineWidth = Math.min(7, (d.width * 65) / size);
+      g.fillStyle = d.color;
+      ornamentLine(g, id);
+      g.restore();
+    }
+  }
   p.moveTo(-end, 0);
-  p.lineTo(d.mid === "なし" ? 0 : -1.18 * r, 0);
-  p.moveTo(d.mid === "なし" ? 0 : r * 1.18, 0);
+  p.lineTo(!custom && d.mid === "なし" ? 0 : -1.18 * r, 0);
+  p.moveTo(!custom && d.mid === "なし" ? 0 : r * 1.18, 0);
   p.lineTo(end, 0);
   stroke(g, p, d);
   symbol(g, d.start, -end, 0, r * 0.68);
@@ -164,7 +239,7 @@ export function divider(g: C, d: Decor, w: number) {
   symbol(g, d.mid, 0, 0, r);
   for (const sign of [-1, 1]) {
     const n = Math.min(200, Math.floor((end - r * 2) / (d.gap + r * 0.5)));
-    if (d.repeat)
+    if (d.repeat && !custom)
       for (let i = 1; i <= n; i++)
         symbol(
           g,

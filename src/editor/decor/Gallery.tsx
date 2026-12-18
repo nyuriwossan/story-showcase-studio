@@ -1,3 +1,4 @@
+import { audition } from "../Trial";
 import { useState, useRef, useEffect } from "react";
 import { Shapes, Star, Trash2 } from "lucide-react";
 import { uid, type Session, type Project } from "../model";
@@ -13,30 +14,39 @@ import "./style.css";
 function Thumb({ id, theme }: { id: string; theme?: Project["theme"] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = canvas.current!,
-      g = c.getContext("2d")!,
-      l = frame(create(id, theme));
-    if (
-      l.decor?.shape === "四角形" &&
-      l.type === "decoration" &&
-      !l.rich &&
-      l.h > 500
-    ) {
-      l.w = 460;
-      l.h = 300;
-    }
-    const k = Math.min(166 / l.w, 94 / l.h);
-    g.fillStyle = theme ? "#bfcec8" : "#283747";
-    g.fillRect(0, 0, c.width, c.height);
-    g.save();
-    g.translate(100, 62);
-    g.scale(k, k);
-    drawDecor(g, l, {} as Project, new Map());
-    g.restore();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        obs.disconnect();
+        const c = canvas.current!,
+          g = c.getContext("2d")!,
+          l = frame(create(id, theme));
+        if (
+          l.decor?.shape === "四角形" &&
+          l.type === "decoration" &&
+          !l.rich &&
+          l.h > 500
+        ) {
+          l.w = 460;
+          l.h = 300;
+        }
+        const k = Math.min(166 / l.w, 94 / l.h);
+        g.fillStyle = theme ? "#bfcec8" : "#283747";
+        g.fillRect(0, 0, c.width, c.height);
+        g.save();
+        g.translate(100, 62);
+        g.scale(k, k);
+        drawDecor(g, l, {} as Project, new Map());
+        g.restore();
+      },
+      { rootMargin: "60px" },
+    );
+    obs.observe(canvas.current!);
+    return () => obs.disconnect();
   }, [id, theme?.ink, theme?.background]);
   return <canvas ref={canvas} width={200} height={124} aria-hidden />;
 }
-const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6a:decor:";
+const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6b:decor:";
 function get(kind: string): string[] {
   try {
     const a: unknown = JSON.parse(localStorage.getItem(key + kind) ?? "[]");
@@ -159,15 +169,24 @@ export function DecorGallery({ a, done }: { a: Studio; done: () => void }) {
             <div key={d.id}>
               <button
                 aria-label={d.name + "を配置"}
+                aria-pressed={
+                  a.trial ? a.trial.key === d.id : a.single?.decor?.id === d.id
+                }
                 title={d.tags.join("・")}
                 onClick={() => {
                   const list = [
                     d.id,
                     ...recent.filter((x) => x !== d.id),
                   ].slice(0, 18);
-                  perform((s) => add(s, d.id, theme));
-                  remember(list);
-                  record("recent", list);
+                  audition(
+                    a,
+                    d.name,
+                    (s) => add(s, d.id, theme),
+                    () => {
+                      remember(list);
+                      record("recent", list);
+                    },
+                  );
                 }}
               >
                 <Thumb id={d.id} theme={theme ? a.p.theme : undefined} />
@@ -200,7 +219,10 @@ export function DecorGallery({ a, done }: { a: Studio; done: () => void }) {
         {presets.map((v, i) => (
           <button
             key={v.name}
-            onClick={() => perform((s) => placeSet(s, i, theme))}
+            aria-pressed={a.trial?.key === "DC:" + v.name}
+            onClick={() =>
+              audition(a, v.name, (s) => placeSet(s, i, theme), undefined, true)
+            }
           >
             {v.name}
           </button>
@@ -208,7 +230,11 @@ export function DecorGallery({ a, done }: { a: Studio; done: () => void }) {
       </div>
       {a.p.decorSets?.map((v, i) => (
         <div className="line" key={i}>
-          <button onClick={() => perform((s) => reuse(s, i))}>
+          <button
+            onClick={() =>
+              audition(a, v.name, (s) => reuse(s, i), undefined, true)
+            }
+          >
             {v.name} · {v.layers.length}点
           </button>
           <IconButton
@@ -237,7 +263,11 @@ export function DecorGallery({ a, done }: { a: Studio; done: () => void }) {
       </button>
       {a.p.art?.map((v, i) => (
         <div className="line" key={v.id}>
-          <button onClick={() => perform((s) => add(s, "USER", false, v.id))}>
+          <button
+            onClick={() =>
+              audition(a, v.name, (s) => add(s, "USER", false, v.id))
+            }
+          >
             {v.name}
           </button>
           <IconButton

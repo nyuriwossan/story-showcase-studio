@@ -1,3 +1,4 @@
+import { textile, engraving, plaque } from "./engraving";
 import { type Layer, type Project } from "../model";
 import { type Library } from "../storage";
 import { type C, axes, surface, release } from "../photo/sampling";
@@ -28,6 +29,35 @@ function bubble(g: C, d: Decor, w: number, h: number) {
       else if (v < w + h) p.lineTo(x + k, -y + v - w);
       else if (v < 2 * w + h) p.lineTo(x - (v - w - h), y + k);
       else p.lineTo(-x - k, y - (v - 2 * w - h));
+    }
+    p.closePath();
+  } else if (d.id === "DC155" || d.id === "DC156") {
+    const scallop = d.id === "DC156";
+    const steps = Math.min(
+      50,
+      Math.max(5, Math.round(w / (scallop ? 54 : 30))),
+    );
+    p.moveTo(-x, -y + r);
+    for (let side = 0; side < 4; side++) {
+      const point = (u: number, v: number): [number, number] =>
+        [
+          [-x + u, -y - v],
+          [x + v, -y + u],
+          [x - u, y + v],
+          [-x - v, y - u],
+        ][side] as [number, number];
+      const len = side % 2 ? h : w;
+      const count = side % 2 ? Math.max(3, Math.floor((steps * h) / w)) : steps;
+      const step = (len - 2 * r) / Math.min(50, count);
+      p.quadraticCurveTo(...point(0, 0), ...point(r, 0));
+      for (let i = 0; i < Math.min(50, count); i++)
+        p.quadraticCurveTo(
+          ...point(
+            r + step * (i + 0.5),
+            scallop ? 18 : Math.sin(i * 5 + side) * 6,
+          ),
+          ...point(r + step * (i + 1), 0),
+        );
     }
     p.closePath();
   } else p.roundRect(-x, -y, w, h, r);
@@ -163,46 +193,56 @@ function body(g: C, l: Layer, p: Project, lib: Library) {
   g.lineWidth = d.width;
   g.fillStyle = shade(g, d.paint, d.color, d.second, w, h, d.direction);
   g.strokeStyle = shade(g, d.edge, d.ink, d.accent, w, h, d.direction);
-  switch (kind) {
-    case "shape":
-      vector(g, d, w, h);
-      break;
-    case "frame":
-    case "corner":
-      border(g, d, w, h, kind === "corner");
-      break;
-    case "rule":
-      divider(g, d, w);
-      break;
-    case "ribbon":
-      ribbon(g, d, w, h);
-      break;
-    case "badge":
-      emblem(g, d, w, h);
-      break;
-    case "card":
-      bubble(g, d, w, h);
-      break;
-    case "pattern": {
-      const b = new Path2D();
-      b.rect(-w / 2, -h / 2, w, h);
-      g.clip(b);
-      pattern(g, d, w, h, d.id === "DC170");
-      break;
-    }
-    case "asset": {
-      const art = p.art?.find((a) => a.id === d.source);
-      if (!art) throw Error("装飾の原本が見つかりません");
-      if (art.raw) paintSVG(g, art.raw, w, h);
-      else {
-        g.imageSmoothingQuality = "high";
-        g.drawImage(lib.get(d.source)!.image, -w / 2, -h / 2, w, h);
+  const n = +d.id.slice(2);
+  if (
+    n >= 56 &&
+    n <= 150 &&
+    ![57, 70, 72, 79, 87, 91, 100, 111, 124, 136].includes(n)
+  ) {
+    if (kind === "ribbon") plaque(g, d, w, h);
+    else engraving(g, d, w, h);
+  } else
+    switch (kind) {
+      case "shape":
+        vector(g, d, w, h);
+        break;
+      case "frame":
+      case "corner":
+        border(g, d, w, h, kind === "corner");
+        break;
+      case "rule":
+        divider(g, d, w);
+        break;
+      case "ribbon":
+        ribbon(g, d, w, h);
+        break;
+      case "badge":
+        emblem(g, d, w, h);
+        break;
+      case "card":
+        bubble(g, d, w, h);
+        break;
+      case "pattern": {
+        const b = new Path2D();
+        b.rect(-w / 2, -h / 2, w, h);
+        g.clip(b);
+        if (n === 163 || n === 170) pattern(g, d, w, h, n === 170);
+        else textile(g, d, w, h);
+        break;
       }
-      break;
+      case "asset": {
+        const art = p.art?.find((a) => a.id === d.source);
+        if (!art) throw Error("装飾の原本が見つかりません");
+        if (art.raw) paintSVG(g, art.raw, w, h);
+        else {
+          g.imageSmoothingQuality = "high";
+          g.drawImage(lib.get(d.source)!.image, -w / 2, -h / 2, w, h);
+        }
+        break;
+      }
+      default:
+        motif(g, d, w, h);
     }
-    default:
-      motif(g, d, w, h);
-  }
   g.restore();
   if (l.rich) label(g, l);
 }

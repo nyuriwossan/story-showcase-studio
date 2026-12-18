@@ -1,5 +1,12 @@
 import { useRef, useState } from "react";
-import { anchors, material, openShape, paints, type Decor } from "./catalog";
+import {
+  outlineOnly,
+  anchors,
+  material,
+  openShape,
+  paints,
+  type Decor,
+} from "./catalog";
 import { eligible } from "./link";
 import { cornerSize } from "./ornaments";
 import { mask, saveSet } from "./actions";
@@ -139,7 +146,14 @@ export function DecorTools({ l, a }: { l: Layer; a: Studio }) {
     pattern = k === "pattern",
     asset = k === "asset",
     open = shape && openShape(d.shape);
-  const editableFill = !(asset || pattern || corner || rule || open);
+  const editableFill = !(
+    asset ||
+    pattern ||
+    corner ||
+    rule ||
+    open ||
+    outlineOnly(d.id)
+  );
   const edgeOptional = shape || frameKind || card || k === "ribbon";
   const token = useRef({});
   const patch = (v: Partial<Decor>, gesture?: object) =>

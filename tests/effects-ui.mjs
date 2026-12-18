@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6a/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6b/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase6a/") +
+  (process.env.EVIDENCE ?? "evidence/phase6b/") +
   (base.startsWith("https") ? "pages/" : "fx-ui/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = "6a") =>
+  const read = async (v = "6b") =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
@@ -123,6 +123,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     await summary("エフェクトを追加");
     await input("効果カテゴリ").selectOption("花・植物");
     await button("桜").tap();
+    await click("確定して編集");
     await input("密度").waitFor();
     await change("密度", 73);
     await save();
@@ -210,6 +211,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     if (!(await button("春の訪れ").isVisible()))
       await summary("エフェクトを追加");
     await click("春の訪れ");
+    await click("確定して編集");
     await input("適用範囲").selectOption("free");
     await change("幅", 520);
     await change("高さ", 620);
@@ -238,6 +240,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     await click("削除");
     await save();
     await click("空と花 · 1枚");
+    await click("確定して編集");
     await save();
     assert.deepEqual((await latest()).effect, snap.sets[0].layers[0].effect);
     await page.locator(".left").evaluate((el) => el.scrollTo(0, 0));

@@ -106,6 +106,21 @@ export function Add({ a, done }: Props) {
           文字を追加
         </button>
       </div>
+      <label className="direct">
+        <input
+          type="checkbox"
+          checked={a.direct}
+          onChange={(e) => {
+            a.direct = e.target.checked;
+            a.trial = null;
+            a.notify();
+          }}
+        />
+        選んだ素材をすぐ追加
+      </label>
+      <small>
+        通常は作品上で比較できます。「編集」は候補を確定して設定を開きます。
+      </small>
       <Gallery a={a} done={done} />
       <DecorGallery a={a} done={done} />
       <h3>基本図形（簡易）</h3>

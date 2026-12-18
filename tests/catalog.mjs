@@ -25,8 +25,8 @@ const dc = shipped.filter((m) => m.id.startsWith("DC"));
 const missing = [...candidates.keys()].filter((id) => !material(id));
 assert.equal(candidates.size, 180);
 assert.equal(shapes.length, 21);
-assert.equal(dc.length, 26);
-assert.equal(missing.length, 154);
+assert.equal(dc.length, 180);
+assert.equal(missing.length, 0);
 assert.equal(new Set(dc.map((m) => m.category)).size, 12);
 assert.equal(new Set(catalog.map((m) => m.id)).size, catalog.length);
 for (const m of shipped) {
@@ -48,7 +48,7 @@ for (const m of shipped) {
     assert.ok(m.name.includes(c.name), m.id);
   }
 }
-assert.equal(new Set(presets.map((p) => p.ids.slice().sort().join())).size, 4);
+assert.equal(new Set(presets.map((p) => p.ids.slice().sort().join())).size, 30);
 for (const p of presets)
   assert.ok(
     spec.includes("| " + p.name + " |") &&
@@ -93,10 +93,21 @@ const record = {
   presets,
   missing: missing.map((id) => ({ id, ...candidates.get(id) })),
 };
-const location = "evidence/phase5/materials.json";
+const location = "evidence/phase6b/materials.json";
 if (process.argv.includes("--write"))
   fs.writeFileSync(location, JSON.stringify(record, null, 2) + "\n");
 assert.deepEqual(JSON.parse(fs.readFileSync(location, "utf8")), record);
 console.log(
-  "SH 21, DC 26/180 (12 categories), 154 pending, 4 distinct presets. Catalog matches definitions and specification.",
+  "SH 21, DC 180/180 (12 categories), 0 pending, 30 distinct presets. Catalog matches definitions and specification.",
 );
+const previous = JSON.parse(
+  fs.readFileSync("evidence/phase5/materials.json", "utf8"),
+);
+for (const row of previous.body)
+  assert.deepEqual(
+    body.find((v) => v.id === row.id),
+    row,
+    row.id,
+  );
+assert.deepEqual(presets.slice(0, previous.presets.length), previous.presets);
+console.log("All 47 original records and 4 preset definitions preserved.");

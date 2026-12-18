@@ -83,12 +83,22 @@ export function useViewport() {
         (vv?.height ?? window.innerHeight) + "px",
       );
     }
-    resize();
-    vv?.addEventListener("resize", resize);
-    window.addEventListener("resize", resize);
+    // Safari can report the previous visual viewport during keyboard dismissal.
+    let settle = 0;
+    function refresh() {
+      resize();
+      window.clearTimeout(settle);
+      settle = window.setTimeout(resize, 240);
+    }
+    refresh();
+    vv?.addEventListener("resize", refresh);
+    vv?.addEventListener("scroll", refresh);
+    window.addEventListener("resize", refresh);
     return () => {
-      vv?.removeEventListener("resize", resize);
-      window.removeEventListener("resize", resize);
+      window.clearTimeout(settle);
+      vv?.removeEventListener("resize", refresh);
+      vv?.removeEventListener("scroll", refresh);
+      window.removeEventListener("resize", refresh);
     };
   }, []);
 }

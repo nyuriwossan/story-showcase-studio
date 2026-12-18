@@ -1,3 +1,4 @@
+import { audition } from "../Trial";
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, Shuffle, Trash2 } from "lucide-react";
 import { catalog, material, placements, presets, type FX } from "./catalog";
@@ -17,7 +18,7 @@ import "./tools.css";
 
 const lightBackground = (id: string) =>
   [39, 45, 46, 47, 48, 61, 62, 66, 87, 96, 99].includes(+id.slice(2));
-const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v6a:fx:";
+const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v6b:fx:";
 function readList(key: string): string[] {
   try {
     const items = JSON.parse(localStorage.getItem(storeKey + key) ?? "[]");
@@ -188,13 +189,17 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
           .map((d) => (
             <div key={d.id}>
               <button
-                aria-pressed={a.single?.effect?.id === d.id}
+                aria-pressed={
+                  a.trial ? a.trial.key === d.id : a.single?.effect?.id === d.id
+                }
                 title={d.id + " " + d.tags.join("・")}
                 onClick={() =>
-                  perform((s) => {
-                    add(s, d.id);
-                    remember(d.id);
-                  })
+                  audition(
+                    a,
+                    d.name,
+                    (s) => add(s, d.id),
+                    () => remember(d.id),
+                  )
                 }
               >
                 {expanded && <Thumb id={d.id} />}
@@ -222,12 +227,14 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
         {presets.map((d) => (
           <button
             key={d.name}
+            aria-pressed={a.trial?.key === "FX:" + d.name}
             onClick={() =>
-              perform((s) =>
-                d.ids.forEach((id) => {
-                  add(s, id, [], d.name);
-                  remember(id);
-                }),
+              audition(
+                a,
+                d.name,
+                (s) => d.ids.forEach((id) => add(s, id, [], d.name)),
+                () => d.ids.forEach(remember),
+                true,
               )
             }
           >
@@ -237,7 +244,11 @@ export function Gallery({ a, done }: { a: Studio; done: () => void }) {
       </div>
       {a.p.sets?.map((d, i) => (
         <div className="line" key={i}>
-          <button onClick={() => perform((s) => applySet(s, d))}>
+          <button
+            onClick={() =>
+              audition(a, d.name, (s) => applySet(s, d), undefined, true)
+            }
+          >
             {d.name} · {d.layers.length}枚
           </button>
           <IconButton

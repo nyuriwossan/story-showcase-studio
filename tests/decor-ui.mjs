@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6a/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6b/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase6a/") +
+  (process.env.EVIDENCE ?? "evidence/phase6b/") +
   (base.startsWith("https") ? "pages/" : "decor-ui/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = "6a") =>
+  const read = async (v = "6b") =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
@@ -96,24 +96,24 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       await save();
     };
     if (!base.startsWith("https")) {
-      await page.goto(new URL("../phase-5/", base).href);
+      await page.goto(new URL("../phase-6a/", base).href);
       await click("追加");
       await summary("エフェクトを追加");
-      await button("薄霧").tap();
+      await button("彼岸花").tap();
       await change("密度", 73);
       await save();
-      const old = await read(5),
+      const old = await read("6a"),
         before = await proof();
       await click("作品と保存");
-      const v5 = await download("作品ZIP出力");
+      const v6a = await download("作品ZIP出力");
       await page.goto(base);
       await save();
-      await load(v5, "zip");
-      assert.deepEqual(await read(5), old);
+      await load(v6a, "zip");
+      assert.deepEqual(await read("6a"), old);
       assert.equal((await read()).snapshot.schemaVersion, 6);
       const after = await proof();
       assert.equal(before, after);
-      log.v5 = { before, after, zip: v5.length };
+      log.v6a = { before, after, zip: v6a.length };
     } else {
       await page.goto(base);
       await save();
@@ -137,6 +137,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     log.mobile = await button("アンティークを配置").boundingBox();
     assert.ok(log.mobile.height >= 44 && log.mobile.width >= 44);
     await button("アンティークを配置").tap();
+    await click("確定して編集");
     await input("連動対象").selectOption("page");
     await change("コーナーサイズ", 117);
     await change("線幅", 5);
@@ -155,16 +156,14 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     assert.equal((await latest()).decor.target, "page");
     await change("追従余白", -21);
     await page.locator(".panels").evaluate((el) => el.scrollTo(0, 0));
-    log.phoneLayout = await page
-      .locator(".dc.edit")
-      .evaluate((el) => ({
-        overflow: el.scrollWidth - el.clientWidth,
-        min: Math.min(
-          ...[...el.querySelectorAll("button,select,summary,input")]
-            .map((v) => v.getBoundingClientRect().height)
-            .filter(Boolean),
-        ),
-      }));
+    log.phoneLayout = await page.locator(".dc.edit").evaluate((el) => ({
+      overflow: el.scrollWidth - el.clientWidth,
+      min: Math.min(
+        ...[...el.querySelectorAll("button,select,summary,input")]
+          .map((v) => v.getBoundingClientRect().height)
+          .filter(Boolean),
+      ),
+    }));
     assert.ok(
       log.phoneLayout.min >= 44 && log.phoneLayout.overflow <= 1,
       JSON.stringify(log.phoneLayout),
@@ -174,6 +173,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     await save();
     await open();
     await click("空と花 · 1点");
+    await click("確定して編集");
     await save();
     assert.equal((await latest()).decor.part, 117);
     assert.equal((await latest()).decor.target, "");
@@ -210,6 +210,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
     await open();
     await input("装飾カテゴリ").selectOption("吹き出し");
     await click("チャット右を配置");
+    await click("確定して編集");
     await input("セリフ").fill("次の満月に、\nあの湖で会おう。");
     await change("Y", 740);
     await save();

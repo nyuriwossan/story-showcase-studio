@@ -54,7 +54,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
     });
     assert.equal(rows.length, 24);
     fs.writeFileSync(
-      "evidence/phase6a/" + engine + "-perf.json",
+      "evidence/phase6b/" + engine + "-perf.json",
       JSON.stringify({ version: b.version(), rows }, null, 2),
     );
     console.log(engine, rows.length);

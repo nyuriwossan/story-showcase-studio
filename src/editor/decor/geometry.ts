@@ -199,8 +199,15 @@ export function shade(
   w: number,
   h: number,
   direction: number,
+  opacity = 100,
 ) {
-  if (mode === "単色" || mode === "なし") return c;
+  const alpha =
+    opacity === 100
+      ? ""
+      : Math.round((255 * opacity) / 100)
+          .toString(16)
+          .padStart(2, "0");
+  if (mode === "単色" || mode === "なし") return c + alpha;
   const rad = (direction * tau) / 360,
     u = Math.cos(rad),
     v = Math.sin(rad),
@@ -211,7 +218,7 @@ export function shade(
       ? [c2, c, "#fffdf1", c, c2, c, "#fff8d6", c2, c]
       : [c, c2];
   colors.forEach((color, i) =>
-    grad.addColorStop(i / (colors.length - 1), color),
+    grad.addColorStop(i / (colors.length - 1), color + alpha),
   );
   return grad;
 }

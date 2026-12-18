@@ -1,7 +1,14 @@
+import { TrialBar } from "./Trial";
 import { restoreCatalog, prepareFonts } from "./type/fonts";
 import { roots, descendants } from "./model";
 import { createRoot } from "react-dom/client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   BookOpenText,
   Check,
@@ -57,11 +64,33 @@ function Editor({ a }: { a: Studio }) {
   const [modal, show] = useState<"files" | "export" | "preview" | null>(null);
   const close = () => show(null);
   const panel = useRef<HTMLDivElement>(null);
+  const offsets = useRef([0, 0, 0, 0]),
+    last = useRef(0);
+  const [right, hand] = useState(() => {
+    try {
+      return (
+        localStorage.getItem("sss:v6b:" + import.meta.env.MODE + ":right") ===
+        "1"
+      );
+    } catch {
+      return false;
+    }
+  });
   function switchTo(i: number) {
+    if (i !== tab) {
+      offsets.current[tab] = panel.current?.scrollTop ?? 0;
+      last.current = tab;
+    }
+    if (a.trial) {
+      a.trial = null;
+      a.notify();
+    }
     setTab(i);
     if (!level) setLevel(1);
-    panel.current?.scrollTo(0, 0);
   }
+  useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = offsets.current[tab];
+  }, [tab]);
   const props = { a, done: () => switchTo(2) };
   useEffect(() => {
     const flush = () => {
@@ -104,7 +133,7 @@ function Editor({ a }: { a: Studio }) {
   }, [a]);
   return (
     <div
-      className={"app tab" + tab}
+      className={"app tab" + tab + (a.trial ? " comparing" : "")}
       data-level={level}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -151,6 +180,33 @@ function Editor({ a }: { a: Studio }) {
           {a.error ? <CloudOff /> : a.dirty ? <Save /> : <Check />}
           <span>{a.status}</span>
         </button>
+        <select
+          className="compactLevel"
+          aria-label="パネル高さ"
+          value={level}
+          onChange={(e) => setLevel(Number(e.target.value))}
+        >
+          <option value="0">最小</option>
+          <option value="1">標準</option>
+          <option value="2">展開</option>
+        </select>
+        <div className="levels">
+          {(
+            [
+              ["最小", ChevronDown],
+              ["標準", Minus],
+              ["展開", ChevronUp],
+            ] as const
+          ).map(([name, Icon], i) => (
+            <IconButton
+              key={name}
+              name={"パネル" + name}
+              icon={Icon}
+              active={level === i}
+              onClick={() => setLevel(i)}
+            />
+          ))}
+        </div>
         <div className="history">
           <IconButton
             icon={Undo2}
@@ -165,6 +221,21 @@ function Editor({ a }: { a: Studio }) {
             onClick={() => a.travel(false)}
           />
         </div>
+        <button
+          className="hand"
+          aria-label="戻るボタンの左右切替"
+          onClick={() => {
+            hand(!right);
+            try {
+              localStorage.setItem(
+                "sss:v6b:" + import.meta.env.MODE + ":right",
+                right ? "0" : "1",
+              );
+            } catch {}
+          }}
+        >
+          {right ? "右手" : "左手"}
+        </button>{" "}
         <button className="primary export" onClick={() => show("export")}>
           <Download />
           書き出し
@@ -190,7 +261,33 @@ function Editor({ a }: { a: Studio }) {
       <div className="workspace">
         <Board a={a} preview={() => show("preview")} />
         <div className="deck">
-          <div className="tabbar">
+          <TrialBar {...props} />
+          <div className={"tabbar" + (right ? " reverse" : "")}>
+            <button
+              aria-label="戻る"
+              onClick={() => {
+                if (a.trial) {
+                  a.trial = null;
+                  a.notify();
+                } else switchTo(last.current);
+              }}
+            >
+              ←<span>戻る</span>
+            </button>{" "}
+            <div className="history">
+              <IconButton
+                icon={Undo2}
+                name="元に戻す"
+                disabled={!a.past.length}
+                onClick={() => a.travel(true)}
+              />
+              <IconButton
+                icon={Redo2}
+                name="やり直す"
+                disabled={!a.future.length}
+                onClick={() => a.travel(false)}
+              />
+            </div>
             {tabs.map(([title, Icon], i) => (
               <button
                 key={title}
@@ -201,23 +298,6 @@ function Editor({ a }: { a: Studio }) {
                 {title}
               </button>
             ))}
-            <div>
-              {(
-                [
-                  ["最小", ChevronDown],
-                  ["標準", Minus],
-                  ["展開", ChevronUp],
-                ] as const
-              ).map(([name, Icon], i) => (
-                <IconButton
-                  key={name}
-                  name={"パネル" + name}
-                  icon={Icon}
-                  active={level === i}
-                  onClick={() => setLevel(i)}
-                />
-              ))}
-            </div>
           </div>
           <div className="panels" ref={panel}>
             <aside className="left">
@@ -225,7 +305,7 @@ function Editor({ a }: { a: Studio }) {
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 6A　エフェクト・検証版</small>
+              <small className="staging">Phase 6B　装飾・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />
