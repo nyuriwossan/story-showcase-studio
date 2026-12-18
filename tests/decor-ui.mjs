@@ -2,9 +2,9 @@ import * as pw from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
-const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-6c/";
+const base = process.env.BASE ?? "http://127.0.0.1:4354/phase-7/";
 const out =
-  (process.env.EVIDENCE ?? "evidence/phase6c/") +
+  (process.env.EVIDENCE ?? "evidence/phase7/") +
   (base.startsWith("https") ? "pages/" : "decor-ui/");
 await fs.mkdir(out, { recursive: true });
 for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
@@ -41,7 +41,7 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       document.querySelector(".saveState")?.textContent.includes("保存済み"),
     );
   };
-  const read = async (v = "6c") =>
+  const read = async (v = "7") =>
     page.evaluate(
       (v) =>
         new Promise((resolve, reject) => {
@@ -96,25 +96,25 @@ for (const engine of (process.env.ENGINE ?? "webkit,chromium,firefox").split(
       await save();
     };
     if (!base.startsWith("https")) {
-      await page.goto(new URL("../phase-6b/", base).href);
+      await page.goto(new URL("../phase-6c/", base).href);
       await click("追加");
       await summary("エフェクトを追加");
       await button("彼岸花").tap();
       await click("確定して編集");
       await change("密度", 73);
       await save();
-      const old = await read("6b"),
+      const old = await read("6c"),
         before = await proof();
       await click("作品と保存");
-      const v6b = await download("作品ZIP出力");
+      const v6c = await download("作品ZIP出力");
       await page.goto(base);
       await save();
-      await load(v6b, "zip");
-      assert.deepEqual(await read("6b"), old);
+      await load(v6c, "zip");
+      assert.deepEqual(await read("6c"), old);
       assert.equal((await read()).snapshot.schemaVersion, 6);
       const after = await proof();
       assert.equal(before, after);
-      log.v6b = { before, after, zip: v6b.length };
+      log.v6c = { before, after, zip: v6c.length };
     } else {
       await page.goto(base);
       await save();

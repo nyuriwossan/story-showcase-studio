@@ -1,3 +1,5 @@
+import { Workshop } from "./design/Workshop";
+import { FilePlus2, Palette } from "lucide-react";
 import { TypeBar } from "./type/Compare";
 import { TrialBar } from "./Trial";
 import { restoreCatalog, prepareFonts, holdFonts } from "./type/fonts";
@@ -61,7 +63,9 @@ function Editor({ a }: { a: Studio }) {
   }, [a.page]);
   const [tab, setTab] = useState(2),
     [level, setLevel] = useState(1);
-  const [modal, show] = useState<"files" | "export" | "preview" | null>(null);
+  const [modal, show] = useState<
+    "new" | "design" | "files" | "export" | "preview" | null
+  >(null);
   const close = () => show(null);
   const panel = useRef<HTMLDivElement>(null);
   const offsets = useRef([0, 0, 0, 0]),
@@ -69,7 +73,7 @@ function Editor({ a }: { a: Studio }) {
   const [right, hand] = useState(() => {
     try {
       return (
-        localStorage.getItem("sss:v6c:" + import.meta.env.MODE + ":right") ===
+        localStorage.getItem("sss:v7:" + import.meta.env.MODE + ":right") ===
         "1"
       );
     } catch {
@@ -170,6 +174,24 @@ function Editor({ a }: { a: Studio }) {
           </div>
         </div>
         <button
+          className="startWork"
+          aria-label="新規作品作成"
+          title="新規作品作成"
+          onClick={() => show("new")}
+        >
+          <FilePlus2 />
+          <span>新規作成</span>
+        </button>
+        <button
+          className="designWork"
+          aria-label="テーマ・レイアウト"
+          title="テーマ・レイアウト"
+          onClick={() => show("design")}
+        >
+          <Palette />
+          <span>デザイン</span>
+        </button>
+        <button
           className="fileOpen"
           onClick={() => show("files")}
           aria-label="作品と保存"
@@ -217,7 +239,7 @@ function Editor({ a }: { a: Studio }) {
             hand(!right);
             try {
               localStorage.setItem(
-                "sss:v6c:" + import.meta.env.MODE + ":right",
+                "sss:v7:" + import.meta.env.MODE + ":right",
                 right ? "0" : "1",
               );
             } catch {}
@@ -303,7 +325,7 @@ function Editor({ a }: { a: Studio }) {
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 6C　書体・検証版</small>
+              <small className="staging">Phase 7　テーマ・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />
@@ -312,6 +334,9 @@ function Editor({ a }: { a: Studio }) {
           </div>
         </div>
       </div>
+      {(modal === "new" || modal === "design") && (
+        <Workshop edit={modal === "design"} a={a} close={close} />
+      )}
       {modal === "files" && <Files a={a} close={close} />}
       {modal === "preview" && <Preview a={a} close={close} />}
       {modal === "export" && <Export a={a} close={close} />}

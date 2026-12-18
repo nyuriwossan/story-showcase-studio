@@ -72,6 +72,7 @@ export function cloneBlock(b: Block, map = new Map<string, string>()): Block {
   return c;
 }
 export function clonePage(p: Page): Page {
+  p=structuredClone(p);
   const m = new Map<string, string>();
   const copy = {
     ...p,
@@ -91,6 +92,8 @@ export function duplicate(s: Session) {
   const copies = new Map<string, string>();
   for (const l of list) {
     const v = cloneLayer(l, copies);
+    delete v.mark;
+    delete v.slot;
     v.name = v.name.slice(0, 170) + " コピー";
     v.x += 20;
     v.y += 20;

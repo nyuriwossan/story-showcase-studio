@@ -16,7 +16,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v6c";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v7";
 export type Media = {
   raw: number[];
   blob: Blob;

@@ -29,7 +29,7 @@ import { Picture } from "./Board";
 import type { Studio } from "./studio";
 import { IconButton } from "./ui";
 type Props = { a: Studio; close: () => void };
-function Modal({
+export function Modal({
   title,
   children,
   close,
@@ -160,7 +160,7 @@ export function Export({ a, close }: Props) {
               height={valid ? target.height : undefined}
               a={a}
               page={page}
-              alpha={alpha}
+              alpha={alpha || page.transparent}
               limit={900}
             />
           </div>
@@ -264,11 +264,12 @@ export function Export({ a, close }: Props) {
             背景を透過する
             <input
               type="checkbox"
-              checked={alpha}
+              checked={alpha || !!page.transparent}
+              disabled={!!page.transparent}
               onChange={() => trans(!alpha)}
             />
           </label>
-          {alpha && (
+          {(alpha || page.transparent) && (
             <p>
               ページの背景色だけを除きます。全面にある画像も透過したい場合は、画像レイヤーを非表示にしてください。
             </p>
@@ -343,7 +344,7 @@ export function Files({ a, close }: Props) {
   return (
     <Modal title="作品と保存" close={close}>
       <div className="modalBody">
-        <p role="status">Phase 6C 検証版　·　{a.error || a.status}</p>
+        <p role="status">Phase 7 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>

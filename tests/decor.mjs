@@ -1,7 +1,7 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const dir = "evidence/phase6c/";
+const dir = "evidence/phase7/";
 for (const engine of (process.env.ENGINE ?? "chromium,webkit,firefox").split(
   ",",
 )) {

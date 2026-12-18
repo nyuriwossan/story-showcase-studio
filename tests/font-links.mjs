@@ -137,7 +137,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       return log;
     });
     fs.writeFileSync(
-      "evidence/phase6c/" + engine + "-links.json",
+      "evidence/phase7/" + engine + "-links.json",
       JSON.stringify(log, null, 2),
     );
     assert.ok(log.blocked);

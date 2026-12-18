@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 const base =
-  "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6c/";
+  "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-7/";
 const dir = "staging-dist/";
 const report = { base, time: new Date().toISOString(), sha256: {} };
 const queue = fs
@@ -37,7 +37,7 @@ await Promise.all(
     }
   }),
 );
-const results = process.env.EVIDENCE || "evidence/phase6c/pages";
+const results = process.env.EVIDENCE || "evidence/phase7/pages";
 fs.mkdirSync(results, { recursive: true });
 fs.writeFileSync(
   results + "/files.json",

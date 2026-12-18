@@ -469,7 +469,7 @@ export function Board({
       >
         <div
           data-trial={!!a.trial || !!a.typeTrial}
-          className="sheetPaper"
+          className={"sheetPaper" + (page.transparent ? " checks" : "")}
           style={{ width: k * page.width, height: k * h, left: v.x, top: v.y }}
         >
           <canvas ref={paper} aria-label="編集中のページ" />

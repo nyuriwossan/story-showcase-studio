@@ -1,3 +1,4 @@
+import { markup, palette, plan, brief, groups } from "./design/schema";
 import { decorSchema, material } from "./decor/catalog";
 import { parseSVG } from "./decor/svg";
 import { targets as decorTargets } from "./decor/link";
@@ -58,6 +59,8 @@ export const types = [
   "group",
 ] as const;
 const base = values.extend({
+  mark: markup.optional(),
+  slot: z.int().min(0).max(149).optional(),
   ...meta,
   type: z.enum(types),
   name,
@@ -84,6 +87,12 @@ const block = z.strictObject({
 });
 export type Block = z.infer<typeof block>;
 const page = z.strictObject({
+  fixBackground: z.boolean().optional(),
+  transparent: z.boolean().optional(),
+  design: palette.optional(),
+  grid: plan.optional(),
+  pins: z.array(z.enum(groups)).max(8).optional(),
+  person: z.int().min(0).max(49).optional(),
   ...meta,
   name,
   width: pixels,
@@ -107,6 +116,7 @@ const asset = z.strictObject({
 });
 export type Asset = z.infer<typeof asset>;
 const project = z.strictObject({
+  brief: brief.optional(),
   ...meta,
   kind: z.literal("story-showcase-studio"),
   schemaVersion: z.literal(6),
@@ -317,7 +327,11 @@ export const blockHeight = (b: Block) =>
     ? b.height
     : Math.max(
         b.height,
-        Math.ceil(bounds(b.layers.filter(unbound).map(frame)).bottom),
+        Math.ceil(
+          bounds(
+            b.layers.filter((l) => !l.mark?.parked && unbound(l)).map(frame),
+          ).bottom,
+        ),
       );
 export function layout(p: Page) {
   let total = 0;
@@ -340,7 +354,13 @@ export function layout(p: Page) {
         ? Math.max(
             p.height,
             total,
-            Math.ceil(bounds(p.layers.filter(unbound).map(frame)).bottom),
+            Math.ceil(
+              bounds(
+                p.layers
+                  .filter((l) => !l.mark?.parked && unbound(l))
+                  .map(frame),
+              ).bottom,
+            ),
           )
         : p.height,
   };
@@ -358,6 +378,7 @@ function sameKeys(keys: string[], ids: string[]) {
 export const used = (p: Project) =>
   new Set([
     ...(p.particles ?? []),
+    ...(p.brief?.cast.flatMap((c) => (c.portrait ? [c.portrait] : [])) ?? []),
     ...(p.art ?? []).filter((a) => !a.raw).map((a) => a.id),
     ...p.pages.flatMap((page) =>
       descendants(roots(page)).flatMap((l) =>
@@ -417,6 +438,8 @@ export function verifyProject(raw: unknown): Project {
   [p, p.theme, p.publication, ...p.assets].forEach(check);
   if (p.publication.pages.join() !== p.pages.map((x) => x.id).join())
     throw Error("掲載ページ参照が不正です");
+  if (p.brief?.cast.some((c) => c.portrait && !assets.has(c.portrait)))
+    throw Error("人物画像がありません");
   const library = new Set(p.particles);
   if (
     library.size !== (p.particles ?? []).length ||

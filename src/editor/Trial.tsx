@@ -111,7 +111,14 @@ function build(s: Session, apply: Apply, targets: string[]) {
         slot = slots[i];
       inherit(l, slot);
       ids[i] = slot.id;
-      for (const key of ["decor", "effect", "rich", "template"] as const)
+      for (const key of [
+        "decor",
+        "effect",
+        "rich",
+        "template",
+        "mark",
+        "slot",
+      ] as const)
         delete slot[key];
       Object.assign(slot, l);
     }

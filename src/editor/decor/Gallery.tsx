@@ -46,7 +46,7 @@ function Thumb({ id, theme }: { id: string; theme?: Project["theme"] }) {
   }, [id, theme?.ink, theme?.background]);
   return <canvas ref={canvas} width={200} height={124} aria-hidden />;
 }
-const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6c:decor:";
+const key = "story-showcase-studio:" + import.meta.env.MODE + ":v7:decor:";
 function get(kind: string): string[] {
   try {
     const a: unknown = JSON.parse(localStorage.getItem(key + kind) ?? "[]");

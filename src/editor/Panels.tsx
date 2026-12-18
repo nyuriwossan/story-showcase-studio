@@ -383,6 +383,14 @@ export function Pages({ a }: Props) {
             1120px。左上を基準にサイズを変更します。枠外の部分は出力に含まれません。
           </p>
           <label>
+            透明背景
+            <input
+              type="checkbox"
+              checked={!!p.transparent}
+              onChange={() => update({ transparent: !p.transparent })}
+            />
+          </label>
+          <label>
             共通背景を使う
             <input
               type="checkbox"
@@ -504,6 +512,7 @@ function Row({ a, l, nested }: { a: Studio; l: Layer; nested: boolean }) {
       >
         <Icon />
         <span>
+          {l.mark?.parked ? "未配置 · " : ""}
           {l.name}
           {l.type === "group" ? " (" + l.children?.length + ")" : ""}
         </span>

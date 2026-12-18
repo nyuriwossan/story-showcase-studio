@@ -1,3 +1,4 @@
+import { fillVacancy, unpark } from "./design/engine";
 import { missingLinks, detachMissing } from "./decor/link";
 import { rememberFaces } from "./type/fonts";
 import { roots, descendants } from "./model";
@@ -388,6 +389,10 @@ export class Studio {
     this.edit((s) => {
       const l = find(current(s), id)!;
       if (key === "visible" && l.locked) return;
+      if (key === "visible" && l.mark?.parked) {
+        unpark(l);
+        l.visible = false;
+      }
       l[key] = !l[key];
       l.updatedAt = now();
     });
@@ -420,6 +425,12 @@ export class Studio {
     )
       this.edit((s) => {
         const p = current(s);
+        delete p.fixBackground;
+        delete p.grid;
+        delete p.design;
+        delete p.transparent;
+        delete p.pins;
+        delete p.person;
         Object.assign(p, blankPage(p.name), {
           id: p.id,
           createdAt: p.createdAt,
@@ -507,6 +518,7 @@ export class Studio {
     );
     l.photo = defaults();
     insert(s, l);
+    if (!b) fillVacancy(p, l);
   }
   addImages = async (files: File[], replace?: string) => {
     if (!files.length || this.busy) return;

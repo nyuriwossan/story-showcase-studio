@@ -134,6 +134,7 @@ export function paint(
 ) {
   // Detached export canvases have no ancestor from which to inherit Japanese.
   if (canvas.lang !== "ja") canvas.lang = "ja";
+  alpha ||= !!page.transparent;
   const g = pixels(canvas, width, height);
   g.save();
   try {
@@ -204,6 +205,7 @@ export async function exportPNG(
   fit: Fit = "比率を維持",
   accept?: (messages: string[]) => boolean,
 ) {
+  transparent ||= !!page.transparent;
   const texts = descendants(roots(page)).filter((l) => l.visible && l.rich);
   const issues = await prepareFonts(texts, true);
   if (issues.some((issue) => issue.includes("読み込み失敗")))
