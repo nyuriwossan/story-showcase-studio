@@ -1,3 +1,4 @@
+import { compare, styled } from "./Compare";
 import { direction, formatOf, scaled } from "./transform";
 import { useRef, useState } from "react";
 import type { Studio } from "../studio";
@@ -435,6 +436,10 @@ export function TextTools({ a, l }: Props) {
             key={t}
             aria-pressed={t === tab}
             onClick={() => {
+              if (t !== tab && a.typeTrial) {
+                a.typeTrial = null;
+                a.notify();
+              }
               open(t);
             }}
           >
@@ -585,7 +590,7 @@ export function TextTools({ a, l }: Props) {
           range={range}
         />
       )}
-      {tab === "フォント" && <Fonts r={r} set={set} fail={a.fail} />}
+      {tab === "フォント" && <Fonts a={a} r={r} set={set} fail={a.fail} />}
       {tab === "文字装飾" && (
         <Effects fx={r.fx} set={(fx, g) => set({ fx }, g)} />
       )}
@@ -666,39 +671,19 @@ export function TextTools({ a, l }: Props) {
       )}
       {tab === "スタイル" && (
         <>
-          <div className="typeGrid">
+          <p>
+            作品上で見比べてから確定できます。文字方向・ルビ・部分装飾は保持します。円形と波形はルビなしの横書き1行用です。
+          </p>
+          <div className="typeGrid styleChoices">
             {[...samples, ...(a.p.styles ?? [])].map((s, i) => (
               <button
                 key={i}
+                aria-pressed={a.typeTrial?.key === "style-" + i}
                 onClick={() =>
-                  a.patch({
-                    ...direction(
-                      l,
-                      {
-                        ...r,
-                        ...s.style,
-                        ...("fontSize" in s
-                          ? {}
-                          : {
-                              vertical: r.vertical,
-                              align: r.align,
-                              cross: r.cross,
-                              fit: r.fit,
-                              min: r.min,
-                              wrap: r.wrap,
-                            }),
-                        runs: r.runs,
-                        rubies: r.rubies,
-                        tcy: r.tcy,
-                      },
-                      a.page,
-                    ),
-                    fill: s.fill,
-                    binding: "fixed",
-                    ...("fontSize" in s ? { fontSize: s.fontSize } : {}),
-                  })
+                  compare(a, "style-" + i, s.name, styled(l, a.page, s))
                 }
               >
+                <small>{"id" in s ? s.id : "自作"}</small>
                 {s.name}
               </button>
             ))}

@@ -1,5 +1,6 @@
+import { TypeBar } from "./type/Compare";
 import { TrialBar } from "./Trial";
-import { restoreCatalog, prepareFonts } from "./type/fonts";
+import { restoreCatalog, prepareFonts, holdFonts } from "./type/fonts";
 import { roots, descendants } from "./model";
 import { createRoot } from "react-dom/client";
 import {
@@ -22,9 +23,6 @@ import {
   SlidersHorizontal,
   Undo2,
   X,
-  ChevronDown,
-  ChevronUp,
-  Minus,
   FileStack,
 } from "lucide-react";
 import { restore } from "./storage";
@@ -52,12 +50,14 @@ function Editor({ a }: { a: Studio }) {
     return () => window.removeEventListener("sss-fonts", a.notify);
   }, [a]);
   useEffect(() => {
+    const release = holdFonts(descendants(roots(a.page)));
     void prepareFonts(descendants(roots(a.page)))
       .then((list) => {
         if (list.length && list.some((m) => m.includes("失敗")))
           a.fail(list[0]);
       })
       .catch(a.fail);
+    return release;
   }, [a.page]);
   const [tab, setTab] = useState(2),
     [level, setLevel] = useState(1);
@@ -69,28 +69,44 @@ function Editor({ a }: { a: Studio }) {
   const [right, hand] = useState(() => {
     try {
       return (
-        localStorage.getItem("sss:v6b:" + import.meta.env.MODE + ":right") ===
+        localStorage.getItem("sss:v6c:" + import.meta.env.MODE + ":right") ===
         "1"
       );
     } catch {
       return false;
     }
   });
+  const previousHeight = useRef(1);
+  function height(next: number) {
+    if (level) offsets.current[tab] = panel.current?.scrollTop ?? 0;
+    if (next) previousHeight.current = next;
+    setLevel(next);
+  }
   function switchTo(i: number) {
+    if (!level && i === tab) {
+      setLevel(previousHeight.current);
+      return;
+    }
     if (i !== tab) {
-      offsets.current[tab] = panel.current?.scrollTop ?? 0;
+      if (level) offsets.current[tab] = panel.current?.scrollTop ?? 0;
       last.current = tab;
     }
-    if (a.trial) {
+    if (!level && (a.trial || a.typeTrial)) {
+      setTab(i);
+      setLevel(previousHeight.current);
+      return;
+    }
+    if (a.trial || a.typeTrial) {
+      a.typeTrial = null;
       a.trial = null;
       a.notify();
     }
     setTab(i);
-    if (!level) setLevel(1);
+    if (!level) setLevel(previousHeight.current);
   }
   useLayoutEffect(() => {
-    if (panel.current) panel.current.scrollTop = offsets.current[tab];
-  }, [tab]);
+    if (level && panel.current) panel.current.scrollTop = offsets.current[tab];
+  }, [tab, level]);
   const props = { a, done: () => switchTo(2) };
   useEffect(() => {
     const flush = () => {
@@ -133,7 +149,7 @@ function Editor({ a }: { a: Studio }) {
   }, [a]);
   return (
     <div
-      className={"app tab" + tab + (a.trial ? " comparing" : "")}
+      className={"app tab" + tab + (a.trial || a.typeTrial ? " comparing" : "")}
       data-level={level}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -180,33 +196,6 @@ function Editor({ a }: { a: Studio }) {
           {a.error ? <CloudOff /> : a.dirty ? <Save /> : <Check />}
           <span>{a.status}</span>
         </button>
-        <select
-          className="compactLevel"
-          aria-label="パネル高さ"
-          value={level}
-          onChange={(e) => setLevel(Number(e.target.value))}
-        >
-          <option value="0">最小</option>
-          <option value="1">標準</option>
-          <option value="2">展開</option>
-        </select>
-        <div className="levels">
-          {(
-            [
-              ["最小", ChevronDown],
-              ["標準", Minus],
-              ["展開", ChevronUp],
-            ] as const
-          ).map(([name, Icon], i) => (
-            <IconButton
-              key={name}
-              name={"パネル" + name}
-              icon={Icon}
-              active={level === i}
-              onClick={() => setLevel(i)}
-            />
-          ))}
-        </div>
         <div className="history">
           <IconButton
             icon={Undo2}
@@ -228,7 +217,7 @@ function Editor({ a }: { a: Studio }) {
             hand(!right);
             try {
               localStorage.setItem(
-                "sss:v6b:" + import.meta.env.MODE + ":right",
+                "sss:v6c:" + import.meta.env.MODE + ":right",
                 right ? "0" : "1",
               );
             } catch {}
@@ -259,14 +248,23 @@ function Editor({ a }: { a: Studio }) {
         </div>
       )}
       <div className="workspace">
-        <Board a={a} preview={() => show("preview")} />
+        <Board
+          level={level}
+          height={height}
+          restoreHeight={previousHeight.current}
+          right={right}
+          a={a}
+          preview={() => show("preview")}
+        />
         <div className="deck">
           <TrialBar {...props} />
+          <TypeBar a={a} />
           <div className={"tabbar" + (right ? " reverse" : "")}>
             <button
               aria-label="戻る"
               onClick={() => {
-                if (a.trial) {
+                if (a.trial || a.typeTrial) {
+                  a.typeTrial = null;
                   a.trial = null;
                   a.notify();
                 } else switchTo(last.current);
@@ -299,13 +297,13 @@ function Editor({ a }: { a: Studio }) {
               </button>
             ))}
           </div>
-          <div className="panels" ref={panel}>
+          <div className="panels" id="workspacePanels" ref={panel}>
             <aside className="left">
               <Add {...props} />
               <div className="pagePart">
                 <Pages {...props} />
               </div>
-              <small className="staging">Phase 6B　装飾・検証版</small>
+              <small className="staging">Phase 6C　書体・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />

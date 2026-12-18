@@ -1681,3 +1681,109 @@ fieldset {
     justify-content: flex-end;
   }
 }
+
+/* View controls sit directly above the mobile panel, outside the drag surface. */
+.foldPanel,
+.panelHeight {
+  display: none;
+}
+@media (max-width: 860px), (orientation: landscape) and (max-height: 540px) {
+  .app .board {
+    container-type: inline-size;
+    min-height: 0;
+  }
+  .app .viewbar {
+    order: 1;
+    height: 48px;
+    flex: none;
+    gap: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    border-top: 1px solid #ceded9;
+    touch-action: manipulation;
+  }
+  .app .viewbar div {
+    gap: 0;
+  }
+  .app .viewbar button {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .app .viewbar .foldPanel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2f3ee;
+    color: #086658;
+  }
+  .viewbar.rightHand .foldPanel {
+    order: 3;
+  }
+  .viewbar.rightHand .panelHeight {
+    order: 2;
+  }
+  .app .viewbar .panelHeight,
+  .app .viewbar select.quality {
+    display: block;
+    height: 44px;
+    flex: 0 0 62px;
+    min-width: 0;
+    width: 62px;
+    font-size: 14px;
+    padding: 0 1px;
+  }
+  .app .viewbar .zoomText,
+  .app .viewbar button[aria-label="選択ツール"],
+  .app .viewbar button[aria-label="中央にスナップ"] {
+    display: none;
+  }
+  .app .viewbar > button span {
+    display: none;
+  }
+  .app[data-level="0"] .deck {
+    height: 50px;
+  }
+  .app[data-level="0"] .viewbar .panelHeight {
+    display: none;
+  }
+  @container (max-width: 389px) {
+    .app:not([data-level="0"]) .viewbar select.quality {
+      display: none;
+    }
+    .app .viewbar .panelHeight,
+    .app .viewbar select.quality {
+      width: 56px;
+      flex-basis: 56px;
+      font-size: 13px;
+    }
+  }
+  @container (max-width:319px) {
+    .app .viewbar {
+      overflow-x: auto;
+      justify-content: start;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 501px) {
+  .app[data-level="0"] .workspace {
+    flex-direction: column;
+  }
+  .app[data-level="0"] .deck {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  .app[data-level="0"] .tabbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 49px;
+  }
+  .app[data-level="0"] .tabbar > button {
+    display: flex;
+  }
+  .app .board .viewbar {
+    order: 1;
+  }
+}

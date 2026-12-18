@@ -1,7 +1,18 @@
+import type { Studio } from "../studio";
+import { compare } from "./Compare";
 import { useEffect, useState } from "react";
-import { catalog, bring, ensure, status, family, type Face } from "./fonts";
+import {
+  catalog,
+  bring,
+  ensure,
+  available,
+  covered,
+  status,
+  family,
+  type Face,
+} from "./fonts";
 import type { Rich } from "./settings";
-const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6b:";
+const key = "story-showcase-studio:" + import.meta.env.MODE + ":v6c:";
 function read(k: string): string[] {
   try {
     return JSON.parse(localStorage.getItem(key + k) ?? "[]");
@@ -42,10 +53,12 @@ export function FontSelect({
   );
 }
 export function Fonts({
+  a,
   r,
   set,
   fail,
 }: {
+  a: Studio;
   r: Rich;
   set: (v: Partial<Rich>) => void;
   fail: (e: unknown) => void;
@@ -57,8 +70,9 @@ export function Fonts({
     [sample, preview] = useState("星降る湖の夜  Moonlight"),
     [chosen, select] = useState(r.ja);
   useEffect(() => {
-    void ensure(chosen);
+    if (!a.typeTrial) void ensure(chosen);
   }, [chosen]);
+  const [target, aim] = useState("自動");
   const face = catalog.find((f) => f.id === chosen);
   function remember(k: string, ids: string[]) {
     try {
@@ -67,16 +81,24 @@ export function Fonts({
       fail("お気に入り・履歴を保存できません");
     }
   }
-  function use(id: string, ja: boolean) {
-    set(ja ? { ja: id } : { latin: id });
-    show(id);
-    const ids = [id, ...history.filter((x) => x !== id)].slice(0, 12);
-    recent(ids);
-    remember("recent", ids);
-  }
-  function show(id: string) {
+  function show(id: string, ja?: boolean) {
     select(id);
-    void ensure(id, true);
+    const f = catalog.find((v) => v.id === id);
+    if (!f) return;
+    const japanese =
+      ja ?? (target === "自動" ? f.lang !== "en" : target === "日本語");
+    compare(
+      a,
+      "face-" + id,
+      (japanese ? "日本語 · " : "欧文 · ") + f.name,
+      { rich: { ...r, ...(japanese ? { ja: id } : { latin: id }) } },
+      () => {
+        const ids = [id, ...history.filter((x) => x !== id)].slice(0, 12);
+        recent(ids);
+        remember("recent", ids);
+      },
+      id,
+    );
   }
   const list =
     cat === "最近"
@@ -95,11 +117,15 @@ export function Fonts({
         : f.min + "〜" + f.max;
   return (
     <>
-      <FontSelect label="日本語書体" value={r.ja} set={(id) => use(id, true)} />
+      <FontSelect
+        label="日本語書体"
+        value={r.ja}
+        set={(id) => show(id, true)}
+      />
       <FontSelect
         label="欧文書体"
         value={r.latin}
-        set={(id) => use(id, false)}
+        set={(id) => show(id, false)}
       />
       <label>
         書体を検索
@@ -122,6 +148,14 @@ export function Fonts({
           ))}
         </select>
       </label>
+      <label>
+        一覧で試す対象
+        <select value={target} onChange={(e) => aim(e.target.value)}>
+          <option>自動</option>
+          <option>日本語</option>
+          <option>欧文</option>
+        </select>
+      </label>
       <div className="fontList">
         {list
           .filter((f) =>
@@ -130,7 +164,7 @@ export function Fonts({
           .map((f) => (
             <button
               key={f.id}
-              aria-pressed={chosen === f.id}
+              aria-pressed={a.typeTrial?.key === "face-" + f.id}
               onClick={() => show(f.id)}
             >
               {f.name} · {weights(f)}
@@ -149,7 +183,14 @@ export function Fonts({
       {face && (
         <>
           <strong>
-            {face.name} · {face.category} · {weights(face)}
+            {face.name} · {face.category} · {weights(face)} ·{" "}
+            {available(face.id)
+              ? "使用可能"
+              : status.get(face.id)?.includes("失敗")
+                ? "失敗・代替表示"
+                : status.has(face.id)
+                  ? "確認中"
+                  : "未取得"}
           </strong>
           <div
             className="specimen"
@@ -157,10 +198,13 @@ export function Fonts({
           >
             {sample}
           </div>
+          {available(chosen) && !covered(chosen, sample) && (
+            <small>見本に未収録の文字があり、代替字形を含みます。</small>
+          )}
           {status.has(chosen) && <p role="alert">{status.get(chosen)}</p>}
           <div className="typeGrid">
-            <button onClick={() => use(chosen, true)}>日本語に適用</button>
-            <button onClick={() => use(chosen, false)}>欧文に適用</button>
+            <button onClick={() => show(chosen, true)}>日本語で試す</button>
+            <button onClick={() => show(chosen, false)}>欧文で試す</button>
             <button
               onClick={() => {
                 const ids = favorites.includes(chosen)

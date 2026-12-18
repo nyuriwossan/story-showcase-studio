@@ -200,3 +200,34 @@
 .frameFields .numeric input[type="number"] {
   width: 90px;
 }
+.styleChoices {
+  max-height: min(46vh, 460px);
+  overflow: auto;
+  grid-auto-rows: minmax(48px, auto);
+}
+.styleChoices button {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.styleChoices button small {
+  color: #657879;
+  font-size: 11px;
+}
+.specimen {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.fontList button {
+  min-height: 44px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.app .typeTrial [role="status"] {
+  max-width: 100%;
+}
+.typeTrial {
+  max-width: 100%;
+}

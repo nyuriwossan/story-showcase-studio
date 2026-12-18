@@ -60,13 +60,20 @@ const qualityFiles = {
 fs.mkdirSync(root + "quality", { recursive: true });
 for (const [name, path] of Object.entries(qualityFiles))
   fs.copyFileSync(path, root + "quality/" + name);
+const { default: manifest } = await import("./src/editor/type/faces.ts");
+const fontFiles = new Set(
+  manifest.flatMap((f) => ["fonts/" + f.id + ".txt", "fonts/" + f.id + ".ttf"]),
+);
+assert.equal(fontFiles.size, 120);
+for (const path of fontFiles)
+  assert(
+    fs.readFileSync(root + path).equals(fs.readFileSync("public/" + path)),
+  );
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
     f === "fonts" ||
-      /^fonts\/(ShipporiMincho|ZenKakuGothicNew|ZenMaruGothic|YujiSyuku|GreatVibes|Lora|Montserrat|Orbitron)\.(ttf|txt)$/.test(
-        f,
-      ) ||
+      fontFiles.has(f) ||
       f === "quality" ||
       f === "quality/lab.js" ||
       Object.keys(qualityFiles).some((n) => f === "quality/" + n) ||

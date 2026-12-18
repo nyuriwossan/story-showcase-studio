@@ -178,6 +178,7 @@ export function audition(
       t.view = preview(a.s, apply, targets).view;
       t.replace = true;
     }
+    a.typeTrial = null;
     a.trial = t;
     a.notify();
   } catch (e) {

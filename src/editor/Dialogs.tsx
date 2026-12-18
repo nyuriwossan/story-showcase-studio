@@ -343,7 +343,7 @@ export function Files({ a, close }: Props) {
   return (
     <Modal title="作品と保存" close={close}>
       <div className="modalBody">
-        <p role="status">Phase 6B 検証版　·　{a.error || a.status}</p>
+        <p role="status">Phase 6C 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>

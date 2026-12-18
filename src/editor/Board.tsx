@@ -63,7 +63,21 @@ export function Picture({
   }, [fontVersion, a.p, page, limit, alpha, width, height, fit]);
   return <canvas ref={ref} aria-label="作品プレビュー" />;
 }
-export function Board({ a, preview }: { a: Studio; preview: () => void }) {
+export function Board({
+  a,
+  preview,
+  level,
+  height,
+  restoreHeight,
+  right,
+}: {
+  a: Studio;
+  preview: () => void;
+  level: number;
+  height: (v: number) => void;
+  restoreHeight: number;
+  right: boolean;
+}) {
   const area = useRef<HTMLDivElement>(null),
     paper = useRef<HTMLCanvasElement>(null),
     host = useRef<HTMLDivElement>(null),
@@ -83,6 +97,9 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
       ...a.s,
       camera: typeof value === "function" ? value(a.s.camera) : value,
     };
+    // Camera changes have no effect on the candidate's source project.
+    if (a.trial) a.trial.base = a.s;
+    if (a.typeTrial) a.typeTrial.base = a.s;
     a.schedule();
   };
   const chosen = a.single;
@@ -98,12 +115,15 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     patch: Partial<Values>;
   } | null>(null);
   const temp = draft && draft.base === text ? draft.patch : null;
-  const page = a.trial
-    ? a.trial.view.project.pages.find((p) => p.id === a.page.id)!
-    : temp
-      ? structuredClone(a.page)
-      : a.page;
-  if (!a.trial && temp && text) Object.assign(find(page, text.id)!, temp);
+  const page =
+    a.typeTrial?.page ??
+    (a.trial
+      ? a.trial.view.project.pages.find((p) => p.id === a.page.id)!
+      : temp
+        ? structuredClone(a.page)
+        : a.page);
+  if (!a.trial && !a.typeTrial && temp && text)
+    Object.assign(find(page, text.id)!, temp);
   const edited = text && find(page, text.id);
   const previewType = (patch: Partial<Values> | null) =>
     setDraft(text && patch ? { base: text, patch } : null);
@@ -264,6 +284,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
     const frame = requestAnimationFrame(() => {
       const fast =
         !!a.trial ||
+        !!a.typeTrial ||
         (recent &&
           a.quality !== "軽量" &&
           (a.single?.photo !== undefined ||
@@ -291,7 +312,26 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
   };
   return (
     <div className="board">
-      <div className="viewbar">
+      <div className={"viewbar" + (right ? " rightHand" : "")}>
+        <button
+          className="foldPanel"
+          aria-expanded={level !== 0}
+          aria-controls="workspacePanels"
+          aria-label={level ? "パネルを折りたたむ" : "パネルを開く"}
+          onClick={() => height(level ? 0 : restoreHeight)}
+        >
+          {level ? "▼" : "▲"}
+        </button>
+        <select
+          className="panelHeight"
+          aria-label="パネル高さ"
+          value={level}
+          onChange={(e) => height(Number(e.target.value))}
+        >
+          <option value="0">最小</option>
+          <option value="1">標準</option>
+          <option value="2">展開</option>
+        </select>
         <div>
           <IconButton
             name="選択ツール"
@@ -428,7 +468,7 @@ export function Board({ a, preview }: { a: Studio; preview: () => void }) {
         }}
       >
         <div
-          data-trial={!!a.trial}
+          data-trial={!!a.trial || !!a.typeTrial}
           className="sheetPaper"
           style={{ width: k * page.width, height: k * h, left: v.x, top: v.y }}
         >

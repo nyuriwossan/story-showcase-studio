@@ -39,6 +39,7 @@ type Edit = (s: Session) => void;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export class Studio {
   direct = false;
+  typeTrial: import("./type/Compare").TypeTrial | null = null;
   trial: import("./Trial").Trial | null = null;
 
   s: Session;
@@ -105,6 +106,7 @@ export class Studio {
   };
   snapshot = () => this.counter;
   notify = () => {
+    if (this.typeTrial?.base !== this.s) this.typeTrial = null;
     if (this.trial?.base !== this.s) this.trial = null;
     this.counter++;
     this.listeners.forEach((l) => l());

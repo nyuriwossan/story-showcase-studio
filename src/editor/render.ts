@@ -206,6 +206,10 @@ export async function exportPNG(
 ) {
   const texts = descendants(roots(page)).filter((l) => l.visible && l.rich);
   const issues = await prepareFonts(texts, true);
+  if (issues.some((issue) => issue.includes("読み込み失敗")))
+    throw Error(
+      "書体の読み込みに失敗しました。再取得するか別の書体を選択してください。",
+    );
   for (const l of texts)
     if (!l.decor && compose(l).over)
       issues.push(l.name + " が文字枠を超えています");

@@ -1,3 +1,4 @@
+import faces from "./faces";
 import type { Layer, Project } from "../model";
 import { split, type Rich } from "./settings";
 
@@ -8,6 +9,7 @@ export type Face = {
   min: number;
   max: number;
   rights?: string;
+  lang?: string;
 };
 export const catalog: Face[] = [
   {
@@ -24,28 +26,9 @@ export const catalog: Face[] = [
     min: 100,
     max: 900,
   },
-  ...[
-    ["Shippori Mincho", "明朝"],
-    ["Zen Kaku Gothic New", "ゴシック"],
-    ["Zen Maru Gothic", "丸文字"],
-    ["Yuji Syuku", "筆文字"],
-    ["Lora", "欧文セリフ"],
-    ["Montserrat", "サンセリフ"],
-    ["Great Vibes", "筆記体"],
-    ["Orbitron", "SF"],
-  ].map(([name, category]) => ({
-    id: name.replaceAll(" ", ""),
-    name,
-    category,
-    min: name === "Montserrat" ? 100 : 400,
-    max:
-      name === "Lora"
-        ? 700
-        : ["Montserrat", "Orbitron"].includes(name)
-          ? 900
-          : 400,
-  })),
+  ...faces,
 ];
+const hashes = new Map(faces.map((f) => [f.id, f.hash]));
 const built = new Set(catalog.slice(2).map((f) => f.id));
 const system = (id: string) => id === "serif" || id === "sans-serif";
 export const family = (id: string) =>
@@ -56,6 +39,40 @@ export function forChar(r: Rich, s: string) {
 }
 export const status = new Map<string, string>();
 const ready = new Map<string, (n: number) => boolean>();
+const loaded = new Map<string, { face: FontFace; size: number }>();
+const pins = new Map<string, number>();
+export function available(id: string) {
+  return system(id) || ready.has(id);
+}
+export function holdFonts(layers: Layer[], also: string[] = []) {
+  const ids = new Set([
+    ...also,
+    ...layers.flatMap((l) => usage(l).map((u) => u.id)),
+  ]);
+  for (const id of ids) pins.set(id, (pins.get(id) ?? 0) + 1);
+  return () => {
+    for (const id of ids) {
+      const count = pins.get(id) ?? 0;
+      if (count <= 1) pins.delete(id);
+      else pins.set(id, count - 1);
+    }
+  };
+}
+// Bound inactive native faces and parsed font data. The IDB copy stays available.
+function trim() {
+  let bytes = 0,
+    count = 0;
+  for (const [id, item] of [...loaded].reverse()) {
+    if (pins.has(id)) continue;
+    bytes += item.size;
+    if (++count > 8 || bytes > 40 * 1024 * 1024) {
+      document.fonts.delete(item.face);
+      loaded.delete(id);
+      ready.delete(id);
+      status.delete(id);
+    }
+  }
+}
 const pending = new Map<string, Promise<void>>();
 export let fontVersion = 0;
 const changed = () => {
@@ -71,7 +88,7 @@ async function transaction<T>(
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const req = indexedDB.open(
-        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v6b",
+        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v6c",
         1,
       );
       req.onupgradeneeded = () => {
@@ -110,9 +127,15 @@ async function register(id: string, bytes: ArrayBuffer) {
     weight: min === max ? String(min) : min + " " + max,
   });
   await face.load();
-  document.fonts.add(face);
+
   // Verify the cmap before registering the face as available.
   font.hasGlyphForCodePoint(32);
+  const old = loaded.get(id);
+  if (old) document.fonts.delete(old.face);
+  document.fonts.add(face);
+  loaded.delete(id);
+  loaded.set(id, { face, size: bytes.byteLength });
+  trim();
   ready.set(id, (n) => {
     try {
       return font.hasGlyphForCodePoint(n);
@@ -149,7 +172,14 @@ export async function bring(file: File) {
   return meta;
 }
 export function ensure(id: string, retry = false): Promise<void> {
-  if (system(id) || ready.has(id)) return Promise.resolve();
+  if (available(id)) {
+    const cached = loaded.get(id);
+    if (cached) {
+      loaded.delete(id);
+      loaded.set(id, cached);
+    }
+    return Promise.resolve();
+  }
   if (pending.has(id)) return pending.get(id)!;
   if (status.has(id) && !retry) return Promise.resolve();
   status.set(id, "書体を読み込み中…");
@@ -161,13 +191,22 @@ export function ensure(id: string, retry = false): Promise<void> {
       } catch {
         if (!built.has(id)) throw Error("端末の書体を読み出せません");
       }
+      const digest = hashes.get(id);
+      if (bytes && digest && (await hash(bytes)) !== digest) bytes = undefined;
       const needDownload = !bytes && built.has(id);
       if (needDownload) {
         const response = await fetch(
           import.meta.env.BASE_URL + "fonts/" + id + ".ttf",
+          {
+            cache: retry ? "reload" : "default",
+            signal: AbortSignal.timeout(30000),
+            redirect: "error",
+          },
         );
         if (!response.ok) throw Error("書体を取得できません");
         bytes = await response.arrayBuffer();
+        if (!digest || (await hash(bytes)) !== digest)
+          throw Error("書体データの照合に失敗しました");
       }
       if (!bytes || (!built.has(id) && id !== "local_" + (await hash(bytes))))
         throw Error("書体がありません。同じファイルを再導入してください");
@@ -232,9 +271,14 @@ export function warnings(l: Layer) {
 }
 export async function prepareFonts(layers: Layer[], retry = false) {
   const ids = new Set(layers.flatMap((l) => usage(l).map((u) => u.id)));
-  for (const id of ids) await ensure(id, retry);
-  await document.fonts.ready;
-  return [...new Set(layers.flatMap(warnings))];
+  const release = holdFonts(layers);
+  try {
+    for (const id of ids) await ensure(id, retry);
+    await document.fonts.ready;
+    return [...new Set(layers.flatMap(warnings))];
+  } finally {
+    release();
+  }
 }
 
 // Keep a portable reference and family name, never user file bytes, paths or license text.
