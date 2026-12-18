@@ -1,5 +1,9 @@
 # 新しいCodexチャットでの再開手順
 
+## 最新　Phase 7の実機確認・レビュー待ち
+
+[実装報告](PHASE_7_REPORT.md)・[試験と残課題](PHASE_7_TESTS.md)と新しい利用者指示を確認する。先端は main ではなく feature/phase-7-themes-templates を照合。基点 phase-6-approved、ビルド ed1e2dc、配信52c338e、保存v7。提出後の差分は試験・文書・証跡のみであることを確認する。旧版は作品ZIPで移行。iPhoneとPCの判定、ChatGPTレビューによる指示を待つ。Phase 7未承認、Phase 8未着手。[次工程への申し送り](PHASE_8_HANDOFF.md)。以下はPhase 6承認時点の再開記録。
+
 ## 現在の状態
 
 作品紹介画像工房は画像と文章を端末内で編集するReact・TypeScript・Viteのアプリ。Phase 0〜6正式承認済み。利用者がiPhone 16eとWindows PCで6Aの6項目、6Bの8項目、6Cの8項目を確認し、22項目すべて合格。確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。

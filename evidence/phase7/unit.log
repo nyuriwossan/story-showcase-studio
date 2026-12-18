@@ -1,0 +1,57 @@
+
+> story-showcase-studio@1.0.0 unit
+> node tests/model.mjs
+
+✔ U1 project validation and JSON (24.301115ms)
+✔ U2 nested order and independent copy (3.478923ms)
+✔ U3 inverse of group with 90 degree rotation (1.464514ms)
+✔ U4 independent vertical flow and paint order (4.082929ms)
+✔ U5 locks, alignment and cross-block group guard (2.182319ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.682443
+✔ Expand selection to include the full ZWJ sequence (1.493116ms)
+✔ Insertion in ruby, deletion before ruby and full replacement (0.502916ms)
+✔ Clear intersecting styles without dropping adjacent text (0.198505ms)
+✔ Use actual caret for repeated characters (0.175971ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7.455685
+✔ Reorient old title and keep its frame inside the page (5.751205ms)
+✔ Each corner preserves the opposite corner and typography across rotations (0.787679ms)
+✔ Four frame edges resize one axis at constant layer scale (0.54606ms)
+✔ Repeated layer scaling and group release preserve effective type size (6.571823ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.017663
+SH 21, DC 180/180 (12 categories), 0 pending, 30 distinct presets. Catalog matches definitions and specification.
+All 47 original records and 4 preset definitions preserved.
+182 unique IDs, all original texts and ordering match. All seven columns populated.
+✔ 43 independent themes x 98 structures, verified including every role and asset (4126.615172ms)
+✔ all six design formats project only explicit fields, reject external data (5.751245ms)
+✔ role recovery, individual pin, partial palette, ownership and independent clone (6.593645ms)
+✔ ordered character fields, shared references and deliberate direct overrides (8.142583ms)
+✔ manual image insert fills missing role, long text retained (30.088602ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4188.610444

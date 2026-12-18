@@ -1,5 +1,7 @@
 # UI・UX仕様書（S01, S02, S07, S08）
 
+**Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
+
 **Phase 6C 検証版**　モバイルのパネル上端に開閉・高さ・表示操作を配置。最下段の構成は6Bを継承。フォントとスタイルは候補を比較し、確定かキャンセルを選ぶ。[操作仕様](PHASE_6C_DESIGN.md)
 
 ## Phase 6B　追加仕様

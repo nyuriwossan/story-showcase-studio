@@ -1,5 +1,7 @@
 # 総合仕様書（確定版）
 
+**Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
+
 **Phase 6C 検証版**　確定182件と追加2件を維持。下部パネル開閉と表示操作をUX6C-01、書体と文字スタイルの試し表示・確定・取消をUX6C-02として[別記](REQUIREMENTS_TRACEABILITY.md)。
 
 ## Phase 6B　追加仕様

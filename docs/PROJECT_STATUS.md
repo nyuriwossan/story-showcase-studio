@@ -1,5 +1,11 @@
 # 作品紹介画像工房　開発状況
 
+## 最新　Phase 7検証版を提出、未承認
+
+[報告](PHASE_7_REPORT.md) ・ [試験](PHASE_7_TESTS.md) ・ [実機票](PHASE_7_QUICK_CHECK.md) ・ [検証URL](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-7/)
+
+43テーマ、98レイアウト、10構成、新規作成、連動、共有を実装。基点9dc4599、実装ed1e2dc、配信52c338e。既存186件と追加4件。自動検査とHTTPS照合済み。実機とレビュー待ち。Phase 8未着手。以下はPhase 6承認時の履歴。
+
 ## 現在の判定
 
 Phase 0〜6正式承認済み。Phase 6CとPhase 6全体について、利用者が提出実装と下記実機確認項目を承認した。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。

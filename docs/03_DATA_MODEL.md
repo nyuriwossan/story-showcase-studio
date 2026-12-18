@@ -1,5 +1,7 @@
 # 共通データモデルと実装上の判断
 
+**Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
+
 **Phase 6C 検証版**　Project v6を継続。パネル高さ、比較用ページ、書体バイト列を作品に格納しない。文字スタイルは設定に展開。端末内はv6cに分離し、旧環境から作品ZIPを読み込む。[設計](PHASE_6C_DESIGN.md)
 
 ## Phase 6A 検証範囲

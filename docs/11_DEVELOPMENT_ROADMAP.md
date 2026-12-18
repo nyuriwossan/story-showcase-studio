@@ -1,5 +1,7 @@
 # 開発ロードマップ — Phase 0〜9
 
+**最新**　[Phase 7検証版を提出](PHASE_7_REPORT.md)。利用者の実機確認とChatGPTレビュー待ち。Phase 8未着手。以下は開始前の記録。
+
 ## 現在の判定
 
 Phase 0〜6正式承認済み。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。 [Phase 6承認記録](PHASE_6C_REPORT.md)の範囲で実機22項目合格。確定182件＋追加UX4件（UX6B-01・02、UX6C-01・02）＝186件。

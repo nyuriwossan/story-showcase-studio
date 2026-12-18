@@ -1,0 +1,82 @@
+{
+  "engine": "firefox",
+  "startup": 649,
+  "initial": 0,
+  "sizes": [
+    {
+      "width": 320,
+      "height": 568,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 550.4500122070312,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 903.5333251953125,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 377.79998779296875,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 390,
+      "height": 470,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 455.3999938964844,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 860,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 785.2999877929688,
+      "tap": [
+        93,
+        44
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 818.1666870117188,
+      "tap": [
+        44,
+        44
+      ]
+    }
+  ],
+  "errors": [],
+  "base": "http://127.0.0.1:4354/phase-7/",
+  "version": "162.0"
+}

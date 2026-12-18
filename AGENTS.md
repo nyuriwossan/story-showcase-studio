@@ -1,5 +1,9 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
+## 最新　Phase 7検証版提出・正式承認待ち
+
+[提出報告](docs/PHASE_7_REPORT.md)、[状態](docs/PROJECT_STATUS.md)、[再開手順](docs/NEXT_SESSION_HANDOFF.md)を先に読む。作業先 feature/phase-7-themes-templates。承認済みはPhase 6まで。利用者の実機確認とChatGPTレビューを待ち、無断で承認、次工程、main統合、本番公開を行わない。検証版はphase-7/、保存キーはv7。確定182件、UX6の4件、UX7の4件を維持。以下の開始前の記述はPhase 6承認時の履歴。
+
 ## 現在の基点と作業範囲
 
 Phase 0〜6正式承認済み。6Cは両端末8項目、Phase 6全体は22項目合格。[承認記録](docs/PHASE_6C_REPORT.md)と[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を先に読む。全体の承認タグ [phase-6-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6-approved) と個別の [phase-6c-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-6c-approved) は同じ承認コミットを指す。次の基点は `phase-6-approved`。承認ブランチは `feature/phase-6c-fonts-styles`。

@@ -1,5 +1,7 @@
 # 保存・出力・バックアップ・ライブラリ
 
+**Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
+
 ## Phase 6A 検証範囲
 
 v6aで作品・書体・お気に入り・履歴を分離。v5の作品ZIPは新規作品として移行し、保存済み素材版を引き継ぐ。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。

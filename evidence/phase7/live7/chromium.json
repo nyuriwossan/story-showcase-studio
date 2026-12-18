@@ -1,0 +1,82 @@
+{
+  "engine": "chromium",
+  "startup": 919,
+  "initial": 0,
+  "sizes": [
+    {
+      "width": 320,
+      "height": 568,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 550.453125,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 903.53125,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 377.796875,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 390,
+      "height": 470,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 455.390625,
+      "tap": [
+        44,
+        44
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 860,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 785.296875,
+      "tap": [
+        93,
+        44
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "head": 0,
+      "dialog": 0,
+      "options": 0,
+      "footer": 818.171875,
+      "tap": [
+        44,
+        44
+      ]
+    }
+  ],
+  "errors": [],
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-7/",
+  "version": "160.0.8195.19"
+}
