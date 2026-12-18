@@ -1,0 +1,68 @@
+[
+  {
+    "brightness": 0,
+    "pair": [
+      "chromium",
+      "webkit"
+    ],
+    "different": 1925604,
+    "maxRGB": 43,
+    "maeRGB": 2.0513540237768635,
+    "maxAlpha": 0
+  },
+  {
+    "brightness": 0,
+    "pair": [
+      "chromium",
+      "firefox"
+    ],
+    "different": 0,
+    "maxRGB": 0,
+    "maeRGB": 0.0,
+    "maxAlpha": 0
+  },
+  {
+    "brightness": 0,
+    "pair": [
+      "webkit",
+      "firefox"
+    ],
+    "different": 1925604,
+    "maxRGB": 43,
+    "maeRGB": 2.0513540237768635,
+    "maxAlpha": 0
+  },
+  {
+    "brightness": 17,
+    "pair": [
+      "chromium",
+      "webkit"
+    ],
+    "different": 1769800,
+    "maxRGB": 37,
+    "maeRGB": 1.7122854747751868,
+    "maxAlpha": 0
+  },
+  {
+    "brightness": 17,
+    "pair": [
+      "chromium",
+      "firefox"
+    ],
+    "different": 0,
+    "maxRGB": 0,
+    "maeRGB": 0.0,
+    "maxAlpha": 0
+  },
+  {
+    "brightness": 17,
+    "pair": [
+      "webkit",
+      "firefox"
+    ],
+    "different": 1769800,
+    "maxRGB": 37,
+    "maeRGB": 1.7122854747751868,
+    "maxAlpha": 0
+  }
+]

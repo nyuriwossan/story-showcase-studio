@@ -1,0 +1,5836 @@
+{
+  "themes": [
+    {
+      "name": "AIチャット背景同化",
+      "values": {
+        "bg": "#151516",
+        "main": "#e5e7eb",
+        "sub": "#bbb4ed",
+        "accent": "#9876ff",
+        "body": "#b8b8b8",
+        "title": "MPLUS2",
+        "heading": "ZenKakuGothicNew",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Inter",
+        "style": 0,
+        "frame": 0,
+        "rule": 36,
+        "fx": 0,
+        "pattern": 0,
+        "tone": 0,
+        "space": 5,
+        "gap": 1
+      }
+    },
+    {
+      "name": "ミニマル",
+      "values": {
+        "bg": "#fafaf6",
+        "main": "#183630",
+        "sub": "#426663",
+        "accent": "#299581",
+        "body": "#273d37",
+        "title": "ZenKakuGothicNew",
+        "heading": "MPLUS2",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Raleway",
+        "style": 30,
+        "frame": 0,
+        "rule": 36,
+        "fx": 0,
+        "pattern": 0,
+        "tone": 0,
+        "space": 9,
+        "gap": 2
+      }
+    },
+    {
+      "name": "モノクロ",
+      "values": {
+        "bg": "#eeeeeb",
+        "main": "#111111",
+        "sub": "#484848",
+        "accent": "#737373",
+        "body": "#181818",
+        "title": "ZenOldMincho",
+        "heading": "ZenKakuGothicAntique",
+        "copy": "ZenKakuGothicAntique",
+        "latin": "BebasNeue",
+        "style": 24,
+        "frame": 13,
+        "rule": 37,
+        "fx": 81,
+        "pattern": 163,
+        "tone": 1,
+        "space": 6,
+        "gap": 1
+      }
+    },
+    {
+      "name": "モダン",
+      "values": {
+        "bg": "#14203b",
+        "main": "#ffffff",
+        "sub": "#8fdadb",
+        "accent": "#ff805f",
+        "body": "#e4ebf3",
+        "title": "DelaGothicOne",
+        "heading": "MPLUS2",
+        "copy": "BIZUDPGothic",
+        "latin": "Montserrat",
+        "style": 0,
+        "frame": 6,
+        "rule": 38,
+        "fx": 26,
+        "pattern": 170,
+        "tone": 5,
+        "space": 5,
+        "gap": 2
+      }
+    },
+    {
+      "name": "淡い恋",
+      "values": {
+        "bg": "#fff1ef",
+        "main": "#953953",
+        "sub": "#85435a",
+        "accent": "#ef8fa3",
+        "body": "#553848",
+        "title": "HinaMincho",
+        "heading": "ZenMaruGothic",
+        "copy": "ZenMaruGothic",
+        "latin": "Allura",
+        "style": 3,
+        "frame": 7,
+        "rule": 52,
+        "fx": 10,
+        "pattern": 164,
+        "tone": 4,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "桜の約束",
+      "values": {
+        "bg": "#fff6fa",
+        "main": "#86284d",
+        "sub": "#874059",
+        "accent": "#d05584",
+        "body": "#523849",
+        "title": "KleeOne",
+        "heading": "ShipporiMincho",
+        "copy": "ShipporiMincho",
+        "latin": "Parisienne",
+        "style": 16,
+        "frame": 10,
+        "rule": 43,
+        "fx": 1,
+        "pattern": 165,
+        "tone": 0,
+        "space": 7,
+        "gap": 1
+      }
+    },
+    {
+      "name": "甘い日常",
+      "values": {
+        "bg": "#fff2d2",
+        "main": "#793736",
+        "sub": "#943e3c",
+        "accent": "#e7825f",
+        "body": "#5d4436",
+        "title": "HachiMaruPop",
+        "heading": "MPLUSRounded1c",
+        "copy": "ZenMaruGothic",
+        "latin": "Poppins",
+        "style": 10,
+        "frame": 20,
+        "rule": 38,
+        "fx": 88,
+        "pattern": 166,
+        "tone": 5,
+        "space": 6,
+        "gap": 2
+      }
+    },
+    {
+      "name": "大人の恋愛",
+      "values": {
+        "bg": "#391f32",
+        "main": "#f4d6b3",
+        "sub": "#eebbd4",
+        "accent": "#dba675",
+        "body": "#f9e6ed",
+        "title": "ShipporiMinchoB1",
+        "heading": "KaiseiOpti",
+        "copy": "ShipporiMincho",
+        "latin": "BodoniModa",
+        "style": 15,
+        "frame": 6,
+        "rule": 55,
+        "fx": 24,
+        "pattern": 167,
+        "tone": 0,
+        "space": 9,
+        "gap": 1
+      }
+    },
+    {
+      "name": "ゴシック",
+      "values": {
+        "bg": "#20162e",
+        "main": "#e1cde9",
+        "sub": "#ca9cda",
+        "accent": "#b588d1",
+        "body": "#ede5fa",
+        "title": "ZenOldMincho",
+        "heading": "KaiseiTokumin",
+        "copy": "ShipporiMincho",
+        "latin": "UnifrakturMaguntia",
+        "style": 3,
+        "frame": 2,
+        "rule": 54,
+        "fx": 42,
+        "pattern": 168,
+        "tone": 3,
+        "space": 8,
+        "gap": 1
+      }
+    },
+    {
+      "name": "黒薔薇",
+      "values": {
+        "bg": "#190e18",
+        "main": "#ffafbe",
+        "sub": "#e994a2",
+        "accent": "#d5335a",
+        "body": "#ffe2ec",
+        "title": "KaiseiTokumin",
+        "heading": "ShipporiMinchoB1",
+        "copy": "ZenOldMincho",
+        "latin": "PirataOne",
+        "style": 14,
+        "frame": 8,
+        "rule": 44,
+        "fx": 2,
+        "pattern": 169,
+        "tone": 6,
+        "space": 7,
+        "gap": 2
+      }
+    },
+    {
+      "name": "真紅の執着",
+      "values": {
+        "bg": "#24090c",
+        "main": "#ff9090",
+        "sub": "#ffc1b9",
+        "accent": "#e32636",
+        "body": "#f9e7d5",
+        "title": "ReggaeOne",
+        "heading": "ZenOldMincho",
+        "copy": "ShipporiMincho",
+        "latin": "UnifrakturMaguntia",
+        "style": 4,
+        "frame": 2,
+        "rule": 54,
+        "fx": 97,
+        "pattern": 170,
+        "tone": 6,
+        "space": 6,
+        "gap": 1
+      }
+    },
+    {
+      "name": "月下の誘惑",
+      "values": {
+        "bg": "#14132d",
+        "main": "#f4f1ff",
+        "sub": "#b1b1e8",
+        "accent": "#c7ace7",
+        "body": "#dedaf3",
+        "title": "SawarabiMincho",
+        "heading": "HinaMincho",
+        "copy": "ShipporiMincho",
+        "latin": "PinyonScript",
+        "style": 15,
+        "frame": 11,
+        "rule": 42,
+        "fx": 55,
+        "pattern": 171,
+        "tone": 3,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "王宮",
+      "values": {
+        "bg": "#102147",
+        "main": "#ffe59f",
+        "sub": "#f3cd76",
+        "accent": "#c59c39",
+        "body": "#fff9d6",
+        "title": "ShipporiMincho",
+        "heading": "KaiseiTokumin",
+        "copy": "ShipporiMincho",
+        "latin": "Cinzel",
+        "style": 1,
+        "frame": 3,
+        "rule": 41,
+        "fx": 20,
+        "pattern": 172,
+        "tone": 0,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "貴族",
+      "values": {
+        "bg": "#f9f3df",
+        "main": "#572d40",
+        "sub": "#7b414d",
+        "accent": "#aa8140",
+        "body": "#382f36",
+        "title": "KaiseiOpti",
+        "heading": "KaiseiDecol",
+        "copy": "ShipporiMinchoB1",
+        "latin": "CormorantGaramond",
+        "style": 11,
+        "frame": 4,
+        "rule": 40,
+        "fx": 64,
+        "pattern": 173,
+        "tone": 0,
+        "space": 9,
+        "gap": 1
+      }
+    },
+    {
+      "name": "古い洋館",
+      "values": {
+        "bg": "#352315",
+        "main": "#f2d299",
+        "sub": "#ecc687",
+        "accent": "#cb9b55",
+        "body": "#f7efd9",
+        "title": "ZenOldMincho",
+        "heading": "KaiseiTokumin",
+        "copy": "ZenOldMincho",
+        "latin": "EBGaramond",
+        "style": 19,
+        "frame": 1,
+        "rule": 54,
+        "fx": 83,
+        "pattern": 174,
+        "tone": 2,
+        "space": 7,
+        "gap": 2
+      }
+    },
+    {
+      "name": "ヴィクトリアン",
+      "values": {
+        "bg": "#143c35",
+        "main": "#f8dca8",
+        "sub": "#e6bd91",
+        "accent": "#dd9e70",
+        "body": "#fff5dd",
+        "title": "KaiseiDecol",
+        "heading": "KaiseiHarunoUmi",
+        "copy": "ShipporiMincho",
+        "latin": "PlayfairDisplay",
+        "style": 13,
+        "frame": 5,
+        "rule": 46,
+        "fx": 86,
+        "pattern": 175,
+        "tone": 0,
+        "space": 8,
+        "gap": 1
+      }
+    },
+    {
+      "name": "和の雅",
+      "values": {
+        "bg": "#fffaee",
+        "main": "#721628",
+        "sub": "#973334",
+        "accent": "#ba8034",
+        "body": "#3e2520",
+        "title": "YujiSyuku",
+        "heading": "ZenOldMincho",
+        "copy": "ShipporiMincho",
+        "latin": "CrimsonText",
+        "style": 5,
+        "frame": 15,
+        "rule": 47,
+        "fx": 64,
+        "pattern": 164,
+        "tone": 0,
+        "space": 7,
+        "gap": 2
+      }
+    },
+    {
+      "name": "花鳥風月",
+      "values": {
+        "bg": "#edf2e8",
+        "main": "#2c5349",
+        "sub": "#60507c",
+        "accent": "#9969ad",
+        "body": "#283f38",
+        "title": "YujiMai",
+        "heading": "KaiseiHarunoUmi",
+        "copy": "SawarabiMincho",
+        "latin": "Lora",
+        "style": 0,
+        "frame": 16,
+        "rule": 48,
+        "fx": 3,
+        "pattern": 165,
+        "tone": 0,
+        "space": 8,
+        "gap": 1
+      }
+    },
+    {
+      "name": "因習の里",
+      "values": {
+        "bg": "#e3dac6",
+        "main": "#3a2118",
+        "sub": "#771d22",
+        "accent": "#92252a",
+        "body": "#311f14",
+        "title": "YujiBoku",
+        "heading": "YujiSyuku",
+        "copy": "ZenOldMincho",
+        "latin": "EBGaramond",
+        "style": 23,
+        "frame": 15,
+        "rule": 48,
+        "fx": 4,
+        "pattern": 166,
+        "tone": 2,
+        "space": 9,
+        "gap": 2
+      }
+    },
+    {
+      "name": "妖怪奇譚",
+      "values": {
+        "bg": "#121c27",
+        "main": "#d9ffe9",
+        "sub": "#7ef4cf",
+        "accent": "#d55453",
+        "body": "#def1ed",
+        "title": "ReggaeOne",
+        "heading": "YujiBoku",
+        "copy": "ZenKakuGothicAntique",
+        "latin": "MedievalSharp",
+        "style": 0,
+        "frame": 16,
+        "rule": 47,
+        "fx": 40,
+        "pattern": 167,
+        "tone": 3,
+        "space": 6,
+        "gap": 1
+      }
+    },
+    {
+      "name": "森",
+      "values": {
+        "bg": "#102b23",
+        "main": "#dbf1ba",
+        "sub": "#aed696",
+        "accent": "#83bca1",
+        "body": "#f3f2d9",
+        "title": "KaiseiHarunoUmi",
+        "heading": "ShipporiMincho",
+        "copy": "ShipporiMincho",
+        "latin": "LibreBaskerville",
+        "style": 3,
+        "frame": 9,
+        "rule": 45,
+        "fx": 9,
+        "pattern": 168,
+        "tone": 0,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "植物園",
+      "values": {
+        "bg": "#f2f7e6",
+        "main": "#174532",
+        "sub": "#3b6654",
+        "accent": "#69934f",
+        "body": "#30432a",
+        "title": "KaiseiDecol",
+        "heading": "KleeOne",
+        "copy": "SawarabiMincho",
+        "latin": "CormorantGaramond",
+        "style": 0,
+        "frame": 5,
+        "rule": 45,
+        "fx": 58,
+        "pattern": 169,
+        "tone": 5,
+        "space": 7,
+        "gap": 1
+      }
+    },
+    {
+      "name": "氷雪",
+      "values": {
+        "bg": "#142948",
+        "main": "#dbf6ff",
+        "sub": "#a8d6ee",
+        "accent": "#9edbfc",
+        "body": "#edfcff",
+        "title": "SawarabiMincho",
+        "heading": "ShipporiMinchoB1",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Spectral",
+        "style": 2,
+        "frame": 12,
+        "rule": 41,
+        "fx": 14,
+        "pattern": 170,
+        "tone": 3,
+        "space": 8,
+        "gap": 1
+      }
+    },
+    {
+      "name": "海",
+      "values": {
+        "bg": "#e7f8f7",
+        "main": "#104966",
+        "sub": "#165375",
+        "accent": "#178e9a",
+        "body": "#163849",
+        "title": "ShipporiMincho",
+        "heading": "ZenMaruGothic",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Raleway",
+        "style": 21,
+        "frame": 0,
+        "rule": 39,
+        "fx": 36,
+        "pattern": 171,
+        "tone": 5,
+        "space": 6,
+        "gap": 2
+      }
+    },
+    {
+      "name": "人魚",
+      "values": {
+        "bg": "#0e3452",
+        "main": "#e3fff9",
+        "sub": "#94e5dd",
+        "accent": "#71d1d0",
+        "body": "#d7fbff",
+        "title": "HinaMincho",
+        "heading": "KaiseiOpti",
+        "copy": "ShipporiMincho",
+        "latin": "GreatVibes",
+        "style": 6,
+        "frame": 12,
+        "rule": 55,
+        "fx": 35,
+        "pattern": 172,
+        "tone": 3,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "砂漠",
+      "values": {
+        "bg": "#f8e1b0",
+        "main": "#552b18",
+        "sub": "#763e29",
+        "accent": "#a05a29",
+        "body": "#392818",
+        "title": "KaiseiTokumin",
+        "heading": "ZenKakuGothicAntique",
+        "copy": "ZenOldMincho",
+        "latin": "Cinzel",
+        "style": 11,
+        "frame": 6,
+        "rule": 41,
+        "fx": 37,
+        "pattern": 173,
+        "tone": 2,
+        "space": 7,
+        "gap": 1
+      }
+    },
+    {
+      "name": "魔法学院",
+      "values": {
+        "bg": "#211b46",
+        "main": "#ebdcff",
+        "sub": "#e5b4fd",
+        "accent": "#cb8cef",
+        "body": "#e6def8",
+        "title": "KaiseiDecol",
+        "heading": "KaiseiTokumin",
+        "copy": "ShipporiMincho",
+        "latin": "MedievalSharp",
+        "style": 1,
+        "frame": 14,
+        "rule": 49,
+        "fx": 49,
+        "pattern": 174,
+        "tone": 0,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "星空",
+      "values": {
+        "bg": "#091732",
+        "main": "#d3eaff",
+        "sub": "#b4d1ff",
+        "accent": "#91aefa",
+        "body": "#e0eaff",
+        "title": "ShipporiMinchoB1",
+        "heading": "HinaMincho",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Cinzel",
+        "style": 15,
+        "frame": 11,
+        "rule": 42,
+        "fx": 54,
+        "pattern": 175,
+        "tone": 3,
+        "space": 7,
+        "gap": 2
+      }
+    },
+    {
+      "name": "天上界",
+      "values": {
+        "bg": "#eaf2ff",
+        "main": "#365181",
+        "sub": "#516c98",
+        "accent": "#b09150",
+        "body": "#233860",
+        "title": "SawarabiMincho",
+        "heading": "ShipporiMincho",
+        "copy": "ShipporiMincho",
+        "latin": "PinyonScript",
+        "style": 0,
+        "frame": 14,
+        "rule": 53,
+        "fx": 60,
+        "pattern": 176,
+        "tone": 4,
+        "space": 9,
+        "gap": 2
+      }
+    },
+    {
+      "name": "精霊",
+      "values": {
+        "bg": "#1a393c",
+        "main": "#c6ffdd",
+        "sub": "#a7edeb",
+        "accent": "#9dd399",
+        "body": "#e0fff0",
+        "title": "KleeOne",
+        "heading": "KaiseiHarunoUmi",
+        "copy": "ZenMaruGothic",
+        "latin": "Allura",
+        "style": 6,
+        "frame": 9,
+        "rule": 45,
+        "fx": 23,
+        "pattern": 177,
+        "tone": 0,
+        "space": 7,
+        "gap": 1
+      }
+    },
+    {
+      "name": "神殿",
+      "values": {
+        "bg": "#242436",
+        "main": "#ffe6ad",
+        "sub": "#eed3a4",
+        "accent": "#c5ae83",
+        "body": "#f4f1eb",
+        "title": "KaiseiTokumin",
+        "heading": "ZenOldMincho",
+        "copy": "SawarabiMincho",
+        "latin": "Cinzel",
+        "style": 19,
+        "frame": 13,
+        "rule": 53,
+        "fx": 25,
+        "pattern": 178,
+        "tone": 0,
+        "space": 9,
+        "gap": 2
+      }
+    },
+    {
+      "name": "サイバー",
+      "values": {
+        "bg": "#080e22",
+        "main": "#85ffff",
+        "sub": "#5cffde",
+        "accent": "#ff40af",
+        "body": "#cbf7ff",
+        "title": "Stick",
+        "heading": "DotGothic16",
+        "copy": "MPLUS2",
+        "latin": "Orbitron",
+        "style": 7,
+        "frame": 18,
+        "rule": 50,
+        "fx": 73,
+        "pattern": 179,
+        "tone": 5,
+        "space": 5,
+        "gap": 1
+      }
+    },
+    {
+      "name": "機械仕掛け",
+      "values": {
+        "bg": "#251d19",
+        "main": "#ffe0a3",
+        "sub": "#ffba6f",
+        "accent": "#d69541",
+        "body": "#fce4cc",
+        "title": "TrainOne",
+        "heading": "ZenKakuGothicAntique",
+        "copy": "ZenKakuGothicNew",
+        "latin": "Rajdhani",
+        "style": 13,
+        "frame": 17,
+        "rule": 50,
+        "fx": 37,
+        "pattern": 180,
+        "tone": 2,
+        "space": 6,
+        "gap": 1
+      }
+    },
+    {
+      "name": "研究施設",
+      "values": {
+        "bg": "#effbfc",
+        "main": "#102b46",
+        "sub": "#215576",
+        "accent": "#008d9d",
+        "body": "#12303a",
+        "title": "MPLUS2",
+        "heading": "BIZUDPGothic",
+        "copy": "BIZUDPGothic",
+        "latin": "Audiowide",
+        "style": 30,
+        "frame": 18,
+        "rule": 38,
+        "fx": 76,
+        "pattern": 161,
+        "tone": 0,
+        "space": 6,
+        "gap": 2
+      }
+    },
+    {
+      "name": "機密資料",
+      "values": {
+        "bg": "#e3ddce",
+        "main": "#86271e",
+        "sub": "#2f3538",
+        "accent": "#b32c18",
+        "body": "#252627",
+        "title": "DelaGothicOne",
+        "heading": "ZenKakuGothicAntique",
+        "copy": "BIZUDPGothic",
+        "latin": "SpaceMono",
+        "style": 17,
+        "frame": 13,
+        "rule": 37,
+        "fx": 84,
+        "pattern": 162,
+        "tone": 1,
+        "space": 7,
+        "gap": 1
+      }
+    },
+    {
+      "name": "パステル",
+      "values": {
+        "bg": "#fff0fb",
+        "main": "#653c88",
+        "sub": "#80436d",
+        "accent": "#cd669e",
+        "body": "#44305f",
+        "title": "MPLUSRounded1c",
+        "heading": "HachiMaruPop",
+        "copy": "ZenMaruGothic",
+        "latin": "Poppins",
+        "style": 10,
+        "frame": 7,
+        "rule": 52,
+        "fx": 93,
+        "pattern": 163,
+        "tone": 4,
+        "space": 7,
+        "gap": 2
+      }
+    },
+    {
+      "name": "漫画",
+      "values": {
+        "bg": "#fffef3",
+        "main": "#141414",
+        "sub": "#363032",
+        "accent": "#e53c2c",
+        "body": "#282323",
+        "title": "DelaGothicOne",
+        "heading": "RocknRollOne",
+        "copy": "MPLUS1p",
+        "latin": "Oswald",
+        "style": 29,
+        "frame": 13,
+        "rule": 36,
+        "fx": 92,
+        "pattern": 170,
+        "tone": 1,
+        "space": 5,
+        "gap": 2
+      }
+    },
+    {
+      "name": "レトロゲーム",
+      "values": {
+        "bg": "#22134c",
+        "main": "#fff581",
+        "sub": "#80fdcc",
+        "accent": "#f85d98",
+        "body": "#ffffee",
+        "title": "DotGothic16",
+        "heading": "DotGothic16",
+        "copy": "DotGothic16",
+        "latin": "PressStart2P",
+        "style": 8,
+        "frame": 17,
+        "rule": 38,
+        "fx": 79,
+        "pattern": 164,
+        "tone": 5,
+        "space": 6,
+        "gap": 1
+      }
+    },
+    {
+      "name": "スクラップブック",
+      "values": {
+        "bg": "#fff4dc",
+        "main": "#5a342c",
+        "sub": "#8f4727",
+        "accent": "#c0553e",
+        "body": "#402d2a",
+        "title": "Yomogi",
+        "heading": "RampartOne",
+        "copy": "KleeOne",
+        "latin": "DancingScript",
+        "style": 25,
+        "frame": 20,
+        "rule": 38,
+        "fx": 91,
+        "pattern": 165,
+        "tone": 0,
+        "space": 8,
+        "gap": 2
+      }
+    },
+    {
+      "name": "映画",
+      "values": {
+        "bg": "#101216",
+        "main": "#ffffff",
+        "sub": "#c4c8d0",
+        "accent": "#e9af51",
+        "body": "#e9eaee",
+        "title": "ZenKakuGothicAntique",
+        "heading": "MPLUS2",
+        "copy": "ZenKakuGothicNew",
+        "latin": "BebasNeue",
+        "style": 28,
+        "frame": 19,
+        "rule": 51,
+        "fx": 82,
+        "pattern": 166,
+        "tone": 0,
+        "space": 8,
+        "gap": 1
+      }
+    },
+    {
+      "name": "手紙",
+      "values": {
+        "bg": "#fff9ed",
+        "main": "#563927",
+        "sub": "#80472f",
+        "accent": "#bf8b5f",
+        "body": "#493322",
+        "title": "KleeOne",
+        "heading": "Yomogi",
+        "copy": "KleeOne",
+        "latin": "Sacramento",
+        "style": 9,
+        "frame": 1,
+        "rule": 40,
+        "fx": 71,
+        "pattern": 167,
+        "tone": 2,
+        "space": 10,
+        "gap": 2
+      }
+    },
+    {
+      "name": "新聞",
+      "values": {
+        "bg": "#f6f2e7",
+        "main": "#111111",
+        "sub": "#363433",
+        "accent": "#8f1f1a",
+        "body": "#1c1a19",
+        "title": "ZenOldMincho",
+        "heading": "KaiseiTokumin",
+        "copy": "SawarabiMincho",
+        "latin": "DMSerifDisplay",
+        "style": 24,
+        "frame": 13,
+        "rule": 37,
+        "fx": 83,
+        "pattern": 168,
+        "tone": 1,
+        "space": 5,
+        "gap": 1
+      }
+    },
+    {
+      "name": "ダークホラー",
+      "values": {
+        "bg": "#130c10",
+        "main": "#ff909b",
+        "sub": "#fcc3cb",
+        "accent": "#cb1632",
+        "body": "#f8d5d5",
+        "title": "YujiBoku",
+        "heading": "ReggaeOne",
+        "copy": "ZenOldMincho",
+        "latin": "PirataOne",
+        "style": 4,
+        "frame": 8,
+        "rule": 54,
+        "fx": 99,
+        "pattern": 169,
+        "tone": 6,
+        "space": 7,
+        "gap": 1
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "name": "全面画像下タイトル",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 69,
+            "w": 100,
+            "h": 31,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 4,
+            "y": 72,
+            "w": 92,
+            "h": 17,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 5,
+            "y": 89,
+            "w": 90,
+            "h": 9,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 39
+    },
+    {
+      "name": "斜めカット",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 72,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "題",
+            "x": 4,
+            "y": 73,
+            "w": 92,
+            "h": 17,
+            "a": -4,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 12,
+            "y": 91,
+            "w": 84,
+            "h": 8,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 18
+    },
+    {
+      "name": "アーチ肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 14,
+            "y": 0,
+            "w": 72,
+            "h": 67,
+            "a": 0,
+            "mode": "門"
+          },
+          {
+            "r": "線",
+            "x": 12,
+            "y": 68,
+            "w": 76,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 73,
+            "w": 100,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 91,
+            "w": 100,
+            "h": 9,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 21
+    },
+    {
+      "name": "円形肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 10,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 8,
+            "y": 11,
+            "w": 84,
+            "h": 64,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 77,
+            "w": 100,
+            "h": 22,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 25
+    },
+    {
+      "name": "縦長表紙",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 17,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 18,
+            "w": 100,
+            "h": 68,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 88,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 53
+    },
+    {
+      "name": "横長バナー",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 42,
+            "y": 0,
+            "w": 58,
+            "h": 100,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 18,
+            "w": 42,
+            "h": 34,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 55,
+            "w": 42,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 1,
+      "chars": 46
+    },
+    {
+      "name": "左右分割",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 52,
+            "y": 9,
+            "w": 48,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 52,
+            "y": 24,
+            "w": 48,
+            "h": 34,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 53,
+            "y": 61,
+            "w": 46,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 74
+    },
+    {
+      "name": "上下分割",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 49,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 51,
+            "w": 100,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 4,
+            "y": 73,
+            "w": 92,
+            "h": 27,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 98
+    },
+    {
+      "name": "透過立ち絵重ね",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 40,
+            "y": 0,
+            "w": 60,
+            "h": 100,
+            "a": 0,
+            "mode": "全"
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 50,
+            "w": 51,
+            "h": 39,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 52,
+            "w": 50,
+            "h": 24,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 77,
+            "w": 50,
+            "h": 10,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 26
+    },
+    {
+      "name": "コラージュ表紙",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 74,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 57,
+            "y": 0,
+            "w": 43,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 57,
+            "y": 37,
+            "w": 43,
+            "h": 37,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 76,
+            "w": 100,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 18
+    },
+    {
+      "name": "中央ロゴ",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 8,
+            "y": 32,
+            "w": 84,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 12,
+            "y": 34,
+            "w": 76,
+            "h": 9,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 10,
+            "y": 43,
+            "w": 80,
+            "h": 22,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 20
+    },
+    {
+      "name": "縦書きタイトル",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 70,
+            "y": 0,
+            "w": 30,
+            "h": 100,
+            "a": 0,
+            "mode": "縦"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 23
+    },
+    {
+      "name": "円弧ロゴ",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 31,
+            "a": 0,
+            "mode": "弧"
+          },
+          {
+            "r": "画",
+            "x": 15,
+            "y": 32,
+            "w": 70,
+            "h": 52,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 87,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 64
+    },
+    {
+      "name": "キャッチコピー帯",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 76,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 53,
+            "w": 100,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 55,
+            "w": 100,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 77,
+            "w": 100,
+            "h": 22,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 64
+    },
+    {
+      "name": "短文引用風",
+      "plan": {
+        "slots": [
+          {
+            "r": "線",
+            "x": 10,
+            "y": 18,
+            "w": 80,
+            "h": 5,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 5,
+            "y": 27,
+            "w": 90,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 10,
+            "y": 67,
+            "w": 80,
+            "h": 5,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 10,
+            "y": 78,
+            "w": 80,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 115
+    },
+    {
+      "name": "長文1列",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 10,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 13,
+            "w": 100,
+            "h": 87,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 298
+    },
+    {
+      "name": "段落カード",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 31,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 4,
+            "y": 3,
+            "w": 92,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 34,
+            "w": 100,
+            "h": 31,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 4,
+            "y": 37,
+            "w": 92,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 68,
+            "w": 100,
+            "h": 31,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 4,
+            "y": 71,
+            "w": 92,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 231
+    },
+    {
+      "name": "見出し罫線",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 64,
+            "y": 3,
+            "w": 36,
+            "h": 5,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 15,
+            "w": 100,
+            "h": 85,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 289
+    },
+    {
+      "name": "画像＋あらすじ",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 36,
+            "a": 0,
+            "mode": "角"
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 37,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 50,
+            "w": 100,
+            "h": 50,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 176
+    },
+    {
+      "name": "縦書きあらすじ",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 84,
+            "y": 0,
+            "w": 16,
+            "h": 100,
+            "a": 0,
+            "mode": "縦"
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 100,
+            "a": 0,
+            "mode": "縦"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 279
+    },
+    {
+      "name": "世界観地図枠",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 10,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 11,
+            "w": 100,
+            "h": 54,
+            "a": 0,
+            "mode": "紙"
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 66,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 71,
+            "w": 100,
+            "h": 29,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 105
+    },
+    {
+      "name": "用語集",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 30,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 32,
+            "y": 0,
+            "w": 68,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 25,
+            "w": 30,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 32,
+            "y": 25,
+            "w": 68,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 50,
+            "w": 30,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 32,
+            "y": 50,
+            "w": 68,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 75,
+            "w": 30,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 32,
+            "y": 75,
+            "w": 68,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 232
+    },
+    {
+      "name": "時系列",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": -27,
+            "y": 48,
+            "w": 75,
+            "h": 3,
+            "a": 90,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 4,
+            "y": 20,
+            "w": 12,
+            "h": 7,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 20,
+            "y": 13,
+            "w": 80,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 4,
+            "y": 49,
+            "w": 12,
+            "h": 7,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 20,
+            "y": 42,
+            "w": 80,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 4,
+            "y": 78,
+            "w": 12,
+            "h": 7,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 20,
+            "y": 71,
+            "w": 80,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 215
+    },
+    {
+      "name": "古書風",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 8,
+            "y": 15,
+            "w": 84,
+            "h": 5,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 2,
+            "y": 23,
+            "w": 96,
+            "h": 72,
+            "a": 0,
+            "mode": "紙"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 241
+    },
+    {
+      "name": "新聞風",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 15,
+            "w": 100,
+            "h": 3,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 20,
+            "w": 55,
+            "h": 32,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 54,
+            "w": 55,
+            "h": 46,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 57,
+            "y": 20,
+            "w": 43,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 57,
+            "y": 33,
+            "w": 43,
+            "h": 67,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 197
+    },
+    {
+      "name": "上部肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 52,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 54,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 68,
+            "w": 100,
+            "h": 32,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 116
+    },
+    {
+      "name": "左肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 47,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 49,
+            "y": 0,
+            "w": 51,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 49,
+            "y": 21,
+            "w": 51,
+            "h": 79,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 141
+    },
+    {
+      "name": "右肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 0,
+            "w": 52,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 17,
+            "w": 52,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 40,
+            "w": 52,
+            "h": 60,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 54,
+            "y": 0,
+            "w": 46,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 145
+    },
+    {
+      "name": "円形アイコン",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 34,
+            "h": 26,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 36,
+            "y": 0,
+            "w": 64,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 28,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 34,
+            "w": 100,
+            "h": 66,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 233
+    },
+    {
+      "name": "アーチ肖像",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 68,
+            "a": 0,
+            "mode": "門"
+          },
+          {
+            "r": "名",
+            "x": 72,
+            "y": 0,
+            "w": 20,
+            "h": 68,
+            "a": 0,
+            "mode": "縦"
+          },
+          {
+            "r": "台",
+            "x": 57,
+            "y": 0,
+            "w": 14,
+            "h": 68,
+            "a": 0,
+            "mode": "縦"
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 71,
+            "w": 100,
+            "h": 29,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 139
+    },
+    {
+      "name": "透過立ち絵",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 60,
+            "h": 100,
+            "a": 0,
+            "mode": "全"
+          },
+          {
+            "r": "名",
+            "x": 61,
+            "y": 9,
+            "w": 39,
+            "h": 21,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 61,
+            "y": 33,
+            "w": 39,
+            "h": 63,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 88
+    },
+    {
+      "name": "斜め人物",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 58,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 59,
+            "w": 100,
+            "h": 12,
+            "a": -3,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 74,
+            "w": 100,
+            "h": 26,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 96
+    },
+    {
+      "name": "カード型",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 4,
+            "y": 4,
+            "w": 92,
+            "h": 45,
+            "a": 0,
+            "mode": "角"
+          },
+          {
+            "r": "名",
+            "x": 4,
+            "y": 51,
+            "w": 92,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 6,
+            "y": 66,
+            "w": 88,
+            "h": 30,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 96
+    },
+    {
+      "name": "表型",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 14,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 20,
+            "w": 38,
+            "h": 40,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 40,
+            "y": 20,
+            "w": 60,
+            "h": 40,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 62,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 68,
+            "w": 100,
+            "h": 30,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 190
+    },
+    {
+      "name": "長文詳細",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 12,
+            "w": 100,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 27,
+            "w": 100,
+            "h": 73,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 294
+    },
+    {
+      "name": "機密人物資料",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 2,
+            "y": 16,
+            "w": 39,
+            "h": 38,
+            "a": -4,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 43,
+            "y": 14,
+            "w": 57,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 43,
+            "y": 32,
+            "w": 57,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 56,
+            "w": 100,
+            "h": 3,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 61,
+            "w": 100,
+            "h": 39,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 187
+    },
+    {
+      "name": "図鑑型",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 13,
+            "w": 59,
+            "h": 55,
+            "a": 0,
+            "mode": "全"
+          },
+          {
+            "r": "名",
+            "x": 60,
+            "y": 15,
+            "w": 40,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 60,
+            "y": 33,
+            "w": 40,
+            "h": 34,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 71,
+            "w": 100,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 156
+    },
+    {
+      "name": "2人横並び",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 10,
+            "w": 50,
+            "h": 62,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 73,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 85,
+            "w": 50,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 10,
+            "w": 50,
+            "h": 62,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 50,
+            "y": 73,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 50,
+            "y": 85,
+            "w": 50,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 2,
+      "chars": 58
+    },
+    {
+      "name": "2人対角",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 52,
+            "y": 0,
+            "w": 48,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 52,
+            "y": 16,
+            "w": 48,
+            "h": 32,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 51,
+            "y": 52,
+            "w": 49,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 52,
+            "w": 48,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 68,
+            "w": 48,
+            "h": 32,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 114
+    },
+    {
+      "name": "3人縦並び",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 39,
+            "h": 32,
+            "a": 0,
+            "mode": "角"
+          },
+          {
+            "r": "名",
+            "x": 41,
+            "y": 0,
+            "w": 59,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 41,
+            "y": 13,
+            "w": 59,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 33,
+            "w": 39,
+            "h": 32,
+            "a": 0,
+            "mode": "角"
+          },
+          {
+            "r": "名",
+            "x": 41,
+            "y": 33,
+            "w": 59,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 41,
+            "y": 46,
+            "w": 59,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 66,
+            "w": 39,
+            "h": 32,
+            "a": 0,
+            "mode": "角"
+          },
+          {
+            "r": "名",
+            "x": 41,
+            "y": 66,
+            "w": 59,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 41,
+            "y": 79,
+            "w": 59,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 123
+    },
+    {
+      "name": "3人三分割",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 10,
+            "w": 33.333333333333336,
+            "h": 62,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 73,
+            "w": 33.333333333333336,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 85,
+            "w": 33.333333333333336,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 10,
+            "w": 33.333333333333336,
+            "h": 62,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 33.333333333333336,
+            "y": 73,
+            "w": 33.333333333333336,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 33.333333333333336,
+            "y": 85,
+            "w": 33.333333333333336,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 10,
+            "w": 33.333333333333336,
+            "h": 62,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 66.66666666666667,
+            "y": 73,
+            "w": 33.333333333333336,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 66.66666666666667,
+            "y": 85,
+            "w": 33.333333333333336,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 66
+    },
+    {
+      "name": "4人グリッド",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 37,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 38,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 37,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 50,
+            "y": 38,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 50,
+            "w": 50,
+            "h": 37,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 88,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 50,
+            "w": 50,
+            "h": 37,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 50,
+            "y": 88,
+            "w": 50,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 4,
+      "chars": 24
+    },
+    {
+      "name": "人数可変リスト",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 25,
+            "h": 25,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 26,
+            "y": 0,
+            "w": 27,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 54,
+            "y": 0,
+            "w": 46,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 25,
+            "w": 25,
+            "h": 25,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 26,
+            "y": 25,
+            "w": 27,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 54,
+            "y": 25,
+            "w": 46,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 50,
+            "w": 25,
+            "h": 25,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 26,
+            "y": 50,
+            "w": 27,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 54,
+            "y": 50,
+            "w": 46,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 75,
+            "w": 25,
+            "h": 25,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 26,
+            "y": 75,
+            "w": 27,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 54,
+            "y": 75,
+            "w": 46,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 4,
+      "chars": 176
+    },
+    {
+      "name": "中心人物＋周辺",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 27,
+            "y": 25,
+            "w": 46,
+            "h": 39,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 27,
+            "y": 65,
+            "w": 46,
+            "h": 10,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 29,
+            "h": 23,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "画",
+            "x": 71,
+            "y": 0,
+            "w": 29,
+            "h": 23,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 77,
+            "w": 29,
+            "h": 23,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "画",
+            "x": 71,
+            "y": 77,
+            "w": 29,
+            "h": 23,
+            "a": 0,
+            "mode": "円"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 5,
+      "chars": 6
+    },
+    {
+      "name": "2者相関",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 14,
+            "w": 40,
+            "h": 36,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "画",
+            "x": 60,
+            "y": 14,
+            "w": 40,
+            "h": 36,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "関",
+            "x": 40,
+            "y": 20,
+            "w": 20,
+            "h": 22,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 51,
+            "w": 40,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 60,
+            "y": 51,
+            "w": 40,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 69,
+            "w": 100,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 124
+    },
+    {
+      "name": "3者相関",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 30,
+            "y": 0,
+            "w": 40,
+            "h": 30,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 30,
+            "y": 31,
+            "w": 40,
+            "h": 9,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 0,
+            "y": 40,
+            "w": 39,
+            "h": 12,
+            "a": -18,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 61,
+            "y": 40,
+            "w": 39,
+            "h": 12,
+            "a": 18,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 55,
+            "w": 38,
+            "h": 30,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "画",
+            "x": 62,
+            "y": 55,
+            "w": 38,
+            "h": 30,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 86,
+            "w": 38,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 62,
+            "y": 86,
+            "w": 38,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 39,
+            "y": 59,
+            "w": 22,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 65
+    },
+    {
+      "name": "自由ノード相関",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 3,
+            "w": 44,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 56,
+            "y": 3,
+            "w": 44,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 22,
+            "y": 23,
+            "w": 56,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 26,
+            "y": 45,
+            "w": 48,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 22,
+            "y": 61,
+            "w": 56,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 81,
+            "w": 44,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 56,
+            "y": 81,
+            "w": 44,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 93
+    },
+    {
+      "name": "Q&A縦列",
+      "plan": {
+        "slots": [
+          {
+            "r": "問",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 6,
+            "y": 12,
+            "w": 94,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 0,
+            "y": 33,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 6,
+            "y": 45,
+            "w": 94,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 0,
+            "y": 66,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 6,
+            "y": 78,
+            "w": 94,
+            "h": 20,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 309
+    },
+    {
+      "name": "Q&Aカード",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 3,
+            "y": 3,
+            "w": 44,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 3,
+            "y": 20,
+            "w": 44,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 53,
+            "y": 3,
+            "w": 44,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 53,
+            "y": 20,
+            "w": 44,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 50,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 3,
+            "y": 53,
+            "w": 44,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 3,
+            "y": 70,
+            "w": 44,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 50,
+            "y": 50,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 53,
+            "y": 53,
+            "w": 44,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 53,
+            "y": 70,
+            "w": 44,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 240
+    },
+    {
+      "name": "肖像＋Q&A",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 46,
+            "h": 35,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 48,
+            "y": 0,
+            "w": 52,
+            "h": 35,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 0,
+            "y": 37,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 0,
+            "y": 50,
+            "w": 100,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "問",
+            "x": 0,
+            "y": 68,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "答",
+            "x": 0,
+            "y": 81,
+            "w": 100,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 207
+    },
+    {
+      "name": "左右会話",
+      "plan": {
+        "slots": [
+          {
+            "r": "台",
+            "x": 0,
+            "y": 0,
+            "w": 78,
+            "h": 20,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "台",
+            "x": 22,
+            "y": 25,
+            "w": 78,
+            "h": 20,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 50,
+            "w": 78,
+            "h": 20,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "台",
+            "x": 22,
+            "y": 75,
+            "w": 78,
+            "h": 20,
+            "a": 0,
+            "mode": "吹"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 208
+    },
+    {
+      "name": "単独セリフ",
+      "plan": {
+        "slots": [
+          {
+            "r": "台",
+            "x": 0,
+            "y": 18,
+            "w": 100,
+            "h": 64,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 213
+    },
+    {
+      "name": "引用カード",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 4,
+            "y": 10,
+            "w": 92,
+            "h": 80,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 10,
+            "y": 17,
+            "w": 80,
+            "h": 45,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 10,
+            "y": 65,
+            "w": 80,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 129
+    },
+    {
+      "name": "吹き出し",
+      "plan": {
+        "slots": [
+          {
+            "r": "台",
+            "x": 5,
+            "y": 3,
+            "w": 90,
+            "h": 33,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 58,
+            "a": 0,
+            "mode": "全"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 99
+    },
+    {
+      "name": "縦書きセリフ",
+      "plan": {
+        "slots": [
+          {
+            "r": "台",
+            "x": 32,
+            "y": 0,
+            "w": 36,
+            "h": 100,
+            "a": 0,
+            "mode": "縦"
+          },
+          {
+            "r": "名",
+            "x": 11,
+            "y": 54,
+            "w": 17,
+            "h": 46,
+            "a": 0,
+            "mode": "縦"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 126
+    },
+    {
+      "name": "2枚比較",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 2,
+      "chars": 0
+    },
+    {
+      "name": "3枚比較",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 33.333333333333336,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 0,
+            "w": 33.333333333333336,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 0,
+            "w": 33.333333333333336,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 0
+    },
+    {
+      "name": "4枚比較",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 25,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 25,
+            "y": 0,
+            "w": 25,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 0,
+            "w": 25,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 75,
+            "y": 0,
+            "w": 25,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 4,
+      "chars": 0
+    },
+    {
+      "name": "メイン＋2差分",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 60,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 60,
+            "y": 0,
+            "w": 40,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 60,
+            "y": 50,
+            "w": 40,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 0
+    },
+    {
+      "name": "フィルム",
+      "plan": {
+        "slots": [
+          {
+            "r": "線",
+            "x": 0,
+            "y": 5,
+            "w": 100,
+            "h": 6,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 12,
+            "w": 33.333333333333336,
+            "h": 73,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 12,
+            "w": 33.333333333333336,
+            "h": 73,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 12,
+            "w": 33.333333333333336,
+            "h": 73,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 86,
+            "w": 100,
+            "h": 6,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 0
+    },
+    {
+      "name": "ポラロイド",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 5,
+            "y": 5,
+            "w": 62,
+            "h": 53,
+            "a": -6,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 10,
+            "y": 9,
+            "w": 52,
+            "h": 41,
+            "a": -6,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 34,
+            "y": 44,
+            "w": 60,
+            "h": 53,
+            "a": 6,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 38,
+            "y": 48,
+            "w": 52,
+            "h": 40,
+            "a": 6,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 0
+    },
+    {
+      "name": "重ねカード",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 5,
+            "y": 6,
+            "w": 56,
+            "h": 78,
+            "a": -5,
+            "mode": "角"
+          },
+          {
+            "r": "画",
+            "x": 39,
+            "y": 15,
+            "w": 56,
+            "h": 78,
+            "a": 5,
+            "mode": "角"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 0
+    },
+    {
+      "name": "立ち絵全身比較",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 15,
+            "w": 50,
+            "h": 85,
+            "a": 0,
+            "mode": "全"
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 15,
+            "w": 50,
+            "h": 85,
+            "a": 0,
+            "mode": "全"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 10
+    },
+    {
+      "name": "横長スチル",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 19,
+            "w": 100,
+            "h": 56,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 77,
+            "w": 100,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 1,
+      "chars": 53
+    },
+    {
+      "name": "縦長スチル",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 77,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 80,
+            "y": 0,
+            "w": 20,
+            "h": 100,
+            "a": 0,
+            "mode": "縦"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 67
+    },
+    {
+      "name": "斜めスチル",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 83,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 84,
+            "w": 100,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 12
+    },
+    {
+      "name": "画像＋本文",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 56,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 58,
+            "w": 100,
+            "h": 42,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 140
+    },
+    {
+      "name": "タイトル帯",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 5,
+            "w": 100,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 7,
+            "w": 100,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 15
+    },
+    {
+      "name": "章扉",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 23,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 20,
+            "y": 37,
+            "w": 60,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 43,
+            "w": 100,
+            "h": 28,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 30
+    },
+    {
+      "name": "2枚縦列",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 50,
+            "w": 100,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 0
+    },
+    {
+      "name": "2枚横列",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 79,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 79,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 81,
+            "w": 100,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 2,
+      "chars": 63
+    },
+    {
+      "name": "4枚グリッド",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 0,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 50,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 50,
+            "y": 50,
+            "w": 50,
+            "h": 50,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 4,
+      "chars": 0
+    },
+    {
+      "name": "スチル一覧",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 13,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 13,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 13,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 42,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 42,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 42,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 71,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 33.333333333333336,
+            "y": 71,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 66.66666666666667,
+            "y": 71,
+            "w": 33.333333333333336,
+            "h": 29,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 9,
+      "chars": 8
+    },
+    {
+      "name": "映画風",
+      "plan": {
+        "slots": [
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 14,
+            "w": 100,
+            "h": 65,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 79,
+            "w": 100,
+            "h": 21,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 81,
+            "w": 100,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 50
+    },
+    {
+      "name": "回想アルバム",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 3,
+            "y": 3,
+            "w": 49,
+            "h": 46,
+            "a": -4,
+            "mode": "紙"
+          },
+          {
+            "r": "画",
+            "x": 52,
+            "y": 4,
+            "w": 45,
+            "h": 45,
+            "a": 4,
+            "mode": "紙"
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 54,
+            "w": 39,
+            "h": 42,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 40,
+            "y": 52,
+            "w": 60,
+            "h": 48,
+            "a": 0,
+            "mode": "角"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 55
+    },
+    {
+      "name": "ユーザー選択カード",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 15,
+            "w": 48,
+            "h": 47,
+            "a": 0,
+            "mode": "門"
+          },
+          {
+            "r": "画",
+            "x": 52,
+            "y": 15,
+            "w": 48,
+            "h": 47,
+            "a": 0,
+            "mode": "門"
+          },
+          {
+            "r": "人",
+            "x": 0,
+            "y": 64,
+            "w": 48,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 52,
+            "y": 64,
+            "w": 48,
+            "h": 36,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 126
+    },
+    {
+      "name": "男女等プロフィール一覧",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 33,
+            "h": 32,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 33,
+            "w": 33,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 35,
+            "y": 0,
+            "w": 65,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 50,
+            "w": 33,
+            "h": 32,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 83,
+            "w": 33,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "人",
+            "x": 35,
+            "y": 50,
+            "w": 65,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 220
+    },
+    {
+      "name": "自由枠",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 12,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 14,
+            "w": 100,
+            "h": 86,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 9
+    },
+    {
+      "name": "関係別カード",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 3,
+            "y": 3,
+            "w": 34,
+            "h": 41,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 39,
+            "y": 3,
+            "w": 58,
+            "h": 41,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 50,
+            "w": 100,
+            "h": 48,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "関",
+            "x": 3,
+            "y": 53,
+            "w": 34,
+            "h": 41,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 39,
+            "y": 53,
+            "w": 58,
+            "h": 41,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 250
+    },
+    {
+      "name": "チャット左右",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 22,
+            "h": 19,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "台",
+            "x": 25,
+            "y": 2,
+            "w": 74,
+            "h": 25,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "画",
+            "x": 78,
+            "y": 33,
+            "w": 22,
+            "h": 19,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "台",
+            "x": 1,
+            "y": 35,
+            "w": 74,
+            "h": 25,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 66,
+            "w": 22,
+            "h": 19,
+            "a": 0,
+            "mode": "円"
+          },
+          {
+            "r": "台",
+            "x": 25,
+            "y": 68,
+            "w": 74,
+            "h": 25,
+            "a": 0,
+            "mode": "吹"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 186
+    },
+    {
+      "name": "会話ログ",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 0,
+            "w": 28,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 29,
+            "y": 0,
+            "w": 71,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 20,
+            "w": 28,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 29,
+            "y": 20,
+            "w": 71,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 40,
+            "w": 28,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 29,
+            "y": 40,
+            "w": 71,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 60,
+            "w": 28,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 29,
+            "y": 60,
+            "w": 71,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 80,
+            "w": 28,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 29,
+            "y": 80,
+            "w": 71,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 255
+    },
+    {
+      "name": "漫画風",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 46,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "台",
+            "x": 4,
+            "y": 2,
+            "w": 48,
+            "h": 16,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 48,
+            "w": 100,
+            "h": 52,
+            "a": 0,
+            "mode": "斜"
+          },
+          {
+            "r": "台",
+            "x": 49,
+            "y": 53,
+            "w": 46,
+            "h": 17,
+            "a": 0,
+            "mode": "吹"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 2,
+      "chars": 52
+    },
+    {
+      "name": "会話＋地の文",
+      "plan": {
+        "slots": [
+          {
+            "r": "文",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "台",
+            "x": 4,
+            "y": 29,
+            "w": 81,
+            "h": 22,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "台",
+            "x": 15,
+            "y": 56,
+            "w": 81,
+            "h": 18,
+            "a": 0,
+            "mode": "吹"
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 79,
+            "w": 100,
+            "h": 21,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 261
+    },
+    {
+      "name": "更新履歴一覧",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 14,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 15,
+            "w": 100,
+            "h": 3,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 19,
+            "w": 35,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 36,
+            "y": 19,
+            "w": 64,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 43,
+            "w": 100,
+            "h": 3,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 47,
+            "w": 35,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 36,
+            "y": 47,
+            "w": 64,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 71,
+            "w": 100,
+            "h": 3,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 75,
+            "w": 35,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 36,
+            "y": 75,
+            "w": 64,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 176
+    },
+    {
+      "name": "新エピソード帯",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 60,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "帯",
+            "x": 0,
+            "y": 60,
+            "w": 100,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "見",
+            "x": 0,
+            "y": 61,
+            "w": 100,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 80,
+            "w": 100,
+            "h": 20,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 79
+    },
+    {
+      "name": "追加画像告知",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 15,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 0,
+            "y": 16,
+            "w": 67,
+            "h": 84,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 68,
+            "y": 16,
+            "w": 32,
+            "h": 41,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 68,
+            "y": 58,
+            "w": 32,
+            "h": 42,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 3,
+      "chars": 12
+    },
+    {
+      "name": "重要告知",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 25,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "題",
+            "x": 0,
+            "y": 1,
+            "w": 100,
+            "h": 23,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 27,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 34,
+            "w": 100,
+            "h": 66,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 238
+    },
+    {
+      "name": "公開記念カード",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 19,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "画",
+            "x": 10,
+            "y": 20,
+            "w": 80,
+            "h": 60,
+            "a": 0,
+            "mode": "花"
+          },
+          {
+            "r": "台",
+            "x": 0,
+            "y": 82,
+            "w": 100,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 75
+    },
+    {
+      "name": "空白固定",
+      "plan": {
+        "slots": [],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 0
+    },
+    {
+      "name": "空白可変",
+      "plan": {
+        "slots": [],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 0
+    },
+    {
+      "name": "見出し＋自由枠",
+      "plan": {
+        "slots": [
+          {
+            "r": "見",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 16,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 0,
+            "y": 17,
+            "w": 100,
+            "h": 4,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 12
+    },
+    {
+      "name": "自由ブロック積み",
+      "plan": {
+        "slots": [
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 28,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 30,
+            "w": 100,
+            "h": 35,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "欄",
+            "x": 0,
+            "y": 67,
+            "w": 100,
+            "h": 33,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 0,
+      "chars": 0
+    },
+    {
+      "name": "部分装飾用",
+      "plan": {
+        "slots": [
+          {
+            "r": "線",
+            "x": 0,
+            "y": 37,
+            "w": 100,
+            "h": 26,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "16:9",
+      "images": 0,
+      "chars": 0
+    },
+    {
+      "name": "王宮の招待状",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 5,
+            "w": 100,
+            "h": 18,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "線",
+            "x": 15,
+            "y": 24,
+            "w": 70,
+            "h": 6,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 5,
+            "y": 34,
+            "w": 90,
+            "h": 45,
+            "a": 0,
+            "mode": "紙"
+          },
+          {
+            "r": "名",
+            "x": 0,
+            "y": 83,
+            "w": 100,
+            "h": 11,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 157
+    },
+    {
+      "name": "魔導書",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 24,
+            "a": 0,
+            "mode": "弧"
+          },
+          {
+            "r": "画",
+            "x": 22,
+            "y": 25,
+            "w": 56,
+            "h": 38,
+            "a": 0,
+            "mode": "菱"
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 66,
+            "w": 100,
+            "h": 34,
+            "a": 0,
+            "mode": "流"
+          }
+        ],
+        "auto": true
+      },
+      "ratio": "9:16",
+      "images": 1,
+      "chars": 131
+    },
+    {
+      "name": "手紙",
+      "plan": {
+        "slots": [
+          {
+            "r": "名",
+            "x": 0,
+            "y": 0,
+            "w": 52,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          },
+          {
+            "r": "文",
+            "x": 0,
+            "y": 15,
+            "w": 100,
+            "h": 67,
+            "a": 0,
+            "mode": "紙"
+          },
+          {
+            "r": "見",
+            "x": 52,
+            "y": 85,
+            "w": 48,
+            "h": 13,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 235
+    },
+    {
+      "name": "人物のみ",
+      "plan": {
+        "slots": [
+          {
+            "r": "画",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100,
+            "a": 0,
+            "mode": "全"
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 1,
+      "chars": 0
+    },
+    {
+      "name": "ロゴのみ",
+      "plan": {
+        "slots": [
+          {
+            "r": "題",
+            "x": 0,
+            "y": 10,
+            "w": 100,
+            "h": 80,
+            "a": 0,
+            "mode": ""
+          }
+        ],
+        "auto": false
+      },
+      "ratio": "3:4",
+      "images": 0,
+      "chars": 62
+    }
+  ],
+  "sets": [
+    [
+      "シンプル紹介",
+      [
+        1,
+        16,
+        26
+      ]
+    ],
+    [
+      "単独キャラクター",
+      [
+        3,
+        19,
+        27,
+        48,
+        76
+      ]
+    ],
+    [
+      "複数キャラクター",
+      [
+        10,
+        21,
+        29,
+        46
+      ]
+    ],
+    [
+      "世界観重視",
+      [
+        5,
+        18,
+        22,
+        37,
+        67
+      ]
+    ],
+    [
+      "恋愛ゲーム風",
+      [
+        9,
+        30,
+        79,
+        64,
+        76
+      ]
+    ],
+    [
+      "スチル重視",
+      [
+        11,
+        73,
+        64
+      ]
+    ],
+    [
+      "小説・物語風",
+      [
+        12,
+        20,
+        24,
+        69
+      ]
+    ],
+    [
+      "機密資料風",
+      [
+        7,
+        25,
+        36
+      ]
+    ],
+    [
+      "会話劇・漫画風",
+      [
+        14,
+        33,
+        82,
+        54
+      ]
+    ],
+    [
+      "アップデート告知",
+      [
+        84,
+        85,
+        86
+      ]
+    ]
+  ]
+}

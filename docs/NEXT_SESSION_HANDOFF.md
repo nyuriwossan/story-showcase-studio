@@ -1,5 +1,11 @@
 # 新しいCodexチャットでの再開手順
 
+## 最新　Phase 8検証版で停止
+
+[実機票](PHASE_8_QUICK_CHECK.md)と[試験・未検証範囲](PHASE_8_TESTS.md)を確認し、利用者の実機報告とChatGPTレビューを待つ。Phase 8の承認、Phase 9着手、main統合、本番公開を推定で進めない。Phase 8の修正を指示された場合はGitHubで feature/phase-8-publication-storage-export の最新提出、実装 a5ebb63、配信先 gh-pages の 2f306dd とその後の履歴を照合する。[実装・配信履歴](PHASE_8_REPORT.md)。旧URL・承認タグ・保存領域を保持する。検証時の保存領域はv8。旧作品は作品ZIPで追加する。
+
+## 以前の開始手順（Phase 7正式承認時点）
+
 Phase 0〜7は正式承認済み。Phase 8は未着手。新しいチャットで利用者の開始指示を待つ。次の基点は [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved)。mainの先端を基点と推定しない。今回の承認では次工程のブランチ・配信先・保存キーを指定していない。
 
 ## GitHubで確認する履歴

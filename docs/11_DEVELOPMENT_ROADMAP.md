@@ -1,5 +1,7 @@
 # 開発ロードマップ — Phase 0〜9
 
+**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+
 ## 現在の判定　Phase 0〜7正式承認済み
 
 [Phase 7承認記録](PHASE_7_REPORT.md) ・ [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved) ・ [実機確認](PHASE_7_QUICK_CHECK.md) ・ [190件の要求表](REQUIREMENTS_TRACEABILITY.md)

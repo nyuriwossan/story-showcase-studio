@@ -1,5 +1,7 @@
 # 画像加工エンジン　Phase 2 設計記録
 
+**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+
 ## Phase 6A 検証範囲
 
 [素材別描画と除外順序](PHASE_6A_DESIGN.md)を参照。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。

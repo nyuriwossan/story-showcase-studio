@@ -1,5 +1,33 @@
 # 仕様対応表
 
+## 最新　Phase 8検証版
+
+確定182件と追加UX8件を原文順に維持。以下を独立した追加IDとし、総数194件。対応は検証版の範囲を表す。正式受入待ち。[設計](PHASE_8_DESIGN.md)・[操作試験](PHASE_8_TESTS.md)
+
+|追加ID|要求|実装と証拠|
+|---|---|---|
+|UX8-01|キャンバス直接操作を優先し対象を明示。テンプレート画像の切り抜き位置へ短い手順で移動|Panels、Board、controls、phase8-uiのcrop|
+|UX8-02|内部位置・倍率・角度は初期非表示。基本色・不透明度・文字サイズ・加工強度を保持|ui、Panels、before・after|
+|UX8-03|共通の「内部パラメータを表示」と端末保存|start、v8 detail、再読込試験|
+|UX8-04|詳細編集・アクセシビリティ・数値保持。切替による作品、Undo、出力変更を防止|phase8-uiの完成Canvas・Undoボタン比較、decor-ui、effects-ui。支援技術は実機未確認|
+
+|Phase 8 対象ID|検証版の対応と制約|主な自動試験・資料|
+|---|---|---|
+|S08-01〜05|複数選択、独立順、3プレビュー、Markdown簡易表示|phase8-ui、phase8-render|
+|S08-06〜08|スポイト、近傍平均、端の合成色差・文字推定|phase8-ui、[掲載](PHASE_8_PUBLICATION.md)|
+|S08-09〜13|分割、共通論理幅、光・罫線・番号・上下フェード、テーマ一括|phase8、phase8-recovery、phase8-render。特殊組版と連続柄には制限|
+|S08-14〜17|掲載チェック、制限値、ガイド、手動更新記録|phase8-render、Desk。警告遷移・実測は部分確認|
+|S08-18〜21|SHA-256差分、独立画像と透明トリム、直接投稿なし|phase8、phase8-recovery、phase8-render|
+|S09-01〜07|ホーム、画像共用、版管理、ゴミ箱。参照中の完全削除は保護|phase8、phase8-recovery、phase7-data|
+|S09-08〜10|独立登録と適用時の元作品参照。全カテゴリの全組合せは未検証|Home、vault、phase8-ui|
+|S09-11〜14|JSON・作品・全体ZIP検査、復元点。許諾と設定反映は[保存資料](PHASE_8_STORAGE_EXPORT.md)参照|phase8、phase7-data|
+|S09-15〜18|4画像形式・範囲・比率・命名|phase8-render、phase8-ui|
+|S09-19（保存経路）|実機未受入|[QA申し送り](PHASE_9_HANDOFF.md)|
+|S09-20〜25|容量、未使用整理、逐次処理、再試行、バックアップ通知、端末処理|phase8、phase8-recovery|
+|S09-26〜27|専用スコープ、原寸画像送り、共有・保存。実機PWA要検証|Chromiumオフライン再読込、panel、Finished|
+
+以下の表は当時の実装記録。
+
 ## 最新　Phase 7正式承認
 
 確定182件＋追加UX8件（UX6B 2件、UX6C 2件、UX7 4件）＝190件。ID・本文・順序を維持。S07の承認はPhase 7の提出範囲を示し、全要求の最終受入はPhase 9で行う。[実装](../src/editor/design) ・ [自動試験](PHASE_7_TESTS.md) ・ [確認票](PHASE_7_QUICK_CHECK.md)

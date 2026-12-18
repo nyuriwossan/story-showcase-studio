@@ -1,5 +1,11 @@
 # 作品紹介画像工房　開発状況
 
+## Phase 8 検証版・正式承認待ち
+
+[報告](PHASE_8_REPORT.md) ・ [実機票](PHASE_8_QUICK_CHECK.md) ・ [試験](PHASE_8_TESTS.md) ・ [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-8/)
+
+承認タグ phase-7-approved から feature/phase-8-publication-storage-export を作成。実装 a5ebb63、配信 2f306dd、累積633,230,913バイト。作品・端末設定はv8分離。旧比較ZIPと調査記録は保持。UX8-01〜04を追加。次工程は未着手。以下は過去の承認時点の記録。
+
 ## Phase 0〜7正式承認済み
 
 利用者はiPhone 16eとWindows PCで実機確認を完了し、Phase 7を正式承認した。テンプレート内の画像位置・倍率調整も確認済み。Windows PCの保存画像品質は満足。必須の追加修正なし。[実機記録](PHASE_7_QUICK_CHECK.md) ・ [承認報告](PHASE_7_REPORT.md) ・ [試験](PHASE_7_TESTS.md)

@@ -1,5 +1,9 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
+## 最新の作業状態　Phase 8検証版を提出
+
+Phase 0〜7正式承認済み。Phase 8は利用者の実機確認とChatGPTレビュー待ち。開発ブランチは feature/phase-8-publication-storage-export、[提出報告](docs/PHASE_8_REPORT.md)・[再現手順](docs/PHASE_8_TESTS.md)・[再開手順](docs/NEXT_SESSION_HANDOFF.md)。既存182＋8件を保持しUX8-01〜04を別記。Phase 8の承認タグ・Phase 9着手・main統合・本番公開・旧版変更は禁止。ステージングはphase-8/、環境別保存キーはv8。旧承認環境のDBを開いて移行しない。以下はPhase 7承認時の記録と継続原則。
+
 ## 現在の基点と作業範囲
 
 Phase 0〜7正式承認済み。Phase 7の承認タグは [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved)、承認ブランチは `feature/phase-7-themes-templates`。承認コミットの親は提出 `afd902be61e56f583c29b51822a9700848ae05b2`。承認差分はこのファイルとdocs内の指定7文書のみ。[再開手順](docs/NEXT_SESSION_HANDOFF.md)、[承認記録](docs/PHASE_7_REPORT.md)、[Phase 8への申し送り](docs/PHASE_8_HANDOFF.md)を先に読む。

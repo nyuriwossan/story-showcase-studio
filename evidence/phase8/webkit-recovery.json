@@ -1,0 +1,9 @@
+{
+  "engine": "webkit",
+  "encodingFailure": "1 success + 1 failure",
+  "retry": 2,
+  "afterCancel": 2,
+  "splitPages": 5,
+  "excluded": 1,
+  "restoredWorks": 2
+}

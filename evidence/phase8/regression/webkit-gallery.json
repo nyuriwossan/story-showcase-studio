@@ -1,0 +1,2039 @@
+{
+  "version": "27.2",
+  "items": {
+    "T01": {
+      "name": "AIチャット背景同化",
+      "ms": 1010,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T02": {
+      "name": "ミニマル",
+      "ms": 155,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T03": {
+      "name": "モノクロ",
+      "ms": 1301,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T04": {
+      "name": "モダン",
+      "ms": 496,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T05": {
+      "name": "淡い恋",
+      "ms": 1471,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T06": {
+      "name": "桜の約束",
+      "ms": 1404,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T07": {
+      "name": "甘い日常",
+      "ms": 1025,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T08": {
+      "name": "大人の恋愛",
+      "ms": 1217,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T09": {
+      "name": "ゴシック",
+      "ms": 1076,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T10": {
+      "name": "黒薔薇",
+      "ms": 542,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T11": {
+      "name": "真紅の執着",
+      "ms": 394,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T12": {
+      "name": "月下の誘惑",
+      "ms": 947,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T13": {
+      "name": "王宮",
+      "ms": 403,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T14": {
+      "name": "貴族",
+      "ms": 511,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T15": {
+      "name": "古い洋館",
+      "ms": 251,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T16": {
+      "name": "ヴィクトリアン",
+      "ms": 459,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T17": {
+      "name": "和の雅",
+      "ms": 558,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T18": {
+      "name": "花鳥風月",
+      "ms": 961,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T19": {
+      "name": "因習の里",
+      "ms": 1659,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T20": {
+      "name": "妖怪奇譚",
+      "ms": 453,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T21": {
+      "name": "森",
+      "ms": 526,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T22": {
+      "name": "植物園",
+      "ms": 423,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T23": {
+      "name": "氷雪",
+      "ms": 1273,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T24": {
+      "name": "海",
+      "ms": 443,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T25": {
+      "name": "人魚",
+      "ms": 1323,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T26": {
+      "name": "砂漠",
+      "ms": 1280,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T27": {
+      "name": "魔法学院",
+      "ms": 641,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T28": {
+      "name": "星空",
+      "ms": 366,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T29": {
+      "name": "天上界",
+      "ms": 856,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T30": {
+      "name": "精霊",
+      "ms": 997,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T31": {
+      "name": "神殿",
+      "ms": 455,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T32": {
+      "name": "サイバー",
+      "ms": 1144,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T33": {
+      "name": "機械仕掛け",
+      "ms": 844,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T34": {
+      "name": "研究施設",
+      "ms": 1856,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T35": {
+      "name": "機密資料",
+      "ms": 917,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T36": {
+      "name": "パステル",
+      "ms": 1001,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T37": {
+      "name": "漫画",
+      "ms": 445,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T38": {
+      "name": "レトロゲーム",
+      "ms": 205,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T39": {
+      "name": "スクラップブック",
+      "ms": 1226,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T40": {
+      "name": "映画",
+      "ms": 1024,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T41": {
+      "name": "手紙",
+      "ms": 396,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T42": {
+      "name": "新聞",
+      "ms": 883,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "T43": {
+      "name": "ダークホラー",
+      "ms": 1024,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L01": {
+      "name": "全面画像下タイトル",
+      "ms": 847,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L02": {
+      "name": "斜めカット",
+      "ms": 320,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L03": {
+      "name": "アーチ肖像",
+      "ms": 197,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L04": {
+      "name": "円形肖像",
+      "ms": 151,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L05": {
+      "name": "縦長表紙",
+      "ms": 223,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L06": {
+      "name": "横長バナー",
+      "ms": 186,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L07": {
+      "name": "左右分割",
+      "ms": 201,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L08": {
+      "name": "上下分割",
+      "ms": 175,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L09": {
+      "name": "透過立ち絵重ね",
+      "ms": 406,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L10": {
+      "name": "コラージュ表紙",
+      "ms": 258,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L11": {
+      "name": "中央ロゴ",
+      "ms": 184,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L12": {
+      "name": "縦書きタイトル",
+      "ms": 177,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L13": {
+      "name": "円弧ロゴ",
+      "ms": 144,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L14": {
+      "name": "キャッチコピー帯",
+      "ms": 167,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L15": {
+      "name": "短文引用風",
+      "ms": 47,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L16": {
+      "name": "長文1列",
+      "ms": 48,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L17": {
+      "name": "段落カード",
+      "ms": 43,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L18": {
+      "name": "見出し罫線",
+      "ms": 47,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L19": {
+      "name": "画像＋あらすじ",
+      "ms": 174,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L20": {
+      "name": "縦書きあらすじ",
+      "ms": 50,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L21": {
+      "name": "世界観地図枠",
+      "ms": 169,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L22": {
+      "name": "用語集",
+      "ms": 65,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L23": {
+      "name": "時系列",
+      "ms": 74,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L24": {
+      "name": "古書風",
+      "ms": 85,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L25": {
+      "name": "新聞風",
+      "ms": 121,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L26": {
+      "name": "上部肖像",
+      "ms": 169,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L27": {
+      "name": "左肖像",
+      "ms": 166,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L28": {
+      "name": "右肖像",
+      "ms": 205,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L29": {
+      "name": "円形アイコン",
+      "ms": 75,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L30": {
+      "name": "アーチ肖像",
+      "ms": 149,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L31": {
+      "name": "透過立ち絵",
+      "ms": 134,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L32": {
+      "name": "斜め人物",
+      "ms": 178,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L33": {
+      "name": "カード型",
+      "ms": 171,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L34": {
+      "name": "表型",
+      "ms": 129,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L35": {
+      "name": "長文詳細",
+      "ms": 48,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L36": {
+      "name": "機密人物資料",
+      "ms": 265,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L37": {
+      "name": "図鑑型",
+      "ms": 142,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L38": {
+      "name": "2人横並び",
+      "ms": 204,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L39": {
+      "name": "2人対角",
+      "ms": 195,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L40": {
+      "name": "3人縦並び",
+      "ms": 267,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L41": {
+      "name": "3人三分割",
+      "ms": 444,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L42": {
+      "name": "4人グリッド",
+      "ms": 335,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 4,
+          "h": 480
+        }
+      ]
+    },
+    "L43": {
+      "name": "人数可変リスト",
+      "ms": 147,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 4,
+          "h": 480
+        }
+      ]
+    },
+    "L44": {
+      "name": "中心人物＋周辺",
+      "ms": 226,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 5,
+          "h": 480
+        }
+      ]
+    },
+    "L45": {
+      "name": "2者相関",
+      "ms": 138,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L46": {
+      "name": "3者相関",
+      "ms": 189,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L47": {
+      "name": "自由ノード相関",
+      "ms": 108,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L48": {
+      "name": "Q&A縦列",
+      "ms": 69,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L49": {
+      "name": "Q&Aカード",
+      "ms": 53,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L50": {
+      "name": "肖像＋Q&A",
+      "ms": 113,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L51": {
+      "name": "左右会話",
+      "ms": 50,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L52": {
+      "name": "単独セリフ",
+      "ms": 41,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L53": {
+      "name": "引用カード",
+      "ms": 43,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L54": {
+      "name": "吹き出し",
+      "ms": 97,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L55": {
+      "name": "縦書きセリフ",
+      "ms": 42,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L56": {
+      "name": "2枚比較",
+      "ms": 263,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L57": {
+      "name": "3枚比較",
+      "ms": 361,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L58": {
+      "name": "4枚比較",
+      "ms": 521,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 4,
+          "h": 480
+        }
+      ]
+    },
+    "L59": {
+      "name": "メイン＋2差分",
+      "ms": 264,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L60": {
+      "name": "フィルム",
+      "ms": 277,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L61": {
+      "name": "ポラロイド",
+      "ms": 149,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L62": {
+      "name": "重ねカード",
+      "ms": 204,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L63": {
+      "name": "立ち絵全身比較",
+      "ms": 151,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L64": {
+      "name": "横長スチル",
+      "ms": 149,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L65": {
+      "name": "縦長スチル",
+      "ms": 149,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L66": {
+      "name": "斜めスチル",
+      "ms": 154,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L67": {
+      "name": "画像＋本文",
+      "ms": 254,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L68": {
+      "name": "タイトル帯",
+      "ms": 368,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L69": {
+      "name": "章扉",
+      "ms": 152,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L70": {
+      "name": "2枚縦列",
+      "ms": 410,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L71": {
+      "name": "2枚横列",
+      "ms": 492,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L72": {
+      "name": "4枚グリッド",
+      "ms": 617,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 4,
+          "h": 480
+        }
+      ]
+    },
+    "L73": {
+      "name": "スチル一覧",
+      "ms": 741,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 9,
+          "h": 480
+        }
+      ]
+    },
+    "L74": {
+      "name": "映画風",
+      "ms": 312,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L75": {
+      "name": "回想アルバム",
+      "ms": 332,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L76": {
+      "name": "ユーザー選択カード",
+      "ms": 353,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L77": {
+      "name": "男女等プロフィール一覧",
+      "ms": 141,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L78": {
+      "name": "自由枠",
+      "ms": 57,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L79": {
+      "name": "関係別カード",
+      "ms": 69,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L80": {
+      "name": "チャット左右",
+      "ms": 228,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L81": {
+      "name": "会話ログ",
+      "ms": 109,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L82": {
+      "name": "漫画風",
+      "ms": 370,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "L83": {
+      "name": "会話＋地の文",
+      "ms": 99,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L84": {
+      "name": "更新履歴一覧",
+      "ms": 179,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L85": {
+      "name": "新エピソード帯",
+      "ms": 318,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L86": {
+      "name": "追加画像告知",
+      "ms": 419,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "L87": {
+      "name": "重要告知",
+      "ms": 54,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L88": {
+      "name": "公開記念カード",
+      "ms": 162,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L89": {
+      "name": "空白固定",
+      "ms": 6,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L90": {
+      "name": "空白可変",
+      "ms": 3,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L91": {
+      "name": "見出し＋自由枠",
+      "ms": 78,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L92": {
+      "name": "自由ブロック積み",
+      "ms": 87,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L93": {
+      "name": "部分装飾用",
+      "ms": 81,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L94": {
+      "name": "王宮の招待状",
+      "ms": 95,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L95": {
+      "name": "魔導書",
+      "ms": 187,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L96": {
+      "name": "手紙",
+      "ms": 231,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "L97": {
+      "name": "人物のみ",
+      "ms": 246,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "L98": {
+      "name": "ロゴのみ",
+      "ms": 77,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "S01": {
+      "name": "シンプル紹介",
+      "ms": 184,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "S02": {
+      "name": "単独キャラクター",
+      "ms": 1286,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "S03": {
+      "name": "複数キャラクター",
+      "ms": 2831,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    },
+    "S04": {
+      "name": "世界観重視",
+      "ms": 1495,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "S05": {
+      "name": "恋愛ゲーム風",
+      "ms": 2255,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        }
+      ]
+    },
+    "S06": {
+      "name": "スチル重視",
+      "ms": 2192,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 9,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "S07": {
+      "name": "小説・物語風",
+      "ms": 1399,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        }
+      ]
+    },
+    "S08": {
+      "name": "機密資料風",
+      "ms": 2042,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "S09": {
+      "name": "会話劇・漫画風",
+      "ms": 1739,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 2,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        }
+      ]
+    },
+    "S10": {
+      "name": "アップデート告知",
+      "ms": 983,
+      "pages": [
+        {
+          "warnings": [],
+          "over": [],
+          "count": 0,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 1,
+          "h": 480
+        },
+        {
+          "warnings": [],
+          "over": [],
+          "count": 3,
+          "h": 480
+        }
+      ]
+    }
+  }
+}
