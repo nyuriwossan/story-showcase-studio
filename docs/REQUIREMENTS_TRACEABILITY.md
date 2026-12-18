@@ -1,12 +1,14 @@
 # 仕様対応表
 
+**Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
+
 ## Phase 6B　提出範囲
 
-確定182件の第3列に今回の対応範囲を追記。実機評価は[各4項目](PHASE_6B_QUICK_CHECK.md)とも未判定。後続列と「旧記録」は以前の判定。[全ID台帳](PHASE_6B_CATALOG.md) ｜ [試験](PHASE_6B_TESTS.md)
+確定182件の第3列に今回の対応範囲を追記。実機評価は[各4項目](PHASE_6B_QUICK_CHECK.md)とも合格。後続列と「旧記録」は以前の判定。[全ID台帳](PHASE_6B_CATALOG.md) ｜ [試験](PHASE_6B_TESTS.md)
 
 |追加要求（別管理）|対応箇所|検証と保留|
 |---|---|---|
-|UX6B-01 素材の連続比較|Trial、Board、Gallery、効果パネル|[試行・保存・履歴](../tests/trial.mjs)。主観的な使いやすさは未判定|
+|UX6B-01 素材の連続比較|Trial、Board、Gallery、効果パネル|[試行・保存・履歴](../tests/trial.mjs)。両端末で改善確認|
 |UX6B-02 片手操作|start、studio.css、useViewport|[各幅と左右切替](../evidence/phase6b/trial)。実機キーボード・ホーム画面追加版は未確認|
 
 **Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。

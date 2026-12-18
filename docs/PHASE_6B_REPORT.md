@@ -1,6 +1,8 @@
 # Phase 6B　装飾拡充と操作改善の提出報告
 
-**レビューと実機確認待ち。Phase 6Bは未承認。** [ステージングを開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6b/) ｜ [両端末の確認票](PHASE_6B_QUICK_CHECK.md)
+**Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
+
+**以下は提出時の記録。** [ステージングを開く](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6b/) ｜ [両端末の確認票](PHASE_6B_QUICK_CHECK.md)
 
 [180点と30組の実描画・ライセンス台帳](PHASE_6B_CATALOG.md) ｜ [設計](PHASE_6B_DESIGN.md) ｜ [自動試験・計測・再現手順](PHASE_6B_TESTS.md) ｜ [要求対応表](REQUIREMENTS_TRACEABILITY.md) ｜ [6Cへの申し送り](PHASE_6C_HANDOFF.md)
 

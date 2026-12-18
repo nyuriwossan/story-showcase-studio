@@ -1,6 +1,8 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
-**Phase 6Bは提出済み、未承認**。[報告](docs/PHASE_6B_REPORT.md)と[実機票](docs/PHASE_6B_QUICK_CHECK.md)を参照。feature/phase-6b-decorations-catalog、Project v6、v6b。最終指示はここで停止。レビューと利用者の明示承認を待つ。6C以降・Phase 6全体タグは不可。確定182件と追加UX6B-01・02を区別する。
+**Phase 6B正式承認**　[両端末8項目合格](docs/PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
+
+**Phase 6B承認基点**。[報告](docs/PHASE_6B_REPORT.md)と[実機票](docs/PHASE_6B_QUICK_CHECK.md)を参照。feature/phase-6b-decorations-catalog、Project v6、v6b。6Cのみ許可。7以降・Phase 6全体タグは不可。確定182件と追加UX6B-01・02を区別する。
 
 **Phase 6A正式承認**　[実機6項目合格](docs/PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
 

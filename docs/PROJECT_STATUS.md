@@ -1,10 +1,12 @@
 # 作品紹介画像工房 — Story Showcase Studio　開発状況
 
-## Phase 6B　レビュー・利用者実機確認待ち
+**Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
+
+## Phase 6B　正式承認
 
 [検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6b/) ｜ [実装報告](PHASE_6B_REPORT.md) ｜ [装飾180点と30組](PHASE_6B_CATALOG.md) ｜ [試験](PHASE_6B_TESTS.md) ｜ [実機確認票](PHASE_6B_QUICK_CHECK.md)
 
-phase-6a-approved（666ab84）から feature/phase-6b-decorations-catalog に分岐。実装7e3910c、配信292eeb4。Project v6、専用保存領域v6b。追加仕様UX6B-01とUX6B-02は確定182件と別管理。Phase 6B未承認。実機確認結果の受領まで停止。6C以降、Phase 6全体タグ、main統合、本番公開、既存工房や既存の検証環境の変更は禁止。[次工程の申し送り](PHASE_6C_HANDOFF.md)は未着手の範囲を示す。
+phase-6a-approved（666ab84）から feature/phase-6b-decorations-catalog に分岐。実装7e3910c、配信292eeb4。Project v6、専用保存領域v6b。追加仕様UX6B-01とUX6B-02は確定182件と別管理。Phase 6B正式承認。6Cのみ許可。7以降、Phase 6全体タグ、main統合、本番公開、既存工房や既存の検証環境の変更は禁止。[次工程の申し送り](PHASE_6C_HANDOFF.md)は未着手の範囲を示す。
 
 ## 承認済みの基点と旧記録
 
@@ -37,7 +39,7 @@ Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main�
 
 **Phase 4 検証版提出。正式承認・次工程は保留。** [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-4/) ｜ [実装報告](PHASE_4_REPORT.md) ｜ [作例](PHASE_4_MATERIALS.md) ｜ [試験・再現手順](PHASE_4_TEST_RESULTS.md) ｜ [制約](PHASE_4_LIMITATIONS.md) ｜ [実機票](PHASE_4_QUICK_CHECK.md)
 
-[feature/phase-4-effects](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-4-effects) の基点は phase-3-approved（77a244d）。実装 d375f50、配信 44ad98a。Project v4、独立した保存領域、7描画方式、12配置、14素材・4組。182要求のID・本文・順序は維持。Phase 3の実機8項目は正式承認済み。Phase 4は両端末とも未判定。
+[feature/phase-4-effects](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-4-effects) の基点は phase-3-approved（77a244d）。実装 d375f50、配信 44ad98a。Project v4、独立した保存領域、7描画方式、12配置、14素材・4組。182要求のID・本文・順序は維持。Phase 3の実機8項目は正式承認済み。Phase 4は両端末とも合格。
 
 次は利用者のiPhone 16eとWindows PCの確認と技術レビューを待つ。明示的な承認前に承認タグを作らない。Phase 5以降に着手しない。旧版・既存工房・main・本番を変更しない。実機の数値比較、保存経路別の評価、大容量画像のメモリ限界は後続QA。
 

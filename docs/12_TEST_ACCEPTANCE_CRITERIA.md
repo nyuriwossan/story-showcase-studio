@@ -1,8 +1,10 @@
 # テスト・受入基準
 
+**Phase 6B正式承認**　[両端末8項目合格](PHASE_6B_QUICK_CHECK.md)。phase-6b-approved。6Cのみ許可。Phase 6全体は未承認。
+
 ## Phase 6Bの判定
 
-[試験記録](PHASE_6B_TESTS.md)で全180点・30組、試し表示の分離、下部操作、既存描画、保存と移行を検証。透過PNGはα差0・乗算済み各色の差2以下を維持。[実機各4項目](PHASE_6B_QUICK_CHECK.md)は未判定。実機の厳密画素比較・保存経路別比較・メモリ限界は継続QA。
+[試験記録](PHASE_6B_TESTS.md)で全180点・30組、試し表示の分離、下部操作、既存描画、保存と移行を検証。透過PNGはα差0・乗算済み各色の差2以下を維持。[実機各4項目](PHASE_6B_QUICK_CHECK.md)は合格。実機の厳密画素比較・保存経路別比較・メモリ限界は継続QA。
 
 **Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
 
