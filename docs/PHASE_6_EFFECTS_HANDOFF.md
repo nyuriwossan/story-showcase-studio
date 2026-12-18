@@ -1,10 +1,12 @@
 # Phase 6向け素材拡充の記録　6A検証版提出・未承認
 
-## Phase 6A　レビュー待ち
+**Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
+
+## Phase 6A　正式承認
 
 [検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-6a/) ｜ [報告と制約](PHASE_6A_REPORT.md) ｜ [100素材・20セット・権利](PHASE_6A_CATALOG.md) ｜ [試験](PHASE_6A_TESTS.md) ｜ [実機票](PHASE_6A_QUICK_CHECK.md) ｜ [6B申し送り](PHASE_6B_HANDOFF.md)
 
-phase-5-approved（0bd217c）→ feature/phase-6a-effects-catalog（実装43cad8d、配信f599ab2）。Project v6。iPhone 16eとWindows PCの各3項目は未判定。次はレビューと判定を待ち、明示的な許可前に6B以降に進まない。
+phase-5-approved（0bd217c）→ feature/phase-6a-effects-catalog（実装43cad8d、配信f599ab2）。Project v6。両端末6項目合格。6Bのみ許可。
 
 ## 以下は以前の記録
 

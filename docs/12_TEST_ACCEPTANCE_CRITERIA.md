@@ -1,5 +1,7 @@
 # テスト・受入基準
 
+**Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
+
 ## Phase 6A 検証範囲
 
 [追加試験](PHASE_6A_TESTS.md)と[実機票](PHASE_6A_QUICK_CHECK.md)で管理。 [報告](PHASE_6A_REPORT.md)。以降の旧工程の実装数・版は当時の記録。

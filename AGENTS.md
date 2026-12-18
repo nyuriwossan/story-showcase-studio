@@ -1,8 +1,10 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
-## Phase 6A レビュー基点
+**Phase 6A正式承認**　[実機6項目合格](docs/PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
 
-Phase 6A検証版を提出。実機確認・レビュー待ち。Phase 6B・6Cは別途許可が必要。Phase 6承認タグ、main統合、本番公開は禁止。 [報告・制約](docs/PHASE_6A_REPORT.md)と[試験](docs/PHASE_6A_TESTS.md)を確認。feature/phase-6a-effects-catalog、Project v6、保存領域 v6a。Phase 0〜5は配信・保存とも保全。素材版1の表示を変更しない。
+## Phase 6A 承認基点
+
+Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main統合、本番公開は禁止。 [報告・制約](docs/PHASE_6A_REPORT.md)と[試験](docs/PHASE_6A_TESTS.md)を確認。feature/phase-6a-effects-catalog、Project v6、保存領域 v6a。Phase 0〜5は配信・保存とも保全。素材版1の表示を変更しない。
 
 ## PC・スマートフォン共通の編集方針
 
@@ -12,7 +14,7 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 
 ## 着手時
 
-1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**Phase 0〜5正式承認済み。Phase 5は両端末の実機6項目合格。承認基点はfeature/phase-5-decorationsのphase-5-approved。Phase 6A検証版を提出。実機確認・レビュー待ち。Phase 6B・6Cは別途許可が必要。Phase 6承認タグ、main統合、本番公開は禁止。**。[原本目次](docs/00_README.md)と文書13は初回用。最新の182要求、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
+1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**Phase 0〜5正式承認済み。Phase 5は両端末の実機6項目合格。承認基点はfeature/phase-5-decorationsのphase-5-approved。Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main統合、本番公開は禁止。**。[原本目次](docs/00_README.md)と文書13は初回用。最新の182要求、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
 2. [正式仕様](docs/01_MASTER_SPECIFICATION.md)、[仕様対応表](docs/REQUIREMENTS_TRACEABILITY.md)、[開発ロードマップ](docs/11_DEVELOPMENT_ROADMAP.md)と担当章を参照。完成要求、試作、実装範囲、実機受入を区別する。確定仕様の無断削除、素材数の水増し、未実装機能の偽装、試験結果の捏造は禁止。困難な場合は理由・検証結果・代替案・残課題を記録する。
 3. git status、現在のブランチ、履歴とリモートの対象を確認する。開発は nyuriwossan/story-showcase-studio の該当作業ブランチで行う。既定ブランチが最新版とは限らない。承認時点のコミットとタグを保持し、履歴やタグを上書きしない。承認後だけ対応する承認タグを作る。無断のmain統合・本番公開・既存工房の変更は禁止。
 

@@ -1,5 +1,7 @@
 # 仕様対応表
 
+**Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
+
 ## Phase 6A
 
 第3列先頭が現況。後続列は過去の試作判定を含む。[設計](PHASE_6A_DESIGN.md)、[自動試験](PHASE_6A_TESTS.md)、[実機判定](PHASE_6A_QUICK_CHECK.md)。

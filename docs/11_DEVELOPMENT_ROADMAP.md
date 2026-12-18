@@ -1,18 +1,20 @@
 # 開発ロードマップ — Phase 0〜9
 
+**Phase 6A正式承認**　[実機6項目合格](PHASE_6A_QUICK_CHECK.md)。承認タグ phase-6a-approved。6Bのみ許可。Phase 6全体は未承認。
+
 ## Phase 6の分割
 
 各工程でレビューと実機確認を行い、個別の許可後に次へ進む。Phase 6正式承認タグは全工程と利用者承認後のみ。
 
 |工程|対象|判定|
 |---|---|---|
-|6A|13カテゴリ100効果、20セット以上、描画・範囲指定|[提出](PHASE_6A_REPORT.md)・未承認|
+|6A|13カテゴリ100効果、20セット以上、描画・範囲指定|[正式承認](PHASE_6A_QUICK_CHECK.md)|
 |6B|12カテゴリ150装飾以上、30セット以上、描画品質|未着手|
 |6C|日本語・欧文各30書体以上、30スタイル以上、ライセンス・読込性能・組版と全体統合回帰|未着手|
 
 ## 現在の判定
 
-Phase 0〜5正式承認。Phase 5の[実機6項目](PHASE_5_QUICK_CHECK.md)は合格。Phase 6A検証版を提出。実機確認・レビュー待ち。Phase 6B・6Cは別途許可が必要。Phase 6承認タグ、main統合、本番公開は禁止。[装飾の残数](PHASE_6_HANDOFF.md)と[効果の引き継ぎ](PHASE_6_EFFECTS_HANDOFF.md)を維持する。
+Phase 0〜5正式承認。Phase 5の[実機6項目](PHASE_5_QUICK_CHECK.md)は合格。Phase 6A正式承認。Phase 6Bのみ着手許可。Phase 6承認タグ、main統合、本番公開は禁止。[装飾の残数](PHASE_6_HANDOFF.md)と[効果の引き継ぎ](PHASE_6_EFFECTS_HANDOFF.md)を維持する。
 
 ## 以下はPhase 4承認までの履歴
 
