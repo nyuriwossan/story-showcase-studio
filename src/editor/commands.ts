@@ -72,7 +72,7 @@ export function cloneBlock(b: Block, map = new Map<string, string>()): Block {
   return c;
 }
 export function clonePage(p: Page): Page {
-  p=structuredClone(p);
+  p = structuredClone(p);
   const m = new Map<string, string>();
   const copy = {
     ...p,
@@ -239,6 +239,23 @@ export function newBlock(s: Session) {
 export function normalize(s: Session) {
   const p = current(s);
   if (!p) throw Error("ページが見つかりません");
+  const pub = s.project.publication;
+  if (
+    !pub.station &&
+    pub.pages.join() !== s.project.pages.map((p) => p.id).join()
+  )
+    pub.station = settings(s.project);
+  if (pub.station) {
+    pub.station.prints = pub.station.prints.filter((x) =>
+      s.project.pages.some((q) => q.id === x.id),
+    );
+    pub.station.stream = pub.station.stream.filter(
+      (x) => !("page" in x) || s.project.pages.some((q) => q.id === x.page),
+    );
+    for (const q of s.project.pages)
+      if (!pub.station.stream.some((x) => "page" in x && x.page === q.id))
+        pub.station.stream.push({ page: q.id });
+  }
   s.project.publication.pages = s.project.pages.map((p) => p.id);
   s.selection = [...new Set(s.selection)].filter((k) =>
     roots(p).some((l) => l.id === k),
@@ -279,3 +296,4 @@ export function normalize(s: Session) {
   }
   if (!scopeOf(p, s.scope)) s.scope = null;
 }
+import { settings } from "./publication";

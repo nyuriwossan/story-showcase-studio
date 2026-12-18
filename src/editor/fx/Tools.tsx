@@ -18,7 +18,7 @@ import "./tools.css";
 
 const lightBackground = (id: string) =>
   [39, 45, 46, 47, 48, 61, 62, 66, 87, 96, 99].includes(+id.slice(2));
-const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v7:fx:";
+const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v8:fx:";
 function readList(key: string): string[] {
   try {
     const items = JSON.parse(localStorage.getItem(storeKey + key) ?? "[]");

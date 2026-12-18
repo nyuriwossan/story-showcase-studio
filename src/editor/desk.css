@@ -1,0 +1,158 @@
+.app[data-detail="false"] .precisionOnly {
+  display: none;
+}
+.precision,
+.direct8,
+.desk label,
+.desk nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.direct8 button,
+.desk button {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.direct8 button[aria-pressed="true"],
+.desk button[aria-pressed="true"] {
+  background: #155e61;
+  color: white;
+}
+.modal:has(.desk) {
+  width: min(760px, 97vw);
+  overflow: hidden;
+}
+.desk {
+  display: flex;
+  flex-direction: column;
+  height: calc(90dvh - 66px);
+  background: #f2f6f5;
+  color: #16394c;
+  overflow-wrap: anywhere;
+}
+.desk nav {
+  flex: none;
+  overflow: auto;
+  padding: 6px 12px;
+  border-bottom: 1px solid #ccdcd9;
+  background: white;
+}
+.desk nav button {
+  flex: none;
+}
+.desk section {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 70px;
+}
+.desk article,
+.desk details {
+  border: 1px solid #d2dfdc;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.desk summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+.desk fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+.desk label {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.desk label:has(input[type="checkbox"]) {
+  justify-content: flex-start;
+}
+.desk input,
+.desk textarea,
+.desk select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+}
+.desk input[type="checkbox"] {
+  width: 20px;
+}
+.desk input[type="color"] {
+  width: 88px;
+}
+.desk textarea {
+  width: 100%;
+  height: 112px;
+}
+.desk pre {
+  white-space: pre-wrap;
+}
+.desk button {
+  margin: 2px;
+  max-width: 100%;
+}
+.desk .scroll8 {
+  overflow: auto;
+  max-height: 55dvh;
+}
+.pair8 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.app .precision {
+  justify-content: flex-start;
+  font-size: 14px;
+  cursor: pointer;
+}
+.app .precision input {
+  width: 20px;
+  height: 20px;
+  accent-color: #13665e;
+}
+.desk nav {
+  scrollbar-width: thin;
+}
+.desk .hint8 {
+  padding: 10px 12px;
+  border-left: 3px solid #18796c;
+  background: #e3f0ee;
+}
+.desk h3 {
+  font-size: 16px;
+}
+.desk fieldset {
+  margin: 0;
+}
+.desk input[type="checkbox"] {
+  accent-color: #155e61;
+}
+.desk .scroll8 canvas {
+  max-width: none;
+}
+.desk .scroll8 {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.desk .row8 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.desk .row8 > div {
+  width: 52px;
+  max-height: 76px;
+  overflow: hidden;
+  flex: none;
+}
+.desk .row8 strong {
+  flex: 1;
+}

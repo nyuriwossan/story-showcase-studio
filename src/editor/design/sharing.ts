@@ -114,7 +114,7 @@ export function share(
   });
 }
 export const key =
-  "story-showcase-studio:" + import.meta.env?.MODE + ":v7:design";
+  "story-showcase-studio:" + import.meta.env?.MODE + ":v8:design";
 export function readLibrary() {
   return z
     .array(z.strictObject({ name: z.string().max(80), data: recipe }))

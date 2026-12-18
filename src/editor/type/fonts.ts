@@ -88,7 +88,7 @@ async function transaction<T>(
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const req = indexedDB.open(
-        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v7",
+        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v8",
         1,
       );
       req.onupgradeneeded = () => {
@@ -299,4 +299,19 @@ export function rememberFaces(p: Project, layers: Layer[]) {
     if (face && !p.fonts?.some((f) => f.id === id))
       (p.fonts ??= []).push({ id, name: face.name.slice(0, 180) });
   }
+}
+
+// Only downloaded standard faces can be recreated from the distribution.
+export async function clearStandardCache() {
+  await transaction(
+    "bytes",
+    (s) => {
+      for (const id of built) s.delete(id);
+      return s.count();
+    },
+    true,
+  );
+}
+export async function localFaces() {
+  return transaction("faces", (s) => s.getAll()) as Promise<Face[]>;
 }

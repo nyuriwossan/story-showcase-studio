@@ -43,7 +43,29 @@ const tabs = [
   ["編集", SlidersHorizontal],
   ["ページ", FileStack],
 ] as const;
+import { Desk } from "./Desk";
+import { prefKey } from "./vault";
 function Editor({ a }: { a: Studio }) {
+  const [detail, setDetail] = useState(() => {
+    try {
+      return localStorage.getItem(prefKey("detail")) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [remind, hide] = useState(() => {
+    try {
+      return (
+        localStorage.getItem(prefKey("mute")) !== "1" &&
+        Date.now() -
+          Date.parse(localStorage.getItem(prefKey("backup")) ?? "1970-01-01") >
+          7 * 86400000
+      );
+    } catch {
+      return false;
+    }
+  });
+  const [section, open] = useState("");
   useSyncExternalStore(a.subscribe, a.snapshot);
   useViewport();
   useEffect(() => {
@@ -73,7 +95,7 @@ function Editor({ a }: { a: Studio }) {
   const [right, hand] = useState(() => {
     try {
       return (
-        localStorage.getItem("sss:v7:" + import.meta.env.MODE + ":right") ===
+        localStorage.getItem("sss:v8:" + import.meta.env.MODE + ":right") ===
         "1"
       );
     } catch {
@@ -154,6 +176,7 @@ function Editor({ a }: { a: Studio }) {
   return (
     <div
       className={"app tab" + tab + (a.trial || a.typeTrial ? " comparing" : "")}
+      data-detail={detail}
       data-level={level}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -239,7 +262,7 @@ function Editor({ a }: { a: Studio }) {
             hand(!right);
             try {
               localStorage.setItem(
-                "sss:v7:" + import.meta.env.MODE + ":right",
+                "sss:v8:" + import.meta.env.MODE + ":right",
                 right ? "0" : "1",
               );
             } catch {}
@@ -323,13 +346,42 @@ function Editor({ a }: { a: Studio }) {
             <aside className="left">
               <Add {...props} />
               <div className="pagePart">
-                <Pages {...props} />
+                <Pages
+                  {...props}
+                  publish={() => {
+                    show("files");
+                    open("ページ");
+                  }}
+                />
               </div>
-              <small className="staging">Phase 7　テーマ・検証版</small>
+              {remind && (
+                <button
+                  className="wide"
+                  onClick={() => {
+                    hide(false);
+                    show("files");
+                    open("バックアップ");
+                  }}
+                >
+                  端末外にもバックアップを保存 ↗
+                </button>
+              )}
+              <small className="staging">Phase 8　掲載・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />
-              <Inspector {...props} />
+              <Inspector
+                {...props}
+                detail={detail}
+                toggle={() => {
+                  setDetail(!detail);
+                  try {
+                    localStorage.setItem(prefKey("detail"), detail ? "0" : "1");
+                  } catch (e) {
+                    a.fail(e);
+                  }
+                }}
+              />
             </aside>
           </div>
         </div>
@@ -337,9 +389,23 @@ function Editor({ a }: { a: Studio }) {
       {(modal === "new" || modal === "design") && (
         <Workshop edit={modal === "design"} a={a} close={close} />
       )}
-      {modal === "files" && <Files a={a} close={close} />}
+      {section && (
+        <Desk
+          a={a}
+          initial={section}
+          close={() => {
+            open("");
+            close();
+          }}
+        />
+      )}
+      {!section && modal === "files" && (
+        <Files open={open} a={a} close={close} />
+      )}
       {modal === "preview" && <Preview a={a} close={close} />}
-      {modal === "export" && <Export a={a} close={close} />}
+      {!section && modal === "export" && (
+        <Export open={open} a={a} close={close} />
+      )}
     </div>
   );
 }
@@ -367,3 +433,9 @@ root.render(
   </div>,
 );
 void boot();
+
+if (import.meta.env.MODE === "staging" && "serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("./sw.js", { scope: "./" })
+    .catch(() => console.warn("オフライン準備ができませんでした"));
+}

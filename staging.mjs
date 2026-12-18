@@ -1,3 +1,4 @@
+import { offline } from "./offline.mjs";
 import { build } from "vite";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -69,10 +70,12 @@ for (const path of fontFiles)
   assert(
     fs.readFileSync(root + path).equals(fs.readFileSync("public/" + path)),
   );
+offline(root);
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
-    f === "fonts" ||
+    ["studio.svg", "studio.webmanifest", "sw.js"].includes(f) ||
+      f === "fonts" ||
       fontFiles.has(f) ||
       f === "quality" ||
       f === "quality/lab.js" ||

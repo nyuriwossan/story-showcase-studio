@@ -162,6 +162,7 @@ export function paint(
     g.beginPath();
     g.rect(0, 0, page.width, area.height);
     g.clip();
+    continuous(g, p, page, false);
     const links = resolveLinks(page);
     for (const { l, dy } of area.entries) {
       g.save();
@@ -181,6 +182,7 @@ export function paint(
         g.restore();
       }
     }
+    continuous(g, p, page, true);
   } finally {
     g.restore();
   }
@@ -259,3 +261,4 @@ export async function exportPNG(
     c.width = c.height = 0;
   }
 }
+import { continuous } from "./publication";

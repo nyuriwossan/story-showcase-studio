@@ -86,7 +86,12 @@ const block = z.strictObject({
   layers: z.array(layer).max(300),
 });
 export type Block = z.infer<typeof block>;
+import { station } from "./publication";
 const page = z.strictObject({
+  hidden: z.boolean().optional(),
+  skip: z.boolean().optional(),
+  fadeTop: z.int().min(0).max(8192).optional(),
+  fadeBottom: z.int().min(0).max(8192).optional(),
   fixBackground: z.boolean().optional(),
   transparent: z.boolean().optional(),
   design: palette.optional(),
@@ -166,6 +171,7 @@ const project = z.strictObject({
     .optional(),
   styles: z.array(preset).max(50).optional(),
   publication: z.strictObject({
+    station: station.optional(),
     ...meta,
     markdown: z.array(z.string().max(30000)).max(50).optional(),
     pages: z.array(id),
@@ -436,6 +442,17 @@ export function verifyProject(raw: unknown): Project {
     seen.add(obj.id);
   }
   [p, p.theme, p.publication, ...p.assets].forEach(check);
+  const pub = p.publication.station;
+  if (pub) {
+    const ids = pub.stream.flatMap((x) => ("page" in x ? [x.page] : []));
+    if (
+      !pub.profiles[pub.active] ||
+      new Set(ids).size !== p.pages.length ||
+      ids.length !== p.pages.length ||
+      ids.some((id) => !p.pages.some((q) => q.id === id))
+    )
+      throw Error("掲載構成が不正です");
+  }
   if (p.publication.pages.join() !== p.pages.map((x) => x.id).join())
     throw Error("掲載ページ参照が不正です");
   if (p.brief?.cast.some((c) => c.portrait && !assets.has(c.portrait)))

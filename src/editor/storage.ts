@@ -1,4 +1,5 @@
-import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
+import { pack, unpack } from "./bundle";
+import { strToU8, strFromU8 } from "fflate";
 import {
   type Session,
   type Version,
@@ -16,7 +17,7 @@ import { descendants, roots } from "./model";
 import { normalize } from "./commands";
 
 export const namespace =
-  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v7";
+  "story-showcase-studio:editor:" + import.meta.env.MODE + ":v8";
 export type Media = {
   raw: number[];
   blob: Blob;
@@ -107,12 +108,12 @@ export async function prepare(
   return { blob: file, image, asset, raw };
 }
 let connection: Promise<IDBDatabase> | undefined;
-function db() {
+export function db() {
   if (!connection)
     connection = new Promise<IDBDatabase>((ok, fail) => {
       const r = indexedDB.open(namespace, 1);
       r.onupgradeneeded = () => {
-        for (const key of ["works", "images", "meta", "manual"])
+        for (const key of ["works", "images", "meta", "manual", "vault"])
           r.result.createObjectStore(key);
       };
       r.onsuccess = () => {
@@ -154,6 +155,7 @@ export async function persist(
   lib: Library,
   expected: number,
   manual = false,
+  remember = true,
 ): Promise<Version> {
   const p = verifyProject(s.project),
     d = await db();
@@ -196,7 +198,7 @@ export async function persist(
     };
     return new Promise<Version>((resolve, reject) => {
       const tx = d.transaction(
-        ["works", "images", "meta", "manual"],
+        ["works", "images", "meta", "manual", "vault"],
         "readwrite",
       );
       let failure: unknown;
@@ -231,8 +233,18 @@ export async function persist(
                 }
             };
           }
+          if (
+            get.result &&
+            (manual ||
+              Date.now() - Date.parse(get.result.updatedAt) > 60000 ||
+              expected % 12 === 0)
+          )
+            tx.objectStore("vault").put(
+              { kind: "自動", name: get.result.updatedAt, v: get.result },
+              "auto:" + p.id + ":" + (Math.floor(expected / 12) % 5),
+            );
           works.put(v, p.id);
-          tx.objectStore("meta").put(p.id, "last");
+          if (remember) tx.objectStore("meta").put(p.id, "last");
           if (manual) tx.objectStore("manual").put(v, p.id);
         } catch (e) {
           abort(e);
@@ -347,9 +359,9 @@ export async function archive(p: Project, lib: Library) {
     files["images/" + a.hash] = new Uint8Array(
       await lib.get(a.id)!.blob.arrayBuffer(),
     );
-  return new Blob([new Uint8Array(zipSync(files, { level: 0 }))], {
-    type: "application/zip",
-  });
+  if (files["project.json"].length > 5000000)
+    throw Error("作品JSONが5MBを超えます");
+  return pack(files, p.id);
 }
 export async function importWork(file: File) {
   const zip = file.name.toLowerCase().endsWith(".zip");
@@ -357,26 +369,7 @@ export async function importWork(file: File) {
     throw Error("読み込み上限を超えています");
   let files: Record<string, Uint8Array> | undefined;
   if (zip) {
-    const seen = new Set<string>();
-    let total = 0;
-    files = unzipSync(new Uint8Array(await file.arrayBuffer()), {
-      filter(f) {
-        if (f.name === "dusk.png")
-          throw Error("Phase 0の作品は検証版で開いてください");
-        if (
-          f.compression !== 0 ||
-          !/^(project\.json|images\/[0-9a-f]{64})$/.test(f.name) ||
-          seen.has(f.name) ||
-          f.size !== f.originalSize ||
-          f.size > (f.name === "project.json" ? 5000000 : 20000000) ||
-          seen.size >= 301 ||
-          (total += f.size) > 80000000
-        )
-          throw Error("この工房で作成した無圧縮ZIPを指定してください");
-        seen.add(f.name);
-        return true;
-      },
-    });
+    files = await unpack(file);
     if (!files["project.json"]) throw Error("作品データがありません");
   }
   const raw = JSON.parse(

@@ -266,7 +266,7 @@ function BlockItem({ a, b, i }: { a: Studio; b: Block; i: number }) {
     </div>
   );
 }
-export function Pages({ a }: Props) {
+export function Pages({ a, publish }: Props & { publish: () => void }) {
   const p = a.page,
     ps = a.p.pages,
     i = ps.indexOf(p);
@@ -283,23 +283,28 @@ export function Pages({ a }: Props) {
             onClick={() => a.pageAdd()}
           />
         </h2>
+        <button className="wide" onClick={publish}>
+          掲載構成・ページ一括設定
+        </button>
         <div className="pages">
-          {ps.map((v, j) => (
-            <button
-              key={v.id}
-              aria-pressed={p === v}
-              onClick={() => a.navigate(v.id)}
-            >
-              <Picture a={a} page={v} limit={100} />
-              <span>
-                {j + 1}　{v.name}
-                <small>
-                  {v.width} × {layout(v).height} px
-                </small>
-              </span>
-              {v === p && <Check />}
-            </button>
-          ))}
+          {ps.map((v, j) =>
+            v.hidden && v !== p ? null : (
+              <button
+                key={v.id}
+                aria-pressed={p === v}
+                onClick={() => a.navigate(v.id)}
+              >
+                <Picture a={a} page={v} limit={100} />
+                <span>
+                  {j + 1}　{v.name}
+                  <small>
+                    {v.width} × {layout(v).height} px
+                  </small>
+                </span>
+                {v === p && <Check />}
+              </button>
+            ),
+          )}
         </div>
         <div className="line pageActions">
           <IconButton
@@ -634,7 +639,11 @@ function Tools({ a }: { a: Studio }) {
     </div>
   );
 }
-export function Inspector({ a }: Props) {
+export function Inspector({
+  a,
+  detail,
+  toggle,
+}: Props & { detail: boolean; toggle: () => void }) {
   const l = a.single,
     p = a.page,
     all = a.chosen,
@@ -684,6 +693,23 @@ export function Inspector({ a }: Props) {
           </em>
         )}
       </h2>
+      <label className="precision">
+        <input type="checkbox" checked={detail} onChange={toggle} />
+        内部パラメータを表示
+      </label>
+      {l?.type === "image" && !blocked && (
+        <div className="direct8">
+          {(["frame", "content", "mask"] as const).map((t, i) => (
+            <button
+              key={t}
+              aria-pressed={a.toolMode === t}
+              onClick={() => a.setTool(t)}
+            >
+              {["外枠", "切り抜き位置", "マスク"][i]}
+            </button>
+          ))}
+        </div>
+      )}
       {!all.length ? (
         <p>キャンバスか一覧でレイヤーを選択してください。</p>
       ) : blocked ? (
@@ -805,7 +831,8 @@ export function Inspector({ a }: Props) {
           )}
           {l && (
             <>
-              {!l.decor?.target &&
+              {detail &&
+                !l.decor?.target &&
                 (!l.effect || l.effect.target === "free") && (
                   <>
                     <h3>

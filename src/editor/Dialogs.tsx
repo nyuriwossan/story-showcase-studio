@@ -76,7 +76,11 @@ export function Preview({ a, close }: Props) {
     </Modal>
   );
 }
-export function Export({ a, close }: Props) {
+export function Export({
+  a,
+  close,
+  open,
+}: Props & { open: (tab: string) => void }) {
   const [pageId, selectPage] = useState(a.page.id);
   const page = a.p.pages.find((p) => p.id === pageId)!,
     size = layout(page);
@@ -127,6 +131,9 @@ export function Export({ a, close }: Props) {
   return (
     <Modal title="画像を書き出す" close={close}>
       <div className="modalBody">
+        <button className="wide primary" onClick={() => open("出力")}>
+          作品管理 ・ AIチャット掲載 ・ 一括出力
+        </button>
         <fieldset
           disabled={working}
           onChange={() => {
@@ -305,7 +312,11 @@ export function Export({ a, close }: Props) {
   );
 }
 
-export function Files({ a, close }: Props) {
+export function Files({
+  a,
+  close,
+  open,
+}: Props & { open: (tab: string) => void }) {
   const [preset, setPreset] = useState("800×1120");
   const source = useRef<HTMLInputElement>(null);
   const ref = useRef<HTMLInputElement>(null);
@@ -315,7 +326,14 @@ export function Files({ a, close }: Props) {
     [busy, wait] = useState(false);
   async function refresh() {
     try {
-      list(await listWorks());
+      const { snapshot } = await import("./vault");
+      const { data } = await snapshot();
+      list(
+        (await listWorks()).filter(
+          (v) =>
+            !data.info.some(([id, info]) => id === v.projectId && info.trash),
+        ),
+      );
     } catch (e) {
       say(String(e));
     }
@@ -344,7 +362,10 @@ export function Files({ a, close }: Props) {
   return (
     <Modal title="作品と保存" close={close}>
       <div className="modalBody">
-        <p role="status">Phase 7 検証版　·　{a.error || a.status}</p>
+        <button className="wide primary" onClick={() => open("ホーム")}>
+          作品管理 ・ AIチャット掲載 ・ 一括出力
+        </button>
+        <p role="status">Phase 8 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>

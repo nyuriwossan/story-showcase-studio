@@ -53,7 +53,14 @@ export function NumberField({
   return (
     <div
       className={
-        "numeric" + (slider ? " slider" : "") + (steppers ? " steps" : "")
+        "numeric" +
+        (/^(内部[XY角倍]|マスク[XY角幅高]|文字全体の倍率|文字回転|固定角度|固定 [XY]|ずらし [XY]|配置[左上幅高] %|除外[左上幅高] %|回転|角度$|位置[XY]|[XY]$|倍率|横倍率|縦倍率)/.test(
+          label,
+        )
+          ? " precisionOnly"
+          : "") +
+        (slider ? " slider" : "") +
+        (steppers ? " steps" : "")
       }
     >
       <span>{label}</span>
