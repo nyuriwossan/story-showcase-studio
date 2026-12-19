@@ -1,6 +1,10 @@
 # 保存・出力・バックアップ・ライブラリ
 
-**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+
+## UX9-03　初心者向けの保存画面（未実装）
+
+「作品と保存」を **データ保存** と **データ入力・読み込み** に整理する。作品を端末に保存する、別端末に移す、バックアップから戻す等の目的を先に示し、JSON・ZIP等は形式の補足として表示する。画像原本の有無や持込書体の再導入など、形式ごとの違いを選択前に確認できるようにする。既存の全機能と、検査・取消・復元点・保存失敗時の保護を維持する。
 
 **Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
 

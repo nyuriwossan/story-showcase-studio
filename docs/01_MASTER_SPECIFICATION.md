@@ -1,6 +1,17 @@
 # 総合仕様書（確定版）
 
-**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+
+## Phase 8承認後の要求管理
+
+既存194件（確定182件＋UX6B・UX6C各2件＋UX7・UX8各4件）を維持。UX9-01〜04を別に追加し、追跡対象は計198件。 追加4件はPhase 8の承認に影響しない。実装範囲と確認方法は[UI](02_UI_UX_SPECIFICATION.md)・[テンプレート](08_TEMPLATE_THEME_CATALOG.md)・[保存](09_STORAGE_EXPORT.md)・[掲載](10_AI_CHAT_PUBLICATION.md)・[受入基準](12_TEST_ACCEPTANCE_CRITERIA.md)を参照。
+
+|追加ID|Phase 9の改善要求|関連する既存要求|状態|
+|---|---|---|---|
+|UX9-01|新規作成、ページ背景色、各種色設定からスポイトを直接起動できるようにする|UX7-01、UX7-03、S08-06|未実装|
+|UX9-02|「内部パラメータを表示」の上部常設を廃止し、設定画面または操作パネル下部に移す|UX8-01〜04、S01-04|未実装|
+|UX9-03|「作品と保存」を「データ保存」「データ入力・読み込み」に分け、操作目的を先に示す|S09-01、S09-11〜14|未実装|
+|UX9-04|新規作成でZETA向けの背景、本文・見出しの書体・色・サイズ、掲載先設定をまとめて適用する|UX7-01〜04、S07-18、S08-15|未実装|
 
 **Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
 

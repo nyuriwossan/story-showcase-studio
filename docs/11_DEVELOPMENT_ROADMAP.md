@@ -1,16 +1,25 @@
 # 開発ロードマップ — Phase 0〜9
 
-**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
 
-## 現在の判定　Phase 0〜7正式承認済み
+## 現在の判定　Phase 8正式承認、Phase 9未着手
+
+[phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)を次回の基点とする。実機確認とChatGPTレビュー完了。既存194件（確定182件＋UX6B・UX6C各2件＋UX7・UX8各4件）を維持。UX9-01〜04を別に追加し、追跡対象は計198件。 追加改善はPhase 9の予定で、今回の承認にブランチ作成・実装・配信の許可は含まれない。
+
+|追加ID|Phase 9の改善要求|関連する既存要求|状態|
+|---|---|---|---|
+|UX9-01|新規作成、ページ背景色、各種色設定からスポイトを直接起動できるようにする|UX7-01、UX7-03、S08-06|未実装|
+|UX9-02|「内部パラメータを表示」の上部常設を廃止し、設定画面または操作パネル下部に移す|UX8-01〜04、S01-04|未実装|
+|UX9-03|「作品と保存」を「データ保存」「データ入力・読み込み」に分け、操作目的を先に示す|S09-01、S09-11〜14|未実装|
+|UX9-04|新規作成でZETA向けの背景、本文・見出しの書体・色・サイズ、掲載先設定をまとめて適用する|UX7-01〜04、S07-18、S08-15|未実装|
+
+[継続QA](PHASE_9_HANDOFF.md)と[受入基準](12_TEST_ACCEPTANCE_CRITERIA.md)を保持する。公開には別途利用者の許可が必要。
+
+## Phase 7の承認実績
 
 [Phase 7承認記録](PHASE_7_REPORT.md) ・ [phase-7-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-7-approved) ・ [実機確認](PHASE_7_QUICK_CHECK.md) ・ [190件の要求表](REQUIREMENTS_TRACEABILITY.md)
 
 43テーマ、98レイアウト、10構成と新規作品作成UIを承認。利用者が両端末での確認、テンプレート内画像の位置・倍率調整、Windows PC保存画質の追加確認を完了。Phase 7の必須修正なし。
-
-## 次工程　Phase 8は未着手
-
-新規Codexチャットで利用者の開始指示を待つ。[再開手順](NEXT_SESSION_HANDOFF.md)と[申し送り](PHASE_8_HANDOFF.md)を参照。直接操作の優先、内部パラメータの初期非表示と共通設定、数値調整の維持を別記した。実機での保存経路別画質と大容量時の検証はPhase 9の公開前QAで扱う。
 
 ## Phase 6の承認実績
 

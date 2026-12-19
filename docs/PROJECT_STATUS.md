@@ -1,10 +1,20 @@
 # 作品紹介画像工房　開発状況
 
-## Phase 8 検証版・正式承認待ち
+## Phase 0〜8正式承認済み
 
-[報告](PHASE_8_REPORT.md) ・ [実機票](PHASE_8_QUICK_CHECK.md) ・ [試験](PHASE_8_TESTS.md) ・ [ステージング](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-8/)
+2026-12-19（日本時間）に正式承認の指示を確認。利用者によるiPhone 16eとWindows PCの実機確認は各6/6、合計12/12で全項目が満足評価。ChatGPTレビュー完了。[承認報告](PHASE_8_REPORT.md) ・ [実機記録](PHASE_8_QUICK_CHECK.md) ・ [自動試験](PHASE_8_TESTS.md) ・ [配信先](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-8/)
 
-承認タグ phase-7-approved から feature/phase-8-publication-storage-export を作成。実装 a5ebb63、配信 2f306dd、累積633,230,913バイト。作品・端末設定はv8分離。旧比較ZIPと調査記録は保持。UX8-01〜04を追加。次工程は未着手。以下は過去の承認時点の記録。
+|履歴|GitHub参照|
+|---|---|
+|開発ブランチ|[feature/phase-8-publication-storage-export](https://github.com/nyuriwossan/story-showcase-studio/tree/feature/phase-8-publication-storage-export)|
+|実装・配信元|[a5ebb638de4fe196944a0d2743363cc9bdd02a60](https://github.com/nyuriwossan/story-showcase-studio/commit/a5ebb638de4fe196944a0d2743363cc9bdd02a60)|
+|最終提出|[2fa033c5ebc40b084cc04de7357d1262ac3649ba](https://github.com/nyuriwossan/story-showcase-studio/commit/2fa033c5ebc40b084cc04de7357d1262ac3649ba)|
+|承認|[phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。最終提出を直接の親とする文書のみのコミット|
+|専用ステージング|[gh-pages の 2f306dd4b5cd1a59b642b3c93445ce5259ecb7fa](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/2f306dd4b5cd1a59b642b3c93445ce5259ecb7fa)。承認処理で変更なし|
+
+累積配信633,230,913バイト。v8を含む全版の保存領域と配信ファイルを保持。Phase 9は未着手で、開始指示待ち。既存194件に[追加要求4件](REQUIREMENTS_TRACEABILITY.md)を加え計198件を追跡する。UX9-01〜04は未実装で、Phase 8の承認条件に追加しない。ZETA背景の測定記録と画質・PWA・掲載実機等の継続課題は[次工程への申し送り](PHASE_9_HANDOFF.md)を参照。
+
+以下は各工程の承認当時の記録。
 
 ## Phase 0〜7正式承認済み
 
@@ -20,7 +30,7 @@
 |実績|43テーマ、98レイアウト、10構成、新規作成、背景・比率・寸法、AIチャット背景同化、独立管理、部分適用・固定・未配置保持|
 |要求|[確定182件と追加UX8件の計190件](REQUIREMENTS_TRACEABILITY.md)。全要求の最終受入はPhase 9|
 
-Phase 8は未着手。新しいチャットで[再開手順](NEXT_SESSION_HANDOFF.md)を確認し、開始指示を待つ。[次工程への申し送り](PHASE_8_HANDOFF.md)にUI要望と画像品質の継続QAを記載した。
+Phase 7承認時の[再開手順](https://github.com/nyuriwossan/story-showcase-studio/blob/phase-7-approved/docs/NEXT_SESSION_HANDOFF.md)を参照。[次工程への申し送り](PHASE_8_HANDOFF.md)にUI要望と画像品質の継続QAを記載した。
 
 ## Phase 6までの承認履歴
 

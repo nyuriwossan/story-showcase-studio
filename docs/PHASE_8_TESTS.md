@@ -1,5 +1,7 @@
 # Phase 8 試験記録
 
+**承認後の参照先**　以下は提出時の自動試験記録。利用者による両端末の[実機確認12/12](PHASE_8_QUICK_CHECK.md)と[ZETA背景色の測定報告](10_AI_CHAT_PUBLICATION.md)は別に記録した。[継続QA](PHASE_9_HANDOFF.md)を保持する。
+
 Linux、Node 24.22.3、Playwright 1.66.0、Chromium 160.0.8195.19・WebKit 27.2・Firefox 162.0。WebKitは不足ライブラリを一時展開し公式MiniBrowserのラッパーをWEBKITで指定。iPhone実機試験は含まない。
 
 ## 機能試験

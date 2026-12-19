@@ -1,6 +1,8 @@
 # 画像加工エンジン　Phase 2 設計記録
 
-**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+
+**画質の継続評価**　両端末で保存画像品質に満足評価を得た。既存の透過PNG判定基準と[ブラウザー間の比較条件・実機調査手順](PHASE_9_HANDOFF.md)を保持する。実機の保存経路別の画素差や原因は未確定。
 
 ## Phase 6A 検証範囲
 

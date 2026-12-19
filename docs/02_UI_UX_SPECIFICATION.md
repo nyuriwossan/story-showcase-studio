@@ -1,6 +1,13 @@
 # UI・UX仕様書（S01, S02, S07, S08）
 
-**Phase 8 検証版提出・未承認**　Phase 7まで正式承認済み。S08・S09と追加UX8-01〜04の実装範囲は[要求表](REQUIREMENTS_TRACEABILITY.md)、[設計](PHASE_8_DESIGN.md)、[掲載](PHASE_8_PUBLICATION.md)、[保存・出力](PHASE_8_STORAGE_EXPORT.md)、[試験](PHASE_8_TESTS.md)を参照。以下の旧版の進行判定は当時の記録。
+**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+
+## Phase 9向け操作改善（未実装）
+
+- UX9-01　新規作成、ページ背景、各種色設定から既存のスポイトを直接開き、取得した色を呼び出し元で確認・適用する。プレビューと実画像の変更は分離し、画像を外部へ送らない。
+- UX9-02　画面上部の常設表示を廃止する。共通の「内部パラメータを表示」は設定画面または操作パネル下部に移す。移設先は未決定。初期非表示、直接操作の優先、端末保存、数値編集、アクセシビリティ、表示切替時の作品・履歴・出力の不変性を維持する。
+- UX9-03　「作品と保存」の入口を目的別に分ける。[保存・読み込み](09_STORAGE_EXPORT.md)の既存機能を保持する。
+- UX9-04　新規作成で[ZETA向け制作プリセット](08_TEMPLATE_THEME_CATALOG.md)を選択できるようにする。適用前後の比較と自由編集を可能にする。
 
 **Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
 
