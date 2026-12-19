@@ -4,7 +4,7 @@
 
 Phase 0〜8正式承認済み。利用者はiPhone 16eとWindows PCで各6項目、合計12/12に満足し、ChatGPTレビュー完了後にPhase 8を正式承認した。基点は [phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。承認ブランチは `feature/phase-8-publication-storage-export`、承認コミットの親は最終提出 `2fa033c5ebc40b084cc04de7357d1262ac3649ba`。[承認記録](docs/PHASE_8_REPORT.md)・[実機記録](docs/PHASE_8_QUICK_CHECK.md)・[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を確認する。
 
-Phase 9は未着手。今回の許可は承認記録と引き継ぎのみ。利用者から開始指示があるまでPhase 9のブランチ作成・実装・配信を行わない。main統合、本番公開、承認済み環境・既存工房の変更は禁止。[追加要求UX9-01〜04と継続QA](docs/PHASE_9_HANDOFF.md)は未実施。ZETAの背景 #151516 は利用者の測定例。公式色や他の掲載条件を推定しない。
+Phase 9は feature/phase-9-quality-release にて[検証候補](docs/PHASE_9_REPORT.md)提出、未承認。実機確認とChatGPT最終レビューを待つ。明示指示まで後続開発、追加配信、自己承認、タグ作成、main統合、本番公開、既存工房や承認済み環境の変更をしない。[198件の監査](docs/PHASE_9_AUDIT.md)・[制約](docs/PHASE_9_BLOCKERS.md)を参照。Phase 9は phase-9/ とv9専用。旧領域を開いて更新しない。ZETA #151516 は利用者の実測例のみ。
 
 ## PC・スマートフォン共通の編集方針
 
@@ -28,6 +28,6 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 
 ## 試験・報告
 
-[再現手順](docs/PHASE_8_TESTS.md)で自動試験を行う。画像出力の画質は編集プレビューとは独立の受入項目。Linux WebKit、画面サイズ模擬、共有関数への受け渡し、実機での写真保存後の確認を混同しない。省略・未確認・失敗を明記する。実機確認は人間にしか判断できない項目に絞る。
+[再現手順](docs/PHASE_9_TESTS.md)で自動試験を行う。画像出力の画質は編集プレビューとは独立の受入項目。Linux WebKit、画面サイズ模擬、共有関数への受け渡し、実機での写真保存後の確認を混同しない。省略・未確認・失敗を明記する。実機確認は人間にしか判断できない項目に絞る。
 
 終了時に正式仕様・対応表・実装報告・設計判断・自動試験結果と証拠・既知の制約・実機票・状況と引き継ぎを更新する。日本語で変更範囲、測定値、未確認事項、確認URL、作業ブランチとコミットID、GitHub直接リンクを提示する。未承認の次工程へは進まない。

@@ -1,6 +1,10 @@
 # 仕様対応表
 
-## 最新　Phase 8正式承認・Phase 9未着手
+**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
+
+UX9-01〜04 の実装位置・自動試験・実機待ちは[監査表末尾](PHASE_9_AUDIT.md)を参照。旧194件も同じ表で管理する。
+
+## Phase 8正式承認時の記録
 
 既存194件（確定182件＋UX6B・UX6C各2件＋UX7・UX8各4件）を維持。UX9-01〜04を別に追加し、追跡対象は計198件。 [利用者の実機確認](PHASE_8_QUICK_CHECK.md)はiPhone 16e、Windows PCとも6/6、合計12/12の満足評価。ChatGPTレビュー完了。各機能の受入範囲は[承認報告](PHASE_8_REPORT.md)を参照。新規4件は承認後の改善で、Phase 8の不具合や実装済み機能として扱わない。
 

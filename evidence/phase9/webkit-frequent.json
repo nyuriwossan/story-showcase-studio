@@ -1,0 +1,444 @@
+[
+  {
+    "source": "detail.png",
+    "scale": 1,
+    "brightness": 0,
+    "w": 1440,
+    "h": 1080,
+    "original": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 1,
+    "brightness": 17,
+    "w": 1440,
+    "h": 1080,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 0.425,
+    "brightness": 0,
+    "w": 612,
+    "h": 459,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 158,
+      "meanPre": 6.745847988190677
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 0.425,
+    "brightness": 17,
+    "w": 612,
+    "h": 459,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 130,
+      "meanPre": 5.870757211139115
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 1.5,
+    "brightness": 0,
+    "w": 2160,
+    "h": 1620,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 38,
+      "meanPre": 2.119458828684652
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1,
+      "meanPre": 0.049948940710257586
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1,
+      "meanPre": 0.049948940710257586
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 1.5,
+    "brightness": 17,
+    "w": 2160,
+    "h": 1620,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 36,
+      "meanPre": 1.6973263412589543
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 2,
+    "brightness": 0,
+    "w": 2880,
+    "h": 2160,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 43,
+      "meanPre": 2.364745745456104
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1,
+      "meanPre": 0.023588659550754457
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1,
+      "meanPre": 0.023588659550754457
+    }
+  },
+  {
+    "source": "detail.png",
+    "scale": 2,
+    "brightness": 17,
+    "w": 2880,
+    "h": 2160,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 38,
+      "meanPre": 2.1505377657750344
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 0,
+      "meanPre": 0
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 1,
+    "brightness": 0,
+    "w": 512,
+    "h": 512,
+    "original": {
+      "maxAlpha": 0,
+      "pre": 1.1294117647058823,
+      "meanPre": 0.10911693697661357
+    },
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.1764705882352942,
+      "meanPre": 0.10920263552198223
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 1.1294117647058823,
+      "meanPre": 0.10911693697661357
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.1294117647058823,
+      "meanPre": 0.10911693697661357
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.1294117647058823,
+      "meanPre": 0.10911693697661357
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 1,
+    "brightness": 17,
+    "w": 512,
+    "h": 512,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9607843137254901,
+      "meanPre": 0.17109346576765472
+    },
+    "draft": {
+      "maxAlpha": 0,
+      "pre": 1.3019607843137255,
+      "meanPre": 0.16815456315582875
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.3019607843137255,
+      "meanPre": 0.16815456315582875
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.3019607843137255,
+      "meanPre": 0.16815456315582875
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 0.425,
+    "brightness": 0,
+    "w": 218,
+    "h": 218,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9137254901960785,
+      "meanPre": 0.1807602405774475
+    },
+    "draft": {
+      "maxAlpha": 79,
+      "pre": 59.38039215686275,
+      "meanPre": 0.6364330812144177
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17990535776075714
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17990535776075714
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 0.425,
+    "brightness": 17,
+    "w": 218,
+    "h": 218,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.8823529411764706,
+      "meanPre": 0.18062394893147898
+    },
+    "draft": {
+      "maxAlpha": 79,
+      "pre": 65,
+      "meanPre": 0.7856227579267826
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.1778551518242176
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.1778551518242176
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 1.5,
+    "brightness": 0,
+    "w": 768,
+    "h": 768,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9137254901960785,
+      "meanPre": 0.15876231695658588
+    },
+    "draft": {
+      "maxAlpha": 33,
+      "pre": 23.431372549019606,
+      "meanPre": 0.3513399987092638
+    },
+    "proof": {
+      "maxAlpha": 1,
+      "pre": 2.988235294117647,
+      "meanPre": 0.1723798210238233
+    },
+    "output": {
+      "maxAlpha": 1,
+      "pre": 2.988235294117647,
+      "meanPre": 0.1723798210238233
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 1.5,
+    "brightness": 17,
+    "w": 768,
+    "h": 768,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9607843137254901,
+      "meanPre": 0.1740682076957664
+    },
+    "draft": {
+      "maxAlpha": 33,
+      "pre": 23.066666666666666,
+      "meanPre": 0.46909302910255535
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17132583651407612
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17132583651407612
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 2,
+    "brightness": 0,
+    "w": 1024,
+    "h": 1024,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9137254901960785,
+      "meanPre": 0.159491060294357
+    },
+    "draft": {
+      "maxAlpha": 34,
+      "pre": 26.258823529411764,
+      "meanPre": 0.3645481047287486
+    },
+    "proof": {
+      "maxAlpha": 1,
+      "pre": 2.988235294117647,
+      "meanPre": 0.1745390337277082
+    },
+    "output": {
+      "maxAlpha": 1,
+      "pre": 2.988235294117647,
+      "meanPre": 0.1745390337277082
+    }
+  },
+  {
+    "source": "alpha.png",
+    "scale": 2,
+    "brightness": 17,
+    "w": 1024,
+    "h": 1024,
+    "encoded": {
+      "maxAlpha": 0,
+      "pre": 1.9607843137254901,
+      "meanPre": 0.17500925625071806
+    },
+    "draft": {
+      "maxAlpha": 34,
+      "pre": 24,
+      "meanPre": 0.49529803780948417
+    },
+    "proof": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17231537688012216
+    },
+    "output": {
+      "maxAlpha": 0,
+      "pre": 1.3098039215686275,
+      "meanPre": 0.17231537688012216
+    }
+  }
+]

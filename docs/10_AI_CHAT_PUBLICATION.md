@@ -1,6 +1,6 @@
 # AIチャット掲載・サービス別プロファイル仕様
 
-**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
 
 ## ZETA背景の測定記録
 
@@ -14,7 +14,7 @@
 
 今回更新するのは文書上の測定記録。承認版の初期プロファイル、端末設定、掲載制限の確認状態は変更しない。背景色の根拠を他項目の確認根拠に流用しない。
 
-UX9-01のスポイト直接起動、UX9-04の制作プリセットは未実装。[操作要件](02_UI_UX_SPECIFICATION.md)と[テンプレート併用](08_TEMPLATE_THEME_CATALOG.md)を参照。
+UX9-01のスポイト直接起動、UX9-04の制作プリセットを検証版に実装。[操作要件](02_UI_UX_SPECIFICATION.md)と[テンプレート併用](08_TEMPLATE_THEME_CATALOG.md)を参照。
 
 名称は汎用化：AIチャット掲載プレビュー、AIチャット背景同化モード、AIチャット掲載構成、掲載順序ガイド。ZETAは個別プロファイルとして提供し、ユーザー任意プロファイルを追加可能。公式連携・直接投稿なし。作品はサービスに依存せず保存。
 

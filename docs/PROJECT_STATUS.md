@@ -1,6 +1,12 @@
 # 作品紹介画像工房　開発状況
 
-## Phase 0〜8正式承認済み
+**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
+
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/)　[実装 4ce62ff](https://github.com/nyuriwossan/story-showcase-studio/commit/4ce62ff28ff01f4ca87151ec7c8e056c4a129d3b)　[配信 b6ead5c](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/b6ead5c66c21620e3ce270b3e8427cccd641e91a)
+
+feature/phase-9-quality-release。保存v9、追加147ファイル、累計791,722,019バイト。Phase 0〜8の承認は維持。実機確認、未決仕様の判断、ChatGPT最終レビュー待ち。main未統合、本番未公開。
+
+## Phase 0〜8正式承認済み（承認時の記録）
 
 2026-12-19（日本時間）に正式承認の指示を確認。利用者によるiPhone 16eとWindows PCの実機確認は各6/6、合計12/12で全項目が満足評価。ChatGPTレビュー完了。[承認報告](PHASE_8_REPORT.md) ・ [実機記録](PHASE_8_QUICK_CHECK.md) ・ [自動試験](PHASE_8_TESTS.md) ・ [配信先](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-8/)
 

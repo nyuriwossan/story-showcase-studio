@@ -1,8 +1,8 @@
 # 共通データモデルと実装上の判断
 
-**Phase 0〜8正式承認済み。** [Phase 8承認記録](PHASE_8_REPORT.md)・[実機12/12合格](PHASE_8_QUICK_CHECK.md)・[要求表](REQUIREMENTS_TRACEABILITY.md)。[Phase 9](PHASE_9_HANDOFF.md)は開始指示待ち。以下の旧工程の判定は当時の記録。
+**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
 
-**データ互換性**　承認時点のProjectスキーマと描画版は6、全データZIPの版は1。UX9の4件は未実装。保存キー・データ版・プロファイルの変更は今回行わない。
+**データ互換性**　承認時点のProjectスキーマと描画版は6、全データZIPの版は1。Phase 9では端末保存をv9に分離。Project v6の任意項目として掲載先のtypography、白黒レイヤーのfilterModeを追加。旧版作品を読み込めるが、追加項目を含む新作の旧版への逆移行は保証しない。ZIPのstudio-8は互換性のため維持した形式識別子。
 
 **Phase 7 検証版**　[新規作成・テーマ・構成](PHASE_7_REPORT.md)、[データと適用範囲](PHASE_7_DESIGN.md)、[試験](PHASE_7_TESTS.md)。追加UX7-01〜04は[要求表](REQUIREMENTS_TRACEABILITY.md)で別管理。正式承認待ち。
 

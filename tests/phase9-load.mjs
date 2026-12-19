@@ -1,6 +1,7 @@
 import * as pw from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
+const tall = process.argv.includes("--tall");
 for (const engine of (process.env.ENGINE || "chromium,webkit,firefox").split(
   ",",
 )) {
@@ -23,7 +24,7 @@ for (const engine of (process.env.ENGINE || "chromium,webkit,firefox").split(
         window.M = await load("model");
       });
     }
-    const result = await page.evaluate(async () => {
+    const result = await page.evaluate(async (tall) => {
       const load = (n) => import(location.pathname + "src/editor/" + n + ".ts");
       const [F, X, O, C, V, T, P, D] = await Promise.all(
         [
@@ -83,15 +84,55 @@ for (const engine of (process.env.ENGINE || "chromium,webkit,firefox").split(
           rich: T.rich.parse({ latin: font.id }),
         }),
       );
-      for (let i = 0; i < 48; i++)
+      for (let i = 0; i < (tall ? 96 : 48); i++)
         add(
-          M.makeLayer("shape", "点", { x: 50 + i * 40, y: 170, w: 34, h: 34 }),
+          M.makeLayer("shape", "点", {
+            x: tall ? 50 + (i % 24) * 40 : 50 + i * 40,
+            y: tall ? 170 + Math.floor(i / 24) * 45 : 170,
+            w: 34,
+            h: 34,
+          }),
         );
       const locked = M.makeLayer("text", "保持", {
         text: "固定",
         locked: true,
       });
       add(locked);
+      if (tall) {
+        const sizes = [
+          [1080, 1920],
+          [1440, 2560],
+          [2160, 3840],
+          [1080, 6000],
+        ];
+        const pages = [];
+        p.pages = [q];
+        p.publication.pages = [q.id];
+        for (const [width, height] of sizes) {
+          q.width = width;
+          q.height = height;
+          Object.assign(q.layers[0], {
+            x: width / 2,
+            y: height / 2,
+            w: width,
+            h: height,
+          });
+          const begin = performance.now();
+          const file = await O.output(M.initialState(p), q, m.lib, O.defaults);
+          const h = new DataView(await file.slice(0, 24).arrayBuffer());
+          ok(
+            h.getUint32(16) === width && h.getUint32(20) === height,
+            "dimensions",
+          );
+          pages.push({
+            width,
+            height,
+            ms: Math.round(performance.now() - begin),
+            bytes: file.size,
+          });
+        }
+        return { pages, layers: q.layers.length };
+      }
       p.pages = [q, ...Array.from({ length: 9 }, () => C.clonePage(q))];
       p.publication.pages = p.pages.map((t) => t.id);
       const applied = D.applyDestination(p, [q.id], P.zeta, true);
@@ -143,7 +184,16 @@ for (const engine of (process.env.ENGINE || "chromium,webkit,firefox").split(
         scope: true,
         fontRecovery: true,
       };
-    });
+    }, tall);
+    if (tall) {
+      assert.equal(result.layers, 100);
+      fs.writeFileSync(
+        "evidence/phase9/" + engine + "-tall.json",
+        JSON.stringify(result, null, 2),
+      );
+      console.log(engine, result);
+      continue;
+    }
     const stale = await other.evaluate(async (id) => {
       window.old = await S.restore(id);
       return old.revision;
