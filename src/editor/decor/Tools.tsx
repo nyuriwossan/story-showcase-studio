@@ -1,3 +1,4 @@
+import { Sampler } from "../Sampler";
 import { useRef, useState } from "react";
 import {
   outlineOnly,
@@ -188,6 +189,7 @@ export function DecorTools({ l, a }: { l: Layer; a: Studio }) {
         onPointerDown={() => (token.current = {})}
         onChange={(e) => patch({ [key]: e.target.value }, token.current)}
       />
+      <Sampler target={label} apply={(c) => patch({ [key]: c }, {})} />
     </label>
   );
   const choice = (

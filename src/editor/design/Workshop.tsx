@@ -1,3 +1,6 @@
+import { Destination, applyDestination } from "./Destination";
+import { settings, zeta } from "../publication";
+import { Sampler } from "../Sampler";
 import { useMemo, useState } from "react";
 import { revise } from "../type/settings";
 import { Modal } from "../Dialogs";
@@ -40,6 +43,7 @@ const modes = [
   "無地から作成",
   "テンプレートから作成",
   "画像と同じサイズで作成",
+  "掲載先向け制作",
 ];
 const scopes = ["現在ページ", "選択ページ", "全作品"];
 const names = [
@@ -48,7 +52,7 @@ const names = [
   "白",
   "黒",
   "透明",
-  "ZETA 候補（未実測）",
+  "ZETA #151516（利用者実測例）",
   "自由指定",
 ];
 export function Workshop({
@@ -98,15 +102,22 @@ export function Workshop({
     [back, restore] = useState<string[]>([]);
   const [reset, revert] = useState(false),
     [search, query] = useState("");
-  const template = mode === 1;
+  const [dest, setDest] = useState(zeta);
+  const publishing = mode === 3;
+  const template = mode === 1 || (publishing && !edit);
   const selected =
     scope === 0 ? [a.page.id] : scope === 1 ? ids : a.p.pages.map((p) => p.id);
   const bgColor = ["", d.bg, "#ffffff", "#000000", "#ffffff", "#151516", hex][
     bg
   ];
-  const result = useMemo(() => {
+  const result = useMemo<{
+    p?: typeof a.p;
+    original?: typeof a.p;
+    count?: number;
+    message?: string;
+  }>(() => {
     try {
-      if (bg && !/^#[a-fA-F0-9]{6}$/.test(bgColor))
+      if (!publishing && bg && !/^#[a-fA-F0-9]{6}$/.test(bgColor))
         throw Error("HEX は # と6桁の英数字で指定してください");
       const sheet =
         li === 42
@@ -141,9 +152,24 @@ export function Workshop({
           bg === 1,
         );
 
+        if (publishing)
+          return {
+            ...applyDestination(
+              p,
+              p.pages.map((q) => q.id),
+              dest,
+              false,
+            ),
+            original: p,
+          };
         return { p };
       }
       if (!selected.length) throw Error("適用ページを選択してください");
+      if (publishing)
+        return {
+          ...applyDestination(a.p, selected, dest, true),
+          original: a.p,
+        };
       const p = structuredClone(a.p);
       for (const pg of p.pages) {
         if (pg.id === a.page.id) {
@@ -184,7 +210,7 @@ export function Workshop({
       if (JSON.stringify(brief) !== JSON.stringify(p.brief ?? empty))
         synchronize(p, brief);
       for (const pg of p.pages.filter((pg) => selected.includes(pg.id))) {
-        if (bg && !pg.fixBackground) {
+        if (!publishing && bg && !pg.fixBackground) {
           pg.transparent = bg === 4;
           pg.background = bgColor;
           pg.linked = false;
@@ -202,6 +228,7 @@ export function Workshop({
     }
   }, [
     a.p,
+    dest,
     w,
     h,
     brief,
@@ -315,6 +342,17 @@ export function Workshop({
   }
   async function commit() {
     if (!p || busy) return;
+    if (
+      edit &&
+      publishing &&
+      !confirm(
+        selected.length +
+          "ページの背景・配色と文字" +
+          result.count +
+          "件、作品全体の掲載先を変更します。固定・個別連動解除済みの文字、画像、本文内容、装飾は保持します。続けますか？",
+      )
+    )
+      return;
     wait(true);
     try {
       if (edit) {
@@ -353,8 +391,10 @@ export function Workshop({
           {p && pg ? (
             <>
               <Proof
-                p={before ? a.p : p}
-                pg={before ? (a.p.pages[page] ?? a.page) : pg}
+                p={before ? (result.original ?? a.p) : p}
+                pg={
+                  before ? ((result.original ?? a.p).pages[page] ?? a.page) : pg
+                }
                 lib={edit ? a.lib : media}
               />
               <div className="line">
@@ -371,7 +411,7 @@ export function Workshop({
                     ))}
                   </select>
                 )}
-                {edit && (
+                {(edit || publishing) && (
                   <button
                     aria-pressed={before}
                     onClick={() => compare(!before)}
@@ -389,7 +429,7 @@ export function Workshop({
         <fieldset disabled={busy} className="options">
           {!edit && (
             <>
-              <h3>作成方法</h3>
+              <h3>作成方法 · 自由制作／テンプレート／掲載先</h3>
               <div className="choices">
                 {modes.map((s, i) => (
                   <button
@@ -398,6 +438,12 @@ export function Workshop({
                     onClick={() => {
                       if (mode === i) return;
                       method(i);
+                      compare(false);
+                      if (i === 3 && mode !== 1) {
+                        theme(0);
+                        design(themes[0].values);
+                        layout(6);
+                      }
                       view(0);
                       replaceImages(new Map());
                       error("");
@@ -466,6 +512,15 @@ export function Workshop({
           )}
           {edit && (
             <>
+              <button
+                aria-pressed={publishing}
+                onClick={() => {
+                  method(publishing ? 1 : 3);
+                  compare(false);
+                }}
+              >
+                掲載先向け制作
+              </button>
               <label>
                 適用範囲
                 <select value={scope} onChange={(e) => range(+e.target.value)}>
@@ -495,41 +550,69 @@ export function Workshop({
                 ))}
             </>
           )}
-          <label>
-            背景
-            <select
-              value={bg}
-              onChange={(e) => {
-                background(+e.target.value);
-                choose(true);
-              }}
-            >
-              {names.map((n, i) =>
-                (i || edit) && (i !== 1 || template) ? (
-                  <option key={n} value={i}>
-                    {n}
-                  </option>
-                ) : null,
+          {publishing ? (
+            <>
+              <Destination
+                profiles={settings(a.p).profiles}
+                value={dest}
+                change={setDest}
+              />
+              {edit && (
+                <p>
+                  選択範囲の背景・配色と文字 {result.count ?? 0}{" "}
+                  件が対象。役割のない文字は本文扱いです。レイアウトは維持します。
+                </p>
               )}
-            </select>
-          </label>
-          {bg === 6 && (
-            <div className="line">
-              <input
-                type="color"
-                aria-label="背景色"
-                value={/^#[\da-f]{6}$/i.test(hex) ? hex : "#ffffff"}
-                onChange={(e) => color(e.target.value)}
+            </>
+          ) : (
+            <>
+              <label>
+                背景
+                <select
+                  value={bg}
+                  onChange={(e) => {
+                    background(+e.target.value);
+                    choose(true);
+                  }}
+                >
+                  {names.map((n, i) =>
+                    (i || edit) && (i !== 1 || template) ? (
+                      <option key={n} value={i}>
+                        {n}
+                      </option>
+                    ) : null,
+                  )}
+                </select>
+              </label>
+              <Sampler
+                target={"背景色"}
+                apply={(c) => {
+                  color(c);
+                  background(6);
+                  choose(true);
+                }}
               />
-              <input
-                aria-label="背景HEX"
-                maxLength={7}
-                value={hex}
-                onChange={(e) => color(e.target.value)}
-              />
-            </div>
+              {bg === 6 && (
+                <div className="line">
+                  <input
+                    type="color"
+                    aria-label="背景色"
+                    value={/^#[\da-f]{6}$/i.test(hex) ? hex : "#ffffff"}
+                    onChange={(e) => color(e.target.value)}
+                  />
+                  <input
+                    aria-label="背景HEX"
+                    maxLength={7}
+                    value={hex}
+                    onChange={(e) => color(e.target.value)}
+                  />
+                </div>
+              )}
+            </>
           )}
-          {bg === 4 && <p>市松模様は確認用です。PNGの背景は透明になります。</p>}
+          {!publishing && bg === 4 && (
+            <p>市松模様は確認用です。PNGの背景は透明になります。</p>
+          )}
           {template && (
             <>
               <h3>テンプレート</h3>

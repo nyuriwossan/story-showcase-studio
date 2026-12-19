@@ -1,3 +1,4 @@
+import { Sampler } from "./Sampler";
 import { useState, useEffect, useRef } from "react";
 import { Modal } from "./Dialogs";
 import {
@@ -21,16 +22,8 @@ import {
 } from "./model";
 import { swap, clonePage, focus } from "./commands";
 import { paint } from "./render";
-import {
-  check,
-  edge,
-  rgb,
-  defaults,
-  output,
-  guide,
-  fingerprint,
-} from "./output";
-import { prepare } from "./storage";
+import { check, edge, defaults, output, guide, fingerprint } from "./output";
+import { Dropper } from "./Sampler";
 import { applyTheme } from "./design/engine";
 import { download } from "../io";
 import { strToU8, zipSync } from "fflate";
@@ -89,102 +82,6 @@ export function Picture({
         style={{ width: "100%", display: "block" }}
       />
     </>
-  );
-}
-function Dropper({ save }: { save: (c: string) => void }) {
-  const ref = useRef<HTMLCanvasElement>(null),
-    [zoom, Z] = useState(1),
-    [radius, R] = useState(0),
-    [color, C] = useState(""),
-    [size, W] = useState(0);
-  return (
-    <details>
-      <summary>スクリーンショットから色を取得</summary>
-      <input
-        type="file"
-        accept="image/png,image/jpeg,image/webp"
-        onChange={async (e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          try {
-            const m = await prepare(f, f.name, true),
-              c = ref.current!;
-            c.width = m.asset.width;
-            c.height = m.asset.height;
-            c.getContext("2d")!.drawImage(m.image, 0, 0);
-            W(c.width);
-            C("");
-          } catch (e) {
-            alert(String(e));
-          }
-        }}
-      />
-      <label>
-        拡大 ×{zoom}
-        <input
-          type="range"
-          min=".25"
-          max="8"
-          step=".25"
-          value={zoom}
-          onChange={(e) => Z(+e.target.value)}
-        />
-      </label>
-      <label>
-        近傍半径 {radius}px
-        <input
-          type="range"
-          min="0"
-          max="20"
-          value={radius}
-          onChange={(e) => R(+e.target.value)}
-        />
-      </label>
-      <div className="scroll8">
-        <canvas
-          ref={ref}
-          style={{
-            width: size * zoom,
-            imageRendering: "pixelated",
-            maxWidth: "none",
-            cursor: "crosshair",
-          }}
-          onClick={(e) => {
-            const c = e.currentTarget,
-              b = c.getBoundingClientRect(),
-              x = Math.floor(((e.clientX - b.left) * c.width) / b.width),
-              y = Math.floor(((e.clientY - b.top) * c.height) / b.height),
-              l = Math.max(0, x - radius),
-              t = Math.max(0, y - radius);
-            const d = c
-              .getContext("2d")!
-              .getImageData(
-                l,
-                t,
-                Math.min(c.width, x + radius + 1) - l,
-                Math.min(c.height, y + radius + 1) - t,
-              ).data;
-            C(
-              "#" +
-                [0, 1, 2]
-                  .map((i) => {
-                    let n = 0;
-                    for (; i < d.length; i += 4) n += d[i];
-                    return Math.round((n * 4) / d.length)
-                      .toString(16)
-                      .padStart(2, "0");
-                  })
-                  .join(""),
-            );
-          }}
-        />
-      </div>
-      {color && (
-        <button onClick={() => save(color)}>
-          保存・プロファイル登録　{color} RGB({rgb(color).join(",")})
-        </button>
-      )}
-    </details>
   );
 }
 function Split({ a, close }: Props) {
@@ -702,6 +599,10 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                 value={s.color}
                 onChange={(e) => edit((v) => (v.color = e.target.value))}
               />
+              <Sampler
+                target={"連続デザイン"}
+                apply={(c) => edit((v) => (v.color = c))}
+              />
               {(["light", "line", "numbers"] as const).map((k, i) => (
                 <label key={k}>
                   <input
@@ -770,7 +671,8 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                 </button>
               ))}
               <p>
-                ZETAの色は未確認候補。空欄は不明。日時と根拠の両方がある場合に限り制限を検査します。
+                ZETA背景 #151516
+                は利用者実測例。他は未確認候補。空欄は不明。日時と根拠の両方がある場合に限り制限を検査します。
               </p>
               {Object.entries({
                 name: "名称",
@@ -817,6 +719,12 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                         })
                       }
                     />
+                    {["bg", "ink", "title", "accent"].includes(k) && (
+                      <Sampler
+                        target={"掲載先の" + label}
+                        apply={(c) => profile({ [k]: c })}
+                      />
+                    )}
                   </label>
                 );
               })}
@@ -838,17 +746,21 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                   <option value="false">非対応</option>
                 </select>
               </label>
-              <Dropper
-                save={(c) =>
-                  edit((v) => {
-                    v.colors = [c, ...v.colors.filter((x) => x !== c)].slice(
-                      0,
-                      100,
-                    );
-                    v.profiles[v.active].bg = c;
-                  })
-                }
-              />
+              <details>
+                <summary>スクリーンショットから色を取得</summary>
+                <Dropper
+                  target="掲載先の背景"
+                  save={(c) =>
+                    edit((v) => {
+                      v.colors = [c, ...v.colors.filter((x) => x !== c)].slice(
+                        0,
+                        100,
+                      );
+                      v.profiles[v.active].bg = c;
+                    })
+                  }
+                />
+              </details>
               {s.colors.map((c) => (
                 <button key={c} onClick={() => profile({ bg: c })}>
                   {c}
@@ -1111,6 +1023,12 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                           })
                         }
                       />
+                      {k === "matte" && (
+                        <Sampler
+                          target="JPEG合成色"
+                          apply={(matte) => O({ ...o, matte })}
+                        />
+                      )}
                     </label>
                   );
                 })}

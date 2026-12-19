@@ -184,7 +184,7 @@
   <body>
     <main>
       <header>
-        作品紹介画像工房　/　Phase 2 <a href="../">編集画面に戻る</a>
+        作品紹介画像工房　/　Phase 9 <a href="../">編集画面に戻る</a>
       </header>
       <h1>画質をくらべる</h1>
       <p>
@@ -203,8 +203,20 @@
         <div id="size" class="row">
           <button data-value="1">等倍</button
           ><button data-value=".425">縮小 42.5%</button
+          ><button data-value="1.5">前回条件 150%</button
           ><button data-value="2">高解像度 2倍</button>
         </div>
+        <label
+          >保存する出力
+          <select id="tone">
+            <option>無加工</option>
+            <option>明るさ ＋17</option>
+          </select></label
+        >
+        <p>
+          試験画像 → 前回条件 150%
+          で2160×1620。表示・保存条件を変える前に結果をコピーしてください。編集・完成は同寸の描画比較で、画面表示倍率や実機の画素密度は含みません。
+        </p>
         <div id="meta"></div>
         <div id="status" role="status">まず画像を選んでください。</div>
       </section>
@@ -223,7 +235,9 @@
         >
         <section>
           <h2>同じPNGを保存</h2>
-          <p>工房の無加工出力です。下の画像を長押しして写真に保存できます。</p>
+          <p>
+            選択した条件の出力です。下の画像を長押しして写真に保存できます。
+          </p>
           <img id="output" alt="長押し保存用の完成PNG" />
           <div class="row">
             <a id="download" class="btn primary">ダウンロード</a
@@ -256,6 +270,9 @@
         </section>
       </div>
       <p>
+        <a download href="./comparison.zip">前回の比較作品（ZIP）</a> ·
+        <a download href="./zeta.png">背景 #151516 試験画像</a> ·
+        <a download href="./alpha.png">透過試験画像</a><br />
         <a href="./reference.html">従来の比較画像・任意の2ファイルの照合</a>
       </p>
       <script type="module" src="./lab.js"></script>

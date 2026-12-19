@@ -3,14 +3,21 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 export function offline(root) {
   const manifest = {
-    name: "作品紹介画像工房 · Phase 8",
+    name: "作品紹介画像工房 · Phase 9",
     short_name: "紹介画像工房",
     start_url: "./",
     scope: "./",
     display: "standalone",
     theme_color: "#12695e",
     background_color: "#f2f6f5",
-    icons: [{ src: "studio.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [
+      ...[192, 512].map((n) => ({
+        src: "icon-" + n + ".png",
+        sizes: n + "x" + n,
+        type: "image/png",
+      })),
+      { src: "studio.svg", sizes: "any", type: "image/svg+xml" },
+    ],
   };
   fs.writeFileSync(root + "studio.webmanifest", JSON.stringify(manifest));
   fs.writeFileSync(
@@ -21,7 +28,7 @@ export function offline(root) {
     .readFileSync(root + "index.html", "utf8")
     .replace(
       "<title>",
-      '<link rel="manifest" href="./studio.webmanifest"><title>',
+      '<link rel="manifest" href="./studio.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>',
     );
   fs.writeFileSync(root + "index.html", html);
   const urls = [
@@ -29,16 +36,18 @@ export function offline(root) {
     "index.html",
     "studio.webmanifest",
     "studio.svg",
+    "icon-192.png",
+    "icon-512.png",
     "lake.webp",
     ...fs.readdirSync(root + "assets").map((x) => "assets/" + x),
   ];
-  const build = createHash("sha256")
-    .update(html + JSON.stringify(urls))
-    .digest("hex");
+  const hash = createHash("sha256").update(JSON.stringify(urls));
+  for (const url of urls.slice(1)) hash.update(fs.readFileSync(root + url));
+  const build = hash.digest("hex");
   fs.writeFileSync(
     root + "sw.js",
     `
- const prefix="studio-v8:"+self.registration.scope+":",key=prefix+"${build}"
+ const prefix="studio-v9:"+self.registration.scope+":",key=prefix+"${build}"
  const urls=${JSON.stringify(urls)}.map(path=>new URL(path,self.registration.scope).href)
  self.addEventListener("install",event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll(urls))))
  self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))) ))

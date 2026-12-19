@@ -156,3 +156,33 @@
 .desk .row8 strong {
   flex: 1;
 }
+.sample9 .scroll8 {
+  overflow: auto;
+  max-height: 32dvh;
+  overscroll-behavior: contain;
+}
+.sample9 label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sample9 {
+  overflow-wrap: anywhere;
+}
+.sample9 button,
+button.pick9 {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.fx .swatches {
+  flex-wrap: wrap;
+}
+.fx .swatches span {
+  display: flex;
+}
+label:has(.pick9) {
+  flex-wrap: wrap;
+}

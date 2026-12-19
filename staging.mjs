@@ -46,6 +46,8 @@ await build({
   },
 });
 const qualityFiles = {
+  "comparison.zip": "evidence/phase7/quality/comparison.zip",
+  "zeta.png": "tests/media/zeta.png",
   "reference.html": "quality/reference.html",
   "index.html": "quality/index.html",
   "check.js": "quality/check.js",
@@ -74,7 +76,13 @@ offline(root);
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
-    ["studio.svg", "studio.webmanifest", "sw.js"].includes(f) ||
+    [
+      "icon-192.png",
+      "icon-512.png",
+      "studio.svg",
+      "studio.webmanifest",
+      "sw.js",
+    ].includes(f) ||
       f === "fonts" ||
       fontFiles.has(f) ||
       f === "quality" ||

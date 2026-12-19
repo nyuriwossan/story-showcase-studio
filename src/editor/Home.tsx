@@ -557,7 +557,7 @@ export function Home({
               onClick={() =>
                 run(async () => {
                   const b = await backup();
-                  download(b, "studio-8.zip");
+                  download(b, "studio-9.zip");
                   localStorage.setItem(prefKey("backup"), now());
                 })
               }

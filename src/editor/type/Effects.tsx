@@ -1,3 +1,4 @@
+import { Sampler } from "../Sampler";
 import { useState } from "react";
 import { effect, effects, type Effect } from "./settings";
 import { NumberField } from "../ui";
@@ -20,6 +21,7 @@ export function Color({
         onFocus={() => renew({})}
         onChange={(e) => set(e.target.value, token)}
       />
+      <Sampler target={label} apply={(c) => set(c, {})} />
     </label>
   );
 }

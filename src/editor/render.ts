@@ -27,6 +27,44 @@ export function pixels(c: HTMLCanvasElement, w: number, h: number) {
   if (!g) throw Error("描画メモリ不足です。サイズを小さくしてください");
   return g;
 }
+// Sample the already composited pixels in device space. A strip bounds scratch memory.
+function grayscale(g: C, w: number, h: number) {
+  const m = g.getTransform(),
+    inv = m.inverse();
+  const corners = [-w / 2, w / 2].flatMap((x) =>
+    [-h / 2, h / 2].map((y) => m.transformPoint({ x, y })),
+  );
+  const xs = corners.map((p) => p.x),
+    ys = corners.map((p) => p.y);
+  const left = Math.max(0, Math.floor(Math.min(...xs))),
+    right = Math.min(g.canvas.width, Math.ceil(Math.max(...xs)));
+  const bottom = Math.min(g.canvas.height, Math.ceil(Math.max(...ys)));
+  if (right <= left) return;
+  for (let y = Math.max(0, Math.floor(Math.min(...ys))); y < bottom; y += 64) {
+    const strip = g.getImageData(
+        left,
+        y,
+        right - left,
+        Math.min(64, bottom - y),
+      ),
+      d = strip.data;
+    for (let row = 0; row < strip.height; row++)
+      for (let x = 0; x < strip.width; x++) {
+        const u = left + x + 0.5,
+          v = y + row + 0.5,
+          i = (row * strip.width + x) * 4;
+        if (
+          !d[i + 3] ||
+          Math.abs(inv.a * u + inv.c * v + inv.e) > w / 2 ||
+          Math.abs(inv.b * u + inv.d * v + inv.f) > h / 2
+        )
+          continue;
+        const gray = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        for (let c = i; c < i + 3; c++) d[c] += (gray - d[c]) * g.globalAlpha;
+      }
+    g.putImageData(strip, left, y);
+  }
+}
 function draw(
   g: C,
   l: Layer,
@@ -75,11 +113,20 @@ function draw(
       case "image":
         drawPhoto(g, l, lib, bg, pass);
         break;
+      case "filter":
+        grayscale(g, w, h);
+        break;
+      case "background":
       case "shape":
         if (l.gradient) {
           const t = g.createLinearGradient(0, -h / 2, 0, h / 2);
           t.addColorStop(0, "transparent");
-          t.addColorStop(1, l.fill);
+          t.addColorStop(
+            1,
+            l.type === "background" && l.binding === "linked"
+              ? p.theme.ink
+              : l.fill,
+          );
           g.fillStyle = t;
         }
         g.beginPath();

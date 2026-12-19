@@ -12,7 +12,7 @@ import {
   type Face,
 } from "./fonts";
 import type { Rich } from "./settings";
-const key = "story-showcase-studio:" + import.meta.env.MODE + ":v8:";
+const key = "story-showcase-studio:" + import.meta.env.MODE + ":v9:";
 function read(k: string): string[] {
   try {
     return JSON.parse(localStorage.getItem(key + k) ?? "[]");

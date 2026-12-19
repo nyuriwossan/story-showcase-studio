@@ -1,3 +1,5 @@
+import { Appearance } from "./Appearance";
+import { Sampler } from "./Sampler";
 import { material as decorMaterial } from "./decor/catalog";
 import { DecorGallery } from "./decor/Gallery";
 import { DecorTools, SaveDecor } from "./decor/Tools";
@@ -39,6 +41,7 @@ import {
 } from "lucide-react";
 import { type Studio } from "./studio";
 import {
+  makeLayer,
   blockHeight,
   current,
   layout,
@@ -51,6 +54,7 @@ import {
   type Block,
 } from "./model";
 import {
+  insert,
   selected,
   focus,
   align,
@@ -145,6 +149,39 @@ export function Add({ a, done }: Props) {
             {label}
           </button>
         ))}
+      </div>
+      <div className="line">
+        {(["background", "filter"] as const).map((kind, i) => {
+          const title = i ? "白黒フィルター" : "背景レイヤー";
+          return (
+            <button
+              key={kind}
+              onClick={() => {
+                a.edit((s) => {
+                  const q = current(s),
+                    b = scopeOf(q, s.scope),
+                    w = q.width,
+                    h = b ? blockHeight(b) : layout(q).height;
+                  const layer = makeLayer(kind, title, {
+                    w,
+                    h,
+                    x: w / 2,
+                    y: h / 2,
+                    fill: q.linked ? s.project.theme.background : q.background,
+                  });
+                  insert(s, layer);
+                  if (!i) {
+                    if (b) b.layers.unshift(b.layers.pop()!);
+                    else q.order.unshift(q.order.pop()!);
+                  }
+                });
+                done();
+              }}
+            >
+              {title}を追加
+            </button>
+          );
+        })}
       </div>
       <Assets a={a} done={done} />
       {a.page.blocks.length > 0 && (
@@ -486,6 +523,7 @@ function Color({
         onPointerDown={() => (gesture.current = {})}
         onChange={(e) => set(e.target.value, gesture.current)}
       />
+      <Sampler target={label} apply={(c) => set(c, {})} />
     </label>
   );
 }
@@ -671,7 +709,8 @@ export function Inspector({
       />
     );
   };
-  const canColor = l && !l.decor && ["text", "shape"].includes(l.type);
+  const canColor =
+    l && !l.decor && ["text", "shape", "background"].includes(l.type);
   return (
     <div className="part inspect" key={l?.id ?? "many"}>
       <h2>
@@ -681,6 +720,8 @@ export function Inspector({
             {
               (
                 {
+                  background: "背景",
+                  filter: "白黒フィルター",
                   text: "テキスト",
                   image: "画像",
                   group: "グループ",
@@ -693,10 +734,6 @@ export function Inspector({
           </em>
         )}
       </h2>
-      <label className="precision">
-        <input type="checkbox" checked={detail} onChange={toggle} />
-        内部パラメータを表示
-      </label>
       {l?.type === "image" && !blocked && (
         <div className="direct8">
           {(["frame", "content", "mask"] as const).map((t, i) => (
@@ -757,6 +794,25 @@ export function Inspector({
             >
               図形の詳細編集・マスクに切り替え
             </button>
+          )}
+          {l?.type === "background" && (
+            <label>
+              <input
+                type="checkbox"
+                checked={!!l.gradient}
+                onChange={() =>
+                  a.edit((s) => {
+                    selected(s)[0].gradient = !l.gradient;
+                  })
+                }
+              />
+              上端から透明グラデーション
+            </label>
+          )}
+          {l?.type === "filter" && (
+            <p>
+              枠の内側で背後に描かれた色を白黒にします。不透明度で強さを調整できます。隔離グループ内ではグループの背景だけが対象です。
+            </p>
           )}
           {l?.decor && <DecorTools l={l} a={a} />}
           {descendants(all).some((v) => v.decor) && <SaveDecor a={a} />}
@@ -865,7 +921,7 @@ export function Inspector({
                 </button>
               </h3>
               {field("opacity", "不透明度", 0, 100, "%", true)}
-              {l.type !== "group" && (
+              {l.type !== "group" && l.type !== "filter" && (
                 <label>
                   合成
                   <select
@@ -933,12 +989,17 @@ export function Inspector({
               </select>
             </label>
           )}
+          {l && <Appearance a={a} l={l} />}
           <button className="dashed" onClick={() => a.reset()}>
             <RotateCcw />
             選択レイヤーをリセット
           </button>
         </>
       )}
+      <label className="precision">
+        <input type="checkbox" checked={detail} onChange={toggle} />
+        内部パラメータを表示
+      </label>
     </div>
   );
 }

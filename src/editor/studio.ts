@@ -39,6 +39,7 @@ export type Loaded = { session: Session; lib: Library; revision: number };
 type Edit = (s: Session) => void;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export class Studio {
+  appearance?: { project: string; layer: Layer };
   direct = false;
   typeTrial: import("./type/Compare").TypeTrial | null = null;
   trial: import("./Trial").Trial | null = null;
@@ -411,7 +412,7 @@ export class Studio {
           Object.assign(l, structuredClone(l.initial));
           if (l.type === "image") l.photo = defaults();
           if (l.type === "group") l.isolate = false;
-          if (l.type === "shape") l.gradient = false;
+          if (l.type === "shape" || l.type === "background") l.gradient = false;
         }
         if (!keys || keys.includes("fill")) l.binding = "fixed";
         l.updatedAt = now();

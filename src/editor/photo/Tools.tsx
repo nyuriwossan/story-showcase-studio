@@ -1,3 +1,4 @@
+import { Sampler } from "../Sampler";
 import { useState, useRef } from "react";
 import type { Studio } from "../studio";
 import type { Layer } from "../model";
@@ -211,6 +212,7 @@ export function ImageTools({ a, l }: { a: Studio; l: Layer }) {
           value={key === "color" ? ph.cut.color : String(ph.fx[key])}
           onChange={(e) => update(part, { [key]: e.target.value })}
         />
+        <Sampler target={label} apply={(c) => update(part, { [key]: c })} />
       </label>
     );
   }

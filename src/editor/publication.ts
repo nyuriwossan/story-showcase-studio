@@ -1,11 +1,25 @@
+import faces from "./type/faces";
 import { z } from "zod";
 import { layout, bounds, type Project, type Page } from "./model";
 import { frame, compose } from "./type/layout";
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/),
   text = z.string().max(500),
   num = z.int().min(0).max(16384);
+const jp = z
+  .string()
+  .refine((id) => faces.some((x) => x.id === id && x.lang === "ja"));
 export const profile = z.strictObject({
   name: text,
+  typography: z
+    .strictObject({
+      bodyFace: jp,
+      titleFace: jp,
+      bodySize: z.number().min(4).max(600),
+      titleSize: z.number().min(4).max(600),
+      bodyLine: z.number().min(1).max(4),
+      titleLine: z.number().min(1).max(4),
+    })
+    .optional(),
   bg: color,
   ink: color,
   title: color,
@@ -22,7 +36,7 @@ export const profile = z.strictObject({
 });
 export type Profile = z.infer<typeof profile>;
 export const zeta: Profile = {
-  name: "ZETA（未確認候補）",
+  name: "ZETA（背景のみ利用者実測例）",
   bg: "#151516",
   ink: "#B8B8B8",
   title: "#E5E7EB",

@@ -95,7 +95,7 @@ function Editor({ a }: { a: Studio }) {
   const [right, hand] = useState(() => {
     try {
       return (
-        localStorage.getItem("sss:v8:" + import.meta.env.MODE + ":right") ===
+        localStorage.getItem("sss:v9:" + import.meta.env.MODE + ":right") ===
         "1"
       );
     } catch {
@@ -262,7 +262,7 @@ function Editor({ a }: { a: Studio }) {
             hand(!right);
             try {
               localStorage.setItem(
-                "sss:v8:" + import.meta.env.MODE + ":right",
+                "sss:v9:" + import.meta.env.MODE + ":right",
                 right ? "0" : "1",
               );
             } catch {}
@@ -366,7 +366,7 @@ function Editor({ a }: { a: Studio }) {
                   端末外にもバックアップを保存 ↗
                 </button>
               )}
-              <small className="staging">Phase 8　掲載・検証版</small>
+              <small className="staging">Phase 9　掲載・検証版</small>
             </aside>
             <aside className="right">
               <LayersPane {...props} />

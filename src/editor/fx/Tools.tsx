@@ -1,3 +1,4 @@
+import { Sampler } from "../Sampler";
 import { audition } from "../Trial";
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, Shuffle, Trash2 } from "lucide-react";
@@ -18,7 +19,7 @@ import "./tools.css";
 
 const lightBackground = (id: string) =>
   [39, 45, 46, 47, 48, 61, 62, 66, 87, 96, 99].includes(+id.slice(2));
-const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v8:fx:";
+const storeKey = "story-showcase-studio:" + import.meta.env.MODE + ":v9:fx:";
 function readList(key: string): string[] {
   try {
     const items = JSON.parse(localStorage.getItem(storeKey + key) ?? "[]");
@@ -595,23 +596,34 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
           {choice("palette", "配色", ["単色", "順番", "ランダム"])}
           <div className="swatches">
             {f.colors.slice(0, f.palette === "単色" ? 1 : 3).map((c, i) => (
-              <input
-                type="color"
-                key={i}
-                aria-label={"効果色" + (i + 1)}
-                value={c}
-                onPointerDown={() => (token.current = {})}
-                onChange={(e) =>
-                  patch(
-                    {
-                      colors: f.colors.map((v, j) =>
-                        i === j ? e.target.value : v,
-                      ),
-                    },
-                    token.current,
-                  )
-                }
-              />
+              <span key={i}>
+                <input
+                  type="color"
+                  key={i}
+                  aria-label={"効果色" + (i + 1)}
+                  value={c}
+                  onPointerDown={() => (token.current = {})}
+                  onChange={(e) =>
+                    patch(
+                      {
+                        colors: f.colors.map((v, j) =>
+                          i === j ? e.target.value : v,
+                        ),
+                      },
+                      token.current,
+                    )
+                  }
+                />
+                <Sampler
+                  target={"効果色" + (i + 1)}
+                  apply={(c) =>
+                    patch(
+                      { colors: f.colors.map((v, j) => (i === j ? c : v)) },
+                      {},
+                    )
+                  }
+                />
+              </span>
             ))}
             {reset("colors", "palette")}
           </div>

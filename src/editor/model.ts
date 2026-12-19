@@ -63,6 +63,7 @@ const base = values.extend({
   slot: z.int().min(0).max(149).optional(),
   ...meta,
   type: z.enum(types),
+  filterMode: z.literal("grayscale").optional(),
   name,
   assetId: id.optional(),
   photo: photoSchema.optional(),
@@ -278,6 +279,7 @@ export function makeLayer(
     type,
     name,
     ...initial,
+    ...(type === "filter" ? { filterMode: "grayscale" as const } : {}),
     initial: { ...initial },
     ...(assetId ? { assetId } : {}),
     binding: "fixed",
@@ -572,12 +574,8 @@ export function verifyProject(raw: unknown): Project {
         }
       if (l.type === "decoration" && !l.decor)
         throw Error("装飾設定がありません");
-      if (
-        !["text", "shape", "image", "group", "effect", "decoration"].includes(
-          l.type,
-        )
-      )
-        throw Error("未対応のレイヤーです");
+      if ((l.type === "filter") !== !!l.filterMode)
+        throw Error("フィルター設定が不正です");
       if ((l.type === "group") !== !!l.children)
         throw Error("グループ構造が不正です");
       if (

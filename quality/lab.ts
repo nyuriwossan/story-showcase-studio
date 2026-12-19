@@ -1,7 +1,7 @@
 import { prepare, type Media } from "../src/editor/storage";
 import { blank, makeLayer } from "../src/editor/model";
 import { defaults } from "../src/editor/photo/settings";
-import { exportPNG, encode } from "../src/editor/render";
+import { paint, exportPNG, encode } from "../src/editor/render";
 import { surface, release } from "../src/editor/photo/sampling";
 import { resample } from "../src/editor/photo/kernels";
 
@@ -12,10 +12,12 @@ const output = el("output") as HTMLImageElement,
 const tiles = [
   "原本",
   "無加工 PNG",
-  "明るさ ＋8",
+  "明るさ ＋17",
   "標準補間",
   "バイキュービック",
   "Lanczos3",
+  "編集（軽量）",
+  "完成プレビュー",
 ].map((name) => {
   const fig = document.createElement("figure"),
     caption = document.createElement("figcaption"),
@@ -157,7 +159,8 @@ async function redraw() {
       const token = epoch;
       for (let i = 0; i < tiles.length && !dirty && !busy; i++) {
         if (i === 0) tile(i, media.image);
-        else if (i === 1 || variants[i] === file) tile(i, output);
+        else if (i === 1 + (el("tone") as HTMLSelectElement).selectedIndex)
+          tile(i, output);
         else
           await useImage(variants[i], (img) => {
             if (token === epoch) tile(i, img);
@@ -264,7 +267,7 @@ async function run(source?: File, sample = false) {
     const generate = () => exportPNG(p, pg, lib, w, h, true, "伸縮");
     const png = await generate();
     variants[1] = png;
-    l.photo.fx.brightness = 8;
+    l.photo.fx.brightness = 17;
     variants[2] = await generate();
     for (const i of [3, 4, 5]) {
       el("status").textContent =
@@ -285,9 +288,24 @@ async function run(source?: File, sample = false) {
         release(g);
       }
     }
-    file = new File([png], "studio-" + w + "x" + h + ".png", {
-      type: "image/png",
-    });
+    const tone = (el("tone") as HTMLSelectElement).selectedIndex;
+    l.photo.fx.brightness = tone ? 17 : 0;
+    for (const i of [6, 7]) {
+      const c = document.createElement("canvas");
+      try {
+        paint(c, p, pg, lib, w, h, true, "伸縮", i === 6 ? "draft" : "proof");
+        variants[i] = await encode(c);
+      } finally {
+        c.width = c.height = 0;
+      }
+    }
+    file = new File(
+      [variants[1 + tone]],
+      (tone ? "bright17-" : "studio-") + w + "x" + h + ".png",
+      {
+        type: "image/png",
+      },
+    );
     url = URL.createObjectURL(file);
     dl.href = url;
     dl.download = file.name;
@@ -299,9 +317,9 @@ async function run(source?: File, sample = false) {
       "　" +
       file.size.toLocaleString() +
       " B\n" +
-      (factor === 1
+      (factor === 1 && !tone
         ? "原本と出力　" + compare(media.image, output)
-        : "原本と出力は寸法が異なります。");
+        : "寸法または明るさを変更しました。");
     tiles[1].nextElementSibling!.textContent =
       factor < 1
         ? "無加工・面積平均"
@@ -318,19 +336,26 @@ async function run(source?: File, sample = false) {
     void redraw();
   }
 }
+el("tone").onchange = () => {
+  if (media) void run();
+};
 input("source").onchange = () => {
   const f = input("source").files?.[0];
   input("source").value = "";
   if (f) void run(f);
 };
 el("sample").onclick = async () => {
+  if (busy) return;
+  lock(true);
+  el("status").textContent = "試験画像を取得中…";
   try {
     const r = await fetch("detail.png");
-    await run(
-      new File([await r.blob()], "detail.png", { type: "image/png" }),
-      true,
-    );
+    if (!r.ok) throw Error();
+    const source = await r.blob();
+    lock(false);
+    await run(new File([source], "detail.png", { type: "image/png" }), true);
   } catch {
+    lock(false);
     el("status").textContent = "試験画像を取得できません。";
   }
 };
@@ -362,7 +387,8 @@ input("saved").onchange = async () => {
   lock(true);
   try {
     if (f.size > 40000000) throw Error("40 MB以内で比較してください");
-    const same = (await hash(f)) === data;
+    const savedHash = await hash(f),
+      same = savedHash === data;
     const stats = await useImage(
       f,
       (img) =>
@@ -379,7 +405,9 @@ input("saved").onchange = async () => {
         "　SHA-256 " +
         (same ? "一致" : "相違") +
         "　" +
-        stats,
+        stats +
+        " / " +
+        savedHash,
     );
     el("results").textContent = report.join("\n");
     el("notice").textContent = "";

@@ -88,7 +88,7 @@ async function transaction<T>(
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const req = indexedDB.open(
-        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v8",
+        "story-showcase-studio:fonts:" + import.meta.env.MODE + ":v9",
         1,
       );
       req.onupgradeneeded = () => {
@@ -195,6 +195,10 @@ export function ensure(id: string, retry = false): Promise<void> {
       if (bytes && digest && (await hash(bytes)) !== digest) bytes = undefined;
       const needDownload = !bytes && built.has(id);
       if (needDownload) {
+        if (!navigator.onLine)
+          throw Error(
+            "オフラインで未取得の書体です。接続後に再試行してください",
+          );
         const response = await fetch(
           import.meta.env.BASE_URL + "fonts/" + id + ".ttf",
           {

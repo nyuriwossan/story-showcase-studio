@@ -1,3 +1,4 @@
+import { Sampler } from "../Sampler";
 import { useEffect, useRef, useState } from "react";
 import { layout, roots, descendants, type Page, type Project } from "../model";
 import { paint } from "../render";
@@ -188,6 +189,10 @@ export function Tokens({
             type="color"
             value={d[k]}
             onChange={(e) => change({ ...d, [k]: e.target.value })}
+          />
+          <Sampler
+            target={["メイン", "サブ", "アクセント", "本文"][i]}
+            apply={(c) => change({ ...d, [k]: c })}
           />
         </label>
       ))}

@@ -60,9 +60,9 @@ function request<T>(r: IDBRequest<T>) {
     r.onerror = () => no(r.error);
   });
 }
-const prefix = "story-showcase-studio:" + import.meta.env.MODE + ":v8:";
+const prefix = "story-showcase-studio:" + import.meta.env.MODE + ":v9:";
 export const prefKey = (k: string) =>
-  k === "right" ? "sss:v8:" + import.meta.env.MODE + ":right" : prefix + k;
+  k === "right" ? "sss:v9:" + import.meta.env.MODE + ":right" : prefix + k;
 export async function snapshot(images = false) {
   const d = await db(),
     tx = d.transaction(stores);
@@ -133,15 +133,19 @@ export async function backup() {
   const refs = new Set(
     versions(data).flatMap((v) => v.snapshot.assets.map((a) => a.hash)),
   );
+  if (out["data.json"].length > 80000000 || refs.size > 2998)
+    throw Error("バックアップ上限超過");
+  let bytes = out["data.json"].length;
   for (const h of refs) {
     const b = files[hashes.indexOf(h)];
     if (!b) throw Error("素材欠落");
+    bytes += b instanceof Blob ? b.size : b.bytes.byteLength;
+    if (bytes > 160000000)
+      throw Error("全体で160MBを超えます。作品ごとに退避してください");
     out["images/" + h] = new Uint8Array(
       b instanceof Blob ? await b.arrayBuffer() : b.bytes,
     );
   }
-  if (out["data.json"].length > 80000000 || refs.size > 2998)
-    throw Error("バックアップ上限超過");
   return pack(out, "all");
 }
 const str = z.string().max(1000);
@@ -196,7 +200,7 @@ const schema = z.strictObject({
       z
         .string()
         .regex(
-          /^(right|detail|design|favorites|recent|(?:decor|fx):[a-zA-Z0-9_-]+)$/,
+          /^(right|detail|picks|design|favorites|recent|(?:decor|fx):[a-zA-Z0-9_-]+)$/,
         ),
       z.string().max(5000000),
     ]),
@@ -207,6 +211,10 @@ export async function inspect(file: File) {
   const data = schema.parse(JSON.parse(strFromU8(files["data.json"]))) as Data;
   for (const [key, value] of data.prefs) {
     if (key === "right" || key === "detail") z.enum(["0", "1"]).parse(value);
+    else if (key === "picks")
+      z.array(z.string().regex(/^#[a-f0-9]{6}$/i))
+        .max(8)
+        .parse(JSON.parse(value));
     else if (key === "design")
       z.array(z.strictObject({ name: z.string().max(80), data: recipe }))
         .max(80)
@@ -289,8 +297,18 @@ export async function apply(
         works.put(v, v.projectId);
       };
     }
-    for (const v of data.manual)
-      vault.add({ kind: "手動", name: v.updatedAt, v }, uid());
+    for (const v of data.manual) {
+      const manual = tx.objectStore("manual"),
+        prior = manual.get(v.projectId);
+      prior.onsuccess = () => {
+        if (prior.result)
+          vault.add(
+            { kind: "手動", name: prior.result.updatedAt, v: prior.result },
+            uid(),
+          );
+        manual.put(v, v.projectId);
+      };
+    }
     for (const [, e] of data.vault) {
       if (e.linked) e.linked = mapping.get(e.linked);
       vault.add(e, uid());

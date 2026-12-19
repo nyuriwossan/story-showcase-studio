@@ -50,7 +50,10 @@ export function Modal({
     <dialog
       aria-label={title}
       className={"modal" + (full ? " preview" : "")}
-      onCancel={close}
+      onCancel={(e) => {
+        e.stopPropagation();
+        close();
+      }}
       ref={r}
     >
       <div className="mhead">
@@ -365,7 +368,7 @@ export function Files({
         <button className="wide primary" onClick={() => open("ホーム")}>
           作品管理 ・ AIチャット掲載 ・ 一括出力
         </button>
-        <p role="status">Phase 8 検証版　·　{a.error || a.status}</p>
+        <p role="status">Phase 9 検証版　·　{a.error || a.status}</p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>
@@ -374,53 +377,11 @@ export function Files({
               </a>
             </p>
           )}
-          <label>
-            新規作品のサイズ
-            <select
-              aria-label="新規作品のサイズ"
-              value={preset}
-              onChange={(e) => setPreset(e.target.value)}
-            >
-              {[
-                "800×1120",
-                "1080×1920",
-                "1440×2560",
-                "2160×3840",
-                "1080×1080",
-                "1920×1080",
-                "1440×1080",
-                "1080×6000",
-              ].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-          <input
-            ref={source}
-            aria-label="新規作品の元画像"
-            hidden
-            type="file"
-            accept="image/png,image/webp,image/jpeg,image/gif"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) ready(a.create(undefined, undefined, f));
-            }}
-          />
-          <button className="wide" onClick={() => source.current?.click()}>
-            <Photo />
-            画像と同じサイズで新規作成
-          </button>
+          <h3>データ保存</h3>
+          <p>
+            後で編集するためのデータです。完成画像は「一括出力」または「画像を書き出す」から保存します。作品ファイル（ZIP）には画像原本を含みます。持ち込み書体は別端末で再導入してください。
+          </p>
           <div className="fileGrid">
-            <button
-              onClick={() => {
-                const [w, h] = preset.split("×").map(Number);
-                ready(a.create(w, h));
-              }}
-            >
-              <FilePlus2 />
-              作品を新規作成
-            </button>
             <button
               onClick={async () => {
                 await a.save(true);
@@ -429,8 +390,64 @@ export function Files({
               }}
             >
               <Save />
-              手動保存
+              作品を保存
             </button>
+            <button
+              onClick={() => (zip ? download(zip, "story.zip") : saveZip())}
+            >
+              <Archive />
+              {busy
+                ? "ZIP生成中…"
+                : zip
+                  ? "ZIP再ダウンロード"
+                  : "作品ファイルを出力"}
+            </button>
+            <button onClick={() => open("バックアップ")}>
+              全データをバックアップ
+            </button>
+          </div>
+          <details>
+            <summary>詳細設定 · 軽量データ（画像原本なし）</summary>
+            <p>
+              JSONは設定と画像参照のみです。画像はこの端末の保存済み原本を使います。
+            </p>
+            <button
+              onClick={() => {
+                const file = json(a.p);
+                if (file.size > 5000000) {
+                  say(
+                    "5MBを超えるため読み戻せません。全データをバックアップしてください。",
+                  );
+                  return;
+                }
+                download(file, "story.json");
+                if (a.dirty)
+                  void a.save().then(() => {
+                    if (a.error)
+                      say("画像を保存できません。作品ZIPも出力してください。");
+                  });
+              }}
+            >
+              <Download />
+              JSON出力
+            </button>
+          </details>
+          {message && <p role="status">{message}</p>}
+          <p>
+            自動保存とは別に、作品ごとに手動保存した版を1つ残します。手動保存のたびにその版を更新します。
+          </p>
+          <p>
+            作品ファイルは別作品として開きます。手動版・履歴も移す場合は全データをバックアップしてください。
+          </p>
+          {a.p.fonts?.length ? (
+            <p>
+              作品で使用した持ち込み書体　
+              {a.p.fonts.map((f) => f.name).join("、")}（フォント追加で再導入）
+            </p>
+          ) : null}
+          <h3>データ入力・読み込み</h3>
+          <div className="fileGrid">
+            <button onClick={() => open("ホーム")}>保存した作品を開く</button>
             <button
               onClick={() => {
                 if (
@@ -446,7 +463,7 @@ export function Files({
             </button>
             <button onClick={() => ref.current?.click()}>
               <Upload />
-              読み込み
+              作品ファイルを読み込む
             </button>
             <input
               hidden
@@ -460,39 +477,61 @@ export function Files({
                 if (file) ready(a.import(file));
               }}
             />
-            <button
-              onClick={() => {
-                download(json(a.p), "story.json");
-                if (a.dirty)
-                  void a.save().then(() => {
-                    if (a.error)
-                      say("画像を保存できません。作品ZIPも出力してください。");
-                  });
-              }}
-            >
-              <Download />
-              JSON出力
-            </button>
-            <button
-              onClick={() => (zip ? download(zip, "story.zip") : saveZip())}
-            >
-              <Archive />
-              {busy ? "ZIP生成中…" : zip ? "ZIP再ダウンロード" : "作品ZIP出力"}
+            <button onClick={() => open("バックアップ")}>
+              バックアップから復元
             </button>
           </div>
-          {message && <p role="status">{message}</p>}
-          <p>
-            自動保存とは別に、作品ごとに手動保存した版を1つ残します。手動保存のたびにその版を更新します。
-          </p>
-          <p>
-            持ち込み書体は同梱しません。別端末では同じフォントファイルを読み込んでください。JSONは設定と画像の参照だけを含み、この端末の保存済み画像を使います。ZIPは元画像を同梱します。どちらも読み込み時は別作品になります。履歴・手動版は含みません。
-          </p>
-          {a.p.fonts?.length ? (
-            <p>
-              作品で使用した持ち込み書体　
-              {a.p.fonts.map((f) => f.name).join("、")}（フォント追加で再導入）
-            </p>
-          ) : null}
+          <details>
+            <summary>サイズ・画像から新規作成</summary>
+            <label>
+              新規作品のサイズ
+              <select
+                aria-label="新規作品のサイズ"
+                value={preset}
+                onChange={(e) => setPreset(e.target.value)}
+              >
+                {[
+                  "800×1120",
+                  "1080×1920",
+                  "1440×2560",
+                  "2160×3840",
+                  "1080×1080",
+                  "1920×1080",
+                  "1440×1080",
+                  "1080×6000",
+                ].map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
+            <input
+              ref={source}
+              aria-label="新規作品の元画像"
+              hidden
+              type="file"
+              accept="image/png,image/webp,image/jpeg,image/gif"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (f) ready(a.create(undefined, undefined, f));
+              }}
+            />
+            <button className="wide" onClick={() => source.current?.click()}>
+              <Photo />
+              画像と同じサイズで新規作成
+            </button>
+            <div className="fileGrid">
+              <button
+                onClick={() => {
+                  const [w, h] = preset.split("×").map(Number);
+                  ready(a.create(w, h));
+                }}
+              >
+                <FilePlus2 />
+                作品を新規作成
+              </button>
+            </div>
+          </details>
           <h3>この端末の作品</h3>
           {works.map((w) => (
             <button
