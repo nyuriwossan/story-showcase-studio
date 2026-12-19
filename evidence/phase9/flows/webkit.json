@@ -1,0 +1,13 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "url": "http://127.0.0.1:4355/phase-9/",
+  "picker": true,
+  "undoRedo": [
+    50,
+    42,
+    50
+  ],
+  "reload": true,
+  "download": "ダウンロード（自己申告） 　SHA-256 一致　2160 × 1620 px　全画素一致　最大差 0　平均差 0.00000　α最大差 0　乗算済みRGB最大差 0.000 / 4dbf9ea0f3bc6648296e1fea9803c66f31aaaed571a4dfb2c99f2fc44ab45d46"
+}

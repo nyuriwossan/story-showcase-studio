@@ -1,0 +1,116 @@
+== unit ==
+
+> story-showcase-studio@1.0.0 unit
+> node tests/model.mjs
+
+✔ U1 project validation and JSON (261.601923ms)
+✔ U2 nested order and independent copy (19.289765ms)
+✔ U3 inverse of group with 90 degree rotation (7.403357ms)
+✔ U4 independent vertical flow and paint order (59.076434ms)
+✔ U5 locks, alignment and cross-block group guard (8.60307ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 796.358377
+✔ Expand selection to include the full ZWJ sequence (4.371654ms)
+✔ Insertion in ruby, deletion before ruby and full replacement (5.953789ms)
+✔ Clear intersecting styles without dropping adjacent text (0.759667ms)
+✔ Use actual caret for repeated characters (0.21705ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.908086
+✔ Reorient old title and keep its frame inside the page (77.945902ms)
+✔ Each corner preserves the opposite corner and typography across rotations (4.273608ms)
+✔ Four frame edges resize one axis at constant layer scale (0.938038ms)
+✔ Repeated layer scaling and group release preserve effective type size (199.932034ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.857266
+SH 21, DC 180/180 (12 categories), 0 pending, 30 distinct presets. Catalog matches definitions and specification.
+All 47 original records and 4 preset definitions preserved.
+✔ 43 independent themes x 98 structures, verified including every role and asset (30608.24376ms)
+✔ all six design formats project only explicit fields, reject external data (28.021471ms)
+✔ role recovery, individual pin, partial palette, ownership and independent clone (70.785431ms)
+✔ ordered character fields, shared references and deliberate direct overrides (30.280764ms)
+✔ manual image insert fills missing role, long text retained (74.288346ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30905.081111
+182 unique IDs, all original texts and ordering match. All seven columns populated.
+== model ==
+
+> story-showcase-studio@1.0.0 unit
+> node tests/model.mjs
+
+✔ U1 project validation and JSON (120.868955ms)
+✔ U2 nested order and independent copy (14.212728ms)
+✔ U3 inverse of group with 90 degree rotation (3.504889ms)
+✔ U4 independent vertical flow and paint order (52.887173ms)
+✔ U5 locks, alignment and cross-block group guard (1.517129ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.48165
+== assets2 ==
+{
+  counts: [
+    100, 20, 180, 30, 21,
+     30, 30,  30, 43, 98,
+     10
+  ],
+  bytes: 158491106,
+  files: 147,
+  max: 15230032
+}
+== last-ui ==
+chromium OK
+webkit OK
+firefox OK
+== last-phase9-recovery ==
+chromium ok
+webkit ok
+firefox ok
+== effects-ui ==
+Phase 9 effects-ui
+webkit { n: 82, min: 44, overflow: 0 } 469.3259972489684 OK
+chromium { n: 82, min: 44, overflow: 0 } 469.3259972489684 OK
+firefox { n: 82, min: 44, overflow: 0 } 469.3259972489684 OK
+== last-phase9-load ==
+chromium [
+  674, 227, 170, 152,
+  153, 189, 184, 147,
+  205, 188
+]
+webkit [
+  949, 713, 586, 457,
+  467, 785, 629, 504,
+  702, 541
+]
+firefox [
+  596, 286, 386, 248,
+  307, 250, 210, 277,
+  304, 209
+]

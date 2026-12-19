@@ -1,0 +1,62 @@
+{
+  "zip": "9dc7d07fbb30322671a2ee4701f56e7ab17a61e88757f02991400d6bdbf19079",
+  "result": {
+    "chromium": {
+      "width": 1440,
+      "height": 1080,
+      "sha": "5418f000713f89ba93a4a697458b98cdde68b45838b83356a4aa4eefc001c8ab",
+      "outputs": [
+        {
+          "brightness": 0,
+          "width": 2160,
+          "height": 1620,
+          "sha": "354f3411eabb27989e2e01548b52db6dd676e871e6bdc6cdcd51d479f7593d04"
+        },
+        {
+          "brightness": 17,
+          "width": 2160,
+          "height": 1620,
+          "sha": "8fd23345bd125f9536da0332e6ef99cd1851ff0c6072288531f3d7f07d626b2a"
+        }
+      ]
+    },
+    "webkit": {
+      "width": 1440,
+      "height": 1080,
+      "sha": "5418f000713f89ba93a4a697458b98cdde68b45838b83356a4aa4eefc001c8ab",
+      "outputs": [
+        {
+          "brightness": 0,
+          "width": 2160,
+          "height": 1620,
+          "sha": "4dbf9ea0f3bc6648296e1fea9803c66f31aaaed571a4dfb2c99f2fc44ab45d46"
+        },
+        {
+          "brightness": 17,
+          "width": 2160,
+          "height": 1620,
+          "sha": "4309dfc3c0016e338d7e4266e77913478fcf68f272ce11b93834c7e41dd7f7ff"
+        }
+      ]
+    },
+    "firefox": {
+      "width": 1440,
+      "height": 1080,
+      "sha": "5418f000713f89ba93a4a697458b98cdde68b45838b83356a4aa4eefc001c8ab",
+      "outputs": [
+        {
+          "brightness": 0,
+          "width": 2160,
+          "height": 1620,
+          "sha": "68f6b038114e45be167ab27ec0952af8fb9e52c76eea2658022ef80005676198"
+        },
+        {
+          "brightness": 17,
+          "width": 2160,
+          "height": 1620,
+          "sha": "56327401f35b2f7ec76150d681fbb5ca3c6f9000268a6978118c30d69c7487a8"
+        }
+      ]
+    }
+  }
+}

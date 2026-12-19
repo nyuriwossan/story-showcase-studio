@@ -24,6 +24,7 @@ for (const name of process.argv.length > 2 ? process.argv.slice(2) : suite) {
   if (!suite.includes(name)) throw Error("Unknown test");
   let script = readFileSync("tests/" + name + ".mjs", "utf8")
     .replaceAll("evidence/phase7/", out)
+    .replaceAll("4353/", "4356/")
     .replaceAll("phase-7/", "phase-9/")
     .replaceAll("staging:v7", "staging:v9")
     .replaceAll('v = "7"', 'v = "9"');

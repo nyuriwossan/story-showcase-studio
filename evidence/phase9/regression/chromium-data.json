@@ -1,0 +1,74 @@
+{
+  "checks": [
+    "auto height",
+    "1200 chars unchanged",
+    "pinned title through 43 themes",
+    "partial color",
+    "relink",
+    "explicit background",
+    "tray",
+    "recovery",
+    "copy",
+    "privacy",
+    "design reload",
+    "IndexedDB",
+    "ZIP",
+    "JSON",
+    "size1080x1080",
+    "size1080x1440",
+    "size1080x1350",
+    "size1080x1920",
+    "size1440x1080",
+    "size1920x1080",
+    "size1080x6000",
+    "size641x711",
+    "PNG false 1",
+    "PNG false 2",
+    "PNG false 3",
+    "PNG true 1",
+    "PNG true 2",
+    "PNG true 3",
+    "fixed overflow"
+  ],
+  "alpha": [
+    [
+      21,
+      21,
+      22,
+      255
+    ],
+    [
+      21,
+      21,
+      22,
+      255
+    ],
+    [
+      21,
+      21,
+      22,
+      255
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "ms": 12.799999999988358,
+  "height": 2509,
+  "zip": 824127
+}

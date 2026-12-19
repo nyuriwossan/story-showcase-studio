@@ -1,0 +1,15 @@
+{
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "url": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/",
+  "picker": true,
+  "undoRedo": [
+    50,
+    42,
+    50
+  ],
+  "reload": true,
+  "scope": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/",
+  "offline": true,
+  "download": "ダウンロード（自己申告） 　SHA-256 一致　2160 × 1620 px　全画素一致　最大差 0　平均差 0.00000　α最大差 0　乗算済みRGB最大差 0.000 / 354f3411eabb27989e2e01548b52db6dd676e871e6bdc6cdcd51d479f7593d04"
+}
