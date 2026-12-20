@@ -1,12 +1,12 @@
 # 作品紹介画像工房　開発状況
 
-**v1.0の機能・実用面は利用者が合格と判定。Phase 9の正式承認と本番公開は保留。** 2026年12月20日（日本時間）報告。追加修正版の実機確認とChatGPTレビュー完了。最終確認はホーム画面、機内モード、透過PNGの3項目。実機確認とChatGPTの最終公開判定を待つ。
+**v1.0.0 本番先行公開を利用者が許可。** 2026年12月20日（日本時間）。機能・実用面合格、追加修正版のChatGPTレビュー完了。従来の公開保留を解除し、main統合と本番配信を許可。[ホーム画面、機内モード、透過PNGの数値比較](PHASE_9_QUICK_CHECK.md)は公開後の利用者確認まで未確認。Phase 9全件の正式承認は行っていない。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
+[本番](https://nyuriwossan.github.io/story-showcase-studio/) ｜ [正式原本の検証版 f6a3ab7](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/f6a3ab7900acdc57e88866724dd24145658def23) ｜ [検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
 
 [実機記録・3項目](PHASE_9_QUICK_CHECK.md) ｜ [報告](PHASE_9_REPORT.md) ｜ [監査212件](PHASE_9_AUDIT.md) ｜ [制約と今後の候補](PHASE_9_BLOCKERS.md) ｜ [公開手順](RELEASE_CHECKLIST.md)
 
-作業ブランチ feature/phase-9-quality-release。[追加修正版 f504e89](https://github.com/nyuriwossan/story-showcase-studio/commit/f504e894a84e648e89dd23e57eb44690e68cb295)、[前回配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)から更新。配信累計806,032,478バイト。phase-9/ 以外は不変。検証版v9を維持。本番専用ビルドは隔離試験のみ。アイコン意匠は利用者が指定。添付の原本ファイルが作業環境に渡らなかったため、添付表示から画像生成ツールで図柄を再現し、そのPNGを検証用に縮小した。原本との画素一致は未確認。原本ファイルが入手できたら差し替え・再検査し、公開前に見た目を確認する。
+作業ブランチ feature/phase-9-quality-release。[追加修正版 f504e89](https://github.com/nyuriwossan/story-showcase-studio/commit/f504e894a84e648e89dd23e57eb44690e68cb295)、[前回配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)から更新。配信累計806,027,539バイト。phase-9/ 以外は不変。検証版v9を維持。本番専用の release-dist/ を使用。利用者提供の Story_Showcase_Studio_Icon_Original.zip から正式原本（1254×1254）を無加工で保存。同梱の SHA256SUMS.txt と一致。SHA-256 `99c83e6175ff2ea7f8a9472ea553750f9d58221b6dcfe744724b6ebb210d42bb`。全6サイズを原本から作り直し、再現版を置換。
 
 ## Phase 0〜8正式承認済み（承認時の記録）
 

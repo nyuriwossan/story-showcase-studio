@@ -6,11 +6,11 @@
   "invalidAndRetry": true,
   "zip": 744208,
   "releaseImport": true,
-  "scope": "http://127.0.0.1:35653/studio/",
+  "scope": "http://127.0.0.1:43429/studio/",
   "offline": true,
   "caches": [
-    "studio-v9:http://127.0.0.1:35653/phase-9/:999c77806e9f202b0c053254d40515e8eee48b177d266f9d5e36d0e4b4f4f054",
-    "studio-release-v9:http://127.0.0.1:35653/studio/:002ad86a4e2a4fbc42da9d2693183ca51ebc59df3ce1b772b47759099a5c66bc"
+    "studio-v9:http://127.0.0.1:43429/phase-9/:ed015813e717aed243375e33b49e255a5bdcc8b8d3a7c05a2b99ef091cc9f944",
+    "studio-release-v9:http://127.0.0.1:43429/studio/:151019c2584c0dc656b60e421116edb73f4457bf0642206b9f8d9ea7df25652c"
   ],
   "db": [
     "story-showcase-studio:editor:release:v9",

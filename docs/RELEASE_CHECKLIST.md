@@ -1,21 +1,21 @@
 # v1.0 公開チェックリストと運用手順
 
-**公開許可は未取得。** ここに記載する本番操作は承認後の手順。今回更新する配信先は [phase-9/](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) のみ。
+**利用者がv1.0.0の本番先行公開を許可。** 検証版を更新する範囲は [phase-9/](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) のみ。
 
 - [x] 2026年12月20日（日本時間）追加修正版の機能・実用面合格とChatGPTレビュー完了を記録
 - [x] [212要求の対応](PHASE_9_AUDIT.md)、[受入制約と将来候補](PHASE_9_BLOCKERS.md)、[対応Markdown](GUIDE.md#markdown)、[ライセンス](LICENSES.md)を更新・照合
 - [x] 本番専用ビルド、検証素材除外、アイコン寸法と安全領域、保存先・キャッシュ分離、作品ZIPの移行を隔離環境で確認
 - [x] 旧検証版から更新後の保存復元・オフライン起動を自動試験。旧キャッシュの削除は同一スコープの自アプリに限定
-- [ ] [最終3項目](PHASE_9_QUICK_CHECK.md)の実機結果を記録。アイコンは添付表示からの再現版のため、原本との差がないかも確認する
+- [ ] [最終3項目](PHASE_9_QUICK_CHECK.md)の実機結果を記録。ホーム画面の見た目を確認する
 - [ ] S09-26を実機結果に基づいて判定。透過試験が未測定・基準外なら個別報告
-- [ ] S10-15、ChatGPT最終公開判定、利用者の明示承認。タグ・main統合・配信は各操作の明示指示を待つ
+- [ ] S10-15、ChatGPT最終公開判定、利用者の明示承認。先行公開とmain統合は許可済み。正式承認タグは作成しない
 - [ ] 本番URL、配信元、権限、公開物の権利、初回停止手段を確定。公開直前にPagesの制約・容量を再確認
 
 ## 環境
 
-|項目|検証版|本番候補（未設定・未配信）|
+|項目|検証版|本番（開発リポジトリの gh-pages 直下）|
 |---|---|---|
-|配信先|story-showcase-studio-staging- の gh-pages / phase-9/|専用プロジェクトパス https://nyuriwossan.github.io/story-showcase-studio/ を候補とする。公開前に既存サイトとの競合がないことを確認|
+|配信先|story-showcase-studio-staging- の gh-pages / phase-9/|専用プロジェクトパス https://nyuriwossan.github.io/story-showcase-studio/ （初回設定前はPages無効・404と確認）|
 |コマンド・出力|npm run staging → staging-dist/|npm run release → release-dist/|
 |作品DB|story-showcase-studio:editor:staging:v9|story-showcase-studio:editor:release:v9|
 |書体DB|story-showcase-studio:fonts:staging:v9|story-showcase-studio:fonts:release:v9|
@@ -27,12 +27,12 @@
 ## 公開と更新手順
 
 1. 配信先と直前の正常なコミット、配信ファイル・ハッシュ、SW、DBの互換性、既存利用者の退避手段を確定。独立した作業コピーで承認されたSHAを取得し npm ci。Node 24系、Playwright 3環境、Pillowを用意。
-2. npm run staging と npm run release を実行し、python3 tests/final-assets.py、node tests/final-ui.mjs、[回帰・更新試験](PHASE_9_TESTS.md)を実施。アイコン原本の変更時のみ artwork/icon.png を置換し npm run icons（ImageMagick 7）で事前に再作成。寸法、切れ、使用権、色を確認。再現版と提供原本の同一性は未確認。
+2. npm run staging と npm run release を実行し、python3 tests/final-assets.py、node tests/final-ui.mjs、[回帰・更新試験](PHASE_9_TESTS.md)を実施。アイコン原本の変更時のみ artwork/icon.png を置換し npm run icons（ImageMagick 7）で事前に再作成。寸法、切れ、使用権、色を確認。同梱値を基準に sha256sum -c artwork/SHA256SUMS.txt を実行。
 3. **公開物は release-dist/ の中身だけ**。npm run build、staging-dist/、public/、リポジトリ全体は使用しない。ビルド時の許可リストで素材128ファイル（61書体の本体・分割片・許諾文）、アプリJS・CSS、ライセンス、6アイコン、Webマニフェスト、SW、トップHTML等を確認。quality/、試験ZIP・画像・書体、開発表示、旧版リンク、ソースマップ、秘密情報の混入があれば停止。公開操作は自動化していない。
 4. 配信許可後、対象専用パスへ一括反映する。新しいアセットが揃う前にSWを切り替えない。アイコンは内容ハッシュ付きURLで再取得し、SWはシェルの全取得に成功した場合だけ待機に入る。開いている編集タブで保存完了を確認後、全タブとホーム画面版を閉じて再起動する。
 5. 移行は旧端末・旧版でZIPを保存し、新環境で別作品として読み込む。全件の分割控えは全ファイルを同時選択。持ち込み書体は許諾を確認し同一原本を再導入。旧領域は保持し、元と移行先の文字・原本画像・版・PNGを照合する。
 
-## 公開後試験（未実施）
+## 公開後試験
 
 HTTPS配信物の全件を release-dist/ と照合し、パス外の変更がないこと、トップ・MIME・マニフェスト・アイコン・SW範囲、検証ページが存在しないことを確認する。新規利用と更新利用の別プロファイルで新規作成、ZIP移行、保存、再起動、端末内書体、PNG生成、オフライン再開を検査する。外部APIへの送信がないことを確認し、Safariホーム画面とWindowsでの判定・時刻・SHAを記録。共有・投稿は行わない。
 
@@ -40,4 +40,4 @@ HTTPS配信物の全件を release-dist/ と照合し、パス外の変更がな
 
 異常時は更新停止、作品退避、書込互換性の確認を優先。新データを旧版で安全に読めなければ、旧版で上書きせず、互換読込・退避用の修正版を先に用意する。本番は直前の正常な静的ファイル一式を同じ専用パスに新規コミットで戻す。初回で正常版がなければ該当パスだけを停止し、オフライン利用者の退避経路を保つ。履歴の強制変更やDB消去をしない。SWの更新と有効化を確認し公開後試験を再実行する。
 
-検証版の今回の復旧元は [61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)。許可後に gh-pages の先端を確認し、後続の変更がなければ隔離コピーで `git restore --source=61b9f3870e5520b834572c3a91992691398689a0 --staged --worktree -- phase-9/` を実行。差分が対象内のみであることを確認して新規コミットを作成。前々回の [b6ead5cへの切戻し条件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/RELEASE_CHECKLIST.md)も保持する。
+検証版の今回の復旧元は [725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)。対象の gh-pages の先端を確認し、後続の変更がなければ隔離コピーで `git restore --source=725add5e133eab250aef5c13239822c286fe5e26 --staged --worktree -- phase-9/` を実行。差分が対象内のみであることを確認して新規コミットを作成。前々回の [b6ead5cへの切戻し条件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/RELEASE_CHECKLIST.md)も保持する。

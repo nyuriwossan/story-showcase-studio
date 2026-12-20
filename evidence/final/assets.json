@@ -1,48 +1,48 @@
 {
   "icons": {
     "apple-touch-icon.png": {
-      "maxRadius": 0.5225324137857766,
+      "maxRadius": 0.5186788773198479,
       "px": 180,
-      "sha256": "5b1d78d317565fa0bb3dab9fffcb189252ded8f698c48c298a23bbd6d8b4e01a"
+      "sha256": "06a3f255ffe53783b7077fd1dabeaf45cfb089d687d1dadab315cea29513afcf"
     },
     "favicon.png": {
       "maxRadius": 0.508232998977831,
       "px": 32,
-      "sha256": "7eae5065547da83cbdb06a180b54719829845f9bd49b4b87e4a1ea3cacefff53"
+      "sha256": "356a88cd64c7e079400b9dd455d566591004f12c34c0d99269a9230bfc335cac"
     },
     "icon-192.png": {
       "maxRadius": 0.5193337787827037,
       "px": 192,
-      "sha256": "9bc1779eaddf9075437ce7acbe92763242c55f4e6f6c02ccf2a1b30bf89b6bfa"
+      "sha256": "bb397291e0c50e46c69410946230cb0a0661cbb30abf1a1255d11be95a670aee"
     },
     "icon-512.png": {
       "maxRadius": 0.5207285457738888,
       "px": 512,
-      "sha256": "b6d73721a6ecd62d52e67ce1ee9d477aa969941e49e1eeb29562c7756e5695ad"
+      "sha256": "ac4eb2f5c69ec2ba9d8501d4e05771955f60e588c2e6e9da0c4700bbe9a4165f"
     },
     "maskable-192.png": {
       "maxRadius": 0.3720405502185809,
       "px": 192,
-      "sha256": "251eddc257bf6cee007e189941d39283b042678ace936956ebb407066b7e940e"
+      "sha256": "ca152f534747a2866045c7dd7a5f66a6f68231243262ac5b1f66e41183d8338f"
     },
     "maskable-512.png": {
       "maxRadius": 0.3743101768861058,
       "px": 512,
-      "sha256": "1bef6655e1db8ac3a050d477b35ea27709b4ccb27e2454645bc10aee1159f291"
+      "sha256": "2f5c08e386a646ea0f17882007abe7b0ba5940d04148b080a4153f2ddf607f00"
     }
   },
-  "master": "c6b585e92bb3b1d51bbb04f41825ea3b53dd7bf809b4d73a35763a3ac21d8cc1",
+  "master": "99c83e6175ff2ea7f8a9472ea553750f9d58221b6dcfe744724b6ebb210d42bb",
   "release": {
-    "bytes": 165303036,
+    "bytes": 165298097,
     "count": 142,
     "files": {
       ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "LICENSES.txt": "eda61cde04e13fafc88073c551aef6c7c243ffe81025e99d99d286a7f3e8853c",
-      "apple-touch-icon.png": "5b1d78d317565fa0bb3dab9fffcb189252ded8f698c48c298a23bbd6d8b4e01a",
+      "apple-touch-icon.png": "06a3f255ffe53783b7077fd1dabeaf45cfb089d687d1dadab315cea29513afcf",
       "assets/browser-module-CVMxXyPf.js": "b157ada94736ae210d9befb2bfe59cd18652761c8a4ea14d6141a26f669aae81",
       "assets/index-Bbejxxm4.js": "60dc54bd5c9f63c53654081c4bb696b7866d9d37a05316bc764df5cfa4864219",
       "assets/index-D4UlEYwX.css": "0ef9150ad7a11d978f4a3d6f31117b2ea3e8ce131e0b7ce39e33e045b403819c",
-      "favicon.png": "7eae5065547da83cbdb06a180b54719829845f9bd49b4b87e4a1ea3cacefff53",
+      "favicon.png": "356a88cd64c7e079400b9dd455d566591004f12c34c0d99269a9230bfc335cac",
       "fonts/Allura.ttf": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6",
       "fonts/Allura.txt": "c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49",
       "fonts/Audiowide.ttf": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730",
@@ -171,29 +171,29 @@
       "fonts/ZenMaruGothic.txt": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d",
       "fonts/ZenOldMincho.ttf": "4c051a78a21c4e8e9dccf1c754776d33f356b8cc6ef95d9b64761b9bae814b84",
       "fonts/ZenOldMincho.txt": "469d214f9842809659c827b7f2adaf40ec0df6efdd5fe18b7127665c32aafaec",
-      "icon-192.png": "9bc1779eaddf9075437ce7acbe92763242c55f4e6f6c02ccf2a1b30bf89b6bfa",
-      "icon-512.png": "b6d73721a6ecd62d52e67ce1ee9d477aa969941e49e1eeb29562c7756e5695ad",
-      "index.html": "b3d384ab71de8c11843365e84d2d182166f78df715f65fe166870d77774baf86",
-      "maskable-192.png": "251eddc257bf6cee007e189941d39283b042678ace936956ebb407066b7e940e",
-      "maskable-512.png": "1bef6655e1db8ac3a050d477b35ea27709b4ccb27e2454645bc10aee1159f291",
-      "studio.webmanifest": "3f576d5753f055d698eaba43d9cdd97ee9f9d362a03c80df750bda4f8cdfc9d7",
-      "sw.js": "a6eac58daf7ea967118496e0754fc78137dd7b86fd56976db7620f57e2a6493a"
+      "icon-192.png": "bb397291e0c50e46c69410946230cb0a0661cbb30abf1a1255d11be95a670aee",
+      "icon-512.png": "ac4eb2f5c69ec2ba9d8501d4e05771955f60e588c2e6e9da0c4700bbe9a4165f",
+      "index.html": "0fb76b8689af13213196d53473fc207fdbab17445864b68655040fc18b44e53c",
+      "maskable-192.png": "ca152f534747a2866045c7dd7a5f66a6f68231243262ac5b1f66e41183d8338f",
+      "maskable-512.png": "2f5c08e386a646ea0f17882007abe7b0ba5940d04148b080a4153f2ddf607f00",
+      "studio.webmanifest": "ff0d3ee30749a97b4baa8fe1ac58c35147339d4384d78d4d79836fe516d1051a",
+      "sw.js": "b778cd5a1cb482d87fd34ed345d6a3a3873b2ee4a3944a3e8d9ab1954ebc4422"
     },
-    "version": "?v=e95932c1e3fb"
+    "version": "?v=5f07e2722376"
   },
   "staging": {
-    "bytes": 172801565,
+    "bytes": 172796626,
     "count": 160,
     "files": {
       ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "LICENSES.txt": "eda61cde04e13fafc88073c551aef6c7c243ffe81025e99d99d286a7f3e8853c",
       "OFL.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
-      "apple-touch-icon.png": "5b1d78d317565fa0bb3dab9fffcb189252ded8f698c48c298a23bbd6d8b4e01a",
+      "apple-touch-icon.png": "06a3f255ffe53783b7077fd1dabeaf45cfb089d687d1dadab315cea29513afcf",
       "assets/browser-module-CfgV-9gf.js": "b21c06e224102214b0c65f2cbd479f778a1ba915ac4cf04907f78bc15f9e95a5",
       "assets/index-5sqUGL21.js": "70082192de48583c1991672a39ddd385b54b12f5497123da10d2ded14163aaa2",
       "assets/index-D4UlEYwX.css": "0ef9150ad7a11d978f4a3d6f31117b2ea3e8ce131e0b7ce39e33e045b403819c",
       "dusk.png": "5198ae42a70509fbdeaee67198774c824dae251eec261352de138c5e4ca3e7de",
-      "favicon.png": "7eae5065547da83cbdb06a180b54719829845f9bd49b4b87e4a1ea3cacefff53",
+      "favicon.png": "356a88cd64c7e079400b9dd455d566591004f12c34c0d99269a9230bfc335cac",
       "fonts/Allura.ttf": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6",
       "fonts/Allura.txt": "c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49",
       "fonts/Audiowide.ttf": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730",
@@ -322,12 +322,12 @@
       "fonts/ZenMaruGothic.txt": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d",
       "fonts/ZenOldMincho.ttf": "4c051a78a21c4e8e9dccf1c754776d33f356b8cc6ef95d9b64761b9bae814b84",
       "fonts/ZenOldMincho.txt": "469d214f9842809659c827b7f2adaf40ec0df6efdd5fe18b7127665c32aafaec",
-      "icon-192.png": "9bc1779eaddf9075437ce7acbe92763242c55f4e6f6c02ccf2a1b30bf89b6bfa",
-      "icon-512.png": "b6d73721a6ecd62d52e67ce1ee9d477aa969941e49e1eeb29562c7756e5695ad",
-      "index.html": "e1692cfb8fdb52cb96c7cddd6d6a88ef7495e7fdd90906dcb17943c8d567d6db",
+      "icon-192.png": "bb397291e0c50e46c69410946230cb0a0661cbb30abf1a1255d11be95a670aee",
+      "icon-512.png": "ac4eb2f5c69ec2ba9d8501d4e05771955f60e588c2e6e9da0c4700bbe9a4165f",
+      "index.html": "f9ec6fd2f49741fe3716379e7e5a839d6a0f9d9ee4e2f065bc4ed21c01bc03af",
       "lake.webp": "565eb6a199ab75d40e163826ad5520e206061b527ba28270c28b8c737c2d8abd",
-      "maskable-192.png": "251eddc257bf6cee007e189941d39283b042678ace936956ebb407066b7e940e",
-      "maskable-512.png": "1bef6655e1db8ac3a050d477b35ea27709b4ccb27e2454645bc10aee1159f291",
+      "maskable-192.png": "ca152f534747a2866045c7dd7a5f66a6f68231243262ac5b1f66e41183d8338f",
+      "maskable-512.png": "2f5c08e386a646ea0f17882007abe7b0ba5940d04148b080a4153f2ddf607f00",
       "quality/alpha.png": "35039a1f0c4254d066721179ed88ad633b76fcb7def48db6a563b3a957cc3e79",
       "quality/check.js": "7efed78f276b85d7fcf2fb79ef2add2a82b756d723a4fd25b69d3221be8033b6",
       "quality/comparison.zip": "9dc7d07fbb30322671a2ee4701f56e7ab17a61e88757f02991400d6bdbf19079",
@@ -342,10 +342,10 @@
       "quality/webkit-identity.png": "beae21ef55604ebd7ee346bd80f75d6fd5edb0cd2375f6193229f81b32ecc6fc",
       "quality/webkit-native.png": "ef4086238ab4e44e7ae93de48a7fd01018dfcc6318136e5a6f12c7ef4eb3cbf5",
       "quality/zeta.png": "80bd52212b540b3bb0cbcc18f7759dec3b4e472192a7c25ca11556e77309f3bb",
-      "studio.webmanifest": "3f576d5753f055d698eaba43d9cdd97ee9f9d362a03c80df750bda4f8cdfc9d7",
-      "sw.js": "6563ff68fa1124cf8664e00b3d3d9673248d81afbf448d3a66cef8e595b5dc3b",
+      "studio.webmanifest": "ff0d3ee30749a97b4baa8fe1ac58c35147339d4384d78d4d79836fe516d1051a",
+      "sw.js": "ff77d8c7e5ea08ed36aa72aaff21a94d842443bdd87c0d9f8e9312bf996f41fd",
       "test.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4"
     },
-    "version": "?v=e95932c1e3fb"
+    "version": "?v=5f07e2722376"
   }
 }

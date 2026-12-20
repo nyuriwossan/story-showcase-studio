@@ -1,8 +1,8 @@
-# Phase 9　最終受入監査（機能・実用面合格、公開判断保留）
+# Phase 9　最終受入監査（機能・実用面合格、先行公開許可・最終判断待ち）
 
 2026年12月20日（日本時間）の[実機報告](PHASE_9_QUICK_CHECK.md)・[利用者判断](PHASE_9_BLOCKERS.md)を反映。既存198件とRC9-01〜14のID・本文は[前回212件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/PHASE_9_AUDIT.md)から維持。「状態」は実装範囲、「v1.0判断」は受入の区分。既存10件と関連する追加3件を制約付き受入とし、未実装部分を完了に変更しない。S03-13のアニメーション等は従来どおり将来拡張。RC9-12の「仮」は要求発生時の表現。
 
-全212件。機能判定済み173件、制約付き受入13件、将来拡張1件、検証待ち9件、記録・構成14件、公開判断保留2件。「機能判定済み」は利用者による総合評価。各条件の個別合格や正式公開の承認を示さない。試験は代表例で、初回と追加版の履歴を維持。実機欄の「前回」は初回提出の報告。「未実施」は個別結果の記録なし。自動試験は[試験記録](PHASE_9_TESTS.md)参照。
+全212件。機能判定済み173件、制約付き受入13件、将来拡張1件、検証待ち9件、記録・構成14件、先行公開許可・最終判断待ち2件。「機能判定済み」は利用者による総合評価。各条件の個別合格や正式公開の承認を示さない。試験は代表例で、初回と追加版の履歴を維持。実機欄の「前回」は初回提出の報告。「未実施」は個別結果の記録なし。自動試験は[試験記録](PHASE_9_TESTS.md)参照。
 
 |ID|正式仕様|実装箇所|状態|関連自動試験・証跡|実機|残課題・境界|v1.0判断|
 |---|---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@
 |S10-12|開発・ステージング・本番環境の分離|[vite.config.js](../vite.config.js)、[staging.mjs](../staging.mjs)、[storage.ts](../src/editor/storage.ts)|構成確認|[traceability](../tests/traceability.mjs)・[初回試験通過](../evidence/phase9/runner.txt)|文書・構成|構成・履歴の文書照合。機能受入は各行|記録・構成|
 |S10-13|各フェーズの仕様対応表・実装報告・テスト結果|[PROJECT_STATUS.md](../docs/PROJECT_STATUS.md)、[REQUIREMENTS_TRACEABILITY.md](../docs/REQUIREMENTS_TRACEABILITY.md)|構成確認|[traceability](../tests/traceability.mjs)・[初回試験通過](../evidence/phase9/runner.txt)|文書・構成|構成・履歴の文書照合。機能受入は各行|記録・構成|
 |S10-14|未実装機能の偽装・仕様の無断削除・素材数水増し禁止|[phase9-assets.mjs](../tests/phase9-assets.mjs)、[REQUIREMENTS_TRACEABILITY.md](../docs/REQUIREMENTS_TRACEABILITY.md)|構成確認|[traceability](../tests/traceability.mjs)・[初回試験通過](../evidence/phase9/runner.txt)|文書・構成|構成・履歴の文書照合。機能受入は各行|記録・構成|
-|S10-15|正式公開前の合格条件とライセンス確認|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)、[LICENSES.md](../docs/LICENSES.md)|部分実装|[phase9-assets](../tests/phase9-assets.mjs)・[初回試験通過](../evidence/phase9/assets.json)|機能・実用面合格、最終公開判断待ち|最終公開判断を保留|公開判断保留|
+|S10-15|正式公開前の合格条件とライセンス確認|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)、[LICENSES.md](../docs/LICENSES.md)|部分実装|[phase9-assets](../tests/phase9-assets.mjs)・[初回試験通過](../evidence/phase9/assets.json)|機能・実用面合格、最終公開判断待ち|先行公開許可、最終受入は別途|先行公開許可・最終判断待ち|
 |UX6B-01|素材の連続比較|[Trial.tsx](../src/editor/Trial.tsx)、[start.tsx](../src/editor/start.tsx)|実装確認|[trial](../tests/trial.mjs)・[初回試験通過](../evidence/phase9/regression/trial/chromium.json)|未実施|利き手と実タッチ|機能判定済み|
 |UX6B-02|片手操作|[Trial.tsx](../src/editor/Trial.tsx)、[start.tsx](../src/editor/start.tsx)|実装確認|[trial](../tests/trial.mjs)・[初回試験通過](../evidence/phase9/regression/trial/chromium.json)|未実施|利き手と実タッチ|機能判定済み|
 |UX6C-01|下部操作パネルの開閉と表示操作|[Compare.tsx](../src/editor/type/Compare.tsx)、[start.tsx](../src/editor/start.tsx)|実装確認|[panel](../tests/panel.mjs)・[初回試験通過](../evidence/phase9/regression/panel/chromium.json)|未実施|キーボードと下部操作|機能判定済み|
@@ -215,6 +215,6 @@
 |RC9-09|分割バックアップ・全件検証・中断保護|[vault.ts](../src/editor/vault.ts)|範囲限定|[追加証跡](../evidence/rc/chromium-large.json)|PC→iPhone作品移行正常。全件の分割形式は未報告|S09-13の制約を適用|制約付き受入|
 |RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|検証待ち|[追加証跡](../evidence/rc/update.json)・[旧SW更新](../evidence/final/update.json)|未実施|iOSホーム画面|検証待ち|
 |RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|[追加証跡](../evidence/rc/webkit-standard.json)・[製品経路](../evidence/rc/webkit-direct.json)・[診断不一致](../evidence/rc/webkit-frequent.json)・[標準面](../evidence/final/webkit.json)|両機の保存品質に非常に満足、数値未提出|別面不一致、実機数値未提出|検証待ち|
-|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|[追加証跡](../evidence/rc/icons.json)・[配信構成](../evidence/final/assets.json)|図柄採用済み、ホーム画面実機待ち|表示画像からの再現版。原本との一致は未検証|検証待ち|
-|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|文書照合・自動対象外|利用者が受入範囲を指定|S09-26、S10-15は未決|記録・構成|
-|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|[追加証跡](../evidence/rc/pages/files.json)・[配信構成](../evidence/final/assets.json)|追加版レビュー完了、最終判定待ち|最終公開判定待ち|公開判断保留|
+|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|[追加証跡](../evidence/rc/icons.json)・[配信構成](../evidence/final/assets.json)|図柄採用済み、ホーム画面実機待ち|正式原本のSHA-256一致。ホーム画面実機待ち|検証待ち|
+|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|文書照合・自動対象外|利用者が受入範囲を指定|実機と最終受入は別途|記録・構成|
+|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|[追加証跡](../evidence/rc/pages/files.json)・[配信構成](../evidence/final/assets.json)|追加版レビュー完了、最終判定待ち|最終公開判定待ち|先行公開許可・最終判断待ち|

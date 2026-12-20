@@ -191,11 +191,11 @@ reported={
  'RC9-13':'利用者が受入範囲を指定','RC9-14':'追加版レビュー完了、最終判定待ち'
 }
 remaining={'S09-13':'単一160MB、検査付き分割あり。持込書体の同梱なし',
- 'S09-26':'ホーム画面・オフライン実機待ち','S10-15':'最終公開判断を保留',
+ 'S09-26':'ホーム画面・オフライン実機待ち','S10-15':'先行公開許可、最終受入は別途',
  'RC9-01':'正式承認は別途','RC9-02':'実機報告の範囲で正常','RC9-03':'公式採用未確認',
  'RC9-05':'全端末の復元条件は未網羅','RC9-06':'実機全ジェスチャーは未網羅',
- 'RC9-09':'S09-13の制約を適用','RC9-12':'表示画像からの再現版。原本との一致は未検証',
- 'RC9-13':'S09-26、S10-15は未決','RC9-14':'最終公開判定待ち'}
+ 'RC9-09':'S09-13の制約を適用','RC9-12':'正式原本のSHA-256一致。ホーム画面実機待ち',
+ 'RC9-13':'実機と最終受入は別途','RC9-14':'最終公開判定待ち'}
 stateCounts=collections.Counter()
 original=[]
 for i,row in enumerate(out):
@@ -207,7 +207,7 @@ for i,row in enumerate(out):
  if k=='RC9-06':status='実装確認'
  if k in {'RC9-09','S09-26'}:status='範囲限定'
  if k in limited or k in {'RC9-07','RC9-08','RC9-09'}:impact='制約付き受入'
- elif k=='S10-15' or k=='RC9-14':impact='公開判断保留'
+ elif k=='S10-15' or k=='RC9-14':impact='先行公開許可・最終判断待ち'
  elif k in {'S09-26','RC9-10','RC9-11','RC9-12'} or status=='検証待ち':impact='検証待ち'
  elif status=='将来拡張':impact='将来拡張'
  else:impact='機能判定済み' if status=='実装確認' else '記録・構成'
@@ -220,7 +220,7 @@ for i,row in enumerate(out):
  out[i]='|'+'|'.join([k,desc,path,status,proof,dev,gap,impact])+'|'
 assert len(original)==len(dict(original))==212
 assert original==rows+[(f'RC9-{i:02d}',v[0]) for i,v in enumerate(extra,1)]
-out[0]='# Phase 9　最終受入監査（機能・実用面合格、公開判断保留）'
+out[0]='# Phase 9　最終受入監査（機能・実用面合格、先行公開許可・最終判断待ち）'
 out[2]='2026年12月20日（日本時間）の[実機報告](PHASE_9_QUICK_CHECK.md)・[利用者判断](PHASE_9_BLOCKERS.md)を反映。既存198件とRC9-01〜14のID・本文は[前回212件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/PHASE_9_AUDIT.md)から維持。「状態」は実装範囲、「v1.0判断」は受入の区分。既存10件と関連する追加3件を制約付き受入とし、未実装部分を完了に変更しない。S03-13のアニメーション等は従来どおり将来拡張。RC9-12の「仮」は要求発生時の表現。'
 out[4]=out[4].replace('公開','v1.0判断')
 out.insert(3,'\n全212件。'+'、'.join(k+str(n)+'件' for k,n in stateCounts.items())+'。「機能判定済み」は利用者による総合評価。各条件の個別合格や正式公開の承認を示さない。試験は代表例で、初回と追加版の履歴を維持。実機欄の「前回」は初回提出の報告。「未実施」は個別結果の記録なし。自動試験は[試験記録](PHASE_9_TESTS.md)参照。')

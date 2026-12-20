@@ -1,12 +1,12 @@
 # 仕様対応表
 
-**v1.0の機能・実用面は利用者が合格と判定。Phase 9の正式承認と本番公開は保留。** 2026年12月20日（日本時間）報告。追加修正版の実機確認とChatGPTレビュー完了。最終確認はホーム画面、機内モード、透過PNGの3項目。実機確認とChatGPTの最終公開判定を待つ。
+**v1.0.0 本番先行公開を利用者が許可。** 2026年12月20日（日本時間）。機能・実用面合格、追加修正版のChatGPTレビュー完了。従来の公開保留を解除し、main統合と本番配信を許可。[ホーム画面、機内モード、透過PNGの数値比較](PHASE_9_QUICK_CHECK.md)は公開後の利用者確認まで未確認。Phase 9全件の正式承認は行っていない。
 
 [検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
 
 [実機記録・3項目](PHASE_9_QUICK_CHECK.md) ｜ [報告](PHASE_9_REPORT.md) ｜ [監査212件](PHASE_9_AUDIT.md) ｜ [制約と今後の候補](PHASE_9_BLOCKERS.md) ｜ [公開手順](RELEASE_CHECKLIST.md)
 
-正式仕様182件、改善16件、追加14件のIDと本文を維持。変更は判定と証跡。S02-03・S03-09・S05-11・S05-12・S08-09・S08-10・S08-14・S09-10・S09-13・S09-20を制約付き受入とし、RC9-07〜09にも反映。S09-26は実機確認後、S10-15は最終公開判断まで保留。未対応部分とv1.1以降の候補は[判断記録](PHASE_9_BLOCKERS.md)で管理する。後段は旧工程時点の履歴。
+正式仕様182件、改善16件、追加14件のIDと本文を維持。変更は判定と証跡。S02-03・S03-09・S05-11・S05-12・S08-09・S08-10・S08-14・S09-10・S09-13・S09-20を制約付き受入とし、RC9-07〜09にも反映。S09-26は実機確認後、S10-15は先行公開のみ許可、最終受入は別途。未対応部分とv1.1以降の候補は[判断記録](PHASE_9_BLOCKERS.md)で管理する。後段は旧工程時点の履歴。
 
 |ID|利用者要求|実装・記録|実装状態|v1.0判断|
 |---|---|---|---|---|
@@ -23,7 +23,7 @@
 |RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|検証待ち|
 |RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|検証待ち|
 |RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|記録・構成|
-|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|公開判断保留|
+|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|先行公開許可・最終判断待ち|
 
 ## Phase 8正式承認時の記録
 

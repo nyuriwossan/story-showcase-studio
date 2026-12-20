@@ -2,7 +2,7 @@
 
 画像、文章、装飾を組み合わせ、作品紹介を画像や掲載順ガイドに書き出すブラウザー編集ツールです。無料、アカウント不要。作品の処理と保存は端末内で行います。
 
-**v1.0公開候補　機能・実用面合格、正式公開保留**　[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実機確認票](docs/PHASE_9_QUICK_CHECK.md) ｜ [透過PNGの自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html)
+**[作品紹介画像工房を開く](https://nyuriwossan.github.io/story-showcase-studio/) · v1.0.0 先行公開版**　[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実機確認票](docs/PHASE_9_QUICK_CHECK.md) ｜ [透過PNGの自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html)
 
 ## はじめての1枚
 
@@ -17,6 +17,6 @@
 
 ## 開発・監査
 
-承認基点 phase-8-approved、作業ブランチ feature/phase-9-quality-release。Node 24系で npm ci、npm run dev。npm run build は開発確認、npm run staging は検証用静的サイトを staging-dist に生成します。本番候補は npm run release の release-dist/ のみ。公開操作は含みません。作品・書体は staging:v9 と release:v9 を分離します。旧作品はZIPで別作品として開いてください。サイトデータ消去や端末故障でローカル保存が失われます。
+承認基点 phase-8-approved、作業ブランチ feature/phase-9-quality-release。Node 24系で npm ci、npm run dev。npm run build は開発確認、npm run staging は検証用静的サイトを staging-dist に生成します。本番は npm run release の release-dist/ のみ。公開操作は含みません。作品・書体は staging:v9 と release:v9 を分離します。旧作品はZIPで別作品として開いてください。サイトデータ消去や端末故障でローカル保存が失われます。
 
 [報告](docs/PHASE_9_REPORT.md) ｜ [再現試験](docs/PHASE_9_TESTS.md) ｜ [212件の監査](docs/PHASE_9_AUDIT.md) ｜ [公開チェックリスト](docs/RELEASE_CHECKLIST.md) ｜ [状況](docs/PROJECT_STATUS.md) ｜ [次回](docs/NEXT_SESSION_HANDOFF.md)
