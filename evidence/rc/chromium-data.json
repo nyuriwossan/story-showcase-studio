@@ -1,0 +1,31 @@
+{
+  "parts": [
+    12333,
+    292287,
+    292287,
+    292287
+  ],
+  "bytes": 889194,
+  "split": true,
+  "missing": true,
+  "duplicate": true,
+  "corrupt": true,
+  "mixed": true,
+  "abort": true,
+  "unchanged": true,
+  "restore": true,
+  "fontPNG": true,
+  "fontArchive": true,
+  "warning": true,
+  "mirrorGroup": true,
+  "undoUngroup": true,
+  "continuous": {
+    "max": 255,
+    "diff": 1530,
+    "maxAlpha": 23,
+    "seamAlpha": 10,
+    "maxPremul": 23
+  },
+  "continuousDraw": true,
+  "mirrorPixels": true
+}

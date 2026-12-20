@@ -1,0 +1,27 @@
+{
+  "temporary": true,
+  "suffix": "?v=99409578d235",
+  "scope": "./",
+  "icons": {
+    "icon-192.png": {
+      "size": 192,
+      "whiteRadiusFraction": 0.41966693246119463,
+      "withinMaskableCircle": false
+    },
+    "icon-512.png": {
+      "size": 512,
+      "whiteRadiusFraction": 0.4228346471068156,
+      "withinMaskableCircle": false
+    },
+    "apple-touch-icon.png": {
+      "size": 180,
+      "whiteRadiusFraction": 0.4198949016064159,
+      "withinMaskableCircle": false
+    },
+    "favicon.png": {
+      "size": 32,
+      "whiteRadiusFraction": 0.4032339968926231,
+      "withinMaskableCircle": false
+    }
+  }
+}

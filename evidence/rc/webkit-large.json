@@ -1,0 +1,22 @@
+{
+  "parts": [
+    25092,
+    18291090,
+    18291090,
+    18291090,
+    18291090,
+    18291090,
+    18291090,
+    18291090,
+    18291090,
+    18291090
+  ],
+  "bytes": 164644902,
+  "split": true,
+  "missing": true,
+  "duplicate": true,
+  "corrupt": true,
+  "abort": true,
+  "unchanged": true,
+  "restore": true
+}

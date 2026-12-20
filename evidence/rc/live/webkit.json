@@ -1,0 +1,42 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "base": "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/",
+  "empty": true,
+  "apply": {
+    "x": 128,
+    "y": 737.375,
+    "width": 226,
+    "height": 44
+  },
+  "fontParts": 7,
+  "weights": [
+    [
+      782551,
+      1417061
+    ],
+    [
+      876681,
+      1743951
+    ]
+  ],
+  "gesture": {
+    "input": "mouse",
+    "seed": 74031,
+    "x": [
+      540,
+      600.7792207792207
+    ],
+    "w": [
+      1080,
+      967.7922077922074
+    ],
+    "region": {
+      "x": 24,
+      "y": 22,
+      "w": 56,
+      "h": 56
+    }
+  },
+  "orientation": true
+}

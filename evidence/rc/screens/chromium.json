@@ -1,0 +1,46 @@
+{
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "base": "http://127.0.0.1:4355/phase-9/",
+  "previousRestored": true,
+  "empty": true,
+  "apply": {
+    "x": 128,
+    "y": 737.21875,
+    "width": 226,
+    "height": 44
+  },
+  "fontParts": 7,
+  "weights": [
+    [
+      782499,
+      1413601
+    ],
+    [
+      872204,
+      1756960
+    ]
+  ],
+  "cancel": true,
+  "gesture": {
+    "input": "CDP touch",
+    "seed": 74031,
+    "x": [
+      540,
+      600.7792207792207
+    ],
+    "w": [
+      1080,
+      967.7922077922074
+    ],
+    "region": {
+      "x": 24,
+      "y": 22,
+      "w": 56,
+      "h": 56
+    }
+  },
+  "orientation": true,
+  "pinchPanLock": true,
+  "offline": true
+}

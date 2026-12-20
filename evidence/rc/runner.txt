@@ -1,0 +1,521 @@
+Phase 9 RC • Playwright/Linux • exit status (0 = passed)
+Local development and isolated staging runs. See PHASE_9_TESTS.md for iterations and scope.
+RESULT phase9 0
+RESULT phase9-batch 0
+RESULT phase9-flows 0
+RESULT phase9-layers 0
+RESULT phase9-load 0
+RESULT phase9-load:--tall 0
+RESULT phase9-pixels 0
+RESULT phase9-recovery 0
+RESULT phase9-regression:decor 0
+RESULT phase9-regression:decor-ui 0
+RESULT phase9-regression:effects 0
+RESULT phase9-regression:effects-ui 0
+RESULT phase9-regression:font-links 0
+RESULT phase9-regression:ime 0
+RESULT phase9-regression:masks 0
+RESULT phase9-regression:panel 0
+RESULT phase9-regression:phase7-data 0
+RESULT phase9-regression:phase7-gallery 0
+RESULT phase9-regression:phase7-quality 0
+RESULT phase9-regression:phase7-ui 0
+RESULT phase9-regression:photo 0
+RESULT phase9-regression:trial 0
+RESULT phase9-regression:type 0
+RESULT phase9-render 0
+RESULT phase9-ui 0
+RESULT phase9-update 0
+
+Iteration history (1 = failed, retries follow in execution order)
+phase9 0
+phase9-regression:effects-ui 1
+phase9-render 0
+phase9-layers 0
+phase9-regression:phase7-data 0
+phase9-regression:panel 0
+phase9-load 0
+phase9-regression:photo 0
+phase9-ui 1
+phase9-regression:type 0
+phase9-batch 0
+phase9-regression:effects 1
+phase9-update 0
+phase9-regression:trial 0
+phase9-recovery 0
+phase9-regression:decor 0
+phase9-regression:font-links 0
+phase9-regression:ime 1
+phase9-flows 1
+phase9-regression:masks 0
+phase9-regression:phase7-ui 0
+phase9-pixels 0
+phase9-regression:phase7-quality 0
+phase9-regression:phase7-gallery 1
+phase9-ui 0
+phase9-flows 0
+phase9-update 0
+phase9-regression:decor-ui 0
+phase9-render 0
+phase9-load:--tall 0
+phase9 0
+phase9-regression:effects-ui 0
+phase9-regression:effects 0
+phase9-regression:phase7-gallery 0
+phase9-regression:ime 0
+
+Separate WebKit diagnostic --read-often: exit 1 (preserved in webkit-frequent.json).
+Final checks and metrics:
+rcunit.log
+model 0
+type-ranges 0
+text-transform 0
+catalog 0
+design 0
+traceability 0
+
+unit-sets
+✔ hidden single effects remain opt-in and preserve mirror, visibility and seed (37.217633ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.099837
+
+rrui.log
+{
+  engine: 'chromium',
+  version: '160.0.8195.19',
+  base: 'http://127.0.0.1:4355/phase-9/',
+  previousRestored: true,
+  empty: true,
+  apply: { x: 128, y: 737.21875, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782499, 1413601 ], [ 872204, 1756960 ] ],
+  cancel: true,
+  gesture: {
+    input: 'CDP touch',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true,
+  offline: true
+}
+{
+  engine: 'webkit',
+  version: '27.2',
+  base: 'http://127.0.0.1:4355/phase-9/',
+  empty: true,
+  apply: { x: 128, y: 737.375, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782551, 1417061 ], [ 876681, 1743951 ] ],
+  gesture: {
+    input: 'mouse',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true
+}
+{
+  engine: 'firefox',
+  version: '162.0',
+  base: 'http://127.0.0.1:4355/phase-9/',
+  empty: true,
+  apply: { x: 128, y: 738.7333374023438, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782551, 1417061 ], [ 876681, 1743951 ] ],
+  gesture: {
+    input: 'mouse',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true
+}
+
+gestureRC.log
+{
+  engine: 'chromium',
+  version: '160.0.8195.19',
+  base: 'http://127.0.0.1:4355/phase-9/',
+  previousRestored: true,
+  empty: true,
+  apply: { x: 128, y: 737.21875, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782499, 1413601 ], [ 872204, 1756960 ] ],
+  cancel: true,
+  gesture: {
+    input: 'CDP touch',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true,
+  pinchPanLock: true,
+  offline: true
+}
+
+rc-large.log
+chromium {
+  parts: [
+       25078, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090
+  ],
+  bytes: 164644888,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  abort: true,
+  unchanged: true,
+  restore: true
+}
+
+largeWF.log
+webkit {
+  parts: [
+       25092, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090
+  ],
+  bytes: 164644902,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  abort: true,
+  unchanged: true,
+  restore: true
+}
+firefox {
+  parts: [
+       25078, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090,
+    18291090, 18291090
+  ],
+  bytes: 164644888,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  abort: true,
+  unchanged: true,
+  restore: true
+}
+
+finaldata.log
+chromium {
+  parts: [ 12333, 292287, 292287, 292287 ],
+  bytes: 889194,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  mixed: true,
+  abort: true,
+  unchanged: true,
+  restore: true,
+  fontPNG: true,
+  fontArchive: true,
+  warning: true,
+  mirrorGroup: true,
+  undoUngroup: true,
+  continuous: { max: 255, diff: 1530, maxAlpha: 23, seamAlpha: 10, maxPremul: 23 },
+  continuousDraw: true,
+  mirrorPixels: true
+}
+webkit {
+  parts: [ 12347, 292287, 292287, 292287 ],
+  bytes: 889208,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  mixed: true,
+  abort: true,
+  unchanged: true,
+  restore: true,
+  fontPNG: true,
+  fontArchive: true,
+  warning: true,
+  mirrorGroup: true,
+  undoUngroup: true,
+  continuous: { max: 2, diff: 8, maxAlpha: 1, seamAlpha: 0, maxPremul: 1 },
+  continuousDraw: true,
+  mirrorPixels: true
+}
+firefox {
+  parts: [ 12333, 292287, 292287, 292287 ],
+  bytes: 889194,
+  split: true,
+  missing: true,
+  duplicate: true,
+  corrupt: true,
+  mixed: true,
+  abort: true,
+  unchanged: true,
+  restore: true,
+  fontPNG: true,
+  fontArchive: true,
+  warning: true,
+  mirrorGroup: true,
+  undoUngroup: true,
+  continuous: { max: 255, diff: 1530, maxAlpha: 26, seamAlpha: 10, maxPremul: 26 },
+  continuousDraw: true,
+  mirrorPixels: true
+}
+
+direct.log
+[
+  {
+    scale: 1.5,
+    width: 768,
+    height: 768,
+    bytes: 511266,
+    decodedFrequent: { alpha: 0, pre: 0.9333333333333333, beyond: 0 },
+    proof: { alpha: 0, pre: 1.9137254901960785, beyond: 0 },
+    output: { alpha: 0, pre: 1.9137254901960785, beyond: 0 },
+    diagnostic: { alpha: 1, pre: 2.988235294117647, beyond: 19994 }
+  },
+  {
+    scale: 2,
+    width: 1024,
+    height: 1024,
+    bytes: 806515,
+    decodedFrequent: { alpha: 0, pre: 0.9333333333333333, beyond: 0 },
+    proof: { alpha: 0, pre: 1.9137254901960785, beyond: 0 },
+    output: { alpha: 0, pre: 1.9137254901960785, beyond: 0 },
+    diagnostic: { alpha: 1, pre: 2.988235294117647, beyond: 38676 }
+  }
+]
+
+rclive.log
+{
+  engine: 'chromium',
+  version: '160.0.8195.19',
+  base: 'https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/',
+  empty: true,
+  apply: { x: 128, y: 737.21875, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782499, 1413601 ], [ 872204, 1756960 ] ],
+  cancel: true,
+  gesture: {
+    input: 'CDP touch',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true,
+  pinchPanLock: true,
+  offline: true
+}
+{
+  engine: 'webkit',
+  version: '27.2',
+  base: 'https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/',
+  empty: true,
+  apply: { x: 128, y: 737.375, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782551, 1417061 ], [ 876681, 1743951 ] ],
+  gesture: {
+    input: 'mouse',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true
+}
+{
+  engine: 'firefox',
+  version: '162.0',
+  base: 'https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/',
+  empty: true,
+  apply: { x: 128, y: 738.7333374023438, width: 226, height: 44 },
+  fontParts: 7,
+  weights: [ [ 782551, 1417061 ], [ 876681, 1743951 ] ],
+  gesture: {
+    input: 'mouse',
+    seed: 74031,
+    x: [ 540, 600.7792207792207 ],
+    w: [ 1080, 967.7922077922074 ],
+    region: { x: 24, y: 22, w: 56, h: 56 }
+  },
+  orientation: true
+}
+
+rcpages.log
+OFL.txt 5756 OK
+dusk.png 37008 OK
+apple-touch-icon.png 4871 OK
+LICENSES.txt 30345 OK
+favicon.png 674 OK
+icon-192.png 5396 OK
+icon-512.png 14846 OK
+lake.webp 738848 OK
+index.html 674 OK
+studio.webmanifest 404 OK
+studio.svg 240 OK
+assets/browser-module-C944JBuC.js 356104 OK
+sw.js 1115 OK
+test.ttf 393692 OK
+assets/index-CIvZtxCd.css 42461 OK
+fonts/Allura.ttf 246632 OK
+fonts/Allura.txt 4478 OK
+assets/index-DduHGJrg.js 908336 OK
+fonts/Audiowide.ttf 69916 OK
+fonts/Audiowide.txt 4430 OK
+fonts/BIZUDPGothic.txt 4408 OK
+fonts/BebasNeue.ttf 61400 OK
+fonts/BebasNeue.txt 4337 OK
+fonts/BodoniModa.ttf 162104 OK
+fonts/BodoniModa.txt 4400 OK
+fonts/BIZUDPGothic.ttf 4669688 OK
+fonts/Cinzel.txt 4383 OK
+fonts/Cinzel.ttf 125468 OK
+fonts/CormorantGaramond.ttf 1195560 OK
+fonts/CrimsonText.ttf 107200 OK
+fonts/CormorantGaramond.txt 4387 OK
+fonts/CrimsonText.txt 4393 OK
+fonts/DMSerifDisplay.ttf 76580 OK
+fonts/DMSerifDisplay.txt 4605 OK
+fonts/DancingScript.txt 4443 OK
+fonts/DancingScript.ttf 133636 OK
+fonts/DelaGothicOne.txt 4392 OK
+fonts/DotGothic16.txt 4492 OK
+fonts/DelaGothicOne.ttf 2508848 OK
+fonts/DotGothic16.ttf 2069236 OK
+fonts/EBGaramond.txt 4398 OK
+fonts/EBGaramond.ttf 851176 OK
+fonts/GreatVibes.ttf 457588 OK
+fonts/GreatVibes.txt 4399 OK
+fonts/HinaMincho.txt 4393 OK
+fonts/HachiMaruPop.txt 4494 OK
+fonts/HachiMaruPop.ttf 4385624 OK
+fonts/Inter.txt 4377 OK
+fonts/Inter.ttf 876576 OK
+fonts/KaiseiDecol.txt 4383 OK
+fonts/HinaMincho.ttf 6451924 OK
+fonts/KaiseiHarunoUmi.txt 4383 OK
+fonts/KaiseiDecol.ttf 4503152 OK
+fonts/KaiseiOpti.txt 4383 OK
+fonts/KaiseiHarunoUmi.ttf 4571780 OK
+fonts/KaiseiTokumin.txt 4383 OK
+fonts/KaiseiOpti.ttf 4503024 OK
+fonts/KleeOne.txt 4479 OK
+fonts/KaiseiTokumin.ttf 4581732 OK
+fonts/LibreBaskerville.ttf 171900 OK
+fonts/KleeOne.ttf 8724204 OK
+fonts/LibreBaskerville.txt 4542 OK
+fonts/Lora.ttf 212196 OK
+fonts/Lora.txt 4423 OK
+fonts/MPLUS1p.txt 4389 OK
+fonts/MPLUS1p.ttf 1758688 OK
+fonts/MPLUS2.txt 4387 OK
+fonts/MPLUS2.ttf 4201608 OK
+fonts/MPLUSRounded1c.txt 4370 OK
+fonts/MPLUSRounded1c.ttf 3389564 OK
+fonts/MedievalSharp.ttf 148712 OK
+fonts/MedievalSharp.txt 4276 OK
+fonts/Montserrat.ttf 744936 OK
+fonts/Orbitron.ttf 38576 OK
+fonts/Montserrat.txt 4400 OK
+fonts/Orbitron.txt 4426 OK
+fonts/Oswald.ttf 172088 OK
+fonts/Oswald.txt 4483 OK
+fonts/Parisienne.ttf 61248 OK
+fonts/Parisienne.txt 4433 OK
+fonts/PinyonScript.ttf 151412 OK
+fonts/PinyonScript.txt 4384 OK
+fonts/PirataOne.ttf 56316 OK
+fonts/PirataOne.txt 4427 OK
+fonts/PlayfairDisplay.ttf 300724 OK
+fonts/PlayfairDisplay.txt 4449 OK
+fonts/Poppins.ttf 160316 OK
+fonts/Poppins.txt 4385 OK
+fonts/PressStart2P.txt 4413 OK
+fonts/PressStart2P.ttf 118204 OK
+fonts/PretendardJP.part00 1900000 OK
+fonts/PretendardJP.part01 1900000 OK
+fonts/PretendardJP.part03 1900000 OK
+fonts/PretendardJP.part02 1900000 OK
+fonts/PretendardJP.part05 1900000 OK
+fonts/PretendardJP.part04 1900000 OK
+fonts/PretendardJP.part06 1687888 OK
+fonts/PretendardJP.txt 4422 OK
+fonts/Rajdhani.txt 4373 OK
+fonts/Rajdhani.ttf 377860 OK
+fonts/Raleway.txt 4497 OK
+fonts/Raleway.ttf 312352 OK
+fonts/RampartOne.txt 4484 OK
+fonts/RampartOne.ttf 3722352 OK
+fonts/ReggaeOne.txt 4483 OK
+fonts/ReggaeOne.ttf 2153256 OK
+fonts/RocknRollOne.ttf 2682824 OK
+fonts/RocknRollOne.txt 4488 OK
+fonts/Sacramento.ttf 79696 OK
+fonts/Sacramento.txt 4431 OK
+fonts/SawarabiMincho.txt 4405 OK
+fonts/SawarabiGothic.ttf 1902848 OK
+fonts/SawarabiGothic.txt 4355 OK
+fonts/SawarabiMincho.ttf 3662996 OK
+fonts/ShipporiMincho.txt 4399 OK
+fonts/ShipporiMinchoB1.txt 4399 OK
+fonts/SpaceMono.txt 4392 OK
+fonts/ShipporiMincho.ttf 8677284 OK
+fonts/SpaceMono.ttf 99356 OK
+fonts/Spectral.ttf 261088 OK
+fonts/Spectral.txt 4392 OK
+fonts/Stick.txt 4480 OK
+fonts/Stick.ttf 2215036 OK
+fonts/TrainOne.txt 4481 OK
+fonts/ShipporiMinchoB1.ttf 15230032 OK
+fonts/UnifrakturMaguntia.txt 4511 OK
+fonts/UnifrakturMaguntia.ttf 88508 OK
+fonts/TrainOne.ttf 2152516 OK
+fonts/Yomogi.ttf 4045904 OK
+fonts/Yomogi.txt 4409 OK
+fonts/YujiBoku.txt 4386 OK
+fonts/YujiMai.txt 4386 OK
+fonts/YujiBoku.ttf 8525588 OK
+fonts/YujiSyuku.txt 4386 OK
+fonts/YujiSyuku.ttf 8430348 OK
+fonts/ZenKakuGothicAntique.txt 4401 OK
+fonts/YujiMai.ttf 8496292 OK
+fonts/ZenKakuGothicAntique.ttf 2370412 OK
+fonts/ZenKakuGothicNew.ttf 2360248 OK
+fonts/ZenKakuGothicNew.txt 4401 OK
+fonts/ZenMaruGothic.txt 4402 OK
+fonts/ZenMaruGothic.ttf 3832756 OK
+quality/alpha.png 290134 OK
+fonts/ZenOldMincho.txt 4399 OK
+fonts/ZenOldMincho.ttf 5442512 OK
+quality/check.js 5776 OK
+quality/comparison.zip 1495825 OK
+quality/index.html 8198 OK
+quality/detail.png 1490417 OK
+quality/lab.js 751968 OK
+quality/reference.html 5570 OK
+quality/webkit-area.png 91933 OK
+quality/webkit-alpha.png 241976 OK
+quality/webkit-identity.png 1066412 OK
+quality/webkit-native.png 90963 OK
+quality/zeta.png 29072 OK
+RESULT phase9-pages 0

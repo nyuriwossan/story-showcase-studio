@@ -1,0 +1,28 @@
+{
+  "before": [
+    54,
+    54,
+    54,
+    255
+  ],
+  "edge": [
+    255,
+    0,
+    0,
+    255
+  ],
+  "disabled": [
+    255,
+    0,
+    0,
+    255
+  ],
+  "text": "保存する本文",
+  "x": 50,
+  "size": 65,
+  "asset": "second",
+  "types": [
+    "background",
+    "filter"
+  ]
+}

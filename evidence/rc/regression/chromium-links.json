@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": false,
+      "alpha": false,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": false,
+      "alpha": true,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": false,
+      "alpha": true,
+      "k": 2,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": true,
+      "alpha": false,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 128
+    },
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": true,
+      "alpha": true,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 128
+    },
+    {
+      "ja": "KleeOne",
+      "latin": "Allura",
+      "vertical": true,
+      "alpha": true,
+      "k": 2,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 128
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": false,
+      "alpha": false,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": false,
+      "alpha": true,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": false,
+      "alpha": true,
+      "k": 2,
+      "da": 0,
+      "pre": 0,
+      "width": 246,
+      "height": 129.6
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": true,
+      "alpha": false,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 270.00000000000006,
+      "height": 128
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": true,
+      "alpha": true,
+      "k": 1,
+      "da": 0,
+      "pre": 0,
+      "width": 270.00000000000006,
+      "height": 128
+    },
+    {
+      "ja": "DelaGothicOne",
+      "latin": "SpaceMono",
+      "vertical": true,
+      "alpha": true,
+      "k": 2,
+      "da": 0,
+      "pre": 0,
+      "width": 270.00000000000006,
+      "height": 128
+    }
+  ],
+  "blocked": true
+}

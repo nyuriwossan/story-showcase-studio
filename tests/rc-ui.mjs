@@ -283,6 +283,36 @@ for (const engine of (process.env.ENGINE || "chromium,webkit,firefox").split(
     await drag(handle("move"), -6, 0);
     assert.ok((await saved()).at(-1).effect.region.x < resized.effect.region.x);
     results.orientation = true;
+    if (touch) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(400);
+      const unchanged = await saved();
+      const send = (type, ...xs) =>
+        touch.send("Input.dispatchTouchEvent", {
+          type,
+          touchPoints: xs.map((x, i) => ({ x, y: 231, id: i + 1 })),
+        });
+      await send("touchStart", 150);
+      await send("touchMove", 156);
+      await send("touchStart", 156, 242);
+      await send("touchMove", 143, 260);
+      await send("touchEnd");
+      await page.waitForTimeout(400);
+      assert.deepEqual(await saved(), unchanged);
+      await press("手のひらツール");
+      await box.waitFor({ state: "detached" });
+      await drag(page.locator(".workplane"), 20, 10);
+      assert.deepEqual(await saved(), unchanged);
+      await press("レイヤー");
+      await press(fx.name + "をロック");
+      await press("編集");
+      const locked = await saved();
+      assert.ok(locked.at(-1).locked);
+      assert.equal(await button("効果全体を移動・拡縮").count(), 0);
+      await drag(page.locator(".workplane"), 20, 10);
+      assert.deepEqual(await saved(), locked);
+      results.pinchPanLock = true;
+    }
     if (engine === "chromium") {
       await page.evaluate(async () => {
         await navigator.serviceWorker.ready;

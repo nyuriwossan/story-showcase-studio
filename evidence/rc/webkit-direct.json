@@ -1,0 +1,54 @@
+[
+  {
+    "scale": 1.5,
+    "width": 768,
+    "height": 768,
+    "bytes": 511266,
+    "decodedFrequent": {
+      "alpha": 0,
+      "pre": 0.9333333333333333,
+      "beyond": 0
+    },
+    "proof": {
+      "alpha": 0,
+      "pre": 1.9137254901960785,
+      "beyond": 0
+    },
+    "output": {
+      "alpha": 0,
+      "pre": 1.9137254901960785,
+      "beyond": 0
+    },
+    "diagnostic": {
+      "alpha": 1,
+      "pre": 2.988235294117647,
+      "beyond": 19994
+    }
+  },
+  {
+    "scale": 2,
+    "width": 1024,
+    "height": 1024,
+    "bytes": 806515,
+    "decodedFrequent": {
+      "alpha": 0,
+      "pre": 0.9333333333333333,
+      "beyond": 0
+    },
+    "proof": {
+      "alpha": 0,
+      "pre": 1.9137254901960785,
+      "beyond": 0
+    },
+    "output": {
+      "alpha": 0,
+      "pre": 1.9137254901960785,
+      "beyond": 0
+    },
+    "diagnostic": {
+      "alpha": 1,
+      "pre": 2.988235294117647,
+      "beyond": 38676
+    }
+  }
+]

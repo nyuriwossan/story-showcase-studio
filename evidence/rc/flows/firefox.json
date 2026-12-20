@@ -1,0 +1,13 @@
+{
+  "engine": "firefox",
+  "version": "162.0",
+  "url": "http://127.0.0.1:4355/phase-9/",
+  "picker": true,
+  "undoRedo": [
+    50,
+    42,
+    50
+  ],
+  "reload": true,
+  "download": "ダウンロード（自己申告） 　SHA-256 一致　2160 × 1620 px　全画素一致　最大差 0　平均差 0.00000　α最大差 0　乗算済みRGB最大差 0.000 / 87f4036fd8829b7de9467e21278f20c5b718c75e393d086adb3c0f51dcfece7b"
+}
