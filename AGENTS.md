@@ -1,12 +1,14 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
-**[v1.0.0 本番先行公開・配信後試験](docs/V1_0_0_RELEASE.md)**　2026年12月20日、main統合と本番配信を完了。実機3項目は未確認。
+**[v1.0.0・Phase 9 正式承認](docs/PHASE_9_REPORT.md)**　2026年12月20日（日本時間）。[公開ソース](https://github.com/nyuriwossan/story-showcase-studio/tree/v1.0.0) ｜ [承認記録](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-9-approved) ｜ [配信後の確認](docs/V1_0_0_RELEASE.md)
 
 ## 現在の基点と作業範囲
 
-Phase 0〜8正式承認済み。利用者はiPhone 16eとWindows PCで各6項目、合計12/12に満足し、ChatGPTレビュー完了後にPhase 8を正式承認した。基点は [phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。承認ブランチは `feature/phase-8-publication-storage-export`、承認コミットの親は最終提出 `2fa033c5ebc40b084cc04de7357d1262ac3649ba`。[承認記録](docs/PHASE_8_REPORT.md)・[実機記録](docs/PHASE_8_QUICK_CHECK.md)・[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を確認する。
+Phase 0〜9正式承認済み。利用者の公開後実機確認とChatGPTの最終レビュー完了。公開ソース v1.0.0 は c5cd38a、配信後記録は7173c72、その子の承認記録を phase-9-approved とする。mainを確認し、[引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)のv1.0.1要望は記録に留める。利用者の新たな指示まで追加開発・配信・タグ変更・他工房の変更をしない。
 
-Phase 9は feature/phase-9-quality-release で[最終確認用の検証版](docs/PHASE_9_REPORT.md)を提出。2026年12月20日、利用者によるv1.0の機能・実用面合格、追加修正版のChatGPTレビュー完了。[最終3項目](docs/PHASE_9_QUICK_CHECK.md)は未確認。利用者が本番先行公開とmain統合を許可。正式承認タグ・全件受入は別途。次回の明示指示まで追加開発・配信、タグ、main統合、本番公開、他工房の変更をしない。[212件](docs/PHASE_9_AUDIT.md)の本文と[制約付き受入](docs/PHASE_9_BLOCKERS.md)を維持。検証版はphase-9/とstaging:v9、本番候補は npm run release の release-dist/ と release:v9 のみ。検証ファイルを本番へ混入させない。ZETA #151516 は利用者同化確認、#B9B9BB・Pretendard JPは推奨候補。利用者提供の Story_Showcase_Studio_Icon_Original.zip から正式原本（1254×1254）を無加工で保存。同梱の SHA256SUMS.txt と一致。SHA-256 `99c83e6175ff2ea7f8a9472ea553750f9d58221b6dcfe744724b6ebb210d42bb`。全6サイズを原本から作り直し、再現版を置換。
+[212件](docs/PHASE_9_AUDIT.md)のID・本文と[合意済み制約](docs/PHASE_9_BLOCKERS.md)を維持。iPhone 16eで正式アイコン・ホーム画面起動とオフライン編集・保存・画像出力は正常。透過PNG自動比較の評価は「非常に満足」。150%・200%の実機画素差は未提出。 実機報告と自動試験を区別する。ZETA #151516 は利用者同化確認、#B9B9BB と Pretendard JP は推奨候補。
+
+[本番](docs/V1_0_0_RELEASE.md)は npm run release の release-dist/ と release:v9、検証版は phase-9/ と staging:v9。原本とハッシュは artwork/ に保持。旧[Phase 8承認記録](docs/PHASE_8_REPORT.md)を含む履歴を維持。
 
 ## PC・スマートフォン共通の編集方針
 
@@ -26,7 +28,7 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 - 原本のバイト列・ハッシュ・寸法と参照を保ち、編集設定は独立。元画像から描画し、低解像度面の引き伸ばし・累積再圧縮・自動シャープ・AI補完を避ける。色調だけの変更で空間補間を追加しない。透過PNGの暫定基準を根拠なく緩和しない。
 - iPhone Safariを優先。上部プレビューと独立スクロールの設定パネル、44 CSS px程度の主要操作領域、明確な復帰、IME、キーボード、回転、連続変更の履歴集約、原寸img長押しを維持。PCの3列とショートカットも確認する。
 - 利用者の画像・作品・識別情報を外部へ送らない。端末で処理し、公開する試験証跡は自作・許諾済みの試験データだけにする。IndexedDBの原子性と旧データ保護、保存失敗の明示、別版の保存領域を守る。承認済み版からは作品ZIPで移行する。
-- 開発用ビルドと検証用ビルドを分ける。配信を依頼された場合だけ nyuriwossan/story-showcase-studio-staging- の gh-pages の対象ディレクトリを更新。phase-8/までの承認版とv8を含む全保存領域を保全。[提出報告](docs/PHASE_8_REPORT.md)参照。ルートのPhase 0、phase-1/、phase-2/、phase-3/、phase-4/、phase-5/、本番を変更しない。許可した静的ファイルのみ配信し、差分・HTTPS・実バイト・配信後の操作を確認する。
+- 開発用ビルドと検証用ビルドを分ける。配信を依頼された場合だけ nyuriwossan/story-showcase-studio-staging- の gh-pages の対象ディレクトリを更新。phase-9/までの承認版とv9を含む全保存領域を保全。[提出報告](docs/PHASE_8_REPORT.md)参照。ルートのPhase 0、phase-1/、phase-2/、phase-3/、phase-4/、phase-5/、本番を変更しない。許可した静的ファイルのみ配信し、差分・HTTPS・実バイト・配信後の操作を確認する。
 
 ## 試験・報告
 

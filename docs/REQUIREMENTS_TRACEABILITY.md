@@ -1,31 +1,29 @@
 # 仕様対応表
 
-**[v1.0.0 本番先行公開・配信後試験](V1_0_0_RELEASE.md)**　2026年12月20日、main統合と本番配信を完了。実機3項目は未確認。
+**2026年12月20日（日本時間）　利用者がv1.0.0とPhase 9を正式承認。** 公開後の実機確認とChatGPTの最終レビューが完了した。
 
-**v1.0.0 本番先行公開を利用者が許可。** 2026年12月20日（日本時間）。機能・実用面合格、追加修正版のChatGPTレビュー完了。従来の公開保留を解除し、main統合と本番配信を許可。[ホーム画面、機内モード、透過PNGの数値比較](PHASE_9_QUICK_CHECK.md)は公開後の利用者確認まで未確認。Phase 9全件の正式承認は行っていない。
+[最終受入監査](PHASE_9_AUDIT.md)が最新の全件判定。全212件のID・本文・順序を維持。現行範囲で受入184件、制約付き受入13件、記録・構成を受入14件、将来拡張1件（S04-17）。制約付き13件は合意済みの10件と関連するRC9-07〜09。個別の未実装部分、計測の限界、S03-13のアニメーション等の将来拡張は引き続き監査表に残す。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
+正式仕様182件、改善16件、追加14件。制約付き受入の10件はS02-03・S03-09・S05-11・S05-12・S08-09・S08-10・S08-14・S09-10・S09-13・S09-20。S09-26とS10-15は受入済み。iPhone 16eで正式アイコン・ホーム画面起動とオフライン編集・保存・画像出力は正常。透過PNG自動比較の評価は「非常に満足」。150%・200%の実機画素差は未提出。 後段の旧工程時点の判定は履歴として保持。
 
-[実機記録・3項目](PHASE_9_QUICK_CHECK.md) ｜ [報告](PHASE_9_REPORT.md) ｜ [監査212件](PHASE_9_AUDIT.md) ｜ [制約と今後の候補](PHASE_9_BLOCKERS.md) ｜ [公開手順](RELEASE_CHECKLIST.md)
-
-正式仕様182件、改善16件、追加14件のIDと本文を維持。変更は判定と証跡。S02-03・S03-09・S05-11・S05-12・S08-09・S08-10・S08-14・S09-10・S09-13・S09-20を制約付き受入とし、RC9-07〜09にも反映。S09-26は実機確認後、S10-15は先行公開のみ許可、最終受入は別途。未対応部分とv1.1以降の候補は[判断記録](PHASE_9_BLOCKERS.md)で管理する。後段は旧工程時点の履歴。
+[報告](PHASE_9_REPORT.md) ｜ [実機記録](PHASE_9_QUICK_CHECK.md) ｜ [合意済み制約](PHASE_9_BLOCKERS.md) ｜ [公開記録](V1_0_0_RELEASE.md)
 
 |ID|利用者要求|実装・記録|実装状態|v1.0判断|
 |---|---|---|---|---|
-|RC9-01|実機報告とレビュー結果の保存|[PHASE_9_QUICK_CHECK.md](../docs/PHASE_9_QUICK_CHECK.md)|記録済み|記録・構成|
-|RC9-02|スポイトの適用先・色値・見本・44px・未選択ガード・取消|[Sampler.tsx](../src/editor/Sampler.tsx)|実装確認|機能判定済み|
-|RC9-03|ZETA背景と推奨本文色を区別し既存作品を保護|[Destination.tsx](../src/editor/design/Destination.tsx)|実装確認|機能判定済み|
-|RC9-04|Pretendard JP正規原本・遅延取得・和欧ウェイト・PNG・再開|[fonts.ts](../src/editor/type/fonts.ts)|実装確認|機能判定済み|
-|RC9-05|見本の自動生成を廃止し4入口・最近の作品・前回復元|[Welcome.tsx](../src/editor/Welcome.tsx)|実装確認|機能判定済み|
-|RC9-06|効果全体と枠・適用・除外を分離し指操作と取消・履歴を維持|[Range.tsx](../src/editor/fx/Range.tsx)|実装確認|機能判定済み|
+|RC9-01|実機報告とレビュー結果の保存|[PHASE_9_QUICK_CHECK.md](../docs/PHASE_9_QUICK_CHECK.md)|記録済み|記録・構成を受入|
+|RC9-02|スポイトの適用先・色値・見本・44px・未選択ガード・取消|[Sampler.tsx](../src/editor/Sampler.tsx)|実装確認|現行範囲で受入|
+|RC9-03|ZETA背景と推奨本文色を区別し既存作品を保護|[Destination.tsx](../src/editor/design/Destination.tsx)|実装確認|現行範囲で受入|
+|RC9-04|Pretendard JP正規原本・遅延取得・和欧ウェイト・PNG・再開|[fonts.ts](../src/editor/type/fonts.ts)|実装確認|現行範囲で受入|
+|RC9-05|見本の自動生成を廃止し4入口・最近の作品・前回復元|[Welcome.tsx](../src/editor/Welcome.tsx)|実装確認|現行範囲で受入|
+|RC9-06|効果全体と枠・適用・除外を分離し指操作と取消・履歴を維持|[Range.tsx](../src/editor/fx/Range.tsx)|実装確認|現行範囲で受入|
 |RC9-07|共通反転と非表示効果セットの範囲拡充|[commands.ts](../src/editor/commands.ts)|部分実装|制約付き受入|
 |RC9-08|連続装飾と警告の対象移動|[publication.ts](../src/editor/publication.ts)|部分実装|制約付き受入|
 |RC9-09|分割バックアップ・全件検証・中断保護|[vault.ts](../src/editor/vault.ts)|範囲限定|制約付き受入|
-|RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|検証待ち|検証待ち|
-|RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|検証待ち|
-|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|検証待ち|
-|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|記録・構成|
-|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|先行公開許可・最終判断待ち|
+|RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|範囲確認|現行範囲で受入|
+|RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|範囲確認|現行範囲で受入|
+|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|実装確認|現行範囲で受入|
+|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|記録・構成を受入|
+|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|公開確認|現行範囲で受入|
 
 ## Phase 8正式承認時の記録
 
