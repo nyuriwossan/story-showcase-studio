@@ -2,9 +2,13 @@ import * as pw from "playwright";
 import fs from "node:fs";
 import http from "node:http";
 import assert from "node:assert/strict";
-const dest = "evidence/final/";
+const prod = process.env.PRODUCTION === "1";
+const dest = prod ? "evidence/v1.0.0/" : "evidence/final/";
 fs.mkdirSync(dest, { recursive: true });
-const live = process.env.BASE;
+const live = prod
+  ? "https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/"
+  : process.env.BASE;
+const release = "https://nyuriwossan.github.io/story-showcase-studio/";
 const server = http.createServer((req, res) => {
   const p = new URL(req.url, "http://localhost").pathname;
   const root = p.startsWith("/phase-9/")
@@ -54,6 +58,15 @@ try {
     const page = await c.newPage(),
       errors = [];
     const prefix = dest + (live ? "live-" : "") + engine;
+    if (prod)
+      c.on("request", (r) => {
+        if (
+          /^https?:/.test(r.url()) &&
+          (r.method() !== "GET" ||
+            !(r.url().startsWith(live) || r.url().startsWith(release)))
+        )
+          errors.push(r.method() + " " + r.url());
+      });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("dialog", (d) => d.accept());
     page.setDefaultTimeout(35000);
@@ -160,8 +173,13 @@ try {
       await click("作品と保存");
       const zip = await download(() => click("作品ファイルを出力"));
       log.zip = zip.buffer.length;
-      if (!live) {
-        await page.goto(new URL("../studio/", base).href);
+      if (!live || prod) {
+        const open = await page.goto(
+          prod ? release : new URL("../studio/", base).href,
+        );
+        assert.equal(open.status(), 200);
+        await page.locator(".welcomeLogo img").evaluate((i) => i.decode());
+        if (prod) await image("production");
         await page.locator(".welcomeMenu").waitFor();
         await click("保存した作品を開く");
         assert.equal(await page.getByText("操作見本を開く").count(), 0);
@@ -176,11 +194,60 @@ try {
         await click("閉じる");
         log.releaseImport = true;
       }
+      if (prod) {
+        log.url = page.url();
+        assert.equal(log.url, release);
+        await field().fill("本番の保存確認");
+        await field().blur();
+        await saved();
+        await page.reload();
+        await selectTitle();
+        assert.equal(await field().inputValue(), "本番の保存確認");
+        log.restore = true;
+        await click("作品と保存");
+        await page.getByText(/作品管理 ・ AI/).click();
+        await page
+          .locator(".desk nav")
+          .getByText("出力", { exact: true })
+          .click();
+        await click("画像生成");
+        await page.getByText(/処理終了 1 枚/).waitFor();
+        const png = await download(() =>
+          page
+            .locator(".desk button")
+            .filter({ hasText: /\.png .*↓/i })
+            .first()
+            .click(),
+        );
+        assert.equal(
+          png.buffer.subarray(0, 8).toString("hex"),
+          "89504e470d0a1a0a",
+        );
+        log.png = {
+          bytes: png.buffer.length,
+          width: png.buffer.readUInt32BE(16),
+          height: png.buffer.readUInt32BE(20),
+        };
+        assert.ok(log.png.width > 0 && log.png.height > 0);
+        const decoded = await page.evaluate(async (b64) => {
+          const i = new Image();
+          i.src = "data:image/png;base64," + b64;
+          await i.decode();
+          return [i.naturalWidth, i.naturalHeight];
+        }, png.buffer.toString("base64"));
+        assert.deepEqual(decoded, [log.png.width, log.png.height]);
+        console.log(engine, "production PNG", log.png);
+        await page.reload();
+        await selectTitle();
+      }
       if (engine === "chromium") {
         log.scope = await page.evaluate(
           async () => (await navigator.serviceWorker.ready).scope,
         );
-        assert.equal(log.scope, live ? base : new URL("../studio/", base).href);
+        assert.equal(
+          log.scope,
+          prod ? release : live ? base : new URL("../studio/", base).href,
+        );
         await c.setOffline(true);
         await page.reload();
         await selectTitle();
@@ -203,7 +270,7 @@ try {
         log.db = await page.evaluate(async () =>
           (await indexedDB.databases()).map((x) => x.name),
         );
-        if (!live) {
+        if (!live || prod) {
           assert.ok(log.db.includes("story-showcase-studio:editor:release:v9"));
           assert.ok(log.db.includes("story-showcase-studio:editor:staging:v9"));
           assert.ok(

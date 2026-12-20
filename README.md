@@ -1,5 +1,7 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
+**[v1.0.0 本番先行公開・配信後試験](docs/V1_0_0_RELEASE.md)**　2026年12月20日、main統合と本番配信を完了。実機3項目は未確認。
+
 画像、文章、装飾を組み合わせ、作品紹介を画像や掲載順ガイドに書き出すブラウザー編集ツールです。無料、アカウント不要。作品の処理と保存は端末内で行います。
 
 **[作品紹介画像工房を開く](https://nyuriwossan.github.io/story-showcase-studio/) · v1.0.0 先行公開版**　[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実機確認票](docs/PHASE_9_QUICK_CHECK.md) ｜ [透過PNGの自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html)

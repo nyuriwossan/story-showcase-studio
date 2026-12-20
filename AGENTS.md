@@ -1,5 +1,7 @@
 # 作品紹介画像工房 — Story Showcase Studio
 
+**[v1.0.0 本番先行公開・配信後試験](docs/V1_0_0_RELEASE.md)**　2026年12月20日、main統合と本番配信を完了。実機3項目は未確認。
+
 ## 現在の基点と作業範囲
 
 Phase 0〜8正式承認済み。利用者はiPhone 16eとWindows PCで各6項目、合計12/12に満足し、ChatGPTレビュー完了後にPhase 8を正式承認した。基点は [phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。承認ブランチは `feature/phase-8-publication-storage-export`、承認コミットの親は最終提出 `2fa033c5ebc40b084cc04de7357d1262ac3649ba`。[承認記録](docs/PHASE_8_REPORT.md)・[実機記録](docs/PHASE_8_QUICK_CHECK.md)・[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を確認する。

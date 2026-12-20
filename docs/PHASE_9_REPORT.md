@@ -1,5 +1,7 @@
 # Phase 9 最終受入とv1.0公開準備
 
+**[v1.0.0 本番先行公開・配信後試験](V1_0_0_RELEASE.md)**　2026年12月20日、main統合と本番配信を完了。実機3項目は未確認。
+
 **v1.0.0 本番先行公開を利用者が許可。** 2026年12月20日（日本時間）。機能・実用面合格、追加修正版のChatGPTレビュー完了。従来の公開保留を解除し、main統合と本番配信を許可。[ホーム画面、機内モード、透過PNGの数値比較](PHASE_9_QUICK_CHECK.md)は公開後の利用者確認まで未確認。Phase 9全件の正式承認は行っていない。
 
 [本番](https://nyuriwossan.github.io/story-showcase-studio/) ｜ [正式原本の検証版 f6a3ab7](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/f6a3ab7900acdc57e88866724dd24145658def23) ｜ [検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
@@ -19,7 +21,7 @@
 - [192px](../public/icon-192.png)・[512px](../public/icon-512.png)・[Apple 180px](../public/apple-touch-icon.png)・[favicon 32px](../public/favicon.png)。[maskable 192px](../public/maskable-192.png)・[512px](../public/maskable-512.png)は周囲の背景を延長。装飾の最大半径は幅の37.21%未満・37.44%未満で安全円40%以内。[測定](../evidence/final/assets.json)
 - アプリ名は「作品紹介画像工房」、英語名は「Story Showcase Studio」。manifest・アイコンは内容ハッシュ付きURL。旧SVGは配信候補から除外。シェルの更新後もstaging:v9は同じ。Chromiumで[旧配信からのSW更新とオフライン再起動](../evidence/final/update.json)を確認。
 - [Pages制約](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)の1GBを確認。累積806,032,478 → 806,027,539バイト。phase-9/ は172,796,626バイト、他の633,230,913バイトに差分なし。160ファイルのうち制御用 .nojekyll を除く[159件をHTTPSで照合](../evidence/final/pages/files.json)。
-- 本番候補は142ファイル、165,298,097バイト。release-dist/ だけを配信対象とする。他工房・承認タグの変更やSNSへの投稿は行わない。
+- 本番配信は142ファイル、165,298,097バイト。release-dist/ だけを配信対象とする。他工房・承認タグの変更やSNSへの投稿は行わない。
 
 ## 最終確認用の画面
 

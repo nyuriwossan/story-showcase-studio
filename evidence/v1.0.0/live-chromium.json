@@ -1,0 +1,29 @@
+{
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "live": true,
+  "pixels": "作品紹介画像工房　透過PNG（無加工・標準Canvas）\n基準　α差0、乗算済みRGB各色差2以下\n\n150%　768px 四方\n完成　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n200%　1024px 四方\n完成　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n2件とも基準内",
+  "invalidAndRetry": true,
+  "zip": 744208,
+  "releaseImport": true,
+  "url": "https://nyuriwossan.github.io/story-showcase-studio/",
+  "restore": true,
+  "png": {
+    "bytes": 1843094,
+    "width": 800,
+    "height": 1120
+  },
+  "scope": "https://nyuriwossan.github.io/story-showcase-studio/",
+  "offline": true,
+  "caches": [
+    "studio-v9:https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/:ed015813e717aed243375e33b49e255a5bdcc8b8d3a7c05a2b99ef091cc9f944",
+    "studio-release-v9:https://nyuriwossan.github.io/story-showcase-studio/:151019c2584c0dc656b60e421116edb73f4457bf0642206b9f8d9ea7df25652c"
+  ],
+  "db": [
+    "story-showcase-studio:editor:release:v9",
+    "story-showcase-studio:editor:staging:v9",
+    "story-showcase-studio:fonts:release:v9",
+    "story-showcase-studio:fonts:staging:v9"
+  ],
+  "isolation": true
+}

@@ -1,0 +1,16 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "live": true,
+  "pixels": "作品紹介画像工房　透過PNG（無加工・標準Canvas）\n基準　α差0、乗算済みRGB各色差2以下\n\n150%　768px 四方\n完成　基準内　α 0 / 乗算RGB 1.913725 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 1.913725 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n200%　1024px 四方\n完成　基準内　α 0 / 乗算RGB 1.913725 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 1.913725 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n2件とも基準内",
+  "invalidAndRetry": true,
+  "zip": 744208,
+  "releaseImport": true,
+  "url": "https://nyuriwossan.github.io/story-showcase-studio/",
+  "restore": true,
+  "png": {
+    "bytes": 1371477,
+    "width": 800,
+    "height": 1120
+  }
+}
