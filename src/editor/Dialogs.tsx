@@ -368,10 +368,17 @@ export function Files({
         <button className="wide primary" onClick={() => open("ホーム")}>
           作品管理 ・ AIチャット掲載 ・ 一括出力
         </button>
-        <p role="status">Phase 9 検証版　·　{a.error || a.status}</p>
+        <p role="status">
+          {import.meta.env.MODE === "staging" && "Phase 9 検証版　·　"}
+          {a.error || a.status}
+        </p>
         <fieldset disabled={a.busy || busy}>
           {import.meta.env.MODE === "staging" && (
             <p>
+              <a href="./quality/final.html" target="_blank" rel="noreferrer">
+                透過PNGを自動比較（150%・200%） ↗
+              </a>
+              <br />
               <a href="./quality/" target="_blank" rel="noreferrer">
                 画質比較と保存ファイルの照合 ↗
               </a>
@@ -554,24 +561,35 @@ export function Files({
         <p>
           端末のサイトデータを消すと保存内容を失います。作品ZIPも保管してください。
         </p>
-        <a
-          href={import.meta.env.MODE === "staging" ? "../" : "./phase-0.html"}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Phase 0 検証版を開く ↗
-        </a>
-        <p>
-          Phase
-          1・2からの移行は、旧版で作品ZIPを出力し、こちらの「読み込み」で開いてください。旧版の保存内容は変わりません。
-        </p>
-        <a
-          href="https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Phase 1 承認版を開く ↗
-        </a>
+        {import.meta.env.MODE === "release" ? (
+          <p>
+            旧版の作品は元の環境で作品ファイル（ZIP）を出力し、こちらで読み込んでください。元の作品は保持してください。
+          </p>
+        ) : (
+          <>
+            {" "}
+            <a
+              href={
+                import.meta.env.MODE === "staging" ? "../" : "./phase-0.html"
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              Phase 0 検証版を開く ↗
+            </a>
+            <p>
+              Phase
+              1・2からの移行は、旧版で作品ZIPを出力し、こちらの「読み込み」で開いてください。旧版の保存内容は変わりません。
+            </p>
+            <a
+              href="https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-1/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Phase 1 承認版を開く ↗
+            </a>
+          </>
+        )}
       </div>
     </Modal>
   );

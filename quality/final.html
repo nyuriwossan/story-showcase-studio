@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>透過PNGの自動比較 ｜ 作品紹介画像工房</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f6f5;
+        color: #183439;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      }
+      main {
+        max-width: 680px;
+        margin: auto;
+        padding: 18px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+      }
+      a {
+        color: #006459;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 10px 0;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 6px 0 12px;
+      }
+      section {
+        background: white;
+        border: 1px solid #d6e4e0;
+        border-radius: 18px;
+        padding: 16px;
+        margin: 12px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .grid > div {
+        min-width: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        border-radius: 10px;
+        background: repeating-conic-gradient(#dce4e2 0 25%, #f6f9f9 0 50%)
+          0/20px 20px;
+      }
+      button,
+      .save,
+      label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 48px;
+        border: none;
+        border-radius: 11px;
+        background: #07685c;
+        color: white;
+        font: inherit;
+        font-weight: bold;
+        text-decoration: none;
+        width: 100%;
+        margin-top: 8px;
+        cursor: pointer;
+      }
+      button:disabled,
+      .save:not([href]),
+      label:has(:disabled) {
+        opacity: 0.52;
+        cursor: default;
+      }
+      label {
+        position: relative;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      label:focus-within {
+        outline: 3px solid #169487;
+      }
+      small {
+        display: block;
+        text-align: center;
+        margin: 4px auto;
+        color: #50625e;
+      }
+      pre,
+      textarea {
+        font:
+          14px/1.6 system-ui,
+          sans-serif;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        width: 100%;
+        padding: 12px;
+        background: #eff6f3;
+        border: 0;
+        border-radius: 10px;
+      }
+      textarea {
+        min-height: 150px;
+      }
+      #notice {
+        font-weight: bold;
+        color: #753b18;
+      }
+      details {
+        font-size: 14px;
+        padding: 8px;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><a href="../">← 工房へ</a><a href="./">詳細な画質比較</a></header>
+      <h1>透過PNGの自動比較</h1>
+      <p>
+        同じ試験画像を無加工で拡大します。比較は端末内で行い、画像は送信しません。
+      </p>
+      <section>
+        <h2>1　2枚を保存</h2>
+        <div class="grid">
+          <div>
+            <img id="a150" alt="150%の試験用透過画像" /><small
+              >768 × 768 px</small
+            ><a class="save" id="d150">150%を保存</a>
+          </div>
+          <div>
+            <img id="a200" alt="200%の試験用透過画像" /><small
+              >1024 × 1024 px</small
+            ><a class="save" id="d200">200%を保存</a>
+          </div>
+        </div>
+        <p>
+          写真に保存する場合は各画像を長押しします。スクリーンショットは使いません。
+        </p>
+      </section>
+      <section>
+        <h2>2　保存した画像を選択</h2>
+        <p>2枚まとめて、または1枚ずつ選べます。順番は自由です。</p>
+        <label
+          >保存した画像を選ぶ<input
+            aria-label="保存した画像を選ぶ"
+            type="file"
+            id="files"
+            accept="image/*"
+            multiple
+            disabled
+        /></label>
+        <p id="notice" role="status">2枚を生成中…</p>
+        <pre id="stats" aria-live="polite">測定準備中</pre>
+        <button id="copy" disabled>結果をコピー</button>
+        <textarea hidden readonly id="plain" aria-label="比較結果"></textarea>
+        <p id="message" role="status"></p>
+      </section>
+      <details>
+        <summary>判定基準とWebKitでの違い</summary>
+        <p>
+          α最大差0、乗算済みRGBは各色最大差2以下。合否は丸め前の値で判定します。保存後は生成PNGを基準とし、ファイルの一致も別に確認します。異なる形式・寸法は判定対象外です。
+        </p>
+        <p>
+          製品と同じ標準Canvasで完成表示と出力を照合します。WebKitで差が出たのは、読取頻度の指定を変えた比較専用Canvasに描き直した場合です。この画面の判定には使いません。写真を選ぶ際にOS側で変換される場合があります。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="./final.js"></script>
+  </body>
+</html>

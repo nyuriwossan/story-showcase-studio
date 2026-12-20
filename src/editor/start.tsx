@@ -379,7 +379,9 @@ function Editor({ a }: { a: Studio }) {
                   端末外にもバックアップを保存 ↗
                 </button>
               )}
-              <small className="staging">Phase 9　掲載・検証版</small>
+              {import.meta.env.MODE === "staging" && (
+                <small className="staging">Phase 9　掲載・検証版</small>
+              )}
             </aside>
             <aside className="right">
               <LayersPane {...props} />
@@ -453,8 +455,11 @@ root.render(
 );
 void boot();
 
-if (import.meta.env.MODE === "staging" && "serviceWorker" in navigator) {
+if (
+  ["staging", "release"].includes(import.meta.env.MODE) &&
+  "serviceWorker" in navigator
+) {
   navigator.serviceWorker
-    .register("./sw.js", { scope: "./" })
+    .register("./sw.js", { scope: "./", updateViaCache: "none" })
     .catch(() => console.warn("オフライン準備ができませんでした"));
 }

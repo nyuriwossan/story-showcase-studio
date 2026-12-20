@@ -359,7 +359,7 @@ export async function archive(p: Project, lib: Library) {
     p.assets.reduce((sum, a) => sum + a.bytes, files["project.json"].length) >
     76000000
   )
-    throw Error("ZIPの試験上限76MBを超えました");
+    throw Error("作品ZIPの上限76MBを超えました");
   for (const a of p.assets)
     files["images/" + a.hash] = new Uint8Array(
       await lib.get(a.id)!.blob.arrayBuffer(),
@@ -381,7 +381,7 @@ export async function importWork(file: File) {
     files ? strFromU8(files["project.json"]) : await file.text(),
   );
   if (raw?.asset === "dusk")
-    throw Error("Phase 0形式は検証版で開けます。データは変更していません。");
+    throw Error("この形式は元の版で開いてください。データは変更していません。");
   const { project, lib } = await hydrate(raw, files);
   if (files && Object.keys(files).length !== project.assets.length + 1)
     throw Error("ZIP内の素材数が一致しません");

@@ -235,6 +235,7 @@ label:has(.pick9) {
   text-align: center;
 }
 .welcomeLogo {
+  overflow: hidden;
   display: grid;
   place-items: center;
   background: #10685d;

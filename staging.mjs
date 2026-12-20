@@ -1,8 +1,9 @@
-import { offline } from "./offline.mjs";
+import { offline, icons } from "./offline.mjs";
 import { build } from "vite";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const root = "staging-dist/";
+const release = process.argv.includes("--release");
+const root = release ? "release-dist/" : "staging-dist/";
 const licenses = [
   "@swc/helpers",
   "base64-js",
@@ -34,20 +35,28 @@ fs.writeFileSync(
     fs.readFileSync("licenses/brotli.txt", "utf8"),
 );
 fs.writeFileSync(root + ".nojekyll", "");
-await build({
-  configFile: false,
-  mode: "staging",
-  publicDir: false,
-  build: {
-    emptyOutDir: false,
-    outDir: root + "quality",
-    rolldownOptions: { output: { codeSplitting: false } },
-    lib: { entry: "quality/lab.ts", formats: ["es"], fileName: () => "lab.js" },
-  },
-});
+if (!release)
+  for (const entry of ["lab", "final"]) {
+    await build({
+      configFile: false,
+      mode: "staging",
+      publicDir: false,
+      build: {
+        emptyOutDir: false,
+        outDir: root + "quality",
+        rolldownOptions: { output: { codeSplitting: false } },
+        lib: {
+          entry: "quality/" + entry + ".ts",
+          formats: ["es"],
+          fileName: () => entry + ".js",
+        },
+      },
+    });
+  }
 const qualityFiles = {
   "comparison.zip": "evidence/phase7/quality/comparison.zip",
   "zeta.png": "tests/media/zeta.png",
+  "final.html": "quality/final.html",
   "reference.html": "quality/reference.html",
   "index.html": "quality/index.html",
   "check.js": "quality/check.js",
@@ -60,9 +69,11 @@ const qualityFiles = {
     ]),
   ),
 };
-fs.mkdirSync(root + "quality", { recursive: true });
-for (const [name, path] of Object.entries(qualityFiles))
-  fs.copyFileSync(path, root + "quality/" + name);
+if (!release) {
+  fs.mkdirSync(root + "quality", { recursive: true });
+  for (const [name, path] of Object.entries(qualityFiles))
+    fs.copyFileSync(path, root + "quality/" + name);
+}
 const { default: manifest } = await import("./src/editor/type/faces.ts");
 const fontFiles = new Set(
   manifest.flatMap((f) =>
@@ -78,35 +89,51 @@ const fontFiles = new Set(
   ),
 );
 assert.equal(fontFiles.size, 128);
+if (release) {
+  fs.mkdirSync(root + "fonts", { recursive: true });
+  for (const f of [...fontFiles, ...icons])
+    fs.copyFileSync("public/" + f, root + f);
+}
 for (const path of fontFiles)
   assert(
     fs.readFileSync(root + path).equals(fs.readFileSync("public/" + path)),
   );
-offline(root);
+offline(root, release);
 const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
-  assert(
+  const allowed =
+    icons.includes(f) ||
     [
-      "apple-touch-icon.png",
-      "favicon.png",
-      "icon-192.png",
-      "icon-512.png",
-      "studio.svg",
       "studio.webmanifest",
       "sw.js",
+      "assets",
+      "fonts",
+      "index.html",
+      "LICENSES.txt",
+      ".nojekyll",
     ].includes(f) ||
-      f === "fonts" ||
-      fontFiles.has(f) ||
-      f === "quality" ||
-      f === "quality/lab.js" ||
-      Object.keys(qualityFiles).some((n) => f === "quality/" + n) ||
-      /^(assets(\/[a-zA-Z0-9_-]+\.(js|css))?|index\.html|test\.ttf|lake\.webp|dusk\.png|OFL\.txt|LICENSES\.txt|\.nojekyll)$/.test(
-        f,
-      ),
-    f,
-  );
+    fontFiles.has(f) ||
+    /^assets\/(index|browser-module)-[a-zA-Z0-9_-]+\.(js|css)$/.test(f);
+  const devOnly =
+    [
+      "test.ttf",
+      "lake.webp",
+      "dusk.png",
+      "OFL.txt",
+      "quality",
+      "quality/lab.js",
+      "quality/final.js",
+    ].includes(f) ||
+    Object.keys(qualityFiles).some((n) => f === "quality/" + n);
+  assert(allowed || (!release && devOnly), f);
   if (f.endsWith(".js") || f.endsWith(".html")) {
     const content = fs.readFileSync(root + f, "utf8");
+    if (release) {
+      const leak = content.match(
+        /phase[- ]?\d|検証版|掲載・検証|studio-staging-|\.\/quality\/|test\.ttf|dusk\.png|lake\.webp|操作見本を開く/i,
+      );
+      assert(!leak, f + " " + leak?.[0]);
+    }
     assert(
       !/(github_pat_|gh[pousr]_[a-zA-Z0-9]{25}|BEGIN (RSA )?PRIVATE KEY|\/workspace\/|\/tmp\/codex-)/.test(
         content,
@@ -114,6 +141,7 @@ for (const f of files) {
     );
   }
 }
-for (const f of ["lake.webp", "dusk.png", "test.ttf", "OFL.txt"])
-  assert(fs.readFileSync(root + f).equals(fs.readFileSync("public/" + f)));
+if (!release)
+  for (const f of ["lake.webp", "dusk.png", "test.ttf", "OFL.txt"])
+    assert(fs.readFileSync(root + f).equals(fs.readFileSync("public/" + f)));
 console.log(files);

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import {
-  BookOpenText,
   Plus,
   Palette,
   LayoutGrid,
@@ -51,7 +50,9 @@ export function Welcome({ enter }: { enter: (a: Studio) => void }) {
     if (
       await a.change(() =>
         id === null
-          ? sample()
+          ? import.meta.env.MODE === "release"
+            ? Promise.reject(new Error("作品を選択してください"))
+            : sample()
           : typeof id === "string"
             ? restore(id)
             : importWork(id),
@@ -75,7 +76,13 @@ export function Welcome({ enter }: { enter: (a: Studio) => void }) {
     <main className="welcome">
       <section>
         <div className="welcomeLogo">
-          <BookOpenText size={33} />
+          <img
+            src={import.meta.env.BASE_URL + "icon-192.png"}
+            alt=""
+            width={64}
+            height={64}
+            style={{ borderRadius: 16 }}
+          />
         </div>
         <h1>作品紹介画像工房</h1>
         <small>STORY SHOWCASE STUDIO</small>
@@ -143,9 +150,11 @@ export function Welcome({ enter }: { enter: (a: Studio) => void }) {
                 全データの復元は作品を開いた後、ファイル →
                 バックアップから復元へ。
               </p>
-              <button disabled={busy} onClick={() => open(null)}>
-                操作見本を開く
-              </button>
+              {import.meta.env.MODE !== "release" && (
+                <button disabled={busy} onClick={() => open(null)}>
+                  操作見本を開く
+                </button>
+              )}
               <p role="status">{busy ? "開いています…" : msg}</p>
             </div>
           </Modal>

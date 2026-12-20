@@ -11,7 +11,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview --port 4173",
     "staging": "tsc && vite build --mode staging --outDir staging-dist && node staging.mjs",
-    "standalone": "tsc && vite build --mode standalone && node portable.mjs"
+    "standalone": "tsc && vite build --mode standalone && node portable.mjs",
+    "icons": "node icons.mjs",
+    "release": "tsc && vite build --mode release --outDir release-dist && node staging.mjs --release"
   },
   "keywords": [],
   "author": "",
