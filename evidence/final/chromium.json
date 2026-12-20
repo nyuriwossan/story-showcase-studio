@@ -1,0 +1,22 @@
+{
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "live": false,
+  "pixels": "作品紹介画像工房　透過PNG（無加工・標準Canvas）\n基準　α差0、乗算済みRGB各色差2以下\n\n150%　768px 四方\n完成　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n200%　1024px 四方\n完成　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n出力　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素\n保存後　基準内　α 0 / 乗算RGB 0.000000 / 超過 0画素 / SHA-256 一致\n\n2件とも基準内",
+  "invalidAndRetry": true,
+  "zip": 744208,
+  "releaseImport": true,
+  "scope": "http://127.0.0.1:35653/studio/",
+  "offline": true,
+  "caches": [
+    "studio-v9:http://127.0.0.1:35653/phase-9/:999c77806e9f202b0c053254d40515e8eee48b177d266f9d5e36d0e4b4f4f054",
+    "studio-release-v9:http://127.0.0.1:35653/studio/:002ad86a4e2a4fbc42da9d2693183ca51ebc59df3ce1b772b47759099a5c66bc"
+  ],
+  "db": [
+    "story-showcase-studio:editor:release:v9",
+    "story-showcase-studio:editor:staging:v9",
+    "story-showcase-studio:fonts:release:v9",
+    "story-showcase-studio:fonts:staging:v9"
+  ],
+  "isolation": true
+}

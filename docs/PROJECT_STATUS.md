@@ -1,12 +1,12 @@
 # 作品紹介画像工房　開発状況
 
-**Phase 9 追加修正版（v1.0公開候補）提出・未承認。** 2026年12月20日（日本時間）に確認した[実機報告](PHASE_9_QUICK_CHECK.md)で初回版の主要機能・実用性は合格、ChatGPTレビュー済み。追加版の再確認と明示判断を待つ。正式承認済みはPhase 0〜8のみ。
+**v1.0の機能・実用面は利用者が合格と判定。Phase 9の正式承認と本番公開は保留。** 2026年12月20日（日本時間）報告。追加修正版の実機確認とChatGPTレビュー完了。最終確認はホーム画面、機内モード、透過PNGの3項目。実機確認とChatGPTの最終公開判定を待つ。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実装 c1c8ee2](https://github.com/nyuriwossan/story-showcase-studio/commit/c1c8ee20f676a09d37e14b9b78f35ac9a9e45357) ｜ [配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
 
-[実装とQA](PHASE_9_REPORT.md) ｜ [既存198＋追加14件の監査](PHASE_9_AUDIT.md) ｜ [試験](PHASE_9_TESTS.md) ｜ [公開阻害事項](PHASE_9_BLOCKERS.md)
+[実機記録・3項目](PHASE_9_QUICK_CHECK.md) ｜ [報告](PHASE_9_REPORT.md) ｜ [監査212件](PHASE_9_AUDIT.md) ｜ [制約と今後の候補](PHASE_9_BLOCKERS.md) ｜ [公開手順](RELEASE_CHECKLIST.md)
 
-feature/phase-9-quality-release。v9専用、累積804,838,984バイト。[初回提出 8e0a60a](https://github.com/nyuriwossan/story-showcase-studio/commit/8e0a60a600a10b6f2b3f8c2c4ec36d0cd3db4471)・[前回配信 b6ead5c](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/b6ead5c66c21620e3ce270b3e8427cccd641e91a)を親として履歴維持。
+作業ブランチ feature/phase-9-quality-release。[追加修正版 f504e89](https://github.com/nyuriwossan/story-showcase-studio/commit/f504e894a84e648e89dd23e57eb44690e68cb295)、[前回配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)から更新。配信累計806,032,478バイト。phase-9/ 以外は不変。検証版v9を維持。本番専用ビルドは隔離試験のみ。アイコン意匠は利用者が指定。添付の原本ファイルが作業環境に渡らなかったため、添付表示から画像生成ツールで図柄を再現し、そのPNGを検証用に縮小した。原本との画素一致は未確認。原本ファイルが入手できたら差し替え・再検査し、公開前に見た目を確認する。
 
 ## Phase 0〜8正式承認済み（承認時の記録）
 

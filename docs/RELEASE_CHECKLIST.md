@@ -1,31 +1,43 @@
-# 正式公開チェックリストと運用手順
+# v1.0 公開チェックリストと運用手順
 
-追加修正版を提出して停止。正式承認・本番公開は保留。
+**公開許可は未取得。** ここに記載する本番操作は承認後の手順。今回更新する配信先は [phase-9/](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) のみ。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実装 c1c8ee2](https://github.com/nyuriwossan/story-showcase-studio/commit/c1c8ee20f676a09d37e14b9b78f35ac9a9e45357) ｜ [配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)
+- [x] 2026年12月20日（日本時間）追加修正版の機能・実用面合格とChatGPTレビュー完了を記録
+- [x] [212要求の対応](PHASE_9_AUDIT.md)、[受入制約と将来候補](PHASE_9_BLOCKERS.md)、[対応Markdown](GUIDE.md#markdown)、[ライセンス](LICENSES.md)を更新・照合
+- [x] 本番専用ビルド、検証素材除外、アイコン寸法と安全領域、保存先・キャッシュ分離、作品ZIPの移行を隔離環境で確認
+- [x] 旧検証版から更新後の保存復元・オフライン起動を自動試験。旧キャッシュの削除は同一スコープの自アプリに限定
+- [ ] [最終3項目](PHASE_9_QUICK_CHECK.md)の実機結果を記録。アイコンは添付表示からの再現版のため、原本との差がないかも確認する
+- [ ] S09-26を実機結果に基づいて判定。透過試験が未測定・基準外なら個別報告
+- [ ] S10-15、ChatGPT最終公開判定、利用者の明示承認。タグ・main統合・配信は各操作の明示指示を待つ
+- [ ] 本番URL、配信元、権限、公開物の権利、初回停止手段を確定。公開直前にPagesの制約・容量を再確認
 
-- [x] 承認タグ、親、原文182件＋追加16件＋追加修正14件、旧配信とv9の分離を確認
-- [x] 素材数、全61書体の原本と許諾文、ステージング許可リストを照合
-- [x] 3エンジンの回帰試験、障害注入、専用HTTPS配信とバイト照合
-- [x] [利用ガイド](GUIDE.md)、[ライセンス](LICENSES.md)、[変更履歴](../CHANGELOG.md)を用意
-- [x] 初回版の主要機能・実用性とChatGPTレビュー結果を記録
-- [ ] iPhone指操作・回転・オフライン更新・端末間移行・透過測定・書体候補を再確認
-- [ ] 利用者提供・承認のアイコンで差替え。安全円、iOS、favicon、manifest、SW更新を再確認
-- [ ] [部分実装と判定待ち](PHASE_9_BLOCKERS.md)を解決し、必要な個別判断を記録
-- [ ] [実機確認票](PHASE_9_QUICK_CHECK.md)の両端末・PWA・PUB03・画質を受入基準に照合
-- [ ] 重大な不具合なし、権利とプライバシー、本番URL、キャッシュ・データ移行の最終確認
-- [ ] ChatGPTの最終レビューと利用者の明示承認。統合・本番配信も個別の指示を待つ
+## 環境
 
-## 本番配信と更新（未実施）
+|項目|検証版|本番候補（未設定・未配信）|
+|---|---|---|
+|配信先|story-showcase-studio-staging- の gh-pages / phase-9/|専用プロジェクトパス https://nyuriwossan.github.io/story-showcase-studio/ を候補とする。公開前に既存サイトとの競合がないことを確認|
+|コマンド・出力|npm run staging → staging-dist/|npm run release → release-dist/|
+|作品DB|story-showcase-studio:editor:staging:v9|story-showcase-studio:editor:release:v9|
+|書体DB|story-showcase-studio:fonts:staging:v9|story-showcase-studio:fonts:release:v9|
+|設定|story-showcase-studio:staging:v9:、sss:v9:staging:right|story-showcase-studio:release:v9:、sss:v9:release:right|
+|SWキャッシュ接頭辞|studio-v9: ＋ scope URL|studio-release-v9: ＋ scope URL|
 
-1. 対象リポジトリ、配信元、URLと権限を確定します。直前の公開コミット・ファイル一覧・SHA-256・SW・DB互換表を保管し、ローカル退避を案内します。初回の場合は非公開へ戻す手順を合意します。
-2. 承認されたSHAを隔離して npm ci、型検査と[回帰](PHASE_9_TESTS.md)を実行します。本番配信専用にViteのbase、MODE、DB名、SW・manifestのscope、登録条件、robots、検証用リンクを整備します。現状の npm run build は試作用ページを含み、npm run staging は検証専用です。両出力をそのまま本番に使わないでください。
-3. 本番用の静的ファイル許可リストで見本・権利文を照合し、テストデータ、ソース、秘密情報、他アプリへの変更がないことを確認します。GitHub Pagesの最新制約を再確認し、本番相当の隔離環境で新規・更新・オフライン・復元・旧作品の移行を検証します。
-4. 配信許可後、対象パスだけを更新し、Pagesの完了、HTTPS全件ハッシュ、画面、保存、画像、ZIP、SW更新を確認します。新SWは全資産取得後に待機。旧タブを閉じてから新SWの有効化を確認し、DB・他スコープは消去しません。更新日時と差分を記録します。
+両ビルドとも manifest の id・scope・start_url と SW の scope は相対 ./。末尾のスラッシュを維持する。サイト直下に広域SWを置かない。同一ホストの容量・一括消去は共有され得るため、サイトデータ消去は更新手順に含めない。v9はデータ形式。releaseモードで保存領域を分離し、旧DBを直接開いて一括移行しない。
+
+## 公開と更新手順
+
+1. 配信先と直前の正常なコミット、配信ファイル・ハッシュ、SW、DBの互換性、既存利用者の退避手段を確定。独立した作業コピーで承認されたSHAを取得し npm ci。Node 24系、Playwright 3環境、Pillowを用意。
+2. npm run staging と npm run release を実行し、python3 tests/final-assets.py、node tests/final-ui.mjs、[回帰・更新試験](PHASE_9_TESTS.md)を実施。アイコン原本の変更時のみ artwork/icon.png を置換し npm run icons（ImageMagick 7）で事前に再作成。寸法、切れ、使用権、色を確認。再現版と提供原本の同一性は未確認。
+3. **公開物は release-dist/ の中身だけ**。npm run build、staging-dist/、public/、リポジトリ全体は使用しない。ビルド時の許可リストで素材128ファイル（61書体の本体・分割片・許諾文）、アプリJS・CSS、ライセンス、6アイコン、Webマニフェスト、SW、トップHTML等を確認。quality/、試験ZIP・画像・書体、開発表示、旧版リンク、ソースマップ、秘密情報の混入があれば停止。公開操作は自動化していない。
+4. 配信許可後、対象専用パスへ一括反映する。新しいアセットが揃う前にSWを切り替えない。アイコンは内容ハッシュ付きURLで再取得し、SWはシェルの全取得に成功した場合だけ待機に入る。開いている編集タブで保存完了を確認後、全タブとホーム画面版を閉じて再起動する。
+5. 移行は旧端末・旧版でZIPを保存し、新環境で別作品として読み込む。全件の分割控えは全ファイルを同時選択。持ち込み書体は許諾を確認し同一原本を再導入。旧領域は保持し、元と移行先の文字・原本画像・版・PNGを照合する。
+
+## 公開後試験（未実施）
+
+HTTPS配信物の全件を release-dist/ と照合し、パス外の変更がないこと、トップ・MIME・マニフェスト・アイコン・SW範囲、検証ページが存在しないことを確認する。新規利用と更新利用の別プロファイルで新規作成、ZIP移行、保存、再起動、端末内書体、PNG生成、オフライン再開を検査する。外部APIへの送信がないことを確認し、Safariホーム画面とWindowsでの判定・時刻・SHAを記録。共有・投稿は行わない。
 
 ## ロールバック（未実施）
 
-異常時は追加配信を停止し、編集内容を退避します。直前の正常な静的ファイルを対象パスだけに戻す新しいコミットを作成します。履歴やタグを上書きしません。旧版が新データを読めない場合は旧エディターで上書きせず、書込みを止め、互換読込版や退避用の画面を先に用意します。SWを更新し、全タブを閉じて通常・ホーム画面の再起動と退避データの復元を確認します。サイトデータの一括消去は禁止です。
+異常時は更新停止、作品退避、書込互換性の確認を優先。新データを旧版で安全に読めなければ、旧版で上書きせず、互換読込・退避用の修正版を先に用意する。本番は直前の正常な静的ファイル一式を同じ専用パスに新規コミットで戻す。初回で正常版がなければ該当パスだけを停止し、オフライン利用者の退避経路を保つ。履歴の強制変更やDB消去をしない。SWの更新と有効化を確認し公開後試験を再実行する。
 
-
-今回の検証版の復旧元は[初回提出 8e0a60a](https://github.com/nyuriwossan/story-showcase-studio/commit/8e0a60a600a10b6f2b3f8c2c4ec36d0cd3db4471)・[前回配信 b6ead5c](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/b6ead5c66c21620e3ce270b3e8427cccd641e91a)。許可後に隔離した gh-pages 作業コピーで、先端に他者の変更がないことを確認し、git restore --source=b6ead5c66c21620e3ce270b3e8427cccd641e91a --staged --worktree -- phase-9/ を使用。phase-9/ 以外に差分がないことを確認して新規コミット。新しい反転・連続装飾フィールド、分割形式、追加書体を旧版が解釈できない場合があるため、復元試験済みの控えと互換性の確認ができなければ旧版に戻さず互換修正版で復旧する。
+検証版の今回の復旧元は [61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)。許可後に gh-pages の先端を確認し、後続の変更がなければ隔離コピーで `git restore --source=61b9f3870e5520b834572c3a91992691398689a0 --staged --worktree -- phase-9/` を実行。差分が対象内のみであることを確認して新規コミットを作成。前々回の [b6ead5cへの切戻し条件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/RELEASE_CHECKLIST.md)も保持する。

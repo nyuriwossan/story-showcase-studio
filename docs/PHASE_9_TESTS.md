@@ -1,4 +1,45 @@
-# Phase 9 追加修正版　試験記録
+# v1.0公開準備　最終確認用の試験
+
+利用者報告は[実機記録](PHASE_9_QUICK_CHECK.md)に分離。以下はLinux上のPlaywright自動試験。今回の変更範囲を再試験し、追加修正版の26項目の記録は下段に保持した。全工程を今回一斉に再実行したものではない。
+
+## 検証結果
+
+- [検証版と本番候補の資産検査](../evidence/final/assets.json)。検証用160ファイル、本番用142ファイル。試験ページ・素材・旧版リンク・開発表示を本番候補から除外。全128書体関連ファイルを照合。6アイコンの寸法・不透明度・ハッシュ・manifest・SWの参照とキャッシュ識別子を確認。白・金・紫の装飾はRGBいずれか65以上の画素の中心から最大半径を測り、画素の半対角分も加算してmaskableの安全円40%以内を検査。これはマスクの切れの検査であり、原画との同一性やホーム画面実機の判定を含まない。
+- [実際の旧配信61b9f38を使った更新とオフライン復元](../evidence/final/update.json)。Chromiumの隔離プロファイルで旧アプリから保存し、同一パスで新SWを待機させた。旧タブを閉じ、ブラウザー終了後にオフラインで再起動。保存した文字、無関係なキャッシュの保持、AppleアイコンURL更新・読込を確認。実機の機内モードは未確認。
+- [Chromium](../evidence/final/chromium.json)・[WebKit](../evidence/final/webkit.json)・[Firefox](../evidence/final/firefox.json)。ローカルで検証版から本番候補へ画像入り作品ZIPを移し、文字内容を確認。Chromiumでは両DB名と両キャッシュ名を照合し、オフラインで本番候補を再読込・編集・保存・再読込・PNG生成。検証版に戻って旧作品の内容が変わっていないことを確認。取込直後に未選択の文字欄を待った初回の試験はタイムアウト。対象のレイヤーを選ぶ手順に修正して通過。
+- [配信159件](../evidence/final/pages/files.json)、実配信の[Chromium](../evidence/final/live-chromium.json)・[WebKit](../evidence/final/live-webkit.json)・[Firefox](../evidence/final/live-firefox.json)。初回アイコン表示、編集・作品ファイル出力、比較・コピー操作、重複・誤寸法の拒否、意図的な別画像での基準超過、1枚ずつの再試行を確認。Chromiumは配信版でもオフライン再読込・編集・保存・復元・PNG生成を確認した。試験用プロファイルのデータのみを使用。
+
+## 透過PNGの判定
+
+[最終比較画面](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html)では512×512の透過原本から、加工なしで150%と200%を生成する。[実装](../quality/final.ts)は製品の exportPNG を呼び、標準Canvasで生成PNGを復号し、同一条件の完成・出力再描画と保存後のPNGをそれぞれ独立に比較。判定は全画素のα差0かつ各色で |色1×α1 − 色2×α2| ≤ 510。丸めてから判定しない。ファイルのSHA-256一致は別記する。
+
+|実配信での測定（両倍率）|完成・出力の最大α差|乗算済みRGB最大差|保存後の最大α差／乗算済みRGB|ファイル照合|
+|---|---:|---:|---|---|
+|Chromium|0|0|0／0|両方一致|
+|WebKit|0|1.913725（表示値）|0／0|両方一致|
+|Firefox|0|0|0／0|両方一致|
+
+以前のWebKit別面診断は再描画面だけに willReadFrequently=true を指定。無加工透過拡大でα差1・乗算済みRGB最大2.988235…が再現した。[診断証跡](../evidence/rc/webkit-direct.json)。今回の標準面では指定せず、両倍率で超過0画素。Linux同一環境のダウンロード再選択の結果であり、iOS写真保存・共有・選択時の変換や実機数値は未確認。
+
+## 今回の再現手順
+
+Node 24、Playwrightと3ブラウザー、PythonとPillow、curlを用意。旧版の再現用にステージング61b9f38のphase-9/ を別フォルダーに置く。必要ならWEBKITで実行ファイル、FIREFOX_CA_DBで試験プロファイル用証明書DBを指定。ローカルHTTPサーバーは各試験がループバックの空きポートで起動する。
+
+```sh
+npm ci
+npm run staging
+npm run release
+python3 tests/final-assets.py
+node tests/final-ui.mjs
+PREVIOUS_DIST=../phase9-pre-final node tests/final-update.mjs
+EVIDENCE=evidence/final/pages node tests/phase9-pages.mjs
+BASE=https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/ node tests/final-ui.mjs
+node tests/traceability.mjs
+python3 tests/phase9-audit.py
+```
+
+## 以下は追加修正版 f504e89 提出時の履歴
+
 
 [提出報告](PHASE_9_REPORT.md) ｜ [全要求](PHASE_9_AUDIT.md) ｜ [実機記録](PHASE_9_QUICK_CHECK.md) ｜ [ログ](../evidence/rc/runner.txt) ｜ [初回試験の原記録](https://github.com/nyuriwossan/story-showcase-studio/blob/8e0a60a600a10b6f2b3f8c2c4ec36d0cd3db4471/docs/PHASE_9_TESTS.md)
 

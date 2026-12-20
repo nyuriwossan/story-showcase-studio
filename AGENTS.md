@@ -4,7 +4,7 @@
 
 Phase 0〜8正式承認済み。利用者はiPhone 16eとWindows PCで各6項目、合計12/12に満足し、ChatGPTレビュー完了後にPhase 8を正式承認した。基点は [phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。承認ブランチは `feature/phase-8-publication-storage-export`、承認コミットの親は最終提出 `2fa033c5ebc40b084cc04de7357d1262ac3649ba`。[承認記録](docs/PHASE_8_REPORT.md)・[実機記録](docs/PHASE_8_QUICK_CHECK.md)・[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を確認する。
 
-Phase 9は feature/phase-9-quality-release にて[追加修正版](docs/PHASE_9_REPORT.md)提出、未承認。初回版の実機報告とレビュー済み。追加版の[再確認](docs/PHASE_9_QUICK_CHECK.md)・再レビューと明示判断を待つ。明示指示まで後続開発、追加配信、自己承認、タグ作成、main統合、本番公開、既存工房や承認済み環境の変更をしない。[198＋14件の監査](docs/PHASE_9_AUDIT.md)・[制約](docs/PHASE_9_BLOCKERS.md)を参照。Phase 9は phase-9/ とv9専用。旧領域を開いて更新しない。ZETA #151516 は利用者による同化確認。#B9B9BB・Pretendard JPは候補。仮アイコンを確定しない。既存v9の互換、開始時の見本自動生成なし、原本・ライセンスのハッシュを維持する。
+Phase 9は feature/phase-9-quality-release で[最終確認用の検証版](docs/PHASE_9_REPORT.md)を提出。2026年12月20日、利用者によるv1.0の機能・実用面合格、追加修正版のChatGPTレビュー完了。[最終3項目](docs/PHASE_9_QUICK_CHECK.md)と最終公開判定待ち。明示指示まで追加開発・配信、タグ、main統合、本番公開、他工房の変更をしない。[212件](docs/PHASE_9_AUDIT.md)の本文と[制約付き受入](docs/PHASE_9_BLOCKERS.md)を維持。検証版はphase-9/とstaging:v9、本番候補は npm run release の release-dist/ と release:v9 のみ。検証ファイルを本番へ混入させない。ZETA #151516 は利用者同化確認、#B9B9BB・Pretendard JPは推奨候補。アイコン意匠は利用者が指定。添付の原本ファイルが作業環境に渡らなかったため、添付表示から画像生成ツールで図柄を再現し、そのPNGを検証用に縮小した。原本との画素一致は未確認。原本ファイルが入手できたら差し替え・再検査し、公開前に見た目を確認する。
 
 ## PC・スマートフォン共通の編集方針
 

@@ -162,6 +162,67 @@ for i,(desc,path,state,proof,device,gap) in enumerate(extra,1):
  if k=='RC9-04':link+='・[ウェイト](../evidence/rc/screens/firefox.json)・[照合](../evidence/rc/assets.json)'
  out.append('|'+ '|'.join([k,desc,'['+path.split('/')[-1]+'](../'+path+')',state,link,device,gap,'保留'])+'|')
 assert len(rows)+len(extra)==212
-out.insert(2,'全212件。追加14件は末尾のRC9-01〜14。既存198件の内訳は'+'、'.join(k+str(n)+'件' for k,n in counts.items())+'。S03-13は静止画部分を確認。アニメーションは将来拡張。\n')
+# Apply the dated owner decision to the historical implementation assessment.
+# Keep the implementation field independent from acceptance. The original ID and
+# specification fields must be invariant, including RC9-12's historical wording.
+limited={x.split('|')[1] for x in read("PHASE_9_BLOCKERS").splitlines() if re.match(r'^\|S\d\d-\d\d\|',x)}
+assert limited == set(partial)-{"S09-26","S10-15"}
+reported={
+ 'S01-02':'PC新UI正常','S01-04':'iPhone効果の移動・拡縮とPC編集正常',
+ 'S03-05':'iPhone配置枠正常。除外の全条件は未確認',
+ 'S04-22':'両機保存画質に非常に満足、透過数値待ち',
+ 'S04-26':'主観良好、実機画素数値未提出',
+ 'S08-06':'iPhone適用正常、背景同化確認済み',
+ 'S09-05':'再起動後のデータ保持正常',
+ 'S09-12':'PC→iPhone作品移行正常。形式内訳未報告',
+ 'S09-13':'PC→iPhone作品移行正常。分割全件の実機内訳未報告',
+ 'S09-19':'保存に非常に満足、ホーム画面・経路別未確認',
+ 'S09-26':'ホーム画面・オフライン未確認',
+ 'S10-09':'iPhone操作正常、負荷限界は未測定',
+ 'S10-10':'機能・実用面合格、最終3項目待ち',
+ 'S10-15':'機能・実用面合格、最終公開判断待ち',
+ 'UX9-01':'iPhone適用正常・前回PC正常','UX9-04':'iPhone本文色・書体に満足',
+ 'RC9-01':'追加版の実機報告・レビュー済み','RC9-02':'iPhone適用正常',
+ 'RC9-03':'本文色に満足','RC9-04':'Pretendard JPに満足',
+ 'RC9-05':'PC新UIと再起動後保持正常','RC9-06':'iPhone効果移動・拡縮・配置枠正常',
+ 'RC9-09':'PC→iPhone作品移行正常。全件の分割形式は未報告',
+ 'RC9-11':'両機の保存品質に非常に満足、数値未提出',
+ 'RC9-12':'図柄採用済み、ホーム画面実機待ち',
+ 'RC9-13':'利用者が受入範囲を指定','RC9-14':'追加版レビュー完了、最終判定待ち'
+}
+remaining={'S09-13':'単一160MB、検査付き分割あり。持込書体の同梱なし',
+ 'S09-26':'ホーム画面・オフライン実機待ち','S10-15':'最終公開判断を保留',
+ 'RC9-01':'正式承認は別途','RC9-02':'実機報告の範囲で正常','RC9-03':'公式採用未確認',
+ 'RC9-05':'全端末の復元条件は未網羅','RC9-06':'実機全ジェスチャーは未網羅',
+ 'RC9-09':'S09-13の制約を適用','RC9-12':'表示画像からの再現版。原本との一致は未検証',
+ 'RC9-13':'S09-26、S10-15は未決','RC9-14':'最終公開判定待ち'}
+stateCounts=collections.Counter()
+original=[]
+for i,row in enumerate(out):
+ if not re.match(r'^\|(?:S\d\d|UX\d[A-Z]?|RC9)-\d\d\|',row):continue
+ cells=row.split('|')[1:-1]
+ assert len(cells)==8
+ k,desc,path,status,proof,dev,gap,impact=cells
+ original.append((k,desc))
+ if k=='RC9-06':status='実装確認'
+ if k in {'RC9-09','S09-26'}:status='範囲限定'
+ if k in limited or k in {'RC9-07','RC9-08','RC9-09'}:impact='制約付き受入'
+ elif k=='S10-15' or k=='RC9-14':impact='公開判断保留'
+ elif k in {'S09-26','RC9-10','RC9-11','RC9-12'} or status=='検証待ち':impact='検証待ち'
+ elif status=='将来拡張':impact='将来拡張'
+ else:impact='機能判定済み' if status=='実装確認' else '記録・構成'
+ if k in ('S09-26','RC9-10'):proof+='・[旧SW更新](../evidence/final/update.json)'
+ if k in ('RC9-12','RC9-14'):proof+='・[配信構成](../evidence/final/assets.json)'
+ if k in ('S04-22','S04-26','RC9-11'):proof+='・[標準面](../evidence/final/webkit.json)'
+ dev=reported.get(k,dev)
+ gap=remaining.get(k,gap)
+ stateCounts[impact]+=1
+ out[i]='|'+'|'.join([k,desc,path,status,proof,dev,gap,impact])+'|'
+assert len(original)==len(dict(original))==212
+assert original==rows+[(f'RC9-{i:02d}',v[0]) for i,v in enumerate(extra,1)]
+out[0]='# Phase 9　最終受入監査（機能・実用面合格、公開判断保留）'
+out[2]='2026年12月20日（日本時間）の[実機報告](PHASE_9_QUICK_CHECK.md)・[利用者判断](PHASE_9_BLOCKERS.md)を反映。既存198件とRC9-01〜14のID・本文は[前回212件](https://github.com/nyuriwossan/story-showcase-studio/blob/f504e894a84e648e89dd23e57eb44690e68cb295/docs/PHASE_9_AUDIT.md)から維持。「状態」は実装範囲、「v1.0判断」は受入の区分。既存10件と関連する追加3件を制約付き受入とし、未実装部分を完了に変更しない。S03-13のアニメーション等は従来どおり将来拡張。RC9-12の「仮」は要求発生時の表現。'
+out[4]=out[4].replace('公開','v1.0判断')
+out.insert(3,'\n全212件。'+'、'.join(k+str(n)+'件' for k,n in stateCounts.items())+'。「機能判定済み」は利用者による総合評価。各条件の個別合格や正式公開の承認を示さない。試験は代表例で、初回と追加版の履歴を維持。実機欄の「前回」は初回提出の報告。「未実施」は個別結果の記録なし。自動試験は[試験記録](PHASE_9_TESTS.md)参照。')
 (docs/'PHASE_9_AUDIT.md').write_text('\n'.join(out)+'\n')
-print(counts)
+print(stateCounts)

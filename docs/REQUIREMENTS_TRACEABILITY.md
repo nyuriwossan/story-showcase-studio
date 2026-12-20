@@ -1,29 +1,29 @@
 # 仕様対応表
 
-**Phase 9 追加修正版（v1.0公開候補）提出・未承認。** 2026年12月20日（日本時間）に確認した[実機報告](PHASE_9_QUICK_CHECK.md)で初回版の主要機能・実用性は合格、ChatGPTレビュー済み。追加版の再確認と明示判断を待つ。正式承認済みはPhase 0〜8のみ。
+**v1.0の機能・実用面は利用者が合格と判定。Phase 9の正式承認と本番公開は保留。** 2026年12月20日（日本時間）報告。追加修正版の実機確認とChatGPTレビュー完了。最終確認はホーム画面、機内モード、透過PNGの3項目。実機確認とChatGPTの最終公開判定を待つ。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実装 c1c8ee2](https://github.com/nyuriwossan/story-showcase-studio/commit/c1c8ee20f676a09d37e14b9b78f35ac9a9e45357) ｜ [配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [透過PNG自動比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/final.html) ｜ [実装 4dc1f8a](https://github.com/nyuriwossan/story-showcase-studio/commit/4dc1f8a323a163436715849b71a7bebac1ebec09) ｜ [配信 725add5](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/725add5e133eab250aef5c13239822c286fe5e26)
 
-[実装とQA](PHASE_9_REPORT.md) ｜ [既存198＋追加14件の監査](PHASE_9_AUDIT.md) ｜ [試験](PHASE_9_TESTS.md) ｜ [公開阻害事項](PHASE_9_BLOCKERS.md)
+[実機記録・3項目](PHASE_9_QUICK_CHECK.md) ｜ [報告](PHASE_9_REPORT.md) ｜ [監査212件](PHASE_9_AUDIT.md) ｜ [制約と今後の候補](PHASE_9_BLOCKERS.md) ｜ [公開手順](RELEASE_CHECKLIST.md)
 
-以下が最新の追跡状態。後段の旧工程表は当時の進捗記録として保持する。既存198件のID・要求本文を維持。初回改善UX9-01〜04は実装済みで、実機判定は報告範囲に限定。各行の自動試験・実機状況・残課題・公開判断は[監査表](PHASE_9_AUDIT.md)の同一IDを参照。
+正式仕様182件、改善16件、追加14件のIDと本文を維持。変更は判定と証跡。S02-03・S03-09・S05-11・S05-12・S08-09・S08-10・S08-14・S09-10・S09-13・S09-20を制約付き受入とし、RC9-07〜09にも反映。S09-26は実機確認後、S10-15は最終公開判断まで保留。未対応部分とv1.1以降の候補は[判断記録](PHASE_9_BLOCKERS.md)で管理する。後段は旧工程時点の履歴。
 
-|追加ID|利用者要求|実装・記録|状態|
-|---|---|---|---|
-|RC9-01|実機報告とレビュー結果の保存|[PHASE_9_QUICK_CHECK.md](../docs/PHASE_9_QUICK_CHECK.md)|記録済み|
-|RC9-02|スポイトの適用先・色値・見本・44px・未選択ガード・取消|[Sampler.tsx](../src/editor/Sampler.tsx)|実装確認|
-|RC9-03|ZETA背景と推奨本文色を区別し既存作品を保護|[Destination.tsx](../src/editor/design/Destination.tsx)|実装確認|
-|RC9-04|Pretendard JP正規原本・遅延取得・和欧ウェイト・PNG・再開|[fonts.ts](../src/editor/type/fonts.ts)|実装確認|
-|RC9-05|見本の自動生成を廃止し4入口・最近の作品・前回復元|[Welcome.tsx](../src/editor/Welcome.tsx)|実装確認|
-|RC9-06|効果全体と枠・適用・除外を分離し指操作と取消・履歴を維持|[Range.tsx](../src/editor/fx/Range.tsx)|検証待ち|
-|RC9-07|共通反転と非表示効果セットの範囲拡充|[commands.ts](../src/editor/commands.ts)|部分実装|
-|RC9-08|連続装飾と警告の対象移動|[publication.ts](../src/editor/publication.ts)|部分実装|
-|RC9-09|分割バックアップ・全件検証・中断保護|[vault.ts](../src/editor/vault.ts)|検証待ち|
-|RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|検証待ち|
-|RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|
-|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|
-|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|
-|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|
+|ID|利用者要求|実装・記録|実装状態|v1.0判断|
+|---|---|---|---|---|
+|RC9-01|実機報告とレビュー結果の保存|[PHASE_9_QUICK_CHECK.md](../docs/PHASE_9_QUICK_CHECK.md)|記録済み|記録・構成|
+|RC9-02|スポイトの適用先・色値・見本・44px・未選択ガード・取消|[Sampler.tsx](../src/editor/Sampler.tsx)|実装確認|機能判定済み|
+|RC9-03|ZETA背景と推奨本文色を区別し既存作品を保護|[Destination.tsx](../src/editor/design/Destination.tsx)|実装確認|機能判定済み|
+|RC9-04|Pretendard JP正規原本・遅延取得・和欧ウェイト・PNG・再開|[fonts.ts](../src/editor/type/fonts.ts)|実装確認|機能判定済み|
+|RC9-05|見本の自動生成を廃止し4入口・最近の作品・前回復元|[Welcome.tsx](../src/editor/Welcome.tsx)|実装確認|機能判定済み|
+|RC9-06|効果全体と枠・適用・除外を分離し指操作と取消・履歴を維持|[Range.tsx](../src/editor/fx/Range.tsx)|実装確認|機能判定済み|
+|RC9-07|共通反転と非表示効果セットの範囲拡充|[commands.ts](../src/editor/commands.ts)|部分実装|制約付き受入|
+|RC9-08|連続装飾と警告の対象移動|[publication.ts](../src/editor/publication.ts)|部分実装|制約付き受入|
+|RC9-09|分割バックアップ・全件検証・中断保護|[vault.ts](../src/editor/vault.ts)|範囲限定|制約付き受入|
+|RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|検証待ち|検証待ち|
+|RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|検証待ち|
+|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|検証待ち|
+|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|記録・構成|
+|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|公開判断保留|
 
 ## Phase 8正式承認時の記録
 
