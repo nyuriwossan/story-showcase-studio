@@ -1,66 +1,59 @@
-# Phase 9　試験記録と再現手順
+# Phase 9 追加修正版　試験記録
 
-[提出対象](PHASE_9_REPORT.md)・[全198要求の対応](PHASE_9_AUDIT.md)・[証跡一覧](../evidence/phase9/)・[実機票](PHASE_9_QUICK_CHECK.md)
+[提出報告](PHASE_9_REPORT.md) ｜ [全要求](PHASE_9_AUDIT.md) ｜ [実機記録](PHASE_9_QUICK_CHECK.md) ｜ [ログ](../evidence/rc/runner.txt) ｜ [初回試験の原記録](https://github.com/nyuriwossan/story-showcase-studio/blob/8e0a60a600a10b6f2b3f8c2c4ec36d0cd3db4471/docs/PHASE_9_TESTS.md)
 
-Linux Debian 13、Node 24.22.3、Playwright 1.66.0、Chromium 160.0.8195.19、WebKit 27.2、Firefox 162.0。WebKitは不足ライブラリを一時展開しMiniBrowserのラッパーをWEBKITで指定。いずれも自動試験。実機・OSの写真保存・支援技術・ZETA投稿の判定は含めない。
+Linux Debian 13、Node 24.22.3、Playwright 1.66.0。Chromium 160.0.8195.19、WebKit 27.2、Firefox 162.0。WebKitは不足ライブラリを一時展開したMiniBrowser。FirefoxのHTTPS試験には隔離したテスト用証明書DBを利用。実機、iOS Safari、Windows、実際のZETA投稿の試験ではない。
 
-## 自動試験の範囲
+## 結果と範囲
 
-|対象|実施結果|証跡|
-|---|---|---|
-|構成・仕様・LIB01|型検査、開発・検証ビルド成功。model 5、文字範囲4、文字変形4、design 5、catalog、原文182件の順序と対応表照合を通過。43×98の構造を確認。追加16件を含む198件でID重複なし。全60書体のハッシュ、ライセンス原文、代表字形と素材数を検査|[ログ](../evidence/phase9/runner.txt)・[収録検査](../evidence/phase9/assets.json)|
-|UI01〜03・UX6B〜9|3環境で利き手、比較、詳細表示・再起動、詳細切替前後の完成CanvasとUndoボタン、切り抜き、マスク、ページ複製、掲載順、画像登録・手動版・全体ZIP検査と中止。起動時TTF通信0。320×568、390×844、430×932、844×390、390×470、1280×860で掲載プレビューの幅確認。効果UIの対象82件は最小44 CSS px、横溢れ0|[操作](../tests/phase9-ui.mjs)・[パネル](../evidence/phase9/regression/panel/)・[比較](../evidence/phase9/regression/trial/)・[IME模擬](../evidence/phase9/regression/ime/)|
-|UI02・DATA01|新しい背景・白黒レイヤーのZIP往復。回転枠の内側はRGB各54、外側と強度0は赤。設定の選択転写で内容・座標と別画像の参照を維持|[Chromium](../evidence/phase9/chromium-layers.json)・[WebKit](../evidence/phase9/webkit-layers.json)・[Firefox](../evidence/phase9/firefox-layers.json)|
-|IMG01〜03・TXT01〜04・FX01〜03・DEC01〜02|photo、type、masks、effects、decor、font-links、decor-ui、effects-uiを3環境で実行。原本、向き、配置、回転、マスク、画素、組版、描画・操作の回帰を通過。未対応形式の拒否と実機での対応は別。特殊組版、オフライン時の未取得書体と全効果の見た目は要確認|[画像と文字](../evidence/phase9/regression/photo/)・[効果](../evidence/phase9/regression/fx-ui/)・[装飾](../evidence/phase9/regression/decor-ui/)・[マスク](../evidence/phase9/regression/masks/)|
-|TMP01〜03|phase7-dataは各29確認。phase7-galleryは3環境それぞれ43テーマ・98配置・10構成の151項目、188ページ実描画。記録上の警告・枠超過0。phase7-uiで作成・テンプレート・移行を確認|[Chromium](../evidence/phase9/regression/chromium-gallery.json)・[WebKit](../evidence/phase9/regression/webkit-gallery.json)・[Firefox](../evidence/phase9/regression/firefox-gallery.json)・[UI](../evidence/phase9/regression/ui/)|
-|DATA01〜05・PUB01〜02・EXP01〜03|phase9 各30判定。旧v7 ZIP、分割・危険位置の拒否、順序と差分、PNG・透過PNG・JPEG・WebP、トリム、全件バックアップ、競合・改名・置換前版、参照整理。容量不足をトランザクションに注入しロールバック。破損・重複・不正サイズや参照等の拒否|[Chromium](../evidence/phase9/chromium-checks.json)・[WebKit](../evidence/phase9/webkit-checks.json)・[Firefox](../evidence/phase9/firefox-checks.json)・[注入条件](../tests/phase9.mjs)|
-|PUB01〜02・EXP01|phase9-render 各12判定。連続描画、端のα、グループ・ブロック・領域、JPEG下地、はみ出し、コントラスト、掲載順・対象外、ZIP往復|[3環境](../evidence/phase9/output/)|
-|EXP02・DATA03|初回toBlob失敗で成功1枚を保持し、失敗分のみ再試行して計2枚。遅延・中断後に変更2枚を生成。分割と対象外、ゴミ箱復元。別の試験で2タブから古い版の上書きを拒否、不正TTF拒否後に正しい書体を導入、改名追加後の手動版を復元|[Chromium](../evidence/phase9/chromium-recovery.json)・[WebKit](../evidence/phase9/webkit-recovery.json)・[Firefox](../evidence/phase9/firefox-recovery.json)・[負荷・競合](../tests/phase9-load.mjs)|
-|UX9・ISO01・PWA01|ローカル・配信後とも3環境で採色 #151516、履歴の選択とキャンセル、制作前後、本文サイズの変更・Undo・Redo 50→42→50、再読込、PNG保存再読込。操作中に対象外URL・GET以外の要求を検出せず。ChromiumでSWスコープ、オフライン再読込、手動保存、編集48、1枚生成。別の隔離環境で旧キャッシュ名を模擬し、SW更新・他キャッシュ保持、ブラウザー終了後のオフライン再起動と日本語の復元に成功|[ローカル](../evidence/phase9/flows/)・[配信後](../evidence/phase9/live/)・[更新](../evidence/phase9/update.json)・[配信146件](../evidence/phase9/pages/files.json)|
-|PUB03|利用者の背景色測定例のみ。サービスの掲載試験、圧縮や表示条件は未実施|[実機票](PHASE_9_QUICK_CHECK.md)|
+実装中の回帰26項目は最終試行で通過。うち15項目は既存の試験群。旧試験は見本をボタンで開くようにし、色の期待値を変更。[実行アダプター](../tests/rc-regression.mjs)参照。全項目を最終コミットで一斉再実行したものではない。修正の影響箇所を再試験し、最終配信での操作確認を別途実施した。読取用Canvasの診断は別枠で不一致。以下の証跡は原則同じディレクトリに3環境分がある。
 
-## PERF01・一括出力
+|対象|結果と証跡|
+|---|---|
+|型・構造・互換性|開発・検証ビルド成功。Viteの大きなチャンクとvaultの静的・動的import併用の警告あり。model 5、type-ranges 4、text-transform 4、design 5、catalog、traceability、[非表示効果セット](../tests/rc-sets.mjs)通過。原文182件の順序と、初回198件のID・要求文維持を照合。追加14件と重複なし|
+|素材|[原本・OFL・字形](../evidence/rc/assets.json)を検査。効果100・20セット、装飾180・30セット、図形21、和文31、欧文30、文字スタイル30。各環境でテーマ43・配置98・構成10の151件、188ページを描画し警告・文字枠超過0。[一覧](../evidence/rc/regression/chromium-gallery.json)|
+|新規・色・書体|[rc-ui](../tests/rc-ui.mjs)で初回4択、取消後0作品、取得前無効、採色・適用、和欧字形、300と700のα合計の増加を検査。Pretendard JPの初回リクエストは開始画面で0、使用時7分割。旧配信を同一オリジンの別パスで開いて保存した見本を新配信で復元（Chromium）。[ローカル](../evidence/rc/screens/)・[実配信](../evidence/rc/live/)|
+|直接操作|Chromium CDPのタッチ入力で効果中心X 540→600.779、幅1080→967.792。配置枠はx24、y22、幅56、高さ56%。シード74031と他層を保持。取消、Undo／Redo、横向き模擬・拡大後の再操作、ピンチ開始、パン、ロック時の不変性を検査。WebKit・Firefoxのドラッグはマウス。各環境[効果UI](../evidence/rc/regression/fx-ui/)84操作の最小44px、横溢れ0。[効果描画](../evidence/rc/regression/webkit-effects.json)各149判定|
+|旧工程・出力|[回帰](../evidence/rc/regression/)でパネル、利き手、IME模擬、試着、画像、マスク、文字、書体、装飾、テンプレート。各環境で[データ30](../evidence/rc/chromium-checks.json)・[出力12](../evidence/rc/output/)判定。v7 ZIP、破損、重複、容量不足注入、競合、連続描画、差分、トリム、形式、[中断・再試行](../evidence/rc/chromium-recovery.json)、[多重タブと持込書体復旧](../evidence/rc/chromium-load.json)|
+|反転・警告・連続柄|[rc-data](../tests/rc-data.mjs)で三角形画素、グループ解除時の反転とUndo、グループ内の文字警告から親と子を特定、PNG・作品ZIPへの書体保持。星とつるを1080×360の2枚と1080×720の1枚で比較。最大α差はChromium 23、WebKit 1、Firefox 26。接合2行では10、0、10。両ページに描画されるが別面の輪郭は一致しない。[計測](../evidence/rc/firefox-data.json)。PNG変換前後の比較とは別|
+|保存・復元|[通常データ](../evidence/rc/webkit-data.json)で他の組の混在を拒否。大容量は同じ小画像に末尾データを加えバイト数を独立に負荷試験。先頭1＋原本9の10分割、[Chromium](../evidence/rc/chromium-large.json) 164,644,888 B、[WebKit](../evidence/rc/webkit-large.json) 164,644,902 B、[Firefox](../evidence/rc/firefox-large.json) 164,644,888 B。各環境で欠落・重複・破損を拒否。逆順で読み、書込中のabort後に既存スナップショットが一致、再試行で別作品と原本を復元。実機のファイル選択やメモリ限界とは別|
+|PWA・配信|[アイコン寸法・安全円とURL](../evidence/rc/icons.json)、[ChromiumのSW更新](../evidence/rc/update.json)で待機後の切替、無関係なキャッシュの保持、オフライン再起動と文字復元を確認。実配信Chromiumで取得済み書体のオフライン復元・PNG生成。[HTTPS 156件](../evidence/rc/pages/files.json)と配信後3ブラウザーでの新規操作を確認|
 
-同環境での単回測定。数値はミリ秒。負荷や起動時キャッシュの影響を含む。試験間の速度順位や上限を保証しない。
+### 負荷測定
 
-|条件|Chromium|WebKit|Firefox|
-|---|---:|---:|---:|
-|52層×10ページの逐次PNG合計、出力幅1080|[2,289](../evidence/phase9/chromium-load.json)|[6,333](../evidence/phase9/webkit-load.json)|[3,073](../evidence/phase9/firefox-load.json)|
-|別試験でUIから800×1120の10枚生成、画像ZIPのバイト数|[3,115 / 16,087,553](../evidence/phase9/chromium-batch.json)|[9,090 / 12,296,383](../evidence/phase9/webkit-batch.json)|[3,609 / 13,538,253](../evidence/phase9/firefox-batch.json)|
-|100層で1080×1920、1440×2560、2160×3840、1080×6000の順|[469 / 148 / 345 / 262](../evidence/phase9/chromium-tall.json)|[977 / 577 / 1,480 / 818](../evidence/phase9/webkit-tall.json)|[395 / 229 / 776 / 544](../evidence/phase9/firefox-tall.json)|
-|画像4点・角丸・補正の2160×3840、子プロセスRSS増分MiB|[1,339 / 92](../evidence/phase9/regression/photo/chromium-photo.json)|[3,546 / 145](../evidence/phase9/regression/photo/webkit-photo.json)|[1,690 / 83](../evidence/phase9/regression/photo/firefox-photo.json)|
+単位ms。順にChromium、WebKit、Firefox。同時に別の試験も行った環境での単回測定。速度や物理限界を保証しない。
 
-52・100層は過去のZIPの写真、円形マスク、効果、持込試験書体、図形、固定文字を併用。実際のUIでの[一括試験](../tests/phase9-batch.mjs)は細線画像入りのページを複製。生成時間にはZIP保存時間を含めず、保存ファイルを展開してPNGの署名・終端・10枚とguide.mdを確認。RSSは100ms間隔でのプロセス合計の概算。物理メモリ枯渇、ディスク満杯、復元中のOS強制終了、同時復元、別端末移行、モバイルのタブ破棄は未実測。失敗注入で代替判定しない。
+- [52層×10ページ](../evidence/rc/webkit-load.json)で各ページの時間の合計は2,538、11,975、4,745。[10枚の一括ZIP](../evidence/rc/webkit-batch.json)は4,717、15,769、9,474。
+- [100層](../evidence/rc/webkit-tall.json)で2160×3840は2,039、4,353、1,128。1080×6000は974、5,194、1,061。実端末のメモリ不足・OS強制中断は未測定。
 
-## ぼやけ・透過PNG
+## WebKitの透過拡大
 
-1. [同一作品ZIP](../evidence/phase7/quality/comparison.zip)のSHA-256は 9dc7d07fbb30322671a2ee4701f56e7ab17a61e88757f02991400d6bdbf19079。1440×1080の原本は3環境で同一ハッシュ。中心1080・810、配置2160×1620、回転なし、内部100%、無加工と明るさ+17、出力1倍。[原本・生成直後のハッシュ](../evidence/phase9/regression/quality/hashes.json)
-2. [生成PNGの環境間比較](../evidence/phase9/regression/quality/pixels.json)ではChromiumとFirefoxのRGB・α差0。WebKit対両者のRGB平均絶対差は無加工2.051354、補正後1.712285、最大43・37、α差0。[Phase 8の測定](../evidence/phase8/regression/quality/pixels.json)と同傾向。環境間の差は透過PNGの判定に使わない。
-3. [追加試験](../tests/phase9-pixels.mjs)は通常1440×1080と透過512×512、等倍・42.5%・150%・200%、無加工・明るさ+17の各16条件。出力寸法に揃えた編集用draft、完成proof、再描画output、PNG変換直前の同一Canvasのencodedを、それぞれ復号した生成PNGと照合。等倍無加工では原本も比較。標準Canvasでproof・output・encodedはいずれもα差0、乗算済みRGB最大差は[Chromium 0](../evidence/phase9/chromium-standard.json)、[WebKit 1.960785未満](../evidence/phase9/webkit-standard.json)、[Firefox 0](../evidence/phase9/firefox-standard.json)。**従来のα差0、乗算済み各色差2以下を維持**。軽量編集では縮小時に細線の差が出る。無加工150%の通常画像でdraftの最大差はWebKit 38、他2環境0。画面の表示密度や写真アプリの表示はこの測定に含まない。
-4. **追加診断で不一致あり。** 比較用Canvasだけを willReadFrequently=true で確保すると、[WebKit](../evidence/phase9/webkit-frequent.json)の無加工透過150%・200%で、別面へのproof・output再描画と生成PNGの差がα1、乗算済みRGB最大2.988235…となり判定失敗。変換元そのもののencodedは全条件で基準内。[Chromium](../evidence/phase9/chromium-frequent.json)・[Firefox](../evidence/phase9/firefox-frequent.json)では再現しない。比較面の設定で結果が変わる点を未解決として記録。実際の出力先は標準Canvas。iPhoneのぼやけと同一原因とは断定できない。
-5. [実配信のChromium](../evidence/phase9/live/chromium.json)・[WebKit](../evidence/phase9/live/webkit.json)・[Firefox](../evidence/phase9/live/firefox.json)で無加工150%のPNGをダウンロードし、再選択。各環境内で生成直後とハッシュ・全画素が一致。長押し写真保存、OS共有、WindowsとiPhoneの実際の差、ZETA掲載後は未確認。[比較画面](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/)
+[従来の比較作品](../evidence/phase7/quality/comparison.zip)の原本1440×1080、配置2160×1620、回転なし、明るさ0と+17で再試験。[環境間のPNG差](../evidence/rc/regression/quality/pixels.json)はChromium対Firefoxで0。WebKit対両者はRGB平均絶対差2.051354／1.712285、最大43／37、α差0。環境ごとの縮放差を同じ環境のPNG変換誤差とは混同しない。[ローカルダウンロード](../evidence/rc/flows/)で無加工150%を再読込した結果は3環境とも生成直後とハッシュ・全画素が一致。
 
-## 再現手順と失敗時の記録
+- **従来基準はα差0、乗算済みRGB各色差2以下**。[通常・透過](../tests/phase9-pixels.mjs)×100・42.5・150・200%×明るさ0・+17の16条件を各環境で比較。完成・出力再描画・変換直前のCanvasと生成PNGの復号結果は48条件すべてα差0、各色最大差は[Chromium 0](../evidence/rc/chromium-standard.json)、[WebKit 1.960785未満](../evidence/rc/webkit-standard.json)、[Firefox 0](../evidence/rc/firefox-standard.json)。編集用軽量描画ではWebKit通常150%無加工の最大差38などの差がある。
+- [比較面のみ willReadFrequently=true](../evidence/rc/webkit-frequent.json) で無加工透過150・200%を再描画するとWebKitでα差1、各色最大差2.988235…のため失敗。変換直前の同一面は基準内。
+- [独立再試験](../tests/rc-webkit.mjs)はtoBlobや出力面に計測用の変更を加えず、[製品のexportPNG・paint](../src/editor/render.ts)を直接使用。[結果](../evidence/rc/webkit-direct.json)は同じ2倍率で標準面の完成・出力ともα差0、各色最大1.913726未満、超過0画素。生成PNGの復号先だけ変更しても超過0。別の読取用面への再描画でのみ19,994／38,676画素が超過した。製品の最終描画面は標準Canvas。縮小時の内部処理に使う読取用面とは別。今回のLinux測定では製品経路の透過拡大で同じ不具合は確認されていない。Safariや写真保存・共有・実掲載の数値判定は未実施。
 
-Node 24、npm ci、Playwrightの3ブラウザーと依存、Python 3、Pillow、NumPy、curlを用意。再実行は隔離した作業コピーで行う。開発用Viteを localhost:4353 と 127.0.0.1:4356 で起動し、ベースを /story-showcase-studio/ とする。4354と4355の静的HTTPルートに staging-dist を phase-9/ として置き、過去の配信を試験用に phase-3/、phase-6c/、phase-7/、phase-8/ に複製。利用者の通常プロファイルは使わない。
+## 再現と途中の失敗
+
+Node 24、npm ci、Playwrightの3環境と依存、Python 3・Pillow・NumPy、curl。別作業コピーでViteの /story-showcase-studio/ を127.0.0.1:4356で配信。4354、4355の静的ルートに staging-dist を phase-9/、b6ead5c の phase-9/ を previous/ として用意し、旧版 phase-3/、phase-6c/、phase-7/、phase-8/ も隔離配置する。利用者のブラウザーは使わない。
 
 ```sh
 npm run build
 npm run staging
-npm run unit
-for t in type-ranges text-transform catalog design traceability phase9-assets; do node "tests/$t.mjs" || exit 1; done
-mkdir -p evidence/phase9/regression/quality
-cp evidence/phase7/quality/comparison.zip evidence/phase9/regression/quality/
-node tests/phase9-regression.mjs
-for t in phase9 phase9-render phase9-layers phase9-ui phase9-load phase9-recovery phase9-batch phase9-flows phase9-update phase9-pixels; do node "tests/$t.mjs" || exit 1; done
-node tests/phase9-load.mjs --tall
+mkdir -p evidence/rc
+for t in model type-ranges text-transform catalog design traceability phase9-assets rc-sets; do node "tests/$t.mjs" || exit 1; done
+python3 tests/rc-icons.py
+node tests/rc-ui.mjs
+node tests/rc-data.mjs
+LARGE=1 node tests/rc-data.mjs
+node tests/rc-regression.mjs phase9 phase9-render phase9-layers phase9-load phase9-load:--tall phase9-ui phase9-batch phase9-update phase9-recovery phase9-flows phase9-pixels phase9-regression
+node tests/rc-webkit.mjs
+# 別条件の診断。記録環境では失敗して非ゼロ終了
+ENGINE=webkit node tests/rc-regression.mjs phase9-pixels:--read-often
+node tests/rc-regression.mjs phase9-pages
+BASE=https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/ node tests/rc-ui.mjs
 python3 tests/phase9-audit.py
-node tests/phase9-pages.mjs
-BASE=https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/ node tests/phase9-flows.mjs
-# 別条件の診断。記録したWebKitでは不一致で非ゼロ終了
-node tests/phase9-pixels.mjs --read-often
 ```
 
-- 旧工程は[回帰用スクリプト](../tests/phase9-regression.mjs)で保存先・URL・新しい操作名を調整。開発途中の隔離コピーでも実行。最終版で主要機能、負荷、画素とUIを再確認。配信後は全件バイト・主要操作のみ再試験。過去の試験全ファイルや全設定を総当たりしていない。個別実機判定は未実施。
-- 初回は比較画像読込完了前の倍率変更で1440幅のまま保存。準備中の操作制限と待機を追加し再検査。フィルターのデータ検査漏れを修正して再試験。素材検査は持込粒子専用枠を収録数から除外。途中ビルドで遅延取得対象が404となったパネル試験とIPv4待受の異なる写真試験は、固定コピーと正しいポートで再実行。ビルドにチャンク500kB超とvaultの静的・動的import重複警告あり。
-- 配信反映前の404は完了後に解消。Firefoxの初回HTTPSは証明書の発行元認識に失敗。隔離した一時プロファイルに実行環境の信頼済みCAを登録し、証明書検証を有効にして再実行。システムや利用者の設定は変更していない。通常の信頼チェーンで接続できる環境では追加設定不要。
+途中の失敗も[記録](../evidence/rc/runner.txt)に残した。通常ZIP識別、効果セットに不要な未定義キーが残る問題、WebKit復元時のBlob書込失敗、持込書体読込中の試用競合を修正。再ビルド時の404、開発サーバーの再読込による実行中断、WebKitの一時的なNotReadableErrorは再試験で通過。最後の読取失敗の原因は未特定。ライセンス原文の行末空白は原本照合のため保持した。

@@ -2,11 +2,11 @@
 
 画像、文章、装飾を組み合わせ、作品紹介を画像や掲載順ガイドに書き出すブラウザー編集ツールです。無料、アカウント不要。作品の処理と保存は端末内で行います。
 
-**Phase 9 検証候補・未承認**　[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実機確認票](docs/PHASE_9_QUICK_CHECK.md) ｜ [画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/)
+**Phase 9 追加修正版（v1.0公開候補）・未承認**　[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実機確認票](docs/PHASE_9_QUICK_CHECK.md) ｜ [画質比較](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/quality/)
 
 ## はじめての1枚
 
-1. 左上の「新規作成」で「テンプレートから作成」を選び、比率を選択します。
+1. 初回の「テンプレートから作成」（編集中は左上の新規作成から）を選び、比率を選択します。
 2. 表題・紹介文と画像を入れ、見本で切れや重なりを確認して「作成して編集」を押します。
 3. 文字や画像を選んで動かします。完成プレビューで確認し「書き出し」からPNGを保存します。
 4. 後から直せるよう「ファイル」→「作品ファイルを出力」で元画像入りの作品ファイルも保管してください。
@@ -17,4 +17,4 @@
 
 承認基点 phase-8-approved、作業ブランチ feature/phase-9-quality-release。Node 24系で npm ci、npm run dev。npm run build は開発確認、npm run staging は検証用静的サイトを staging-dist に生成します。保存領域はモード別・v9専用です。旧作品はZIPで別作品として開いてください。サイトデータ消去や端末故障でローカル保存が失われます。
 
-[報告](docs/PHASE_9_REPORT.md) ｜ [再現試験](docs/PHASE_9_TESTS.md) ｜ [198件の監査](docs/PHASE_9_AUDIT.md) ｜ [公開チェックリスト](docs/RELEASE_CHECKLIST.md) ｜ [状況](docs/PROJECT_STATUS.md) ｜ [次回](docs/NEXT_SESSION_HANDOFF.md)
+[報告](docs/PHASE_9_REPORT.md) ｜ [再現試験](docs/PHASE_9_TESTS.md) ｜ [212件の監査](docs/PHASE_9_AUDIT.md) ｜ [公開チェックリスト](docs/RELEASE_CHECKLIST.md) ｜ [状況](docs/PROJECT_STATUS.md) ｜ [次回](docs/NEXT_SESSION_HANDOFF.md)

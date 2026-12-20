@@ -4,7 +4,7 @@
 
 Phase 0〜8正式承認済み。利用者はiPhone 16eとWindows PCで各6項目、合計12/12に満足し、ChatGPTレビュー完了後にPhase 8を正式承認した。基点は [phase-8-approved](https://github.com/nyuriwossan/story-showcase-studio/tree/phase-8-approved)。承認ブランチは `feature/phase-8-publication-storage-export`、承認コミットの親は最終提出 `2fa033c5ebc40b084cc04de7357d1262ac3649ba`。[承認記録](docs/PHASE_8_REPORT.md)・[実機記録](docs/PHASE_8_QUICK_CHECK.md)・[新規チャットの再開手順](docs/NEXT_SESSION_HANDOFF.md)を確認する。
 
-Phase 9は feature/phase-9-quality-release にて[検証候補](docs/PHASE_9_REPORT.md)提出、未承認。実機確認とChatGPT最終レビューを待つ。明示指示まで後続開発、追加配信、自己承認、タグ作成、main統合、本番公開、既存工房や承認済み環境の変更をしない。[198件の監査](docs/PHASE_9_AUDIT.md)・[制約](docs/PHASE_9_BLOCKERS.md)を参照。Phase 9は phase-9/ とv9専用。旧領域を開いて更新しない。ZETA #151516 は利用者の実測例のみ。
+Phase 9は feature/phase-9-quality-release にて[追加修正版](docs/PHASE_9_REPORT.md)提出、未承認。初回版の実機報告とレビュー済み。追加版の[再確認](docs/PHASE_9_QUICK_CHECK.md)・再レビューと明示判断を待つ。明示指示まで後続開発、追加配信、自己承認、タグ作成、main統合、本番公開、既存工房や承認済み環境の変更をしない。[198＋14件の監査](docs/PHASE_9_AUDIT.md)・[制約](docs/PHASE_9_BLOCKERS.md)を参照。Phase 9は phase-9/ とv9専用。旧領域を開いて更新しない。ZETA #151516 は利用者による同化確認。#B9B9BB・Pretendard JPは候補。仮アイコンを確定しない。既存v9の互換、開始時の見本自動生成なし、原本・ライセンスのハッシュを維持する。
 
 ## PC・スマートフォン共通の編集方針
 
@@ -14,7 +14,7 @@ AIチャット・SNS・創作作品向けの紹介画像をブラウザーで組
 
 ## 着手時
 
-1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**最新の進行可否は冒頭を参照。**[原本目次](docs/00_README.md)と文書13は初回用。既存194件（確定182件＋UX6B・UX6C・UX7・UX8の12件）と新規UX9の4件（計198件）、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
+1. [プロジェクト状況](docs/PROJECT_STATUS.md)、[次のセッションへの引き継ぎ](docs/NEXT_SESSION_HANDOFF.md)と最新の利用者指示を確認する。**最新の進行可否は冒頭を参照。**[原本目次](docs/00_README.md)と文書13は初回用。既存194件（確定182件＋UX6B・UX6C・UX7・UX8の12件）と新規UX9の4件（計198件）とRC9-01〜14（合計212件）、承認済み判断と利用者指示を優先。既存の不具合修正も依頼範囲に限定する。各Phaseの承認前に次へ進まない。
 2. [正式仕様](docs/01_MASTER_SPECIFICATION.md)、[仕様対応表](docs/REQUIREMENTS_TRACEABILITY.md)、[開発ロードマップ](docs/11_DEVELOPMENT_ROADMAP.md)と担当章を参照。完成要求、試作、実装範囲、実機受入を区別する。確定仕様の無断削除、素材数の水増し、未実装機能の偽装、試験結果の捏造は禁止。困難な場合は理由・検証結果・代替案・残課題を記録する。
 3. git status、現在のブランチ、履歴とリモートの対象を確認する。開発は nyuriwossan/story-showcase-studio の該当作業ブランチで行う。既定ブランチが最新版とは限らない。承認時点のコミットとタグを保持し、履歴やタグを上書きしない。承認後だけ対応する承認タグを作る。無断のmain統合・本番公開・既存工房の変更は禁止。
 

@@ -1,10 +1,12 @@
 # 作品紹介画像工房　開発状況
 
-**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
+**Phase 9 追加修正版（v1.0公開候補）提出・未承認。** 2026年12月20日（日本時間）に確認した[実機報告](PHASE_9_QUICK_CHECK.md)で初回版の主要機能・実用性は合格、ChatGPTレビュー済み。追加版の再確認と明示判断を待つ。正式承認済みはPhase 0〜8のみ。
 
-[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/)　[実装 4ce62ff](https://github.com/nyuriwossan/story-showcase-studio/commit/4ce62ff28ff01f4ca87151ec7c8e056c4a129d3b)　[配信 b6ead5c](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/b6ead5c66c21620e3ce270b3e8427cccd641e91a)
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実装 c1c8ee2](https://github.com/nyuriwossan/story-showcase-studio/commit/c1c8ee20f676a09d37e14b9b78f35ac9a9e45357) ｜ [配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)
 
-feature/phase-9-quality-release。保存v9、追加147ファイル、累計791,722,019バイト。Phase 0〜8の承認は維持。実機確認、未決仕様の判断、ChatGPT最終レビュー待ち。main未統合、本番未公開。
+[実装とQA](PHASE_9_REPORT.md) ｜ [既存198＋追加14件の監査](PHASE_9_AUDIT.md) ｜ [試験](PHASE_9_TESTS.md) ｜ [公開阻害事項](PHASE_9_BLOCKERS.md)
+
+feature/phase-9-quality-release。v9専用、累積804,838,984バイト。[初回提出 8e0a60a](https://github.com/nyuriwossan/story-showcase-studio/commit/8e0a60a600a10b6f2b3f8c2c4ec36d0cd3db4471)・[前回配信 b6ead5c](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/b6ead5c66c21620e3ce270b3e8427cccd641e91a)を親として履歴維持。
 
 ## Phase 0〜8正式承認済み（承認時の記録）
 

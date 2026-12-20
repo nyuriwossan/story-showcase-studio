@@ -1,14 +1,35 @@
 # 仕様対応表
 
-**Phase 9 検証版提出・未承認。** [実装とQA](PHASE_9_REPORT.md)・[198件の監査](PHASE_9_AUDIT.md)・[試験](PHASE_9_TESTS.md)・[公開阻害事項](PHASE_9_BLOCKERS.md)。旧工程の判断は当時の記録です。
+**Phase 9 追加修正版（v1.0公開候補）提出・未承認。** 2026年12月20日（日本時間）に確認した[実機報告](PHASE_9_QUICK_CHECK.md)で初回版の主要機能・実用性は合格、ChatGPTレビュー済み。追加版の再確認と明示判断を待つ。正式承認済みはPhase 0〜8のみ。
 
-UX9-01〜04 の実装位置・自動試験・実機待ちは[監査表末尾](PHASE_9_AUDIT.md)を参照。旧194件も同じ表で管理する。
+[検証版](https://nyuriwossan.github.io/story-showcase-studio-staging-/phase-9/) ｜ [実装 c1c8ee2](https://github.com/nyuriwossan/story-showcase-studio/commit/c1c8ee20f676a09d37e14b9b78f35ac9a9e45357) ｜ [配信 61b9f38](https://github.com/nyuriwossan/story-showcase-studio-staging-/commit/61b9f3870e5520b834572c3a91992691398689a0)
+
+[実装とQA](PHASE_9_REPORT.md) ｜ [既存198＋追加14件の監査](PHASE_9_AUDIT.md) ｜ [試験](PHASE_9_TESTS.md) ｜ [公開阻害事項](PHASE_9_BLOCKERS.md)
+
+以下が最新の追跡状態。後段の旧工程表は当時の進捗記録として保持する。既存198件のID・要求本文を維持。初回改善UX9-01〜04は実装済みで、実機判定は報告範囲に限定。各行の自動試験・実機状況・残課題・公開判断は[監査表](PHASE_9_AUDIT.md)の同一IDを参照。
+
+|追加ID|利用者要求|実装・記録|状態|
+|---|---|---|---|
+|RC9-01|実機報告とレビュー結果の保存|[PHASE_9_QUICK_CHECK.md](../docs/PHASE_9_QUICK_CHECK.md)|記録済み|
+|RC9-02|スポイトの適用先・色値・見本・44px・未選択ガード・取消|[Sampler.tsx](../src/editor/Sampler.tsx)|実装確認|
+|RC9-03|ZETA背景と推奨本文色を区別し既存作品を保護|[Destination.tsx](../src/editor/design/Destination.tsx)|実装確認|
+|RC9-04|Pretendard JP正規原本・遅延取得・和欧ウェイト・PNG・再開|[fonts.ts](../src/editor/type/fonts.ts)|実装確認|
+|RC9-05|見本の自動生成を廃止し4入口・最近の作品・前回復元|[Welcome.tsx](../src/editor/Welcome.tsx)|実装確認|
+|RC9-06|効果全体と枠・適用・除外を分離し指操作と取消・履歴を維持|[Range.tsx](../src/editor/fx/Range.tsx)|検証待ち|
+|RC9-07|共通反転と非表示効果セットの範囲拡充|[commands.ts](../src/editor/commands.ts)|部分実装|
+|RC9-08|連続装飾と警告の対象移動|[publication.ts](../src/editor/publication.ts)|部分実装|
+|RC9-09|分割バックアップ・全件検証・中断保護|[vault.ts](../src/editor/vault.ts)|検証待ち|
+|RC9-10|更新時の復元と取得済み書体でのオフライン|[offline.mjs](../offline.mjs)|検証待ち|
+|RC9-11|WebKit透過拡大の製品経路と追加診断の切り分け|[render.ts](../src/editor/render.ts)|検証待ち|
+|RC9-12|仮アイコン各寸法・更新対策・安全領域・追加手順|[offline.mjs](../offline.mjs)|検証待ち|
+|RC9-13|部分実装の境界・選択肢・公開判断|[PHASE_9_BLOCKERS.md](../docs/PHASE_9_BLOCKERS.md)|記録済み|
+|RC9-14|3環境回帰・v9限定配信・旧配信と切戻し手順の保持|[RELEASE_CHECKLIST.md](../docs/RELEASE_CHECKLIST.md)|検証待ち|
 
 ## Phase 8正式承認時の記録
 
 既存194件（確定182件＋UX6B・UX6C各2件＋UX7・UX8各4件）を維持。UX9-01〜04を別に追加し、追跡対象は計198件。 [利用者の実機確認](PHASE_8_QUICK_CHECK.md)はiPhone 16e、Windows PCとも6/6、合計12/12の満足評価。ChatGPTレビュー完了。各機能の受入範囲は[承認報告](PHASE_8_REPORT.md)を参照。新規4件は承認後の改善で、Phase 8の不具合や実装済み機能として扱わない。
 
-|追加ID|Phase 9の改善要求|関連する既存要求|状態|
+|追加ID|Phase 9の改善要求|関連する既存要求|Phase 8承認時の状態|
 |---|---|---|---|
 |UX9-01|新規作成、ページ背景色、各種色設定からスポイトを直接起動できるようにする|UX7-01、UX7-03、S08-06|未実装|
 |UX9-02|「内部パラメータを表示」の上部常設を廃止し、設定画面または操作パネル下部に移す|UX8-01〜04、S01-04|未実装|
