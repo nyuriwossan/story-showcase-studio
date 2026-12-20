@@ -10,7 +10,7 @@ import {
   roots,
   type Version,
 } from "./model";
-import { pack, unpack, type Files } from "./bundle";
+import { digest, pack, unpack, type Files } from "./bundle";
 import { strFromU8, strToU8 } from "fflate";
 export type Entry = {
   kind: string;
@@ -141,7 +141,9 @@ export async function backup() {
     if (!b) throw Error("素材欠落");
     bytes += b instanceof Blob ? b.size : b.bytes.byteLength;
     if (bytes > 160000000)
-      throw Error("全体で160MBを超えます。作品ごとに退避してください");
+      throw Error(
+        "全体で160MBを超えます。「分割バックアップ」を使ってください",
+      );
     out["images/" + h] = new Uint8Array(
       b instanceof Blob ? await b.arrayBuffer() : b.bytes,
     );
@@ -208,7 +210,26 @@ const schema = z.strictObject({
 });
 export async function inspect(file: File) {
   const files = await unpack(file, true);
-  const data = schema.parse(JSON.parse(strFromU8(files["data.json"]))) as Data;
+  const json = files["data.json"];
+  const parsed = JSON.parse(strFromU8(json));
+  if (parsed?.format === "sss9-parts-1") {
+    const part = partMeta.parse(parsed);
+    if (
+      part.index !== 0 ||
+      part.count !== 1 ||
+      !part.data ||
+      Object.keys(files).length !== 1
+    )
+      throw Error("分割ファイルをすべて選択してください");
+    return validateFiles(files, strToU8(JSON.stringify(part.data)));
+  }
+  return validateFiles(files, json);
+}
+async function validateFiles(
+  files: Record<string, Uint8Array | Blob>,
+  metadata: Uint8Array,
+) {
+  const data = schema.parse(JSON.parse(strFromU8(metadata))) as Data;
   for (const [key, value] of data.prefs) {
     if (key === "right" || key === "detail") z.enum(["0", "1"]).parse(value);
     else if (key === "picks")
@@ -235,7 +256,7 @@ export async function inspect(file: File) {
     data.info.some(([k]) => !ids.includes(k))
   )
     throw Error("重複IDまたは参照切れ");
-  const media = new Map<string, { bytes: ArrayBuffer; type: string }>();
+  const media = new Map<string, Blob | { bytes: ArrayBuffer; type: string }>();
   for (const v of versions(data)) {
     const { project: p, lib } = await hydrate(v.snapshot, files);
     const q = p.pages.find((q) => q.id === v.pageId);
@@ -252,10 +273,19 @@ export async function inspect(file: File) {
     v.snapshot = p;
     for (const m of lib.values())
       if (!media.has(m.asset.hash))
-        media.set(m.asset.hash, {
-          type: m.blob.type,
-          bytes: await m.blob.arrayBuffer(),
-        });
+        media.set(
+          m.asset.hash,
+          files["images/" + m.asset.hash] instanceof Blob &&
+            !(
+              /AppleWebKit/.test(navigator.userAgent) &&
+              !/Chrome\//.test(navigator.userAgent)
+            )
+            ? m.blob
+            : {
+                type: m.blob.type,
+                bytes: await m.blob.arrayBuffer(),
+              },
+        );
   }
   if (Object.keys(files).length !== media.size + 1)
     throw Error("余分なファイル");
@@ -323,4 +353,104 @@ export async function preferences() {
   return (await request(
     d.transaction("meta").objectStore("meta").get("移行設定"),
   )) as Data["prefs"] | undefined;
+}
+
+// Each part has its own checked ZIP index. A set id binds every part to one snapshot.
+// The metadata is stored once. Image bytes are streamed by content hash in bounded batches.
+const partMeta = z.strictObject({
+  format: z.literal("sss9-parts-1"),
+  batch: z.string().min(1).max(100),
+  index: z.int().nonnegative(),
+  count: z.int().positive().max(512),
+  data: z.unknown().optional(),
+});
+export async function splitBackup(limit = 24000000) {
+  const { data } = await snapshot();
+  data.fonts = (await localFaces()).map(({ id, name }) => ({ id, name }));
+  const refs = new Map(
+    versions(data).flatMap((v) =>
+      v.snapshot.assets.map((a) => [a.hash, a.bytes] as const),
+    ),
+  );
+  const batches: string[][] = [[]];
+  let n = 0;
+  for (const [hash, size] of refs) {
+    if (
+      batches.length === 1 ||
+      n + size > limit ||
+      batches.at(-1)!.length >= 500
+    ) {
+      batches.push([]);
+      n = 0;
+    }
+    batches.at(-1)!.push(hash);
+    n += size;
+  }
+  if (batches.length > 512) throw Error("分割数が512を超えます");
+  const batch = uid(),
+    result: Blob[] = [],
+    d = await db();
+  for (const [index, keys] of batches.entries()) {
+    const json = strToU8(
+      JSON.stringify({
+        format: "sss9-parts-1",
+        batch,
+        index,
+        count: batches.length,
+        data: index === 0 ? data : undefined,
+      }),
+    );
+    if (json.length > 80000000) throw Error("作品情報が80MBを超えています");
+    const files: Files = { "data.json": json };
+    for (const key of keys) {
+      const b = await request(
+        d.transaction("images").objectStore("images").get(key),
+      );
+      if (!b) throw Error("画像原本がありません");
+      const bytes = new Uint8Array(
+        b instanceof Blob ? await b.arrayBuffer() : b.bytes,
+      );
+      if (bytes.length !== refs.get(key) || (await digest(bytes)) !== key)
+        throw Error("画像原本が一致しません");
+      files["images/" + key] = bytes;
+    }
+    result.push(await pack(files, "all"));
+  }
+  return result;
+}
+export async function inspectParts(parts: Blob[]) {
+  if (!parts.length || parts.length > 512)
+    throw Error("分割ファイル数を確認してください");
+  const seen = new Set<number>(),
+    files: Record<string, Blob> = Object.create(null);
+  let batch = "",
+    metadata: Uint8Array | undefined;
+  for (const part of parts) {
+    const bytes = await unpack(part, true),
+      info = partMeta.parse(JSON.parse(strFromU8(bytes["data.json"])));
+    if (
+      info.count !== parts.length ||
+      info.index >= info.count ||
+      seen.has(info.index) ||
+      (batch && batch !== info.batch)
+    )
+      throw Error("分割ファイルの欠落・重複・別の控えの混在があります");
+    batch = info.batch;
+    seen.add(info.index);
+    if (!info.index) {
+      if (!info.data || Object.keys(bytes).length !== 1)
+        throw Error("先頭ファイルが不正です");
+      metadata = strToU8(JSON.stringify(info.data));
+      files["data.json"] = new Blob([]);
+    } else if (info.data || Object.keys(bytes).length < 2)
+      throw Error("画像の分割ファイルが不正です");
+    for (const [path, obj] of Object.entries(bytes)) {
+      if (path === "data.json") continue;
+      if (files[path] || path !== "images/" + (await digest(obj)))
+        throw Error("画像原本の重複または破損");
+      files[path] = new Blob([new Uint8Array(obj)]);
+    }
+  }
+  if (!metadata) throw Error("先頭ファイルがありません");
+  return validateFiles(files, metadata);
 }

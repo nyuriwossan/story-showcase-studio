@@ -36,9 +36,9 @@ export const profile = z.strictObject({
 });
 export type Profile = z.infer<typeof profile>;
 export const zeta: Profile = {
-  name: "ZETA（背景のみ利用者実測例）",
+  name: "ZETA（背景同化を確認・書体と本文色は候補）",
   bg: "#151516",
-  ink: "#B8B8B8",
+  ink: "#B9B9BB",
   title: "#E5E7EB",
   accent: "#6728FF",
   width: null,
@@ -48,6 +48,14 @@ export const zeta: Profile = {
   bytes: null,
   formats: null,
   alpha: null,
+  typography: {
+    bodyFace: "PretendardJP",
+    titleFace: "PretendardJP",
+    bodySize: 36,
+    titleSize: 64,
+    bodyLine: 1.6,
+    titleLine: 1.3,
+  },
   date: "",
   source: "",
 };
@@ -69,6 +77,8 @@ export const station = z.strictObject({
   line: z.boolean(),
   numbers: z.boolean(),
   light: z.boolean(),
+  stars: z.boolean().optional(),
+  vine: z.boolean().optional(),
   color,
 });
 export type Station = z.infer<typeof station>;
@@ -123,6 +133,54 @@ export function continuous(
       g.fillStyle = r;
       g.fillRect(0, y - 500, 1080, 1000);
     }
+  }
+  if (front && s.mode !== "なし" && (s.stars || s.vine)) {
+    // One global ornament grid, including shapes crossing either edge.
+    g.save();
+    g.translate(0, -top);
+    g.strokeStyle = s.color;
+    g.fillStyle = s.color;
+    for (
+      let j = Math.floor(top / 180) - 1;
+      j <= Math.ceil((top + h) / 180);
+      j++
+    ) {
+      const y = j * 180;
+      if (s.stars) {
+        const x = 540 + 424 * Math.sin(j * 3.78);
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 ? 4 : 14;
+          g.lineTo(
+            x + r * Math.cos((i * Math.PI) / 4),
+            y + r * Math.sin((i * Math.PI) / 4),
+          );
+        }
+        g.closePath();
+        g.fill();
+      }
+      if (s.vine)
+        for (const x of [36, 1044]) {
+          const d = (j % 2 === 0 ? 28 : -28) * (x === 36 ? 1 : -1);
+          g.beginPath();
+          g.moveTo(x, y);
+          g.bezierCurveTo(x + d, y + 60, x + d, y + 120, x, y + 180);
+          g.lineWidth = 3;
+          g.stroke();
+          g.beginPath();
+          g.ellipse(
+            x + d * 0.75,
+            y + 90,
+            6,
+            14,
+            d > 0 ? 0.5 : -0.5,
+            0,
+            Math.PI * 2,
+          );
+          g.fill();
+        }
+    }
+    g.restore();
   }
   if (front) {
     if (s.line && s.mode !== "なし") {

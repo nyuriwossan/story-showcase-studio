@@ -72,6 +72,7 @@ export function Fonts({
   useEffect(() => {
     if (!a.typeTrial) void ensure(chosen);
   }, [chosen]);
+  const [importing, importingSet] = useState(false);
   const [target, aim] = useState("自動");
   const face = catalog.find((f) => f.id === chosen);
   function remember(k: string, ids: string[]) {
@@ -203,8 +204,12 @@ export function Fonts({
           )}
           {status.has(chosen) && <p role="alert">{status.get(chosen)}</p>}
           <div className="typeGrid">
-            <button onClick={() => show(chosen, true)}>日本語で試す</button>
-            <button onClick={() => show(chosen, false)}>欧文で試す</button>
+            <button disabled={importing} onClick={() => show(chosen, true)}>
+              日本語で試す
+            </button>
+            <button disabled={importing} onClick={() => show(chosen, false)}>
+              欧文で試す
+            </button>
             <button
               onClick={() => {
                 const ids = favorites.includes(chosen)
@@ -237,21 +242,26 @@ export function Fonts({
       </p>
       <input
         type="file"
+        disabled={importing}
         aria-label="フォント追加"
         accept=".ttf,.otf,.woff,.woff2"
         onChange={(e) => {
           const f = e.target.files?.[0];
           e.target.value = "";
-          if (f)
+          if (f) {
+            importingSet(true);
             void bring(f)
               .then((v) => {
                 choose("持ち込み");
                 filter("");
                 show(v.id);
               })
-              .catch(fail);
+              .catch(fail)
+              .finally(() => importingSet(false));
+          }
         }}
       />
+      {importing && <p role="status">書体を確認しています…</p>}
       <button
         onClick={() => set({ ja: "serif", latin: "sans-serif", weight: 400 })}
       >

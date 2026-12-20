@@ -85,8 +85,8 @@ export function Board({
   const [size, setSize] = useState({ width: 1, height: 1 }),
     [pan, setPan] = useState(false);
   useLayoutEffect(() => {
-    if (a.toolMode !== "frame") setPan(false);
-  }, [a.toolMode]);
+    if (a.toolMode !== "frame" || a.range) setPan(false);
+  }, [a.toolMode, a.range]);
   const initial = { zoom: 1, x: 0, y: 0 };
   const camera = a.s.camera;
   const setCamera = (
@@ -276,8 +276,8 @@ export function Board({
   }, [a]);
 
   useLayoutEffect(() => {
-    controls.current?.update(v, pan, page);
-  }, [fontVersion, a.s, pan, camera, size, a.toolMode, page]);
+    controls.current?.update(v, pan || !!a.range, page);
+  }, [fontVersion, a.s, pan, camera, size, a.toolMode, page, a.range]);
   useLayoutEffect(() => {
     const recent = performance.now() - lastFrame.current < 150;
     lastFrame.current = performance.now();
@@ -343,7 +343,11 @@ export function Board({
             name="手のひらツール"
             icon={Hand}
             active={pan}
-            onClick={() => setPan((x) => !x)}
+            onClick={() => {
+              a.range = null;
+              setPan((x) => !x);
+              a.notify();
+            }}
           />
           <IconButton
             name="中央にスナップ"
@@ -488,7 +492,15 @@ export function Board({
           ref={host}
           style={typePinch ? { pointerEvents: "none" } : undefined}
         />
-        {chosen?.effect && <RangeOverlay a={a} l={chosen} v={v} />}
+        {chosen?.effect && a.range && !pan && (
+          <RangeOverlay
+            key={chosen.id + ":" + handleKey}
+            a={a}
+            l={chosen}
+            v={v}
+            draw={draw}
+          />
+        )}
         {edited && (
           <>
             {!typePinch && (

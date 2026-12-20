@@ -140,7 +140,7 @@
   box-shadow: 0 0 0 2px #11665c;
 }
 .fxOverlay i {
-  background: #ffc66533;
+  background: #ffc66515;
   box-shadow: 0 0 0 2px #823f13;
 }
 .fxOverlay button {
@@ -190,4 +190,55 @@
   max-height: min(48vh, 520px);
   overflow-y: auto;
   grid-auto-rows: max-content;
+}
+.fxDirect {
+  padding: 12px;
+  background: #eff8f6;
+  border-radius: 12px;
+  display: grid;
+  gap: 6px;
+}
+.fxDirect p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.fxOverlay i {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: move;
+}
+.fxOverlay i span svg {
+  pointer-events: none;
+  width: 22px;
+  height: 22px;
+}
+.fxOverlay i span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  font: 700 21px/44px sans-serif;
+  text-align: center;
+  color: white;
+  background: #07584feb;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  touch-action: none;
+}
+.fxOverlay i span:last-child {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.fxOverlay button {
+  top: 2px;
+  bottom: auto;
+  left: 4px;
+  transform: none;
+  max-width: 70%;
 }

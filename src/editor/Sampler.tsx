@@ -187,55 +187,64 @@ export function Dropper({
           {x}
         </button>
       ))}
-      <p>
-        {color && (
-          <span
-            style={{
-              backgroundColor: color,
-              display: "inline-block",
-              width: 30,
-              height: 20,
-            }}
-          />
-        )}{" "}
-        {color}
-      </p>
-      {
-        <button
-          type="button"
-          onClick={
-            cancel ??
-            (() => {
-              ticket.current++;
-              W(0);
-              C("");
-              from("");
-              if (ref.current) ref.current.width = 0;
-            })
+      <footer className="pickCommit">
+        <strong>適用先　{target}</strong>
+        <div aria-live="polite">
+          {color && (
+            <span
+              style={{
+                backgroundColor: color,
+                display: "inline-block",
+                border: "1px solid #809897",
+                borderRadius: 6,
+                verticalAlign: "middle",
+                width: 30,
+                height: 20,
+              }}
+            />
+          )}{" "}
+          {color
+            ? color.toUpperCase() + "　RGB(" + rgb(color).join(", ") + ")"
+            : "画像または履歴から色を選択"}
+        </div>
+        <div className="pickActions">
+          {
+            <button
+              type="button"
+              onClick={
+                cancel ??
+                (() => {
+                  ticket.current++;
+                  W(0);
+                  C("");
+                  from("");
+                  if (ref.current) ref.current.width = 0;
+                })
+              }
+            >
+              キャンセル
+            </button>
           }
-        >
-          キャンセル
-        </button>
-      }
-      {color && (
-        <button
-          type="button"
-          onClick={() => {
-            const next = [
-              color,
-              ...readHistory().filter((x) => x !== color),
-            ].slice(0, 8);
-            try {
-              localStorage.setItem(key, JSON.stringify(next));
-            } catch {}
-            history(next);
-            save(color);
-          }}
-        >
-          {cancel ? "この色を適用" : "保存・プロファイル登録"}　{color} RGB(
-          {rgb(color).join(",")})
-        </button>
-      )}
+          <button
+            disabled={!color}
+            className="primary"
+            type="button"
+            onClick={() => {
+              const next = [
+                color,
+                ...readHistory().filter((x) => x !== color),
+              ].slice(0, 8);
+              try {
+                localStorage.setItem(key, JSON.stringify(next));
+              } catch {}
+              history(next);
+              save(color);
+            }}
+          >
+            {cancel ? "この色を適用" : "保存・プロファイル登録"}
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }

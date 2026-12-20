@@ -3,6 +3,8 @@ import {
   snapshot,
   write,
   backup,
+  splitBackup,
+  inspectParts,
   apply,
   inspect,
   cleanup,
@@ -76,18 +78,39 @@ export function Home({
     [link, L] = useState(false),
     [preview, P] = useState<{ v: Version; lib: Library }>(),
     [input, I] = useState<Awaited<ReturnType<typeof inspect>>>(),
+    [parts, partsSet] = useState<Blob[]>([]),
     [mode, R] = useState("別作品"),
     [size, S] = useState(""),
     [busy, B] = useState(false);
   const id = a.p.id;
   async function refresh() {
-    D((await snapshot()).data);
+    const { data } = await snapshot();
+    D(data);
+    const refs = new Map(
+      [
+        ...data.works,
+        ...data.manual,
+        ...data.vault.map(([, entry]) => entry.v),
+      ].flatMap((v) =>
+        v.snapshot.assets.map((x) => [x.hash, x.bytes] as const),
+      ),
+    );
+    const detail =
+      "参照画像 " +
+      refs.size +
+      " 点 " +
+      ([...refs.values()].reduce((n, k) => n + k, 0) / 1e6).toFixed(2) +
+      " MB、作品・版・登録情報 " +
+      (new Blob([JSON.stringify(data)]).size / 1e6).toFixed(2) +
+      " MB（概算）";
+
     const e = await navigator.storage?.estimate?.();
     S(
       Math.round((e?.usage ?? 0) / 1e6) +
         " / " +
         Math.round((e?.quota ?? 0) / 1e6) +
-        " MB（同一サイト推定）",
+        " MB（同一サイト推定） · " +
+        detail,
     );
   }
   async function run(action: () => Promise<unknown>) {
@@ -566,6 +589,39 @@ export function Home({
             </button>
             <button
               onClick={() =>
+                run(async () => {
+                  partsSet([]);
+                  partsSet(await splitBackup());
+                })
+              }
+            >
+              分割バックアップ
+            </button>
+            {parts.length > 0 && (
+              <>
+                <p>
+                  全{parts.length}
+                  個を保存してください。複数の控えを混ぜず、同じフォルダーへまとめます。
+                </p>
+                {parts.map((b, i) => (
+                  <button
+                    key={i}
+                    onClick={() =>
+                      download(
+                        b,
+                        "studio9-" + (i + 1) + "-of-" + parts.length + ".sss9",
+                      )
+                    }
+                  >
+                    分割 {i + 1} / {parts.length} を保存（
+                    {(b.size / 1e6).toFixed(2)} MB）
+                  </button>
+                ))}
+                <button onClick={() => partsSet([])}>分割一覧を閉じる</button>
+              </>
+            )}
+            <button
+              onClick={() =>
                 confirm(
                   "どの作品・版・素材からも参照されない画像を整理しますか",
                 ) && run(cleanup)
@@ -607,13 +663,26 @@ export function Home({
               永続化を要求
             </button>
             <h3>端末移行</h3>
+            <p>
+              全データZIPを1個、または分割した .sss9
+              を全て同時に選択。順番は自動で整え、完全な組だけ復元します。
+            </p>
             <input
               type="file"
-              accept=".zip"
+              multiple
+              aria-label="全データZIPまたは分割の全ファイル"
               onChange={(e) => {
                 I(undefined);
-                const f = e.target.files?.[0];
-                if (f) run(async () => I(await inspect(f)));
+                const files = Array.from(e.target.files ?? []);
+                e.target.value = "";
+                if (files.length)
+                  run(async () =>
+                    I(
+                      files.length === 1
+                        ? await inspect(files[0])
+                        : await inspectParts(files),
+                    ),
+                  );
               }}
             />
             {input && (

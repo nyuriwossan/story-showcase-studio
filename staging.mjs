@@ -65,9 +65,19 @@ for (const [name, path] of Object.entries(qualityFiles))
   fs.copyFileSync(path, root + "quality/" + name);
 const { default: manifest } = await import("./src/editor/type/faces.ts");
 const fontFiles = new Set(
-  manifest.flatMap((f) => ["fonts/" + f.id + ".txt", "fonts/" + f.id + ".ttf"]),
+  manifest.flatMap((f) =>
+    f.id === "PretendardJP"
+      ? [
+          "fonts/PretendardJP.txt",
+          ...Array.from(
+            { length: 7 },
+            (_, i) => "fonts/PretendardJP.part0" + i,
+          ),
+        ]
+      : ["fonts/" + f.id + ".txt", "fonts/" + f.id + ".ttf"],
+  ),
 );
-assert.equal(fontFiles.size, 120);
+assert.equal(fontFiles.size, 128);
 for (const path of fontFiles)
   assert(
     fs.readFileSync(root + path).equals(fs.readFileSync("public/" + path)),
@@ -77,6 +87,8 @@ const files = fs.readdirSync(root, { recursive: true });
 for (const f of files) {
   assert(
     [
+      "apple-touch-icon.png",
+      "favicon.png",
       "icon-192.png",
       "icon-512.png",
       "studio.svg",

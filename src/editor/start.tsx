@@ -27,8 +27,9 @@ import {
   X,
   FileStack,
 } from "lucide-react";
+import { Welcome } from "./Welcome";
 import { restore } from "./storage";
-import { sample } from "./sample";
+
 import { Studio } from "./studio";
 import { Board } from "./Board";
 import { Pages, LayersPane, Inspector, Add } from "./Panels";
@@ -133,6 +134,18 @@ function Editor({ a }: { a: Studio }) {
   useLayoutEffect(() => {
     if (level && panel.current) panel.current.scrollTop = offsets.current[tab];
   }, [tab, level]);
+  useEffect(() => {
+    const jump = () => {
+      offsets.current[2] = 0;
+      switchTo(2);
+      requestAnimationFrame(() => {
+        if (panel.current) panel.current.scrollTop = 0;
+        document.querySelector<HTMLElement>(".inspect .warningFocus")?.focus();
+      });
+    };
+    window.addEventListener("sss-inspect", jump);
+    return () => window.removeEventListener("sss-inspect", jump);
+  });
   const props = { a, done: () => switchTo(2) };
   useEffect(() => {
     const flush = () => {
@@ -412,8 +425,14 @@ function Editor({ a }: { a: Studio }) {
 const root = createRoot(document.getElementById("root")!);
 async function boot() {
   try {
-    const data = (await restore()) ?? (await sample());
-    root.render(<Editor a={new Studio(data)} />);
+    const data = await restore();
+    root.render(
+      data ? (
+        <Editor a={new Studio(data)} />
+      ) : (
+        <Welcome enter={(a) => root.render(<Editor a={a} />)} />
+      ),
+    );
   } catch (e) {
     root.render(
       <div className="boot">

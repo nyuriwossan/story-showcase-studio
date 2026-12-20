@@ -307,6 +307,7 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
     grain = d.rendererKind === "質感",
     warp = k === "glitch",
     stamps = !pattern && !grain;
+  const [includeHidden, setHidden] = useState(false);
   const [message, show] = useState(""),
     token = useRef({});
   function patch(v: Partial<FX>, g?: object) {
@@ -369,9 +370,12 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
       <>
         <button
           className="dashed"
-          aria-pressed={a.range?.key === key}
+          aria-pressed={a.range?.key === key && !a.range.whole && !a.range.mask}
           onClick={() => {
-            a.range = a.range?.key === key ? null : { id: l.id, key };
+            a.range =
+              a.range?.key === key && !a.range.whole && !a.range.mask
+                ? null
+                : { id: l.id, key };
             a.notify();
           }}
         >
@@ -412,6 +416,28 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
   const color = !warp && (k !== "user" || f.tint);
   return (
     <div className="fx tuning">
+      <div className="fxDirect">
+        <strong>{l.name} だけを操作</strong>
+        <button
+          className="primary"
+          aria-pressed={!!a.range?.whole}
+          onClick={() => {
+            a.range = a.range?.whole
+              ? null
+              : { id: l.id, key: "region", whole: true };
+            a.notify();
+          }}
+        >
+          効果全体を移動・拡縮
+        </button>
+        <p>
+          指1本で移動、右下の矢印で拡縮。動かすと追従を解除します。2本指は画面の拡大です。
+        </p>
+        <p>
+          配置枠は「配置パターン →
+          自由範囲」で指定。枠内を移動、外側から囲み直し。除外枠は「配置・除外範囲」で指定します。
+        </p>
+      </div>
       <div className="line">
         <strong>
           {d.name} <small>{d.rendererKind}</small>
@@ -521,7 +547,7 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
       <p>
         {f.target === "free"
           ? "枠をドラッグして移動・回転・拡縮。下の位置とサイズで数値調整できます。"
-          : "対象の枠に追従します。一覧で選択し、自由範囲に切り替えると直接操作できます。"}
+          : "対象の枠に追従中です。効果全体を移動すると自由範囲になります。"}
       </p>
       {warp && (
         <p>
@@ -788,14 +814,23 @@ export function EffectTools({ l, a }: { l: Layer; a: Studio }) {
         {num("strength", "強度")}
         {reset("fade", "strength", "edge")}
       </details>
+      <label>
+        <input
+          type="checkbox"
+          checked={includeHidden}
+          onChange={(e) => setHidden(e.target.checked)}
+        />
+        非表示の単独効果もセットに含める
+      </label>
       <button
         className="dashed"
         onClick={() => {
           const name = prompt(
-            "表示中の単独効果レイヤーを重ね順で保存します。セット名を入力してください",
+            "対象の単独効果レイヤーを重ね順で保存します。セット名を入力してください",
             "自作セット",
           );
-          if (name?.trim()) a.edit((s) => saveSet(s, name.trim()));
+          if (name?.trim())
+            a.edit((s) => saveSet(s, name.trim(), includeHidden));
         }}
       >
         効果セットを作品に保存

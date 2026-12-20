@@ -34,6 +34,8 @@ const box = z.strictObject({
 });
 export type Box = z.infer<typeof box>;
 const values = box.extend({
+  mirrorX: z.boolean().optional(),
+  mirrorY: z.boolean().optional(),
   decor: decorSchema.optional(),
   effect: effectSchema.optional(),
   fill: color,

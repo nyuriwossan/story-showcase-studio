@@ -734,6 +734,7 @@ export function Inspector({
           </em>
         )}
       </h2>
+      {l && a.warningLayer && <WarningTarget a={a} root={l} />}
       {l?.type === "image" && !blocked && (
         <div className="direct8">
           {(["frame", "content", "mask"] as const).map((t, i) => (
@@ -914,13 +915,35 @@ export function Inspector({
                 外観
                 <button
                   onClick={() =>
-                    a.reset(["opacity", "fill", "fontSize", "font", "blend"])
+                    a.reset([
+                      "opacity",
+                      "fill",
+                      "fontSize",
+                      "font",
+                      "blend",
+                      "mirrorX",
+                      "mirrorY",
+                    ])
                   }
                 >
                   一括リセット
                 </button>
               </h3>
               {field("opacity", "不透明度", 0, 100, "%", true)}
+              {l.type !== "filter" && (
+                <div className="direct8">
+                  {(["mirrorX", "mirrorY"] as const).map((key, i) => (
+                    <button
+                      key={key}
+                      aria-pressed={!!l[key]}
+                      disabled={l.locked}
+                      onClick={() => a.patch({ [key]: !l[key] })}
+                    >
+                      {i ? "枠ごと上下反転" : "枠ごと左右反転"}
+                    </button>
+                  ))}
+                </div>
+              )}
               {l.type !== "group" && l.type !== "filter" && (
                 <label>
                   合成
@@ -1006,4 +1029,68 @@ export function Inspector({
 
 function selectedLocked(s: Parameters<typeof selected>[0]) {
   return selected(s).filter((l) => l.locked);
+}
+
+function WarningTarget({ a, root }: { a: Studio; root: Layer }) {
+  const l = descendants([root]).find((t) => t.id === a.warningLayer);
+  if (!l) return null;
+  const blocked = descendants([root]).some(
+    (t) => t.locked && descendants([t]).includes(l),
+  );
+  return (
+    <section
+      tabIndex={-1}
+      className="warningFocus"
+      style={{ padding: 12, background: "#fff4d8" }}
+    >
+      <strong>
+        掲載前チェック → {root === l ? l.name : root.name + " 内の " + l.name}
+      </strong>
+      {blocked && <p>ロック中です</p>}
+      {root !== l && !blocked && (
+        <>
+          <p>対象のグループ内座標を編集します。</p>
+          {(
+            [
+              "x",
+              "y",
+              ...(l.type === "text" ? ["fontSize" as const] : []),
+            ] as const
+          ).map((k, i) => (
+            <NumberField
+              key={k}
+              label={["グループ内 X", "グループ内 Y", "対象の文字サイズ"][i]}
+              min={i === 2 ? 4 : -100000}
+              max={i === 2 ? 600 : 100000}
+              value={l[k]}
+              onValue={(v, g) => {
+                if (!blocked)
+                  a.edit((s) => {
+                    const r = find(current(s), root.id)!;
+                    const t = descendants([r]).find((t) => t.id === l.id)!;
+                    t[k] = v;
+                  }, g);
+              }}
+              reset={() => {
+                if (!blocked)
+                  a.edit((s) => {
+                    const r = find(current(s), root.id)!;
+                    const t = descendants([r]).find((t) => t.id === l.id)!;
+                    t[k] = l.initial[k];
+                  });
+              }}
+            />
+          ))}
+        </>
+      )}
+      <button
+        onClick={() => {
+          a.warningLayer = "";
+          a.notify();
+        }}
+      >
+        確認を終了
+      </button>
+    </section>
+  );
 }

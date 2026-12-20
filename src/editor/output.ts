@@ -9,7 +9,7 @@ import {
 } from "./model";
 import { settings, sequence, type Profile } from "./publication";
 import { geometry, defaults as photo } from "./photo/settings";
-import { prepareFonts } from "./type/fonts";
+import { prepareFonts, warnings } from "./type/fonts";
 import { compose, frame } from "./type/layout";
 import { paint, pixels } from "./render";
 import type { Library } from "./storage";
@@ -68,6 +68,7 @@ export async function fingerprint(p: Project, q: Page, o: Options) {
           s.mode,
           s.line,
           s.light,
+          ...(s.stars || s.vine ? [!!s.stars, !!s.vine] : []),
           s.numbers,
           s.color,
           s.numbers ? order.length : null,
@@ -126,8 +127,10 @@ export async function check(
 ) {
   const notes: { message: string; id?: string }[] = [],
     layers = descendants(roots(q)).filter((l) => l.visible && !l.mark?.parked);
-  for (const message of await prepareFonts(layers, true))
-    notes.push({ message });
+  await prepareFonts(layers, true);
+  for (const l of layers)
+    for (const message of warnings(l))
+      notes.push({ message: l.name + " · " + message, id: l.id });
   const h = layout(q).height;
   for (const l of layers) {
     const add = (message: string) =>

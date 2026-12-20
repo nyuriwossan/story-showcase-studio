@@ -56,26 +56,30 @@ const names = [
   "自由指定",
 ];
 export function Workshop({
+  initial = 0,
   a,
   close,
   edit,
 }: {
+  initial?: number;
   a: Studio;
   close: () => void;
   edit: boolean;
 }) {
-  const [mode, method] = useState(edit ? 1 : 0),
+  const [mode, method] = useState(edit ? 1 : initial),
     [w, width] = useState("1080"),
     [h, height] = useState("1440"),
     [size, preset] = useState("1080×1440");
-  const [bg, background] = useState(edit ? 0 : 2),
+  const [bg, background] = useState(edit ? 0 : initial === 1 ? 1 : 2),
     [hex, color] = useState("#151516"),
     [explicit, choose] = useState(false);
-  const [ti, theme] = useState(edit ? -1 : 1),
+  const [ti, theme] = useState(edit ? -1 : initial === 3 ? 0 : 1),
     [d, design] = useState<Palette>(
-      edit ? (a.page.design ?? themes[1].values) : themes[1].values,
+      edit
+        ? (a.page.design ?? themes[1].values)
+        : themes[initial === 3 ? 0 : 1].values,
     );
-  const [li, layout] = useState(edit ? -1 : 2),
+  const [li, layout] = useState(edit ? -1 : initial === 3 ? 6 : 2),
     [si, setIndex] = useState(-1),
     [scope, range] = useState(0),
     [ids, pick] = useState([a.page.id]);

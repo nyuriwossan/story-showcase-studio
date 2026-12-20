@@ -75,10 +75,16 @@ export function mount(
       return;
     const media = app.lib.get(l.assetId!)!.asset;
     const ph = l.photo ?? defaults();
+    const box = geometry(l.w, l.h, media.width, media.height, ph, part);
     return {
       part,
       ph,
-      box: geometry(l.w, l.h, media.width, media.height, ph, part),
+      box: {
+        ...box,
+        x: box.x * (l.mirrorX ? -1 : 1),
+        y: box.y * (l.mirrorY ? -1 : 1),
+        angle: box.angle * (!!l.mirrorX !== !!l.mirrorY ? -1 : 1),
+      },
     };
   }
   function selected() {
@@ -226,9 +232,10 @@ export function mount(
     const { part, ph, box } = detail,
       t = ph[part],
       v = turn(pose.x - l.x, pose.y - l.y, -l.angle);
-    t.x = (v.x * 100) / l.w;
-    t.y = (v.y * 100) / l.h;
-    t.angle = angle(pose.angle - l.angle);
+    t.x = ((v.x * 100) / l.w) * (l.mirrorX ? -1 : 1);
+    t.y = ((v.y * 100) / l.h) * (l.mirrorY ? -1 : 1);
+    t.angle =
+      angle(pose.angle - l.angle) * (!!l.mirrorX !== !!l.mirrorY ? -1 : 1);
     if (part === "content") ph.content.zoom *= pose.w / box.w;
     else {
       ph.mask.width = (pose.w * 100) / l.w;

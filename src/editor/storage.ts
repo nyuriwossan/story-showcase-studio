@@ -289,7 +289,10 @@ export function migrate(raw: unknown) {
         l.photo = photoSchema.parse({ legacy: true, content: { fit: "伸縮" } });
   return p;
 }
-export async function hydrate(raw: unknown, zip?: Record<string, Uint8Array>) {
+export async function hydrate(
+  raw: unknown,
+  zip?: Record<string, Uint8Array | Blob>,
+) {
   const p = verifyProject(migrate(raw)),
     lib: Library = new Map();
   for (const a of p.assets) {
@@ -297,7 +300,9 @@ export async function hydrate(raw: unknown, zip?: Record<string, Uint8Array>) {
     if (zip) {
       const file = zip["images/" + a.hash];
       if (!file) throw Error("ZIP内に参照画像がありません");
-      blob = new Blob([new Uint8Array(file)], { type: a.mime });
+      blob = new Blob([file instanceof Blob ? file : new Uint8Array(file)], {
+        type: a.mime,
+      });
     } else {
       const data = await read<Stored>("images", a.hash);
       if (!data)

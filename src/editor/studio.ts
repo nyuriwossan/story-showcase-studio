@@ -40,6 +40,20 @@ type Edit = (s: Session) => void;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export class Studio {
   appearance?: { project: string; layer: Layer };
+  warningLayer = "";
+  jumpTo(page: string, target?: string) {
+    this.navigate(page);
+    if (target) {
+      const owner = roots(this.page).find((r) =>
+        descendants([r]).some((l) => l.id === target),
+      );
+      if (!owner) return this.fail("対象が変わりました。再確認してください");
+      this.select(owner.id, false);
+      this.warningLayer = target;
+      this.notify();
+    }
+    window.dispatchEvent(new Event("sss-inspect"));
+  }
   direct = false;
   typeTrial: import("./type/Compare").TypeTrial | null = null;
   trial: import("./Trial").Trial | null = null;
@@ -66,6 +80,7 @@ export class Studio {
   range: {
     id: string;
     key: "hole" | "region";
+    whole?: boolean;
     mask?: {
       mode: import("./fx/layout").Mask["mode"];
       index: number;
@@ -108,6 +123,13 @@ export class Studio {
   };
   snapshot = () => this.counter;
   notify = () => {
+    if (
+      this.range &&
+      (this.range.id !== this.single?.id ||
+        this.single?.locked ||
+        !this.single?.visible)
+    )
+      this.range = null;
     if (this.typeTrial?.base !== this.s) this.typeTrial = null;
     if (this.trial?.base !== this.s) this.trial = null;
     this.counter++;
@@ -266,6 +288,7 @@ export class Studio {
   import = (f: File) => this.change(() => importWork(f));
   select(k: string, additive = this.multi) {
     if (this.busy) return;
+    this.warningLayer = "";
     this.tool = "frame";
     const l = find(this.page, k),
       sel = this.s.selection;
@@ -409,6 +432,8 @@ export class Studio {
         } else {
           delete l.rich;
           delete l.textScale;
+          delete l.mirrorX;
+          delete l.mirrorY;
           Object.assign(l, structuredClone(l.initial));
           if (l.type === "image") l.photo = defaults();
           if (l.type === "group") l.isolate = false;

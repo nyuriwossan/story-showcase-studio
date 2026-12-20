@@ -30,19 +30,38 @@ export function add(s: Session, id: string, mix: FX["mix"] = [], preset = "") {
   insert(s, l);
   return l;
 }
-export function saveSet(s: Session, name: string) {
+export function saveSet(s: Session, name: string, hidden = false) {
   const ls = layout(current(s)).entries.filter(
-    ({ l }) => l.visible && l.effect,
+    ({ l }) => (l.visible || hidden) && l.effect,
   );
   if (!ls.length || ls.length > 24)
-    throw Error("表示中の効果を1〜24枚にしてください");
+    throw Error("保存対象の効果を1〜24枚にしてください");
   const layers = ls.map(
-    ({ l: { name, x, y, w, h, opacity, angle, blend, effect }, dy }) => {
+    ({
+      l: {
+        name,
+        x,
+        y,
+        w,
+        h,
+        opacity,
+        angle,
+        blend,
+        effect,
+        mirrorX,
+        mirrorY,
+        visible,
+      },
+      dy,
+    }) => {
       const v = makeLayer("effect", name, {
         x,
         y: y + dy,
         w,
         h,
+        ...(mirrorX ? { mirrorX } : {}),
+        ...(mirrorY ? { mirrorY } : {}),
+        visible,
         opacity,
         angle,
         blend,

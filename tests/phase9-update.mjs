@@ -9,7 +9,7 @@ const files = new Set(
 );
 let previous = true;
 const server = http.createServer((req, res) => {
-  const path = req.url.slice("/phase-9/".length) || "index.html";
+  const path = req.url.split("?")[0].slice("/phase-9/".length) || "index.html";
   if (!req.url.startsWith("/phase-9/") || !files.has(path)) {
     res.writeHead(404);
     res.end();

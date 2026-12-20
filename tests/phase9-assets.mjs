@@ -26,10 +26,23 @@ const [fx, dc, styles, t, l, f] = await Promise.all(
 const known = JSON.parse(
   fs.readFileSync("evidence/phase6c/fonts.json", "utf8"),
 );
+known.push({
+  id: "PretendardJP",
+  hash: "bc1d77db0f3cb9c20986b8939aa8a28d5216552d777d082955da22f420535cbb",
+  licenseHash:
+    "6cb2adce04090e5e321168d5b47e12d1cb703da64929a4f34dba9162eb55eb98",
+});
 const fonts = f.default.map((x) => {
   const row = known.find((y) => x.id === y.id),
     path = "staging-dist/fonts/" + x.id;
-  const data = fs.readFileSync(path + ".ttf");
+  const data =
+    x.id === "PretendardJP"
+      ? Buffer.concat(
+          Array.from({ length: 7 }, (_, i) =>
+            fs.readFileSync(path + ".part0" + i),
+          ),
+        )
+      : fs.readFileSync(path + ".ttf");
   const hash = (d) => createHash("sha256").update(d).digest("hex");
   assert.equal(hash(data), row.hash);
   assert.equal(x.hash, row.hash);
@@ -69,7 +82,7 @@ const counts = [
   unique(l.layouts),
   unique(l.sets),
 ];
-assert.deepEqual(counts, [100, 20, 180, 30, 21, 30, 30, 30, 43, 98, 10]);
+assert.deepEqual(counts, [100, 20, 180, 30, 21, 31, 30, 30, 43, 98, 10]);
 const files = fs
   .readdirSync("staging-dist", { recursive: true })
   .map((x) => fs.statSync("staging-dist/" + x))
@@ -78,7 +91,7 @@ const files = fs
 const bytes = files.reduce((a, b) => a + b);
 console.log({ counts, bytes, files: files.length, max: Math.max(...files) });
 fs.writeFileSync(
-  "evidence/phase9/assets.json",
+  "evidence/rc/assets.json",
   JSON.stringify(
     { counts, bytes, files: files.length, max: Math.max(...files), fonts },
     null,

@@ -199,16 +199,30 @@ export function ensure(id: string, retry = false): Promise<void> {
           throw Error(
             "オフラインで未取得の書体です。接続後に再試行してください",
           );
-        const response = await fetch(
-          import.meta.env.BASE_URL + "fonts/" + id + ".ttf",
-          {
-            cache: retry ? "reload" : "default",
-            signal: AbortSignal.timeout(30000),
-            redirect: "error",
-          },
-        );
-        if (!response.ok) throw Error("書体を取得できません");
-        bytes = await response.arrayBuffer();
+        const get = async (suffix: string) => {
+          const response = await fetch(
+            import.meta.env.BASE_URL + "fonts/" + id + suffix,
+            {
+              cache: retry ? "reload" : "default",
+              signal: AbortSignal.timeout(30000),
+              redirect: "error",
+            },
+          );
+          if (!response.ok) throw Error("書体を取得できません");
+          return response.arrayBuffer();
+        };
+        if (id === "PretendardJP") {
+          const parts = new Uint8Array(13087888);
+          for (let i = 0; i < 7; i++) {
+            const part = await get(".part0" + i);
+            if (
+              part.byteLength !== Math.min(1900000, parts.length - i * 1900000)
+            )
+              throw Error("書体の取得が不完全です");
+            parts.set(new Uint8Array(part), i * 1900000);
+          }
+          bytes = parts.buffer;
+        } else bytes = await get(".ttf");
         if (!digest || (await hash(bytes)) !== digest)
           throw Error("書体データの照合に失敗しました");
       }

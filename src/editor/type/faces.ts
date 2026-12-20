@@ -539,4 +539,13 @@ export default [
     max: 400,
     hash: "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
   },
+  {
+    id: "PretendardJP",
+    name: "Pretendard JP",
+    category: "ゴシック",
+    lang: "ja",
+    min: 45,
+    max: 930,
+    hash: "bc1d77db0f3cb9c20986b8939aa8a28d5216552d777d082955da22f420535cbb",
+  },
 ];

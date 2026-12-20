@@ -67,6 +67,7 @@ export function applyDestination(
         l.fontSize = heading ? t.titleSize : t.bodySize;
         r.min = Math.min(r.min, l.fontSize);
         r.ja = heading ? t.titleFace : t.bodyFace;
+        if (r.ja === "PretendardJP" && !existing) r.latin = r.ja;
         r.leading = heading ? t.titleLine : t.bodyLine;
       }
       count++;
@@ -92,8 +93,9 @@ export function Destination({
     <section>
       <h3>掲載先向け制作</h3>
       <p>
-        ZETA 背景 #151516
-        は利用者の実測例です。書体・色・サイズ・行間は未確認の候補で、自由に変更できます。
+        ZETA 背景 #151516 は利用者の掲載で同化を確認。本文 #B9B9BB と Pretendard
+        JP
+        は制作の推奨候補です。公式値・公式書体ではありません。サイズ・行間も調整できます。
       </p>
       <label>
         掲載先プロファイル
@@ -157,6 +159,7 @@ export function Destination({
                   .map((x) => (
                     <option key={x.id} value={x.id}>
                       {x.name}
+                      {x.id === "PretendardJP" ? "（推奨）" : ""}
                     </option>
                   ))}
               </select>

@@ -14,9 +14,10 @@ export function Brush({ a, l, v }: { a: Studio; l: Layer; v: View }) {
       (e.clientY - rect.y - v.y) / v.k - l.y - dy,
       -l.angle,
     );
-    return [m.x / l.w + 0.5, m.y / l.h + 0.5].map((n) =>
-      Math.max(-10, Math.min(n, 10)),
-    ) as Pt;
+    return [
+      (m.x / l.w) * (l.mirrorX ? -1 : 1) + 0.5,
+      (m.y / l.h) * (l.mirrorY ? -1 : 1) + 0.5,
+    ].map((n) => Math.max(-10, Math.min(n, 10))) as Pt;
   }
   const stroke = useRef<SVGPolylineElement>(null);
   function move(e: PointerEvent<SVGSVGElement>) {
@@ -63,7 +64,7 @@ export function Brush({ a, l, v }: { a: Studio; l: Layer; v: View }) {
       }}
     >
       <g
-        transform={`translate(${v.x + v.k * l.x} ${v.y + v.k * (l.y + dy)}) rotate(${l.angle}) scale(${v.k}) translate(${-l.w / 2} ${-l.h / 2})`}
+        transform={`translate(${v.x + v.k * l.x} ${v.y + v.k * (l.y + dy)}) rotate(${l.angle}) scale(${v.k * (l.mirrorX ? -1 : 1)} ${v.k * (l.mirrorY ? -1 : 1)}) translate(${-l.w / 2} ${-l.h / 2})`}
       >
         <rect
           width={l.w}

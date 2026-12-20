@@ -603,16 +603,22 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                 target={"連続デザイン"}
                 apply={(c) => edit((v) => (v.color = c))}
               />
-              {(["light", "line", "numbers"] as const).map((k, i) => (
-                <label key={k}>
-                  <input
-                    type="checkbox"
-                    checked={s[k]}
-                    onChange={(e) => edit((v) => (v[k] = e.target.checked))}
-                  />
-                  {["光", "飾り罫", "ページ番号"][i]}
-                </label>
-              ))}
+              {(["light", "line", "numbers", "stars", "vine"] as const).map(
+                (k, i) => (
+                  <label key={k}>
+                    <input
+                      type="checkbox"
+                      checked={s[k]}
+                      onChange={(e) => edit((v) => (v[k] = e.target.checked))}
+                    />
+                    {
+                      ["光", "飾り罫", "ページ番号", "星の流れ", "波のリボン"][
+                        i
+                      ]
+                    }
+                  </label>
+                ),
+              )}
               <h3>手動の公開記録</h3>
               <input
                 placeholder="更新メモ"
@@ -939,8 +945,7 @@ export function Desk({ a, initial, close }: Props & { initial: string }) {
                 <button
                   key={i}
                   onClick={() => {
-                    a.navigate(n.id);
-                    if (n.layer) a.select(n.layer, false);
+                    a.jumpTo(n.id, n.layer);
                     close();
                   }}
                 >

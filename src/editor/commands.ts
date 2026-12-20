@@ -182,7 +182,14 @@ export function ungroup(s: Session) {
   const children = g.children;
   remove(p, g);
   for (const c of children) {
-    const v = turn(c.x * k, c.y * k, g.angle);
+    const v = turn(
+      c.x * k * (g.mirrorX ? -1 : 1),
+      c.y * k * (g.mirrorY ? -1 : 1),
+      g.angle,
+    );
+    if (!!g.mirrorX !== !!g.mirrorY) c.angle = -c.angle;
+    if (g.mirrorX) c.mirrorX = !c.mirrorX;
+    if (g.mirrorY) c.mirrorY = !c.mirrorY;
     c.x = g.x + v.x;
     c.y = g.y + v.y;
     c.w *= k;

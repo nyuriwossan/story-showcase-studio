@@ -81,6 +81,11 @@ function draw(
   try {
     g.translate(l.x, l.y);
     g.rotate((l.angle * Math.PI) / 180);
+    if (l.type === "text" && (l.mirrorX || l.mirrorY)) {
+      const b = frame(l);
+      g.translate(l.mirrorX ? l.w - b.w : 0, l.mirrorY ? b.h - l.h : 0);
+    }
+    if (l.mirrorX || l.mirrorY) g.scale(l.mirrorX ? -1 : 1, l.mirrorY ? -1 : 1);
     g.globalAlpha *= l.opacity;
     if (l.blend !== "source-over") g.globalCompositeOperation = l.blend;
     g.fillStyle = l.binding === "linked" ? p.theme.ink : l.fill;
